@@ -3396,7 +3396,8 @@ function usesMatchedPrintPreview(design) {
         || design?.designId === 'testament-live-at-the-fillmore'
         || design?.designId === 'cd-iron-maiden-eddie-gaucho-argentino--p7040'
         || design?.designId === 'cd-slayer-seasons-in-the-abyss--p7104'
-        || design?.designId === 'cd-slayer-fmd-originals--hell-awaits';
+        || design?.designId === 'cd-slayer-fmd-originals--hell-awaits'
+        || design?.designId === 'iron-maiden-run-for-your-lives-japan-edition';
 }
 
 function selectPrintMode(mode) {

@@ -153,7 +153,43 @@ async function main() {
                 ['/slayer/', 'cd-slayer-seasons-in-the-abyss--p7104', 'Dorso Seasons in the Abyss · Tracklist', ['4-5 IG DOBLE.jpg', 'BLANCA - 4-5 IG DOBLE copia.jpg', 'SIN MANGAS NEGRA DOBLE.jpg', 'SIN MANGAS BLANCA DOBLE.jpg']]
             ]) {
                 await navigate(page);
+                if (page === '/iron-maiden/') {
+                    assert(await evaluate('document.querySelector("#japan-edition").nextElementSibling.id === "bandFearFeature"'));
+                    await evaluate('document.querySelector("#japan-edition .band-featured-collection-card").click()');
+                    for (const [garment, color, simple, double, price] of [
+                        ['remera_clasica', 'negro', 'japan maiden frente con mangas.jpg', 'RFYL-4-5 IG DOBLE.jpg', '$45.000'],
+                        ['remera_clasica', 'blanco', 'japan maiden frente con mangas blanca.jpg', 'RFYL-BLANCA - 4-5 IG DOBLE copia.jpg', '$45.000'],
+                        ['sin_mangas', 'negro', 'japan maiden frente sin mangas.jpg', 'RFYL-SIN MANGAS NEGRA DOBLE.jpg', '$45.000'],
+                        ['sin_mangas', 'blanco', 'japan maiden frente sin mangas blanca.jpg', 'RFYL-SIN MANGAS BLANCA DOBLE.jpg', '$42.000']
+                    ]) {
+                        const result = await evaluate(`(async () => {
+                            selectModalGarment('${garment}'); selectColor('${color}'); selectPrintMode('simple'); selectSize('M');
+                            const simpleImage = selectedCatalogFrontRef?.image;
+                            selectPrintMode('double');
+                            const doubleImage = selectedCatalogFrontRef?.image;
+                            const added = addToCartFromModal();
+                            const order = cart.generateSummary();
+                            cart.clearCart();
+                            const loads = await Promise.all([simpleImage, doubleImage].map(img => fetch(img).then(res => res.ok)));
+                            return {simpleImage, doubleImage, added, order, loads};
+                        })()`);
+                        assert(result.loads.every(Boolean) && result.simpleImage?.endsWith(simple) && result.doubleImage?.endsWith(double) && result.added && result.order.includes('Dorso: Run For Your Lives · Japan Edition') && result.order.includes(price), JSON.stringify(result));
+                    }
+                    await evaluate('closeModal(false,false)');
+                }
                 if (page === '/slayer/') {
+                    const order = await evaluate('getCatalogDesignResults().map(design => design.designId)');
+                    for (const [family, classic] of [
+                        ['reign-in-blood', 'cd-slayer-reign-in-blood--p7101'],
+                        ['hell-awaits', 'slayer-hell-awaits'],
+                        ['seasons', 'cd-slayer-seasons-in-the-abyss--p7104'],
+                        ['aguila', 'slayer-aguila'],
+                        ['angel-of-death', 'cd-slayer-angel-of-death--p7102']
+                    ]) {
+                        const indexes = order.flatMap((id, i) => id.includes(family) ? [i] : []);
+                        assert(indexes.length > 1 && order[indexes[0]] === classic, family);
+                        assert(indexes.every((index, offset) => index === indexes[0] + offset), family);
+                    }
                     await evaluate('selectBandLandingCollection("3d-fmd")');
                     assert(await evaluate('getCatalogDesignResults().some(design => design.designId === "slayer-3d-fmd-seasons-in-the-abyss")'));
                     assert(await evaluate('["slayer-3d-fmd-hell-awaits-roja", "slayer-3d-fmd-hell-awaits-dorada"].every(id => getCatalogDesignResults().some(design => design.designId === id))'));

@@ -30816,5 +30816,107 @@
     ],
     "fmdBadge": "ORIGINAL FMD",
     "img": "images/slayer/frente/seasons 3d.jpg"
+  },
+  {
+    "id": 7365,
+    "band": "Iron Maiden",
+    "category": "Iron Maiden",
+    "name": "Run For Your Lives · Japan Edition",
+    "designId": "iron-maiden-run-for-your-lives-japan-edition",
+    "visibilityTier": "featured",
+    "commercialPriority": 100,
+    "isNew": true,
+    "tipoPrecio": "simple",
+    "garments": [
+      "remera"
+    ],
+    "tags": [
+      "Iron Maiden",
+      "Run For Your Lives",
+      "Japan Edition",
+      "Japón"
+    ],
+    "img": "images/iron_maiden/japan maiden frente con mangas.jpg",
+    "variants": [
+      {
+        "img": "images/iron_maiden/japan maiden frente con mangas.jpg",
+        "name": "Run For Your Lives · Japan Edition",
+        "publicName": "Run For Your Lives · Japan Edition",
+        "selectionLabel": "Frente Run For Your Lives · Japan Edition",
+        "previewLabel": "Solo frente",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "colorPreviews": [
+          {
+            "img": "images/iron_maiden/japan maiden frente con mangas blanca.jpg",
+            "color": "blanco",
+            "previewLabel": "Solo frente",
+            "defaultPrintMode": "simple"
+          },
+          {
+            "img": "images/iron_maiden/japan maiden frente sin mangas blanca.jpg",
+            "color": "blanco",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ],
+        "stylePreviews": [
+          {
+            "img": "images/iron_maiden/japan maiden frente sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      },
+      {
+        "img": "images/iron_maiden/RFYL-4-5 IG DOBLE.jpg",
+        "name": "Run For Your Lives · Japan Edition - Frente y dorso",
+        "publicName": "Run For Your Lives · Japan Edition",
+        "selectionLabel": "Frente Run For Your Lives · Japan Edition",
+        "previewLabel": "Frente y dorso",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Run For Your Lives · Japan Edition",
+        "orderVariantIndex": 0,
+        "colorPreviews": [
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/RFYL-BLANCA - 4-5 IG DOBLE copia.jpg",
+            "color": "blanco",
+            "previewLabel": "Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Run For Your Lives · Japan Edition"
+          },
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/RFYL-SIN MANGAS BLANCA DOBLE.jpg",
+            "color": "blanco",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Run For Your Lives · Japan Edition"
+          }
+        ],
+        "stylePreviews": [
+          {
+            "img": "images/iron_maiden/RFYL-SIN MANGAS NEGRA DOBLE.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Run For Your Lives · Japan Edition"
+          }
+        ]
+      },
+      {
+        "img": "images/iron_maiden/RFYL-4-5 IG DOBLE.jpg",
+        "name": "Dorso Run For Your Lives · Japan Edition",
+        "previewLabel": "Referencia frente y dorso",
+        "role": "back",
+        "backTargetDesignId": "iron-maiden-run-for-your-lives-japan-edition"
+      }
+    ]
   }
 ]
