@@ -7465,7 +7465,9 @@ header {
     width: 100%;
     min-width: 0;
     max-width: 100%;
-    min-height: 178px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     padding: 0;
     overflow: hidden;
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -7474,30 +7476,29 @@ header {
     color: #fff;
     cursor: pointer;
     text-align: left;
+    text-decoration: none;
     isolation: isolate;
 }
 
 .catalog-band-card img {
-    position: absolute;
-    inset: 0;
+    display: block;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
     transition: transform 0.25s ease;
 }
 
 .catalog-band-card-shade {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 20%, rgba(0, 0, 0, 0.94) 92%);
+    display: none;
 }
 
 .catalog-band-card-copy {
-    position: absolute;
-    inset: auto 0 0;
-    z-index: 2;
     display: grid;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: auto;
+    background: #080808;
     gap: 2px;
     padding: 13px;
 }
@@ -7537,7 +7538,7 @@ header {
     }
 
     .catalog-band-card {
-        min-height: 220px;
+        min-height: 0;
     }
 }
 
@@ -7568,7 +7569,7 @@ header {
     }
 
     .catalog-band-card {
-        min-height: 150px;
+        min-height: 0;
     }
 
     .catalog-band-card-copy {
@@ -13573,7 +13574,10 @@ footer p {
     }
     
     .modal .carousel-slide img {
-        max-height: 36vh;
+        height: auto;
+        aspect-ratio: auto;
+        max-height: 72vh;
+        max-height: 72svh;
     }
 
     .variant-name {
@@ -13817,6 +13821,13 @@ footer p {
 }
 
 @media (max-width: 800px) {
+    #modal .carousel-container,
+    #modal .carousel:not(.is-zoomed),
+    #modal .carousel-slide,
+    #modal .carousel-slide img:not(.is-inline-zoomed) {
+        touch-action: pan-x pan-y pinch-zoom;
+    }
+
     #modal.catalog-design-modal .modal-actions-primary {
         display: grid;
         grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
