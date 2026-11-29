@@ -1116,6 +1116,9 @@
         "publicName": "Rust in Peace",
         "role": "front",
         "designId": "cd-megadeth-rust-in-peace--rust-in-peace",
+        "selectionLabel": "Frente Rust in Peace",
+        "color": "negro",
+        "defaultPrintMode": "simple",
         "stylePreviews": [
           { "img": "images/remeras sin mangas/megadeth_sin_mangas/RIP TRACKLIST.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Rust in Peace · Canciones" },
           {
@@ -1162,7 +1165,16 @@
         "name": "Rust in Peace - Edición circular",
         "publicName": "Rust in Peace - Edición circular",
         "role": "front",
-        "designId": "cd-megadeth-rust-in-peace--alternate"
+        "designId": "cd-megadeth-rust-in-peace--alternate",
+        "selectionLabel": "Frente Rust in Peace · Edición circular",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          { "img": "images/albums/Rust_in_peace/alternate-rip_sin_mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }
+        ],
+        "colorPreviews": [
+          { "img": "images/albums/Rust_in_peace/rust in peace white circular.jpg", "color": "blanco", "previewLabel": "Blanca - Solo frente", "defaultPrintMode": "simple" }
+        ]
       },
       {
         "img": "images/albums/Rust_in_peace/alternate-rip-dorso.jpg",
@@ -1244,6 +1256,57 @@
         "previewLabel": "Referencia sin mangas - Frente y dorso",
         "role": "back",
         "backTargetDesignId": "cd-megadeth-rust-in-peace--rust-in-peace"
+      },
+      {
+        "img": "images/albums/Rust_in_peace/rust in peace  classic + dorso LP.jpg",
+        "name": "Rust in Peace - Frente y dorso LP",
+        "publicName": "Rust in Peace",
+        "designId": "cd-megadeth-rust-in-peace--rust-in-peace",
+        "selectionLabel": "Frente Rust in Peace",
+        "role": "front",
+        "color": "negro",
+        "previewLabel": "Frente y dorso · Tracklist LP",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Rust in Peace · Tracklist LP",
+        "orderVariantIndex": 0
+      },
+      {
+        "img": "images/albums/Rust_in_peace/rust in peace circular + dorso LP.jpg",
+        "name": "Rust in Peace - Frente y dorso LP",
+        "publicName": "Rust in Peace - Edición circular",
+        "designId": "cd-megadeth-rust-in-peace--alternate",
+        "selectionLabel": "Frente Rust in Peace · Edición circular",
+        "role": "front",
+        "color": "negro",
+        "previewLabel": "Frente y dorso · Tracklist LP",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Rust in Peace · Tracklist LP",
+        "orderVariantIndex": 5,
+        "colorPreviews": [
+          {
+            "img": "images/albums/Rust_in_peace/rust in peace circular + dorso LP white.jpg",
+            "color": "blanco",
+            "previewLabel": "Blanca - Frente y dorso LP",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Rust in Peace · Tracklist LP"
+          }
+        ]
+      },
+      {
+        "img": "images/albums/Rust_in_peace/rust_in_peace_tracklist_dorso.jpg",
+        "name": "Dorso Rust in Peace · Tracklist LP",
+        "selectionLabel": "Dorso Rust in Peace · Tracklist LP",
+        "role": "back",
+        "carouselPreview": true,
+        "backTargetDesignId": "cd-megadeth-rust-in-peace--rust-in-peace"
+      },
+      {
+        "img": "images/albums/Rust_in_peace/rust_in_peace_tracklist_dorso.jpg",
+        "name": "Dorso Rust in Peace · Tracklist LP",
+        "selectionLabel": "Dorso Rust in Peace · Tracklist LP",
+        "role": "back",
+        "carouselPreview": true,
+        "backTargetDesignId": "cd-megadeth-rust-in-peace--alternate"
       }
     ],
     "desc": "La obra maestra del thrash tÃ©cnico con variantes frente y dorso de Rust in Peace.",
@@ -15757,6 +15820,8 @@
       {
         "img": "images/acdc/acdc_pwrup_doble.jpg",
         "name": "Frente y dorso",
+        "publicName": "PWR UP · Frente y dorso",
+        "designId": "cd-ac-dc-y-dorso--p5103",
         "role": "front",
         "defaultPrintMode": "double",
         "usesShownComposition": true,
@@ -31100,5 +31165,18 @@
     "visibilityTier": "catalog",
     "garments": ["remera"],
     "img": "images/pantera/bonus-tracks/logos-y-cfh/pantera_logo.jpg"
+  },
+  {
+    "id": 7369,
+    "band": "Primal Fear",
+    "category": "Bandas Sugeridas",
+    "name": "I'm Alive",
+    "designId": "primal-fear-im-alive",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "isNew": true,
+    "visibilityTier": "catalog",
+    "garments": ["remera"],
+    "img": "images/banda_sugeridas/primal_fear/primal fear im alive.jpg"
   }
 ]

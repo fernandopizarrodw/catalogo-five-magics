@@ -29,7 +29,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/main.css">
-    <link rel="stylesheet" href="/styles/band-landing.css">
+    <link rel="stylesheet" href="/styles/band-landing.css?v=album-order">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H3XPM82ED"></script>
     <script>
@@ -37,7 +37,7 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-1H3XPM82ED');
-        window.FMD_BAND_LANDING = Object.freeze({"band":"Metallica","slug":"metallica","defaultGarment":"remera","defaultCollection":"","usesShownCompositionGarments":[],"collections":[],"designOrder":[],"prominentAllDesigns":null,"retiredDesignIds":[],"curatedDesignCategories":{},"sharedDesignIds":[],"sharedBands":[],"albumOrder":[],"productionNotice":"","modalBackCarouselDesignIds":[],"suppressNewBadges":false,"cardImageOverrides":{},"editorialBadges":{},"showcase":null});
+        window.FMD_BAND_LANDING = Object.freeze({"band":"Metallica","slug":"metallica","defaultGarment":"remera","defaultCollection":"","usesShownCompositionGarments":[],"collections":[{"id":"albums","label":"POR DISCO","match":{"designIds":["cd-metallica-kill--p1059","cd-metallica-kill-em-all--p1059","cd-metallica-band-1984--p1060","cd-metallica-ride-clasico--p1060","cd-metallica-ride-mas-oscuro--p1060","cd-metallica-ride-the-lightning--p1060","cd-metallica-ride-the-lightning-v2--p1060","cd-metallica-ride-the-lightning-v3--p1060","cd-metallica-master-classic--p1061","cd-metallica-master-of-puppets--p1061","cd-metallica-master-realista--p1061","cd-metallica-and-justice-for-all--p1062","cd-metallica-and-justice-for-all-red--p1062","cd-metallica-efecto-cinematico--p1062","cd-metallica-justice-classic--p1062","cd-metallica-sombras-oscuras--p1062","cd-metallica-black-album--p1067","metallica-black-album-serpiente","cd-metallica-black-album-1992--p1067","cd-metallica-black-album-art--p1067","metallica-black-album-original","metallica-hardwired-alternativa","metallica-hardwired-clasica"]}},{"id":"members","label":"INTEGRANTES","match":{"designIds":["metallica-cliff-burton-kill-em-all","cd-metallica-james-hetfield--p1063"]}},{"id":"bonus","label":"BONUS TRACKS","match":{"designIds":["metallica-skull-heart"]}},{"id":"kill-em-all","label":"Kill 'Em All · 1983","match":{"designIds":["cd-metallica-kill--p1059","cd-metallica-kill-em-all--p1059"]}},{"id":"ride-the-lightning","label":"Ride the Lightning · 1984","match":{"designIds":["cd-metallica-band-1984--p1060","cd-metallica-ride-clasico--p1060","cd-metallica-ride-mas-oscuro--p1060","cd-metallica-ride-the-lightning--p1060","cd-metallica-ride-the-lightning-v2--p1060","cd-metallica-ride-the-lightning-v3--p1060"]}},{"id":"master-of-puppets","label":"Master of Puppets · 1986","match":{"designIds":["cd-metallica-master-classic--p1061","cd-metallica-master-of-puppets--p1061","cd-metallica-master-realista--p1061"]}},{"id":"justice","label":"...And Justice for All · 1988","match":{"designIds":["cd-metallica-and-justice-for-all--p1062","cd-metallica-and-justice-for-all-red--p1062","cd-metallica-efecto-cinematico--p1062","cd-metallica-justice-classic--p1062","cd-metallica-sombras-oscuras--p1062"]}},{"id":"black-album","label":"Black Album · 1991","match":{"designIds":["cd-metallica-black-album--p1067","metallica-black-album-serpiente","cd-metallica-black-album-1992--p1067","cd-metallica-black-album-art--p1067","metallica-black-album-original"]}},{"id":"hardwired","label":"Hardwired... to Self-Destruct · 2016","match":{"designIds":["metallica-hardwired-alternativa","metallica-hardwired-clasica"]}},{"id":"james","label":"JAMES HETFIELD","match":{"designIds":["cd-metallica-james-hetfield--p1063"]}},{"id":"cliff","label":"CLIFF BURTON","match":{"designIds":["metallica-cliff-burton-kill-em-all"]}}],"designOrder":["cd-metallica-kill--p1059","cd-metallica-kill-em-all--p1059","cd-metallica-band-1984--p1060","cd-metallica-ride-clasico--p1060","cd-metallica-ride-mas-oscuro--p1060","cd-metallica-ride-the-lightning--p1060","cd-metallica-ride-the-lightning-v2--p1060","cd-metallica-ride-the-lightning-v3--p1060","cd-metallica-master-classic--p1061","cd-metallica-master-of-puppets--p1061","cd-metallica-master-realista--p1061","cd-metallica-and-justice-for-all--p1062","cd-metallica-and-justice-for-all-red--p1062","cd-metallica-efecto-cinematico--p1062","cd-metallica-justice-classic--p1062","cd-metallica-sombras-oscuras--p1062","cd-metallica-black-album--p1067","metallica-black-album-serpiente","cd-metallica-black-album-1992--p1067","cd-metallica-black-album-art--p1067","metallica-black-album-original","metallica-hardwired-alternativa","metallica-hardwired-clasica","metallica-cliff-burton-kill-em-all","cd-metallica-james-hetfield--p1063","metallica-skull-heart"],"prominentAllDesigns":null,"retiredDesignIds":[],"curatedDesignCategories":{},"sharedDesignIds":[],"sharedBands":[],"albumOrder":[],"productionNotice":"","modalBackCarouselDesignIds":[],"suppressNewBadges":false,"cardImageOverrides":{},"editorialBadges":{},"showcase":null});
 
 
     </script>
@@ -104,6 +104,25 @@
                 </div>
             </div>
             <nav id="categoryNav" hidden aria-hidden="true"></nav>
+            <nav class="band-landing-collections" id="bandLandingCollections" aria-label="Colecciones de Metallica">
+                <button type="button" class="band-landing-collection-btn active" data-band-landing-collection="" onclick="selectBandLandingCollection('')">TODOS <span data-collection-count=""></span></button>
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="albums" onclick="selectBandLandingCollection('albums')">POR DISCO <span data-collection-count="albums"></span></button>
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="members" onclick="selectBandLandingCollection('members')">INTEGRANTES <span data-collection-count="members"></span></button>
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="bonus" onclick="selectBandLandingCollection('bonus')">BONUS TRACKS <span data-collection-count="bonus"></span></button>
+            </nav>
+            <details class="band-landing-refine">
+                <summary>Elegir un disco o integrante</summary>
+                <nav class="band-landing-collections" aria-label="Discos e integrantes de Metallica">
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="kill-em-all" onclick="selectBandLandingCollection('kill-em-all')">Kill 'Em All · 1983 <span data-collection-count="kill-em-all"></span></button>
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="ride-the-lightning" onclick="selectBandLandingCollection('ride-the-lightning')">Ride the Lightning · 1984 <span data-collection-count="ride-the-lightning"></span></button>
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="master-of-puppets" onclick="selectBandLandingCollection('master-of-puppets')">Master of Puppets · 1986 <span data-collection-count="master-of-puppets"></span></button>
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="justice" onclick="selectBandLandingCollection('justice')">...And Justice for All · 1988 <span data-collection-count="justice"></span></button>
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="black-album" onclick="selectBandLandingCollection('black-album')">Black Album · 1991 <span data-collection-count="black-album"></span></button>
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="hardwired" onclick="selectBandLandingCollection('hardwired')">Hardwired... to Self-Destruct · 2016 <span data-collection-count="hardwired"></span></button>
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="james" onclick="selectBandLandingCollection('james')">JAMES HETFIELD <span data-collection-count="james"></span></button>
+                    <button type="button" class="band-landing-collection-btn" data-band-landing-collection="cliff" onclick="selectBandLandingCollection('cliff')">CLIFF BURTON <span data-collection-count="cliff"></span></button>
+                </nav>
+            </details>
 
 
             <div class="catalog-toolbar">
@@ -494,8 +513,8 @@
         </form>
     </div>
 
-    <script src="/js/band-archives-config.js" defer></script>
+    <script src="/js/band-archives-config.js?v=album-order" defer></script>
     <script src="/js/catalog-design.js" defer></script>
-    <script src="/js/app.js" defer></script>
+    <script src="/js/app.js?v=album-order" defer></script>
 </body>
 </html>

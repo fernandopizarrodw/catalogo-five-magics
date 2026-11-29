@@ -3568,3 +3568,7 @@ body.band-landing-page[data-band="Argentina"] #modal .btn-add-cart {
         scroll-snap-align: start;
     }
 }
+.band-landing-refine { margin-bottom: 16px; }
+.band-landing-refine summary { cursor: pointer; padding: 12px 0; font-family: "Oswald", sans-serif; }
+.band-landing-refine .band-landing-collections { margin-top: 12px; }
+.band-landing-refine .band-landing-collection-btn { min-height: 44px; white-space: normal; }

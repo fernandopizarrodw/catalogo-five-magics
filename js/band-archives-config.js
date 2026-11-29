@@ -24,6 +24,203 @@
             showGarmentSelector: false,
             catalogBeforeProduction: true,
             shippingAfterCatalog: true,
+            collections: [
+                {
+                    "id": "albums",
+                    "label": "POR DISCO",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-high-voltage--p5049",
+                            "cd-ac-dc-let-there-be-rock-black--p5044",
+                            "cd-ac-dc-let-there-be-rock-white--p5045",
+                            "cd-ac-dc-highway-circular--p5052",
+                            "cd-ac-dc-highway-to-hell--p5046",
+                            "cd-ac-dc-highway-to-hell-v1--p5046",
+                            "ac-dc-back-in-black-logo",
+                            "cd-ac-dc-for-those-about-to-rock--p5043",
+                            "cd-ac-dc-for-those-remastered--p5043",
+                            "cd-ac-dc-fly-on-the-wall--p5042",
+                            "cd-ac-dc-are-you-ready--p5102",
+                            "cd-ac-dc-are-you-ready--p6021",
+                            "cd-ac-dc-money-talks--p302",
+                            "cd-ac-dc-black-ice--p5041",
+                            "cd-ac-dc-power-up--p5127",
+                            "cd-ac-dc-pwr-up--p5103",
+                            "cd-ac-dc-y-dorso--p5103"
+                        ]
+                    }
+                },
+                {
+                    "id": "members",
+                    "label": "INTEGRANTES",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-angus-black-white--p5128",
+                            "cd-ac-dc-angus-electric--p6011",
+                            "cd-ac-dc-angus-pwrd-up--p303",
+                            "cd-ac-dc-angus-young-v1--p5040",
+                            "cd-ac-dc-brian-camiseta-argentina--p6010",
+                            "cd-ac-dc-for-those-angus--p5048"
+                        ]
+                    }
+                },
+                {
+                    "id": "bonus",
+                    "label": "BONUS TRACKS",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-argentina--p5047",
+                            "cd-ac-dc-europe-84-original--p60",
+                            "cd-ac-dc-europe-84-remaster--p60",
+                            "cd-ac-dc-holy-shit--p5101",
+                            "cd-ac-dc-holy-shit-fmd--p5101",
+                            "ac-dc-pwr-up-tour-buenos-aires"
+                        ]
+                    }
+                },
+                {
+                    "id": "high-voltage",
+                    "label": "High Voltage · 1976",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-high-voltage--p5049"
+                        ]
+                    }
+                },
+                {
+                    "id": "let-there-be-rock",
+                    "label": "Let There Be Rock · 1977",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-let-there-be-rock-black--p5044",
+                            "cd-ac-dc-let-there-be-rock-white--p5045"
+                        ]
+                    }
+                },
+                {
+                    "id": "highway-to-hell",
+                    "label": "Highway to Hell · 1979",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-highway-circular--p5052",
+                            "cd-ac-dc-highway-to-hell--p5046",
+                            "cd-ac-dc-highway-to-hell-v1--p5046"
+                        ]
+                    }
+                },
+                {
+                    "id": "back-in-black",
+                    "label": "Back in Black · 1980",
+                    "match": {
+                        "designIds": [
+                            "ac-dc-back-in-black-logo"
+                        ]
+                    }
+                },
+                {
+                    "id": "for-those",
+                    "label": "For Those About to Rock · 1981",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-for-those-about-to-rock--p5043",
+                            "cd-ac-dc-for-those-remastered--p5043"
+                        ]
+                    }
+                },
+                {
+                    "id": "fly-on-the-wall",
+                    "label": "Fly on the Wall · 1985",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-fly-on-the-wall--p5042"
+                        ]
+                    }
+                },
+                {
+                    "id": "razors-edge",
+                    "label": "The Razors Edge · 1990",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-are-you-ready--p5102",
+                            "cd-ac-dc-are-you-ready--p6021",
+                            "cd-ac-dc-money-talks--p302"
+                        ]
+                    }
+                },
+                {
+                    "id": "black-ice",
+                    "label": "Black Ice · 2008",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-black-ice--p5041"
+                        ]
+                    }
+                },
+                {
+                    "id": "power-up",
+                    "label": "Power Up · 2020",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-power-up--p5127",
+                            "cd-ac-dc-pwr-up--p5103",
+                            "cd-ac-dc-y-dorso--p5103"
+                        ]
+                    }
+                },
+                {
+                    "id": "angus",
+                    "label": "ANGUS YOUNG",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-angus-black-white--p5128",
+                            "cd-ac-dc-angus-electric--p6011",
+                            "cd-ac-dc-angus-pwrd-up--p303",
+                            "cd-ac-dc-angus-young-v1--p5040",
+                            "cd-ac-dc-for-those-angus--p5048"
+                        ]
+                    }
+                },
+                {
+                    "id": "brian",
+                    "label": "BRIAN JOHNSON",
+                    "match": {
+                        "designIds": [
+                            "cd-ac-dc-brian-camiseta-argentina--p6010"
+                        ]
+                    }
+                }
+            ],
+            designOrder: [
+                "cd-ac-dc-high-voltage--p5049",
+                "cd-ac-dc-let-there-be-rock-black--p5044",
+                "cd-ac-dc-let-there-be-rock-white--p5045",
+                "cd-ac-dc-highway-circular--p5052",
+                "cd-ac-dc-highway-to-hell--p5046",
+                "cd-ac-dc-highway-to-hell-v1--p5046",
+                "ac-dc-back-in-black-logo",
+                "cd-ac-dc-for-those-about-to-rock--p5043",
+                "cd-ac-dc-for-those-remastered--p5043",
+                "cd-ac-dc-fly-on-the-wall--p5042",
+                "cd-ac-dc-are-you-ready--p5102",
+                "cd-ac-dc-are-you-ready--p6021",
+                "cd-ac-dc-money-talks--p302",
+                "cd-ac-dc-black-ice--p5041",
+                "cd-ac-dc-power-up--p5127",
+                "cd-ac-dc-pwr-up--p5103",
+                "cd-ac-dc-y-dorso--p5103",
+                "cd-ac-dc-angus-black-white--p5128",
+                "cd-ac-dc-angus-electric--p6011",
+                "cd-ac-dc-angus-pwrd-up--p303",
+                "cd-ac-dc-angus-young-v1--p5040",
+                "cd-ac-dc-brian-camiseta-argentina--p6010",
+                "cd-ac-dc-for-those-angus--p5048",
+                "cd-ac-dc-argentina--p5047",
+                "cd-ac-dc-europe-84-original--p60",
+                "cd-ac-dc-europe-84-remaster--p60",
+                "cd-ac-dc-holy-shit--p5101",
+                "cd-ac-dc-holy-shit-fmd--p5101",
+                "ac-dc-pwr-up-tour-buenos-aires"
+            ],
             finalTitle: '¿BUSCABAS OTRO DISEÑO DE AC/DC?',
             finalCopy: 'También hacemos diseños personalizados a partir de una tapa, imagen o idea.',
             whatsappMessage: 'Hola Five Magics! Quiero consultar por los diseños de AC/DC.'
@@ -46,6 +243,175 @@
             showGarmentSelector: false,
             catalogBeforeProduction: true,
             shippingAfterCatalog: true,
+            collections: [
+                {
+                    "id": "albums",
+                    "label": "POR DISCO",
+                    "match": {
+                        "designIds": [
+                            "cd-metallica-kill--p1059",
+                            "cd-metallica-kill-em-all--p1059",
+                            "cd-metallica-band-1984--p1060",
+                            "cd-metallica-ride-clasico--p1060",
+                            "cd-metallica-ride-mas-oscuro--p1060",
+                            "cd-metallica-ride-the-lightning--p1060",
+                            "cd-metallica-ride-the-lightning-v2--p1060",
+                            "cd-metallica-ride-the-lightning-v3--p1060",
+                            "cd-metallica-master-classic--p1061",
+                            "cd-metallica-master-of-puppets--p1061",
+                            "cd-metallica-master-realista--p1061",
+                            "cd-metallica-and-justice-for-all--p1062",
+                            "cd-metallica-and-justice-for-all-red--p1062",
+                            "cd-metallica-efecto-cinematico--p1062",
+                            "cd-metallica-justice-classic--p1062",
+                            "cd-metallica-sombras-oscuras--p1062",
+                            "cd-metallica-black-album--p1067",
+                            "metallica-black-album-serpiente",
+                            "cd-metallica-black-album-1992--p1067",
+                            "cd-metallica-black-album-art--p1067",
+                            "metallica-black-album-original",
+                            "metallica-hardwired-alternativa",
+                            "metallica-hardwired-clasica"
+                        ]
+                    }
+                },
+                {
+                    "id": "members",
+                    "label": "INTEGRANTES",
+                    "match": {
+                        "designIds": [
+                            "metallica-cliff-burton-kill-em-all",
+                            "cd-metallica-james-hetfield--p1063"
+                        ]
+                    }
+                },
+                {
+                    "id": "bonus",
+                    "label": "BONUS TRACKS",
+                    "match": {
+                        "designIds": [
+                            "metallica-skull-heart"
+                        ]
+                    }
+                },
+                {
+                    "id": "kill-em-all",
+                    "label": "Kill 'Em All · 1983",
+                    "match": {
+                        "designIds": [
+                            "cd-metallica-kill--p1059",
+                            "cd-metallica-kill-em-all--p1059"
+                        ]
+                    }
+                },
+                {
+                    "id": "ride-the-lightning",
+                    "label": "Ride the Lightning · 1984",
+                    "match": {
+                        "designIds": [
+                            "cd-metallica-band-1984--p1060",
+                            "cd-metallica-ride-clasico--p1060",
+                            "cd-metallica-ride-mas-oscuro--p1060",
+                            "cd-metallica-ride-the-lightning--p1060",
+                            "cd-metallica-ride-the-lightning-v2--p1060",
+                            "cd-metallica-ride-the-lightning-v3--p1060"
+                        ]
+                    }
+                },
+                {
+                    "id": "master-of-puppets",
+                    "label": "Master of Puppets · 1986",
+                    "match": {
+                        "designIds": [
+                            "cd-metallica-master-classic--p1061",
+                            "cd-metallica-master-of-puppets--p1061",
+                            "cd-metallica-master-realista--p1061"
+                        ]
+                    }
+                },
+                {
+                    "id": "justice",
+                    "label": "...And Justice for All · 1988",
+                    "match": {
+                        "designIds": [
+                            "cd-metallica-and-justice-for-all--p1062",
+                            "cd-metallica-and-justice-for-all-red--p1062",
+                            "cd-metallica-efecto-cinematico--p1062",
+                            "cd-metallica-justice-classic--p1062",
+                            "cd-metallica-sombras-oscuras--p1062"
+                        ]
+                    }
+                },
+                {
+                    "id": "black-album",
+                    "label": "Black Album · 1991",
+                    "match": {
+                        "designIds": [
+                            "cd-metallica-black-album--p1067",
+                            "metallica-black-album-serpiente",
+                            "cd-metallica-black-album-1992--p1067",
+                            "cd-metallica-black-album-art--p1067",
+                            "metallica-black-album-original"
+                        ]
+                    }
+                },
+                {
+                    "id": "hardwired",
+                    "label": "Hardwired... to Self-Destruct · 2016",
+                    "match": {
+                        "designIds": [
+                            "metallica-hardwired-alternativa",
+                            "metallica-hardwired-clasica"
+                        ]
+                    }
+                },
+                {
+                    "id": "james",
+                    "label": "JAMES HETFIELD",
+                    "match": {
+                        "designIds": [
+                            "cd-metallica-james-hetfield--p1063"
+                        ]
+                    }
+                },
+                {
+                    "id": "cliff",
+                    "label": "CLIFF BURTON",
+                    "match": {
+                        "designIds": [
+                            "metallica-cliff-burton-kill-em-all"
+                        ]
+                    }
+                }
+            ],
+            designOrder: [
+                "cd-metallica-kill--p1059",
+                "cd-metallica-kill-em-all--p1059",
+                "cd-metallica-band-1984--p1060",
+                "cd-metallica-ride-clasico--p1060",
+                "cd-metallica-ride-mas-oscuro--p1060",
+                "cd-metallica-ride-the-lightning--p1060",
+                "cd-metallica-ride-the-lightning-v2--p1060",
+                "cd-metallica-ride-the-lightning-v3--p1060",
+                "cd-metallica-master-classic--p1061",
+                "cd-metallica-master-of-puppets--p1061",
+                "cd-metallica-master-realista--p1061",
+                "cd-metallica-and-justice-for-all--p1062",
+                "cd-metallica-and-justice-for-all-red--p1062",
+                "cd-metallica-efecto-cinematico--p1062",
+                "cd-metallica-justice-classic--p1062",
+                "cd-metallica-sombras-oscuras--p1062",
+                "cd-metallica-black-album--p1067",
+                "metallica-black-album-serpiente",
+                "cd-metallica-black-album-1992--p1067",
+                "cd-metallica-black-album-art--p1067",
+                "metallica-black-album-original",
+                "metallica-hardwired-alternativa",
+                "metallica-hardwired-clasica",
+                "metallica-cliff-burton-kill-em-all",
+                "cd-metallica-james-hetfield--p1063",
+                "metallica-skull-heart"
+            ],
             finalTitle: '¿BUSCABAS OTRO DISEÑO DE METALLICA?',
             finalCopy: 'También hacemos diseños personalizados a partir de una tapa, imagen o idea.',
             whatsappMessage: 'Hola Five Magics! Quiero consultar por los diseños de Metallica.'

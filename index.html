@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles/main.css?v=band-sleeveless-20261117">
+    <link rel="stylesheet" href="styles/main.css?v=band-search">
     <link rel="stylesheet" href="styles/home-sleeveless.css?v=20261105">
 
     <!-- Google Analytics 4 -->
@@ -124,6 +124,21 @@
         </div>
 
         <div class="hero-accent"></div>
+    </section>
+
+    <section class="home-band-entry home-band-search" aria-labelledby="homeBandSearchTitle">
+        <div class="home-simple-head">
+            <h2 id="homeBandSearchTitle">BUSCÁ TU BANDA O DISEÑO</h2>
+        </div>
+        <form id="homeBandSearchForm" role="search">
+            <label class="home-band-search-label" for="homeBandSearchInput">Banda, disco, canción o código</label>
+            <div class="search-box">
+                <input id="homeBandSearchInput" type="search" placeholder="Ej: Pantera, AC/DC, Maiden..." autocomplete="off" aria-controls="homeBandSearchResults">
+                <button type="submit" class="catalog-quick-filter">BUSCAR</button>
+            </div>
+        </form>
+        <div id="homeBandSearchResults" class="home-band-search-results" hidden></div>
+        <a href="#catalogoPrincipal" class="catalog-quick-filter" onclick="showFullCatalog(); return false;">VER TODAS LAS BANDAS</a>
     </section>
 
     <section class="home-sleeveless" id="doble-estampa" aria-labelledby="homeCombinationsTitle">
@@ -1709,7 +1724,7 @@
 
     <script src="js/band-archives-config.js" defer></script>
     <script src="js/catalog-design.js" defer></script>
-    <script src="js/app.js?v=pantera-dimebag-previews" defer></script>
+    <script src="js/app.js?v=band-search" defer></script>
     <script src="js/home-combinations.js?v=20261115" defer></script>
     <script src="js/home-sleeveless.js?v=20261117" defer></script>
 </body>

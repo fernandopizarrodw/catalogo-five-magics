@@ -2839,6 +2839,23 @@ html {
     margin-top: 0;
 }
 
+.home-band-search {
+    padding: 20px;
+    border: 1px solid rgba(57, 255, 20, .25);
+    border-radius: 14px;
+    background: #0a0a0a;
+}
+
+.home-band-search-label { display: block; margin: 10px 0 8px; color: var(--text-muted); font-size: .9rem; }
+.home-band-search .search-box { width: 100%; max-width: none; }
+.home-band-search .search-box input { min-width: 0; font-size: 16px; }
+.home-band-search > a { display: inline-flex; margin-top: 12px; text-decoration: none; }
+.home-band-search-results { margin-top: 12px; }
+.search-result-collection { width: 100%; box-sizing: border-box; display: block; text-align: left; color: var(--text); text-decoration: none; font: inherit; background: #101b10; border: 1px solid #293329; cursor: pointer; min-height: 44px; }
+.search-result-collection[data-search-band] { border-color: var(--magic-green); }
+.search-result-item:focus-visible { outline: 2px solid var(--magic-green); outline-offset: 2px; }
+.home-band-search button[type="submit"] { min-height: 44px; }
+
 .home-custom-section {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;

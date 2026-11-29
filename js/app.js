@@ -1624,6 +1624,38 @@ function normalizeText(value) {
         .trim();
 }
 
+function normalizeBandSearch(value) {
+    const key = normalizeText(value).replace(/[^a-z0-9]/g, '');
+    const aliases = {
+        maiden: 'ironmaiden',
+        gunsandroses: 'gunsnroses',
+        gunsroses: 'gunsnroses',
+        gnr: 'gunsnroses',
+        motorhead: 'motorhead',
+        hermetica: 'hermetica'
+    };
+    return aliases[key] || key;
+}
+
+function getCatalogSearchMatches(query, designs = catalogDesigns) {
+    const text = normalizeText(query);
+    const bandKey = normalizeBandSearch(query);
+    const bands = [...new Set(designs.map(design => design.band))];
+    const exactBand = bandKey && bands.find(band => normalizeBandSearch(band) === bandKey);
+    const matchingBands = exactBand ? [exactBand] : bands.filter(band => (
+        bandKey && normalizeBandSearch(band).includes(bandKey)
+    )).sort((a, b) => a.localeCompare(b, 'es'));
+    const results = exactBand
+        ? designs.filter(design => normalizeBandSearch(design.band) === bandKey)
+        : designs.filter(design => getCatalogDesignSearchText(design).includes(text));
+    if (exactBand) {
+        const order = BAND_ARCHIVE_CONFIGS.find(config => normalizeBandSearch(config.band) === bandKey)?.designOrder || [];
+        const positions = new Map(order.map((id, index) => [id, index]));
+        results.sort((a, b) => (positions.get(a.designId) ?? Infinity) - (positions.get(b.designId) ?? Infinity));
+    }
+    return { bands: matchingBands, designs: results };
+}
+
 function getBandDesignCount(filter) {
     if (!Array.isArray(db) || !db.length) return 0;
     return db
@@ -3401,7 +3433,9 @@ function usesMatchedPrintPreview(design) {
         || design?.designId === 'cd-pantera-dimebag-darrell-bn--p46'
         || design?.designId === 'cd-pantera-vulgar-display-of-power--p4191'
         || design?.designId === 'cd-pantera-cowboys-from-hell--p4192'
-        || design?.designId === 'cd-pantera-far-beyond-driven--p4193';
+        || design?.designId === 'cd-pantera-far-beyond-driven--p4193'
+        || design?.designId === 'cd-megadeth-rust-in-peace--rust-in-peace'
+        || design?.designId === 'cd-megadeth-rust-in-peace--alternate';
 }
 
 function selectPrintMode(mode) {
@@ -3426,7 +3460,7 @@ function selectPrintMode(mode) {
     } else if (currentCatalogDesign
         && !selectedCatalogBackRef
         && !selectedCatalogBackDeferred
-        && (currentCatalogDesign.backOptions?.length === 1 || currentCatalogDesign.designId === 'megadeth-hangar-18-outbreak-vaccination')) {
+        && (currentCatalogDesign.backOptions?.length === 1 || selectedCatalogFrontRef?.autoSelectBack || currentCatalogDesign.designId === 'megadeth-hangar-18-outbreak-vaccination')) {
         const recommended = currentCatalogDesign.backOptions.find(ref => ref.selectionLabel === selectedCatalogFrontRef?.autoSelectBack)
             || currentCatalogDesign.backOptions[0];
         selectedCatalogBackRef = getCatalogDesignBackChoices().find(ref => (
@@ -4387,6 +4421,8 @@ async function loadProducts() {
         renderMaidenWhiteShirts();
         loadProductFromHash(); // Abrir producto desde URL hash si existe
         loadCategoryFromURL();  // Ir a categoría desde ?cat= si existe
+        const initialSearch = new URLSearchParams(window.location.search).get('buscar');
+        if (initialSearch && !isBandLandingMode()) showCatalogSearchResults(initialSearch);
     } catch (error) {
         console.error('Error:', error);
         // Fallback para desarrollo local
@@ -8044,7 +8080,7 @@ function getCatalogDesignResults() {
         const exactCodeMatches = scopedDesigns.filter(design => getCatalogDesignExactCodeRef(design, currentSearch));
         designs = exactCodeMatches.length
             ? exactCodeMatches
-            : scopedDesigns.filter(design => getCatalogDesignSearchText(design).includes(query));
+            : getCatalogSearchMatches(query, scopedDesigns).designs;
     } else if (normalizeText(currentCategory) === 'personalizados') {
         designs = scopedDesigns.filter(design => design.isPersonalized);
     } else if (currentGarmentFilter === 'sin_mangas') {
@@ -10246,6 +10282,84 @@ function loadCategoryFromURL() {
 }
 
 // Funcionalidad del buscador en header
+function openCatalogSearchBand(band) {
+    const landingUrl = getBandLandingUrl(band);
+    if (isBandLandingMode() && normalizeBandSearch(band) === normalizeBandSearch(BAND_LANDING_BAND)) {
+        showBandLandingFullArchive();
+        scrollToSection('catalogoPrincipal');
+    } else if (landingUrl || isBandLandingMode()) {
+        window.location.href = landingUrl || `/?banda=${encodeURIComponent(band)}#catalogoPrincipal`;
+    } else {
+        openBandAccess(band);
+    }
+}
+
+function showCatalogSearchResults(query) {
+    if (isBandLandingMode()) {
+        window.location.href = `/?buscar=${encodeURIComponent(query)}#catalogoPrincipal`;
+        return;
+    }
+    clearCatalogState();
+    currentCategory = null;
+    searchInput.value = query;
+    searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+    scrollToSection('catalogoPrincipal');
+}
+
+function submitCatalogSearch(query, close) {
+    const value = String(query || '').trim();
+    if (!value) return;
+    if (openExactCodeMatch(value, close)) return;
+    const matches = getCatalogSearchMatches(value);
+    close();
+    if (matches.bands.length === 1) openCatalogSearchBand(matches.bands[0]);
+    else showCatalogSearchResults(value);
+}
+
+function renderCatalogSearchSuggestions(input, container, close) {
+    const query = input.value.trim();
+    container.replaceChildren();
+    container.hidden = !query;
+    if (!query) return;
+    if (isCompleteVariantCode(query) && openExactCodeMatch(query, close)) return;
+    const matches = getCatalogSearchMatches(query);
+    const makeItem = (title, detail, action, band = '') => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'search-result-item search-result-collection';
+        if (band) item.dataset.searchBand = band;
+        const name = document.createElement('div');
+        name.className = 'search-result-name';
+        name.textContent = title;
+        const meta = document.createElement('div');
+        meta.className = 'search-result-meta';
+        meta.textContent = detail;
+        item.append(name, meta);
+        item.addEventListener('click', () => { close(); action(); });
+        container.appendChild(item);
+    };
+    matches.bands.slice(0, 4).forEach(band => {
+        const count = catalogDesigns.filter(design => normalizeBandSearch(design.band) === normalizeBandSearch(band)).length;
+        makeItem(band, `VER COLECCIÓN COMPLETA · ${count} diseños`, () => openCatalogSearchBand(band), band);
+    });
+    const previewLimit = matches.bands.length === 1 ? 3 : 8;
+    matches.designs.slice(0, previewLimit).forEach(design => {
+        makeItem(design.publicName, `${design.band} · Desde $${getCatalogDesignStartingPrice(design).toLocaleString('es-AR')}`, () => {
+            if (isCatalogDesignInScope(design)) openCatalogDesign(design.designId);
+            else window.location.href = `${getBandLandingUrl(design.band) || '/'}#diseno-${design.designId}`;
+        });
+    });
+    if ((!matches.bands.length && matches.designs.length > previewLimit) || matches.bands.length > 4) {
+        makeItem('VER TODOS LOS RESULTADOS', `${matches.designs.length} diseños encontrados`, () => showCatalogSearchResults(query));
+    }
+    if (!container.children.length) {
+        const empty = document.createElement('p');
+        empty.className = 'search-empty';
+        empty.textContent = `Sin resultados para “${query}”. Probá con otra banda o diseño.`;
+        container.appendChild(empty);
+    }
+}
+
 function initSearchModal() {
     const headerSearchBtn = document.getElementById('headerSearchBtn');
     const searchModal = document.getElementById('searchModal');
@@ -10271,51 +10385,27 @@ function initSearchModal() {
         if (e.target === searchModal) searchModal.classList.remove('active');
     };
     
-    // Búsqueda en tiempo real
-    searchModalInput.oninput = (e) => {
-        const query = e.target.value.toLowerCase().trim();
-        
-        if (!query) {
-            searchModalResults.innerHTML = '';
-            return;
-        }
-
-        // Si es código exacto, abrir modal directo (solo si la búsqueda es SOLO el código, sin espacios)
-        if (isCompleteVariantCode(query)) {
-            const opened = openExactCodeMatch(query, () => searchModal.classList.remove('active'));
-            if (opened) return;
-        }
-
-        const results = ENABLE_CATALOG_DESIGN_RENDER
-            ? catalogDesigns.filter(design => getCatalogDesignSearchText(design).includes(normalizeText(query))).slice(0, 8)
-            : getSearchResults(query, db, true).slice(0, 8);
-        
-        if (results.length === 0) {
-            searchModalResults.innerHTML = '<div class="search-empty">Sin resultados para "' + e.target.value + '"</div>';
-            return;
-        }
-        
-        searchModalResults.innerHTML = ENABLE_CATALOG_DESIGN_RENDER
-            ? results.map(design => `
-                <div class="search-result-item" onclick="openCatalogDesign('${design.designId}'); document.getElementById('searchModal').classList.remove('active');">
-                    <div class="search-result-name">${design.publicName}</div>
-                    <div class="search-result-meta">${design.band} · Desde $${getCatalogDesignStartingPrice(design).toLocaleString('es-AR')}</div>
-                </div>
-            `).join('')
-            : results.map(p => `
-                <div class="search-result-item" onclick="openModal(${p.id}${typeof p.matchedVariantIndex === 'number' ? ', ' + p.matchedVariantIndex : ''}); document.getElementById('searchModal').classList.remove('active');">
-                    <div class="search-result-name">${p.name}</div>
-                    <div class="search-result-meta">${formatCategoryMeta(getPublicProductYear(p), getPublicProductCategoryLabel(p))}${typeof p.matchedVariantIndex === 'number' && p.variants?.[p.matchedVariantIndex] ? ' · ' + p.variants[p.matchedVariantIndex].name : ''}</div>
-                </div>
-            `).join('');
-    };
-
-    searchModalInput.addEventListener('keydown', (e) => {
-        if (e.key !== 'Enter') return;
-        if (!openExactCodeMatch(e.target.value, () => searchModal.classList.remove('active'))) return;
-        e.preventDefault();
+    searchModalInput.oninput = () => renderCatalogSearchSuggestions(
+        searchModalInput, searchModalResults, () => searchModal.classList.remove('active')
+    );
+    searchModalInput.addEventListener('keydown', event => {
+        if (event.key !== 'Enter') return;
+        event.preventDefault();
+        submitCatalogSearch(searchModalInput.value, () => searchModal.classList.remove('active'));
     });
-    
+
+    const homeInput = document.getElementById('homeBandSearchInput');
+    const homeResults = document.getElementById('homeBandSearchResults');
+    const homeForm = document.getElementById('homeBandSearchForm');
+    if (homeInput && homeResults && homeForm) {
+        homeInput.addEventListener('input', () => renderCatalogSearchSuggestions(
+            homeInput, homeResults, () => { homeResults.hidden = true; }
+        ));
+        homeForm.addEventListener('submit', event => {
+            event.preventDefault();
+            submitCatalogSearch(homeInput.value, () => { homeResults.hidden = true; });
+        });
+    }
     // Cerrar modal con tecla Escape
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape' && searchModal.classList.contains('active')) {
