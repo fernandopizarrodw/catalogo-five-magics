@@ -4076,7 +4076,25 @@
         "designId": "cd-pantera-dimebag-darrell-bn--p46",
         "publicName": "Dimebag Darrell BN",
         "orderCode": "DDB-046",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "selectionLabel": "Frente Dimebag Darrell",
+        "colorPreviews": [
+          {
+            "img": "images/pantera/dimebag_darrell_BN sin mangas blanca.jpg",
+            "color": "blanco",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas blanca - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ],
         "stylePreviews": [
+          {
+            "img": "images/pantera/dimebag_darrell_BN sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas negra - Solo frente",
+            "defaultPrintMode": "simple"
+          },
           {
             "img": "images/remeras sin mangas/remera_pantera_doble_sin_mangas.jpg",
             "garmentStyle": "sin_mangas",
@@ -4087,15 +4105,16 @@
         ]
       },
       {
-        "img": "images/remeras sin mangas/remera_pantera_doble_sin_mangas.jpg",
+        "img": "images/pantera/DORSO 4-5 FOR IG MOCK REMERA.jpg",
         "name": "Dorso Dimebag Darrell · Firma y Pantera",
         "selectionLabel": "Dorso Dimebag Darrell · Firma y Pantera",
-        "previewLabel": "Referencia sin mangas - Frente y dorso",
+        "previewLabel": "Dorso solo",
+        "carouselPreview": true,
         "role": "back",
         "backTargetDesignId": "cd-pantera-dimebag-darrell-bn--p46"
       },
       {
-        "img": "images/doble más vendidos/DARRELL 4-5 IG DOBLE.jpg",
+        "img": "images/pantera/pantera_dimebag_BN_doble.jpg",
         "name": "Dimebag Darrell - Frente y dorso",
         "publicName": "Dimebag Darrell BN",
         "selectionLabel": "Frente Dimebag Darrell",
@@ -6570,12 +6589,47 @@
       },
       {
         "img": "images/pantera/remera_pantera_vulgar_display_of_power.jpg",
-        "name": "Vulgar Display of Power - Remera"
+        "name": "Vulgar Display of Power - Remera",
+        "role": "front",
+        "designId": "cd-pantera-vulgar-display-of-power--p4191",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Vulgar Display of Power · Logo Pantera",
+        "previewLabel": "Frente y dorso"
       },
       {
         "img": "images/pantera/hoodie_pantera_vulgar_display_of_power.jpg",
         "name": "Vulgar Display of Power - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
+      },
+      {
+        "img": "images/pantera/remera_pantera_vulgar_display_of_power_frente.jpg",
+        "name": "Vulgar Display of Power - Solo frente",
+        "publicName": "Vulgar Display of Power",
+        "designId": "cd-pantera-vulgar-display-of-power--p4191",
+        "role": "front",
+        "color": "negro",
+        "orderVariantIndex": 1,
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      },
+      {
+        "img": "images/pantera/remera_pantera_vulgar_display_of_power.jpg",
+        "name": "Dorso Vulgar Display of Power · Logo Pantera",
+        "selectionLabel": "Dorso Vulgar Display of Power · Logo Pantera",
+        "role": "back",
+        "previewLabel": "Referencia frente y dorso",
+        "backTargetDesignId": "cd-pantera-vulgar-display-of-power--p4191"
+      },
+      {
+        "img": "images/pantera/remera_pantera_vulgar_display_of_power_frente_v2.jpg",
+        "name": "Vulgar Display of Power · Arte alternativo",
+        "publicName": "Vulgar Display of Power · Arte alternativo",
+        "designId": "pantera-vulgar-display-of-power-alternativo",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "isNew": true
       }
     ]
   },
@@ -6590,12 +6644,37 @@
     "variants": [
       {
         "img": "images/pantera/remera_pantera_cowboys_from_hell.jpg",
-        "name": "Cowboys From Hell - Remera"
+        "name": "Cowboys From Hell - Remera",
+        "role": "front",
+        "designId": "cd-pantera-cowboys-from-hell--p4192",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Cowboys From Hell · Logo Pantera",
+        "previewLabel": "Frente y dorso"
       },
       {
         "img": "images/pantera/hoodie_pantera_cowboys_from_hell.jpg",
         "name": "Cowboys From Hell - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
+      },
+      {
+        "img": "images/pantera/remera_pantera_cowboys_from_hell_frente.jpg",
+        "name": "Cowboys From Hell - Solo frente",
+        "publicName": "Cowboys From Hell",
+        "designId": "cd-pantera-cowboys-from-hell--p4192",
+        "role": "front",
+        "color": "negro",
+        "orderVariantIndex": 0,
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      },
+      {
+        "img": "images/pantera/remera_pantera_cowboys_from_hell.jpg",
+        "name": "Dorso Cowboys From Hell · Logo Pantera",
+        "selectionLabel": "Dorso Cowboys From Hell · Logo Pantera",
+        "role": "back",
+        "previewLabel": "Referencia frente y dorso",
+        "backTargetDesignId": "cd-pantera-cowboys-from-hell--p4192"
       }
     ],
     "desc": "Cowboys From Hell. Cl?sico fundamental de Pantera, ahora en remera y hoodie para invierno.",
@@ -6643,12 +6722,37 @@
     "variants": [
       {
         "img": "images/pantera/remera_pantera_far_beyond_driven.jpg",
-        "name": "Far Beyond Driven - Remera"
+        "name": "Far Beyond Driven - Remera",
+        "role": "front",
+        "designId": "cd-pantera-far-beyond-driven--p4193",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Far Beyond Driven · Logo Pantera",
+        "previewLabel": "Frente y dorso"
       },
       {
         "img": "images/pantera/hoodie_pantera_far_beyond_driven.jpg",
         "name": "Far Beyond Driven - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
+      },
+      {
+        "img": "images/pantera/remera_pantera_far_beyond_driven_frente.jpg",
+        "name": "Far Beyond Driven - Solo frente",
+        "publicName": "Far Beyond Driven",
+        "designId": "cd-pantera-far-beyond-driven--p4193",
+        "role": "front",
+        "color": "negro",
+        "orderVariantIndex": 0,
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      },
+      {
+        "img": "images/pantera/remera_pantera_far_beyond_driven.jpg",
+        "name": "Dorso Far Beyond Driven · Logo Pantera",
+        "selectionLabel": "Dorso Far Beyond Driven · Logo Pantera",
+        "role": "back",
+        "previewLabel": "Referencia frente y dorso",
+        "backTargetDesignId": "cd-pantera-far-beyond-driven--p4193"
       }
     ],
     "desc": "Far Beyond Driven. Era pesada de Pantera en remera y hoodie para campa?a de invierno.",
@@ -23622,6 +23726,16 @@
         "designId": "pantera-cfh-simbolo-rojo",
         "garmentCategory": "Buzo Cuello Redondo",
         "color": "negro"
+      },
+      {
+        "img": "images/pantera/logo_rojo_cfh.jpg",
+        "name": "CFH rojo · Pecho",
+        "publicName": "CFH rojo · Pecho",
+        "designId": "pantera-cfh-rojo-pecho",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "isNew": true
       }
     ],
     "desc": "Pantera - símbolo CFH en rojo.",
@@ -30918,5 +31032,19 @@
         "backTargetDesignId": "iron-maiden-run-for-your-lives-japan-edition"
       }
     ]
+  },
+  {
+    "id": 7366,
+    "band": "Metallica",
+    "category": "Metallica",
+    "name": "Cliff Burton · Kill 'Em All",
+    "designId": "metallica-cliff-burton-kill-em-all",
+    "album": "Kill 'Em All",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "isNew": true,
+    "visibilityTier": "catalog",
+    "garments": ["remera"],
+    "img": "images/metallica/cliff_burton_kill_em_all.jpg"
   }
 ]

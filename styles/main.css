@@ -14363,6 +14363,55 @@ footer p {
     }
 }
 
+#cartWhatsappFallback a {
+    text-decoration: none;
+}
+
+.cart-whatsapp-copy {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 140px;
+    margin-top: 12px;
+    padding: 12px;
+    color: var(--text);
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+    .cart-preview-modal {
+        top: var(--cart-viewport-top, 0px);
+        height: var(--cart-viewport-height, 100dvh);
+    }
+
+    .cart-preview-container {
+        max-height: 100%;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        scroll-padding-block: 16px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .cart-preview-header,
+    .cart-preview-body,
+    .cart-preview-footer {
+        flex: 0 0 auto;
+    }
+
+    .cart-preview-body,
+    .cart-preview-footer {
+        min-height: 0;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .cart-preview-actions > button,
+    .cart-preview-actions > a {
+        min-height: 44px;
+    }
+}
+
 /* =====================================================
    MEJORAS PREMIUM — FIVE MAGICS DESIGNS 2026
    ===================================================== */

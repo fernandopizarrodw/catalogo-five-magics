@@ -1819,7 +1819,7 @@
             showSizeGuide: true,
             collections: [
                 { id: 'albums', label: 'DISCOS CLÁSICOS', match: { designIds: [
-                    'cd-pantera-cowboys-from-hell--p4192', 'cd-pantera-vulgar-display-of-power--p4191',
+                    'cd-pantera-cowboys-from-hell--p4192', 'cd-pantera-vulgar-display-of-power--p4191','pantera-vulgar-display-of-power-alternativo',
                     'cd-pantera-far-beyond-driven--p4193', 'cd-pantera-the-great-southern-trendkill--p412', 'cd-pantera-the-great-southern-trendkill--p4194',
                     'cd-pantera-vulgar-fmd--p4191', 'pantera-cfh-the-demos', 'cd-pantera-mouth-for-war--p4194'
                 ] } },
@@ -1834,7 +1834,7 @@
                     'cd-pantera-phil-anselmo-v1--p417', 'cd-pantera-phil-anselmo-v2--p417', 'cd-pantera-phil-emblem--p4190'
                 ] } },
                 { id: 'cfh', label: 'LOGOS / CFH', match: { designIds: [
-                    'pantera-cfh-simbolo-rojo', 'pantera-cfh-the-demos', 'pantera-pink-from-hell',
+                    'pantera-cfh-simbolo-rojo','pantera-cfh-rojo-pecho', 'pantera-cfh-the-demos', 'pantera-pink-from-hell',
                     'cd-pantera-dime-cfh-fuego-edition--p324', 'cd-pantera-pantera--p6008'
                 ] } },
                 { id: 'live', label: 'TOURS / EN VIVO', match: { designIds: [
@@ -1843,14 +1843,14 @@
             ],
             designOrder: [
                 'cd-pantera-cowboys-from-hell--p4192',
-                'cd-pantera-vulgar-display-of-power--p4191',
+                'cd-pantera-vulgar-display-of-power--p4191','pantera-vulgar-display-of-power-alternativo',
                 'cd-pantera-far-beyond-driven--p4193',
                 'cd-pantera-the-great-southern-trendkill--p412', 'cd-pantera-the-great-southern-trendkill--p4194',
                 'pantera-dimebag-darrell-guitar-black',
                 'pantera-dimebag-darrell-legend',
                 'pantera-live-from-donington-94',
                 'cd-pantera-vulgar-fmd--p4191',
-                'pantera-cfh-simbolo-rojo',
+                'pantera-cfh-simbolo-rojo','pantera-cfh-rojo-pecho',
                 'pantera-cfh-the-demos',
                 'pantera-pink-from-hell',
                 'cd-pantera-tour-2000--p418',

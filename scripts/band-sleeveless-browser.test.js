@@ -68,6 +68,72 @@ async function main() {
         };
         await send('Runtime.enable'); await send('Network.enable');
         await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+        if (process.argv.includes('--pantera-maiden')) {
+            for (const width of [360, 1440]) {
+                await send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: width < 500 });
+                await navigate('/pantera/');
+                for (const [id, front, back] of [
+                    ['cd-pantera-cowboys-from-hell--p4192', 'remera_pantera_cowboys_from_hell_frente.jpg', 'Cowboys From Hell · Logo Pantera'],
+                    ['cd-pantera-far-beyond-driven--p4193', 'remera_pantera_far_beyond_driven_frente.jpg', 'Far Beyond Driven · Logo Pantera'],
+                    ['cd-pantera-vulgar-display-of-power--p4191', 'remera_pantera_vulgar_display_of_power_frente.jpg', 'Vulgar Display of Power · Logo Pantera'],
+                    ['pantera-vulgar-display-of-power-alternativo', 'remera_pantera_vulgar_display_of_power_frente_v2.jpg', ''],
+                    ['pantera-cfh-rojo-pecho', 'logo_rojo_cfh.jpg', '']
+                ]) {
+                    await evaluate(`openCatalogDesign('${id}', 'remera_clasica'); selectColor('negro'); selectPrintMode('simple'); selectSize('M')`);
+                    const simple = await evaluate('({image:selectedCatalogFrontRef?.image, added:addToCartFromModal(), order:cart.generateSummary()})');
+                    assert(simple.image?.endsWith(front) && simple.added && simple.order.includes('$38.000'), JSON.stringify(simple));
+                    assert(await evaluate(`fetch(${JSON.stringify(simple.image)}).then(response => response.ok)`));
+                    await evaluate('cart.clearCart()');
+                    if (back) {
+                        const double = await evaluate('selectPrintMode("double"); ({added:addToCartFromModal(), order:cart.generateSummary()})');
+                        assert(double.added && double.order.includes(back) && double.order.includes('$45.000'), JSON.stringify(double));
+                        await evaluate('cart.clearCart()');
+                    }
+                    await evaluate('closeModal(false,false)');
+                }
+                assert.equal(await evaluate('catalogDesigns.filter(design => design.designId === "cd-pantera-dimebag-darrell-bn--p46").length'), 1);
+                await evaluate('openCatalogDesignForGarment("cd-pantera-dimebag-darrell-bn--p46", "sin_mangas")');
+                for (const [color, file, price] of [
+                    ['negro', 'dimebag_darrell_BN sin mangas.jpg', '$38.000'],
+                    ['blanco', 'dimebag_darrell_BN sin mangas blanca.jpg', '$35.000']
+                ]) {
+                    const state = await evaluate(`selectColor('${color}'); selectPrintMode('simple'); selectSize('M'); ({
+                        image:selectedCatalogFrontRef?.image, added:addToCartFromModal(), order:cart.generateSummary()
+                    })`);
+                    assert(state.image?.endsWith(file) && state.added && state.order.includes(price) && state.order.includes('DDB-046'), JSON.stringify(state));
+                    assert(await evaluate(`fetch(${JSON.stringify(state.image)}).then(response => response.ok)`));
+                    await evaluate('cart.clearCart()');
+                }
+                for (const [garment, color, price] of [
+                    ['remera_clasica', 'negro', '$45.000'],
+                    ['sin_mangas', 'negro', '$45.000'],
+                    ['sin_mangas', 'blanco', '$42.000']
+                ]) {
+                    const state = await evaluate(`selectModalGarment('${garment}'); selectColor('${color}'); selectPrintMode('double'); selectSize('M'); ({
+                        back:selectedCatalogBackRef?.image, added:addToCartFromModal(), order:cart.generateSummary()
+                    })`);
+                    assert(state.back?.endsWith('DORSO 4-5 FOR IG MOCK REMERA.jpg') && state.added && state.order.includes('Firma y Pantera') && state.order.includes(price), JSON.stringify(state));
+                    assert(await evaluate(`fetch(${JSON.stringify(state.back)}).then(response => response.ok)`));
+                    await evaluate('cart.clearCart()');
+                }
+                assert(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'));
+                await navigate('/metallica/');
+                await evaluate('openCatalogDesign("metallica-cliff-burton-kill-em-all"); selectColor("negro"); selectPrintMode("simple"); selectSize("M")');
+                const cliff = await evaluate('({image:selectedCatalogFrontRef?.image, added:addToCartFromModal(), order:cart.generateSummary()})');
+                assert(cliff.image?.endsWith('cliff_burton_kill_em_all.jpg') && cliff.added && cliff.order.includes('$38.000'), JSON.stringify(cliff));
+                assert(await evaluate(`fetch(${JSON.stringify(cliff.image)}).then(response => response.ok)`));
+                await evaluate('cart.clearCart(); closeModal(false,false)');
+                await navigate('/iron-maiden/');
+                await evaluate('openCatalogDesign("iron-maiden-run-for-your-lives-japan-edition", "remera_clasica"); selectColor("blanco"); selectPrintMode("double"); selectSize("M")');
+                const japan = await evaluate('({image:selectedCatalogFrontRef?.image, added:addToCartFromModal(), order:cart.generateSummary()})');
+                assert(japan.image?.endsWith('RFYL-BLANCA - 4-5 IG DOBLE copia.jpg') && japan.added && japan.order.includes('$45.000') && japan.order.includes('Japan Edition'), JSON.stringify(japan));
+                assert(await evaluate(`fetch(${JSON.stringify(japan.image)}).then(response => response.ok)`));
+                assert(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'));
+            }
+            assert.deepEqual(errors, []); assert.deepEqual(failedAssets, []);
+            console.log(JSON.stringify({status:'PASS', scope:'Pantera and Maiden mock updates', widths:[360,1440], prices:true, back:true, cart:true, errors, failedAssets}));
+            return;
+        }
         await navigate('/?banda=Kreator#catalogoPrincipal');
         for (const designId of ['kreator-coma-of-souls', 'kreator-enemy-of-god', 'kreator-extreme-aggression', 'kreator-violent-revolution']) {
             assert(await evaluate(`catalogDesignById.has(${JSON.stringify(designId)})`), designId);

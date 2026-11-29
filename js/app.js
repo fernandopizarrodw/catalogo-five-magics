@@ -3397,7 +3397,11 @@ function usesMatchedPrintPreview(design) {
         || design?.designId === 'cd-iron-maiden-eddie-gaucho-argentino--p7040'
         || design?.designId === 'cd-slayer-seasons-in-the-abyss--p7104'
         || design?.designId === 'cd-slayer-fmd-originals--hell-awaits'
-        || design?.designId === 'iron-maiden-run-for-your-lives-japan-edition';
+        || design?.designId === 'iron-maiden-run-for-your-lives-japan-edition'
+        || design?.designId === 'cd-pantera-dimebag-darrell-bn--p46'
+        || design?.designId === 'cd-pantera-vulgar-display-of-power--p4191'
+        || design?.designId === 'cd-pantera-cowboys-from-hell--p4192'
+        || design?.designId === 'cd-pantera-far-beyond-driven--p4193';
 }
 
 function selectPrintMode(mode) {
@@ -3630,7 +3634,12 @@ class CartSystem {
 
     // Guardar en localStorage
     saveCart() {
-        localStorage.setItem('fmd_cart', JSON.stringify(this.cart));
+        try {
+            localStorage.setItem('fmd_cart', JSON.stringify(this.cart));
+        } catch (error) {
+            // Keep the in-memory cart usable when browser storage is unavailable.
+            console.warn('No se pudo guardar el carrito en este navegador.', error);
+        }
     }
 
     // Cargar desde localStorage
@@ -4987,7 +4996,70 @@ function openWhatsapp(message, source = 'general') {
     });
     
     const encodedMessage = encodeURIComponent(finalMessage);
-    window.open(`https://wa.me/${WHATSAPP}?text=${encodedMessage}`, '_blank', 'noopener');
+    const url = `https://wa.me/${WHATSAPP}?text=${encodedMessage}`;
+    if (source === 'cart_confirmar_pedido' || source === 'cart_consulta') {
+        showCartWhatsappFallback(finalMessage, url);
+        try {
+            window.location.href = url;
+        } catch (error) {
+            console.warn('Usá el enlace directo para abrir WhatsApp.', error);
+        }
+        return;
+    }
+    window.open(url, '_blank', 'noopener');
+}
+
+function showCartWhatsappFallback(message, url) {
+    const footer = document.getElementById('cartPreviewFooter');
+    if (!footer) return;
+    document.getElementById('cartWhatsappFallback')?.remove();
+    const notice = document.createElement('section');
+    notice.id = 'cartWhatsappFallback';
+    notice.className = 'cart-customer-fields';
+    notice.setAttribute('role', 'status');
+    const text = document.createElement('p');
+    text.className = 'cart-customer-hint';
+    text.textContent = 'Si WhatsApp no se abrió, usá el botón directo o copiá tu pedido.';
+    const actions = document.createElement('div');
+    actions.className = 'cart-preview-actions';
+    const link = document.createElement('a');
+    link.className = 'btn-preview-whatsapp';
+    link.href = url;
+    link.textContent = 'Abrir WhatsApp ahora';
+    const copy = document.createElement('button');
+    copy.type = 'button';
+    copy.className = 'btn-preview-continue';
+    copy.textContent = 'Copiar pedido';
+    const manualCopy = document.createElement('textarea');
+    manualCopy.className = 'cart-whatsapp-copy';
+    manualCopy.readOnly = true;
+    manualCopy.hidden = true;
+    manualCopy.value = message;
+    manualCopy.setAttribute('aria-label', 'Texto del pedido para copiar');
+    copy.addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(message);
+            showNotification('Pedido copiado al portapapeles');
+        } catch (error) {
+            manualCopy.hidden = false;
+            manualCopy.focus({ preventScroll: true });
+            manualCopy.select();
+            manualCopy.setSelectionRange(0, message.length);
+            let copied = false;
+            try { copied = document.execCommand('copy'); } catch (_) {}
+            if (copied) {
+                manualCopy.hidden = true;
+                copy.focus({ preventScroll: true });
+                showNotification('Pedido copiado al portapapeles');
+            } else {
+                text.textContent = 'Mantené presionado el texto seleccionado y elegí Copiar para enviarlo por WhatsApp.';
+            }
+        }
+    });
+    actions.append(link, copy);
+    notice.append(text, actions, manualCopy);
+    footer.appendChild(notice);
+    notice.scrollIntoView({ behavior: 'instant', block: 'nearest' });
 }
 
 function formatCustomOrderPrice(value) {
@@ -9318,6 +9390,18 @@ function sendViaWhatsapp(postalCode = '', customerData = null) {
 }
 
 // === MODAL VISTA PREVIA DEL CARRITO ===
+function syncCartViewport() {
+    const cartModal = document.getElementById('cartPreviewModal');
+    if (!cartModal?.classList.contains('active')) return;
+    const viewport = window.visualViewport;
+    cartModal.style.setProperty('--cart-viewport-height', `${viewport?.height || window.innerHeight}px`);
+    cartModal.style.setProperty('--cart-viewport-top', `${viewport?.offsetTop || 0}px`);
+}
+
+window.visualViewport?.addEventListener('resize', syncCartViewport);
+window.visualViewport?.addEventListener('scroll', syncCartViewport);
+window.addEventListener('resize', syncCartViewport);
+
 function openCartPreview(returnScrollPosition = null) {
     cartReturnScrollPosition = Number.isFinite(returnScrollPosition) ? returnScrollPosition : null;
     trackCatalogEvent('cart_open', {
@@ -9333,6 +9417,7 @@ function openCartPreview(returnScrollPosition = null) {
     }
 
     modal.classList.add('active');
+    syncCartViewport();
     document.body.style.overflow = 'hidden';
 
     try {
@@ -9825,7 +9910,6 @@ function confirmAndSendWhatsapp() {
     }
 
     saveShippingCustomerDataToStorage(customerData);
-    closeCartPreview();
     sendViaWhatsapp(selectedDeliveryMethod === 'taller' ? '' : customerData.cp, customerData);
 }
 
@@ -9836,7 +9920,6 @@ function consultFirstViaWhatsapp() {
     const partialShippingContext = hasCustomerData ? buildCustomerDataForWhatsapp(customerData) : '';
     const message = `Hola Five Magics! Quiero consultar antes de confirmar este pedido:\n\n${summary}${partialShippingContext}\n\n¿Me confirmás cómo avanzamos?`;
     saveShippingCustomerDataToStorage(customerData);
-    closeCartPreview();
     openWhatsapp(message, 'cart_consulta');
 }
 
