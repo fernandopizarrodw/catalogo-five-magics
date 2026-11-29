@@ -4041,7 +4041,7 @@
     "year": "2025",
     "name": "Dimebag Darrell BN",
     "tipoPrecio": "simple",
-    "img": "images/pantera/dimebag_darrell_BN.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_BN.jpg",
     "desc": "Dimebag Darrell en blanco y negro. Tributo al legendario guitarrista de Pantera.",
     "band": "Pantera",
     "universe": [
@@ -4070,7 +4070,7 @@
     ],
     "variants": [
       {
-        "img": "images/pantera/dimebag_darrell_BN.jpg",
+        "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_BN.jpg",
         "name": "Dimebag Darrell BN",
         "role": "front",
         "designId": "cd-pantera-dimebag-darrell-bn--p46",
@@ -4081,7 +4081,7 @@
         "selectionLabel": "Frente Dimebag Darrell",
         "colorPreviews": [
           {
-            "img": "images/pantera/dimebag_darrell_BN sin mangas blanca.jpg",
+            "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_BN sin mangas blanca.jpg",
             "color": "blanco",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Sin mangas blanca - Solo frente",
@@ -4090,7 +4090,7 @@
         ],
         "stylePreviews": [
           {
-            "img": "images/pantera/dimebag_darrell_BN sin mangas.jpg",
+            "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_BN sin mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Sin mangas negra - Solo frente",
             "defaultPrintMode": "simple"
@@ -4105,7 +4105,7 @@
         ]
       },
       {
-        "img": "images/pantera/DORSO 4-5 FOR IG MOCK REMERA.jpg",
+        "img": "images/pantera/integrantes/dimebag-darrell/dorsos/DORSO 4-5 FOR IG MOCK REMERA.jpg",
         "name": "Dorso Dimebag Darrell · Firma y Pantera",
         "selectionLabel": "Dorso Dimebag Darrell · Firma y Pantera",
         "previewLabel": "Dorso solo",
@@ -4114,7 +4114,7 @@
         "backTargetDesignId": "cd-pantera-dimebag-darrell-bn--p46"
       },
       {
-        "img": "images/pantera/pantera_dimebag_BN_doble.jpg",
+        "img": "images/pantera/integrantes/dimebag-darrell/pantera_dimebag_BN_doble.jpg",
         "name": "Dimebag Darrell - Frente y dorso",
         "publicName": "Dimebag Darrell BN",
         "selectionLabel": "Frente Dimebag Darrell",
@@ -4135,19 +4135,25 @@
     "year": "2025",
     "name": "Dimebag Darrell Color",
     "tipoPrecio": "simple",
-    "img": "images/pantera/dimebag_darrell_color.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_color.jpg",
     "variants": [
       {
-        "img": "images/pantera/dimebag_darrell_color.jpg",
+        "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_color.jpg",
         "name": "Color"
       },
       {
-        "img": "images/pantera/firma_darrell.jpg",
-        "name": "Firma Darrell"
+        "img": "images/pantera/integrantes/dimebag-darrell/dorsos/firma_darrell.jpg",
+        "name": "Firma Darrell",
+        "role": "back",
+        "selectionLabel": "Dorso Dimebag Darrell · Firma",
+        "backTargetDesignId": "cd-pantera-color--p47"
       },
       {
-        "img": "images/pantera/firma_darrell_pantera.jpg",
-        "name": "Firma Pantera"
+        "img": "images/pantera/integrantes/dimebag-darrell/dorsos/firma_darrell_pantera.jpg",
+        "name": "Firma Pantera",
+        "role": "back",
+        "selectionLabel": "Dorso Dimebag Darrell · Firma y Pantera",
+        "backTargetDesignId": "cd-pantera-color--p47"
       }
     ],
     "desc": "Dimebag Darrell a todo color con variantes de firmas exclusivas.",
@@ -4183,7 +4189,7 @@
     "year": "2025",
     "name": "Dimebag Darrell Guitar Gold",
     "tipoPrecio": "simple",
-    "img": "images/pantera/dimebag_darrell_guitar_gold.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_guitar_gold.jpg",
     "desc": "Dimebag Darrell con guitarra dorada. EdiciÃ³n especial con efecto metalizado.",
     "band": "Pantera",
     "universe": [
@@ -4217,7 +4223,7 @@
     "year": "2025",
     "name": "Dimebag Tribute Edition v1",
     "tipoPrecio": "simple",
-    "img": "images/pantera/dimebag_tribute_edition_v1.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_tribute_edition_v1.jpg",
     "desc": "EdiciÃ³n tributo a Dimebag Darrell v1. Homenaje al Ã­cono del metal.",
     "band": "Pantera",
     "universe": [
@@ -4251,7 +4257,7 @@
     "year": "2025",
     "name": "Dime CFH Fuego Edition",
     "tipoPrecio": "simple",
-    "img": "images/pantera/dime_cfh_fuego_edition.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dime_cfh_fuego_edition.jpg",
     "desc": "Dimebag CFH Fuego Edition. DiseÃ±o exclusivo con efectos de fuego.",
     "band": "Pantera",
     "universe": [
@@ -4287,7 +4293,7 @@
     "year": "2025",
     "name": "Dimebag Darrell Abbott White",
     "tipoPrecio": "simple",
-    "img": "images/pantera/dimebag_darrell_abbott_white.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_abbott_white.jpg",
     "desc": "Dimebag Darrell Abbott en versiÃ³n blanca. Contraste puro.",
     "band": "Pantera",
     "universe": [
@@ -4321,7 +4327,7 @@
     "year": "2025",
     "name": "Dimebag Darrell Homenaje",
     "tipoPrecio": "simple",
-    "img": "images/pantera/dimebag_darrell_abbott_black.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_abbott_black.jpg",
     "desc": "Homenaje a Dimebag Darrell. Tributo permanente al maestro de la guitarra.",
     "band": "Pantera",
     "universe": [
@@ -4355,7 +4361,7 @@
     "year": "2025",
     "name": "Pantera 101 Live",
     "tipoPrecio": "simple",
-    "img": "images/pantera/pantera_101_live.jpg",
+    "img": "images/pantera/bonus-tracks/en-vivo-y-giras/pantera_101_live.jpg",
     "desc": "Pantera 101 Live. Captura la energÃ­a cruda de Dimebag en vivo.",
     "band": "Pantera",
     "universe": [
@@ -4389,7 +4395,7 @@
     "year": "2025",
     "name": "Pantera Darrell v2",
     "tipoPrecio": "simple",
-    "img": "images/pantera/pantera_darrell_v2.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/pantera_darrell_v2.jpg",
     "desc": "Pantera Darrell v2. Segunda variante del diseÃ±o icÃ³nico.",
     "band": "Pantera",
     "universe": [
@@ -6147,7 +6153,11 @@
     "year": "2025",
     "name": "Dimebag Darrell Live",
     "tipoPrecio": "simple",
-    "img": "images/pantera/dimebag_darrell_live.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_live.jpg",
+    "variants": [
+      { "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_live.jpg", "name": "Dimebag Darrell Live", "role": "front", "designId": "cd-pantera-dimebag-darrell-live--p5126", "orderCode": "DDL-5126" },
+      { "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_live_v2.jpg", "name": "Dimebag Darrell · En vivo V2", "publicName": "Dimebag Darrell · En vivo V2", "role": "front", "designId": "pantera-dimebag-live-v2", "color": "negro", "isNew": true }
+    ],
     "desc": "Dimebag Darrell en vivo. Captura la energÃ­a cruda del legendario guitarrista en escena.",
     "band": "Pantera",
     "universe": [
@@ -6181,7 +6191,7 @@
     "year": "2025",
     "name": "Dimebag Logo Fuego",
     "tipoPrecio": "simple",
-    "img": "images/pantera/dimebag_darrell_logo_fuego.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_logo_fuego.jpg",
     "desc": "Dimebag con logo en fuego. DiseÃ±o ardiente que captura la intensidad de su legado.",
     "band": "Pantera",
     "universe": [
@@ -6215,7 +6225,7 @@
     "year": "2025",
     "name": "Guitar Dimebag",
     "tipoPrecio": "simple",
-    "img": "images/pantera/guitar_dimebag.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/guitar_dimebag.jpg",
     "desc": "Enfoque en la guitarra de Dimebag. Tributo al instrumento icÃ³nico del metal sudoriental.",
     "band": "Pantera",
     "universe": [
@@ -6246,17 +6256,17 @@
   {
     "id": 412,
     "category": "Pantera",
-    "year": "2025",
+    "year": "1996",
     "name": "The Great Southern Trendkill",
     "tipoPrecio": "simple",
-    "img": "images/pantera/pantera_art.jpg",
+    "img": "images/pantera/discos/1996-the-great-southern-trendkill/pantera_art.jpg",
     "desc": "Diseño de Pantera inspirado en The Great Southern Trendkill.",
     "band": "Pantera",
     "universe": [
       "Groove Metal",
       "Heavy Metal Classics"
     ],
-    "album": null,
+    "album": "The Great Southern Trendkill",
     "garments": [
       "remera"
     ],
@@ -6281,7 +6291,7 @@
     "year": "2025",
     "name": "Pantera Band v1",
     "tipoPrecio": "simple",
-    "img": "images/pantera/pantera_band_v1.jpg",
+    "img": "images/pantera/bonus-tracks/banda/pantera_band_v1.jpg",
     "desc": "Pantera Band v1. FotografÃ­a de grupo de la alineaciÃ³n clÃ¡sica.",
     "band": "Pantera",
     "universe": [
@@ -6308,7 +6318,7 @@
     ],
     "variants": [
       {
-        "img": "images/pantera/pantera_band_v1.jpg",
+        "img": "images/pantera/bonus-tracks/banda/pantera_band_v1.jpg",
         "name": "Band v1",
         "publicName": "Band v1",
         "role": "front",
@@ -6316,7 +6326,7 @@
         "orderCode": "PBV-413"
       },
       {
-        "img": "images/pantera/banda-Mock-FRENTE.jpg",
+        "img": "images/pantera/bonus-tracks/banda/banda-Mock-FRENTE.jpg",
         "name": "Banda - Calavera alada",
         "publicName": "Banda - Calavera alada",
         "designId": "pantera-banda-calavera-alada",
@@ -6333,7 +6343,7 @@
     "year": "2025",
     "name": "Pantera Snake v1",
     "tipoPrecio": "simple",
-    "img": "images/pantera/pantera_snake_v1.jpg",
+    "img": "images/pantera/bonus-tracks/serpientes/pantera_snake_v1.jpg",
     "desc": "Pantera Snake v1. Serpiente con simbolismo Pantera. Variante uno del diseÃ±o.",
     "band": "Pantera",
     "universe": [
@@ -6360,7 +6370,7 @@
     ],
     "variants": [
       {
-        "img": "images/pantera/pantera_snake_v1.jpg",
+        "img": "images/pantera/bonus-tracks/serpientes/pantera_snake_v1.jpg",
         "name": "Snake v1",
         "publicName": "Snake v1",
         "role": "front",
@@ -6368,7 +6378,7 @@
         "orderCode": "PSV-414"
       },
       {
-        "img": "images/pantera/serpt.jpg",
+        "img": "images/pantera/bonus-tracks/serpientes/serpt.jpg",
         "name": "Snake v1",
         "publicName": "Snake v1",
         "designId": "cd-pantera-snake-v1--p414",
@@ -6378,6 +6388,14 @@
         "orderVariantIndex": 0,
         "preferredPreview": true,
         "modalOrder": -20
+      },
+      {
+        "img": "images/pantera/bonus-tracks/serpientes/pantera_snake_v3.jpg",
+        "name": "Serpiente V3",
+        "publicName": "Serpiente V3",
+        "designId": "pantera-serpiente-v3",
+        "role": "front",
+        "isNew": true
       }
     ]
   },
@@ -6387,7 +6405,7 @@
     "year": "2025",
     "name": "Pantera Snake v2",
     "tipoPrecio": "simple",
-    "img": "images/pantera/pantera_snake_v2.jpg",
+    "img": "images/pantera/bonus-tracks/serpientes/pantera_snake_v2.jpg",
     "desc": "Pantera Snake v2. Serpiente con simbolismo Pantera. Segunda variante del diseÃ±o.",
     "band": "Pantera",
     "universe": [
@@ -6419,14 +6437,14 @@
     "year": "2025",
     "name": "Phil Anselmo v1",
     "tipoPrecio": "simple",
-    "img": "images/pantera/phil_anselmo_v1.jpg",
+    "img": "images/pantera/integrantes/phil-anselmo/phil_anselmo_v1.jpg",
     "variants": [
       {
-        "img": "images/pantera/phil_anselmo_v1.jpg",
+        "img": "images/pantera/integrantes/phil-anselmo/phil_anselmo_v1.jpg",
         "name": "Phil Anselmo v1"
       },
       {
-        "img": "images/pantera/phil_anselmo_v2.jpg",
+        "img": "images/pantera/integrantes/phil-anselmo/phil_anselmo_v2.jpg",
         "name": "Phil Anselmo v2"
       }
     ],
@@ -6463,18 +6481,18 @@
     "year": "2025",
     "name": "Pantera Tour 2000",
     "tipoPrecio": "doble",
-    "img": "images/pantera/pantera_tour_2000_frente.jpg",
+    "img": "images/pantera/bonus-tracks/en-vivo-y-giras/pantera_tour_2000_frente.jpg",
     "variants": [
       {
-        "img": "images/pantera/pantera_tour_2000_frente.jpg",
+        "img": "images/pantera/bonus-tracks/en-vivo-y-giras/pantera_tour_2000_frente.jpg",
         "name": "Frente"
       },
       {
-        "img": "images/pantera/pantera_tour_2000_frente_dorso.jpg",
+        "img": "images/pantera/bonus-tracks/en-vivo-y-giras/pantera_tour_2000_frente_dorso.jpg",
         "name": "Tour 2000 - Frente y dorso"
       },
       {
-        "img": "images/pantera/pantera_tour_2000_dorso.jpg",
+        "img": "images/pantera/bonus-tracks/en-vivo-y-giras/pantera_tour_2000_dorso.jpg",
         "name": "Dorso"
       }
     ],
@@ -6512,7 +6530,7 @@
     "name": "Phil Emblem",
     "tipoPrecio": "simple",
     "isNew": true,
-    "img": "images/pantera/phil_emblem.jpg",
+    "img": "images/pantera/integrantes/phil-anselmo/phil_emblem.jpg",
     "desc": "Phil Anselmo Emblem - DiseÃ±o exclusivo de Phil, vocalista de Pantera.",
     "band": "Pantera",
     "universe": [
@@ -6545,7 +6563,7 @@
     "name": "Vulgar FMD",
     "tipoPrecio": "doble",
     "isNew": true,
-    "img": "images/pantera/vulgar_fmd.jpg",
+    "img": "images/pantera/discos/1992-vulgar-display-of-power/vulgar_fmd.jpg",
     "desc": "Vulgar FMD - Inspirado en el clÃ¡sico Vulgar Display of Power, ediciÃ³n Five Magics Designs.",
     "band": "Pantera",
     "universe": [
@@ -6584,11 +6602,11 @@
     ],
     "variants": [
       {
-        "img": "images/pantera/vulgar_fmd.jpg",
+        "img": "images/pantera/discos/1992-vulgar-display-of-power/vulgar_fmd.jpg",
         "name": "Vulgar FMD"
       },
       {
-        "img": "images/pantera/remera_pantera_vulgar_display_of_power.jpg",
+        "img": "images/pantera/discos/1992-vulgar-display-of-power/remera_pantera_vulgar_display_of_power.jpg",
         "name": "Vulgar Display of Power - Remera",
         "role": "front",
         "designId": "cd-pantera-vulgar-display-of-power--p4191",
@@ -6598,12 +6616,12 @@
         "previewLabel": "Frente y dorso"
       },
       {
-        "img": "images/pantera/hoodie_pantera_vulgar_display_of_power.jpg",
+        "img": "images/pantera/discos/1992-vulgar-display-of-power/hoodie_pantera_vulgar_display_of_power.jpg",
         "name": "Vulgar Display of Power - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
-        "img": "images/pantera/remera_pantera_vulgar_display_of_power_frente.jpg",
+        "img": "images/pantera/discos/1992-vulgar-display-of-power/remera_pantera_vulgar_display_of_power_frente.jpg",
         "name": "Vulgar Display of Power - Solo frente",
         "publicName": "Vulgar Display of Power",
         "designId": "cd-pantera-vulgar-display-of-power--p4191",
@@ -6614,7 +6632,7 @@
         "preferredPreview": true
       },
       {
-        "img": "images/pantera/remera_pantera_vulgar_display_of_power.jpg",
+        "img": "images/pantera/discos/1992-vulgar-display-of-power/remera_pantera_vulgar_display_of_power.jpg",
         "name": "Dorso Vulgar Display of Power · Logo Pantera",
         "selectionLabel": "Dorso Vulgar Display of Power · Logo Pantera",
         "role": "back",
@@ -6622,7 +6640,7 @@
         "backTargetDesignId": "cd-pantera-vulgar-display-of-power--p4191"
       },
       {
-        "img": "images/pantera/remera_pantera_vulgar_display_of_power_frente_v2.jpg",
+        "img": "images/pantera/discos/1992-vulgar-display-of-power/vulgar_fmd.jpg",
         "name": "Vulgar Display of Power · Arte alternativo",
         "publicName": "Vulgar Display of Power · Arte alternativo",
         "designId": "pantera-vulgar-display-of-power-alternativo",
@@ -6640,10 +6658,10 @@
     "name": "Cowboys From Hell",
     "tipoPrecio": "simple",
     "isNew": true,
-    "img": "images/pantera/remera_pantera_cowboys_from_hell.jpg",
+    "img": "images/pantera/discos/1990-cowboys-from-hell/remera_pantera_cowboys_from_hell.jpg",
     "variants": [
       {
-        "img": "images/pantera/remera_pantera_cowboys_from_hell.jpg",
+        "img": "images/pantera/discos/1990-cowboys-from-hell/remera_pantera_cowboys_from_hell.jpg",
         "name": "Cowboys From Hell - Remera",
         "role": "front",
         "designId": "cd-pantera-cowboys-from-hell--p4192",
@@ -6653,12 +6671,12 @@
         "previewLabel": "Frente y dorso"
       },
       {
-        "img": "images/pantera/hoodie_pantera_cowboys_from_hell.jpg",
+        "img": "images/pantera/discos/1990-cowboys-from-hell/hoodie_pantera_cowboys_from_hell.jpg",
         "name": "Cowboys From Hell - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
-        "img": "images/pantera/remera_pantera_cowboys_from_hell_frente.jpg",
+        "img": "images/pantera/discos/1990-cowboys-from-hell/remera_pantera_cowboys_from_hell_frente.jpg",
         "name": "Cowboys From Hell - Solo frente",
         "publicName": "Cowboys From Hell",
         "designId": "cd-pantera-cowboys-from-hell--p4192",
@@ -6669,7 +6687,7 @@
         "preferredPreview": true
       },
       {
-        "img": "images/pantera/remera_pantera_cowboys_from_hell.jpg",
+        "img": "images/pantera/discos/1990-cowboys-from-hell/remera_pantera_cowboys_from_hell.jpg",
         "name": "Dorso Cowboys From Hell · Logo Pantera",
         "selectionLabel": "Dorso Cowboys From Hell · Logo Pantera",
         "role": "back",
@@ -6718,10 +6736,10 @@
     "name": "Far Beyond Driven",
     "tipoPrecio": "simple",
     "isNew": true,
-    "img": "images/pantera/remera_pantera_far_beyond_driven.jpg",
+    "img": "images/pantera/discos/1994-far-beyond-driven/remera_pantera_far_beyond_driven.jpg",
     "variants": [
       {
-        "img": "images/pantera/remera_pantera_far_beyond_driven.jpg",
+        "img": "images/pantera/discos/1994-far-beyond-driven/remera_pantera_far_beyond_driven.jpg",
         "name": "Far Beyond Driven - Remera",
         "role": "front",
         "designId": "cd-pantera-far-beyond-driven--p4193",
@@ -6731,12 +6749,12 @@
         "previewLabel": "Frente y dorso"
       },
       {
-        "img": "images/pantera/hoodie_pantera_far_beyond_driven.jpg",
+        "img": "images/pantera/discos/1994-far-beyond-driven/hoodie_pantera_far_beyond_driven.jpg",
         "name": "Far Beyond Driven - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
-        "img": "images/pantera/remera_pantera_far_beyond_driven_frente.jpg",
+        "img": "images/pantera/discos/1994-far-beyond-driven/remera_pantera_far_beyond_driven_frente.jpg",
         "name": "Far Beyond Driven - Solo frente",
         "publicName": "Far Beyond Driven",
         "designId": "cd-pantera-far-beyond-driven--p4193",
@@ -6747,7 +6765,7 @@
         "preferredPreview": true
       },
       {
-        "img": "images/pantera/remera_pantera_far_beyond_driven.jpg",
+        "img": "images/pantera/discos/1994-far-beyond-driven/remera_pantera_far_beyond_driven.jpg",
         "name": "Dorso Far Beyond Driven · Logo Pantera",
         "selectionLabel": "Dorso Far Beyond Driven · Logo Pantera",
         "role": "back",
@@ -6796,20 +6814,20 @@
     "name": "The Great Southern Trendkill",
     "tipoPrecio": "simple",
     "isNew": true,
-    "img": "images/pantera/hoodie_pantera_the_great_southern_trendkill.jpg",
+    "img": "images/pantera/discos/1996-the-great-southern-trendkill/hoodie_pantera_the_great_southern_trendkill.jpg",
     "variants": [
       {
-        "img": "images/pantera/remera_pantera_the_great_southern_trendkill.jpg",
+        "img": "images/pantera/discos/1996-the-great-southern-trendkill/remera_pantera_the_great_southern_trendkill.jpg",
         "name": "The Great Southern Trendkill - Remera",
         "garmentCategory": "Pantera"
       },
       {
-        "img": "images/pantera/hoodie_pantera_the_great_southern_trendkill.jpg",
+        "img": "images/pantera/discos/1996-the-great-southern-trendkill/hoodie_pantera_the_great_southern_trendkill.jpg",
         "name": "The Great Southern Trendkill - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
-        "img": "images/pantera/hoodie_pantera_mouth_for_war.jpg",
+        "img": "images/pantera/discos/1992-vulgar-display-of-power/hoodie_pantera_mouth_for_war.jpg",
         "name": "Mouth For War - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       }
@@ -23619,10 +23637,10 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "isNew": true,
-    "img": "images/pantera/remera_cfh_demos.jpg",
+    "img": "images/pantera/discos/1990-cowboys-from-hell/remera_cfh_demos.jpg",
     "variants": [
       {
-        "img": "images/pantera/remera_cfh_demos.jpg",
+        "img": "images/pantera/discos/1990-cowboys-from-hell/remera_cfh_demos.jpg",
         "name": "CFH: The Demos",
         "alt": "Remera blanca Pantera CFH The Demos",
         "designId": "pantera-cfh-the-demos",
@@ -23665,10 +23683,10 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "isNew": true,
-    "img": "images/pantera/remera_pantera_rosa.jpg",
+    "img": "images/pantera/bonus-tracks/logos-y-cfh/remera_pantera_rosa.jpg",
     "variants": [
       {
-        "img": "images/pantera/remera_pantera_rosa.jpg",
+        "img": "images/pantera/bonus-tracks/logos-y-cfh/remera_pantera_rosa.jpg",
         "name": "Pink From Hell",
         "alt": "Remera negra Pantera Pink From Hell",
         "designId": "pantera-pink-from-hell",
@@ -23709,10 +23727,10 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "isNew": true,
-    "img": "images/pantera/remera_pantera_rojo.jpg",
+    "img": "images/pantera/bonus-tracks/logos-y-cfh/remera_pantera_rojo.jpg",
     "variants": [
       {
-        "img": "images/pantera/remera_pantera_rojo.jpg",
+        "img": "images/pantera/bonus-tracks/logos-y-cfh/remera_pantera_rojo.jpg",
         "name": "CFH Símbolo Rojo",
         "alt": "Remera negra Pantera con símbolo CFH rojo",
         "designId": "pantera-cfh-simbolo-rojo",
@@ -23720,7 +23738,7 @@
         "preferredPreview": true
       },
       {
-        "img": "images/pantera/buzo_pantera_logo_rojo.png",
+        "img": "images/pantera/bonus-tracks/logos-y-cfh/buzo_pantera_logo_rojo.png",
         "name": "CFH Símbolo Rojo - Buzo frente y dorso",
         "alt": "Buzo negro Pantera con logo CFH rojo en el pecho y PANTERA en el dorso",
         "designId": "pantera-cfh-simbolo-rojo",
@@ -23728,7 +23746,7 @@
         "color": "negro"
       },
       {
-        "img": "images/pantera/logo_rojo_cfh.jpg",
+        "img": "images/pantera/bonus-tracks/logos-y-cfh/logo_rojo_cfh.jpg",
         "name": "CFH rojo · Pecho",
         "publicName": "CFH rojo · Pecho",
         "designId": "pantera-cfh-rojo-pecho",
@@ -23736,6 +23754,14 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "isNew": true
+      },
+      {
+        "img": "images/pantera/bonus-tracks/logos-y-cfh/remera_pantera_rojo_dorso.jpg",
+        "name": "Dorso Pantera · Logo rojo",
+        "selectionLabel": "Dorso Pantera · Logo rojo",
+        "role": "back",
+        "backTargetDesignId": "pantera-cfh-simbolo-rojo",
+        "carouselPreview": true
       }
     ],
     "desc": "Pantera - símbolo CFH en rojo.",
@@ -23778,10 +23804,10 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "isNew": true,
-    "img": "images/pantera/remera_pantera_donington.jpg",
+    "img": "images/pantera/bonus-tracks/en-vivo-y-giras/remera_pantera_donington.jpg",
     "variants": [
       {
-        "img": "images/pantera/remera_pantera_donington.jpg",
+        "img": "images/pantera/bonus-tracks/en-vivo-y-giras/remera_pantera_donington.jpg",
         "name": "Live From Donington '94",
         "alt": "Remera negra Pantera Live From Donington 1994",
         "designId": "pantera-live-from-donington-94",
@@ -23824,10 +23850,10 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "isNew": true,
-    "img": "images/pantera/dimebag_darrell_guitar_black.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_guitar_black.jpg",
     "variants": [
       {
-        "img": "images/pantera/dimebag_darrell_guitar_black.jpg",
+        "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_guitar_black.jpg",
         "name": "Dimebag Darrell Guitar Black",
         "alt": "Remera negra Pantera Dimebag Darrell con guitarra",
         "designId": "pantera-dimebag-darrell-guitar-black",
@@ -23870,10 +23896,10 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "isNew": true,
-    "img": "images/pantera/dimebag_darrell_legend.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_legend.jpg",
     "variants": [
       {
-        "img": "images/pantera/dimebag_darrell_legend.jpg",
+        "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_legend.jpg",
         "name": "Dimebag Darrell Legend",
         "alt": "Remera negra Pantera Dimebag Darrell Legend",
         "designId": "pantera-dimebag-darrell-legend",
@@ -29897,7 +29923,7 @@
     "name": "Pantera - Dimebag y Vinnie - Homenaje y firma",
     "band": "Pantera",
     "tipoPrecio": "simple",
-    "img": "images/pantera/CFH-4-5 FOR IG MOCK REMERA.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_legend.jpg",
     "desc": "Dimebag y Vinnie - Homenaje y firma. Disponible a pedido.",
     "visibilityTier": "catalog",
     "commercialPriority": 78,
@@ -29915,7 +29941,7 @@
     "defaultPrintMode": "simple",
     "variants": [
       {
-        "img": "images/pantera/CFH-4-5 FOR IG MOCK REMERA.jpg",
+        "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_legend.jpg",
         "name": "Dimebag y Vinnie - Homenaje y firma",
         "publicName": "Dimebag y Vinnie - Homenaje y firma",
         "selectionLabel": "Frente Dimebag y Vinnie - Homenaje y firma",
@@ -29923,7 +29949,7 @@
         "defaultPrintMode": "simple"
       },
       {
-        "img": "images/pantera/Dorso firma + Vinnie.jpg",
+        "img": "images/pantera/integrantes/dimebag-darrell/dorsos/Dorso firma + Vinnie.jpg",
         "name": "Dorso Dimebag Darrell - Firma y Vinnie",
         "selectionLabel": "Dorso Dimebag Darrell - Firma y Vinnie",
         "role": "back",
@@ -29931,7 +29957,7 @@
         "carouselPreview": true
       },
       {
-        "img": "images/pantera/op 1 pantera.png",
+        "img": "images/pantera/bonus-tracks/logos-y-cfh/op 1 pantera.png",
         "name": "Dorso Dimebag Darrell - Firma y Pantera - Remera blanca",
         "selectionLabel": "Dorso Dimebag Darrell - Firma y Pantera - Remera blanca",
         "role": "back",
@@ -29948,7 +29974,7 @@
     "name": "Pantera - Serpiente - Colmillos",
     "band": "Pantera",
     "tipoPrecio": "simple",
-    "img": "images/pantera/sert 2.jpg",
+    "img": "images/pantera/bonus-tracks/serpientes/sert 2.jpg",
     "desc": "Serpiente - Colmillos. Disponible a pedido.",
     "visibilityTier": "catalog",
     "commercialPriority": 78,
@@ -29966,7 +29992,7 @@
     "defaultPrintMode": "simple",
     "variants": [
       {
-        "img": "images/pantera/sert 2.jpg",
+        "img": "images/pantera/bonus-tracks/serpientes/sert 2.jpg",
         "name": "Serpiente - Colmillos",
         "publicName": "Serpiente - Colmillos",
         "selectionLabel": "Frente Serpiente - Colmillos",
@@ -30200,11 +30226,11 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
-    "img": "images/pantera/dimebag_darrell_orange.jpg",
+    "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_orange.jpg",
     "desc": "Dimebag Darrell · Guitarra naranja. Disponible a pedido.",
     "variants": [
       {
-        "img": "images/pantera/dimebag_darrell_orange.jpg",
+        "img": "images/pantera/integrantes/dimebag-darrell/dimebag_darrell_orange.jpg",
         "name": "Dimebag Darrell · Guitarra naranja",
         "selectionLabel": "Frente Dimebag Darrell · Guitarra naranja",
         "designId": "pantera-dimebag-darrell-guitarra-naranja",
@@ -31046,5 +31072,33 @@
     "visibilityTier": "catalog",
     "garments": ["remera"],
     "img": "images/metallica/cliff_burton_kill_em_all.jpg"
+  },
+  {
+    "id": 7367,
+    "band": "Pantera",
+    "category": "Pantera",
+    "name": "Reinventing the Steel",
+    "designId": "pantera-reinventing-the-steel",
+    "album": "Reinventing the Steel",
+    "year": "2000",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "isNew": true,
+    "visibilityTier": "catalog",
+    "garments": ["remera"],
+    "img": "images/pantera/discos/2000-reinventing-the-steel/pantera_reinventing.jpg"
+  },
+  {
+    "id": 7368,
+    "band": "Pantera",
+    "category": "Pantera",
+    "name": "Pantera · Logo",
+    "designId": "cd-pantera-pantera--p6008",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "isNew": true,
+    "visibilityTier": "catalog",
+    "garments": ["remera"],
+    "img": "images/pantera/bonus-tracks/logos-y-cfh/pantera_logo.jpg"
   }
 ]

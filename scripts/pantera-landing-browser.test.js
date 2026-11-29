@@ -15,7 +15,7 @@ async function main() {
     const products = JSON.parse(fs.readFileSync(path.join(root, 'data/products.json'), 'utf8'));
     const designs = buildCatalogDesigns(products, { resolveDesignId: ({product,conceptName,transitionId,slugify}) => product.designFamilyId
         ? `cd-${slugify(product.designFamilyId)}--${slugify(conceptName)}` : `cd-${transitionId}--p${product.id}` }).filter(d=>d.band==='Pantera');
-    assert.equal(designs.length,36);
+    assert.equal(designs.length,config.designOrder.length);
     assert(designs.every(d=>config.designOrder.includes(d.designId)));
     const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
     const server = http.createServer((req, res) => {
@@ -71,7 +71,7 @@ async function main() {
         await send('Runtime.enable'); await send('Network.enable');
         await send('Page.navigate', { url: `${origin}/pantera/` });
         await waitFor('document.readyState === "complete" && catalogDesignById.has("cd-pantera-cowboys-from-hell--p4192") && document.querySelector("#productsGrid [data-design-id]")');
-        assert.equal(await evaluate('catalogDesigns.filter(d=>d.band==="Pantera").length'), 36);
+        assert.equal(await evaluate('catalogDesigns.filter(d=>d.band==="Pantera").length'), designs.length);
         assert(await evaluate('getCatalogDesignResults().every(d=>d.band === "Pantera")'));
         for (const width of [360, 1440]) {
             await send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: width < 500 });
@@ -81,7 +81,7 @@ async function main() {
             if (width < 500) assert(await evaluate('document.querySelector(".pantera-header-chat").getBoundingClientRect().width>0'));
             const shot = await send('Page.captureScreenshot', { format: 'png' });
             fs.writeFileSync(path.join(reportDir, `hero-${width}.png`), Buffer.from(shot.data, 'base64'));
-            for (const collection of ['', 'albums', 'members', 'cfh', 'live']) {
+            for (const collection of ['', 'albums', 'members', 'bonus']) {
                 await evaluate(`currentSearch='no-match';document.getElementById('searchInput').value=currentSearch;document.querySelector('[data-pantera-collection="${collection}"]').click()`);
                 const state = await evaluate('({collection:bandLandingCollection,search:currentSearch,garment:bandLandingGarment,results:getCatalogDesignResults().map(d=>d.designId)})');
                 assert.equal(state.collection, collection); assert.equal(state.search, ''); assert.equal(state.garment, 'remera');
@@ -95,7 +95,7 @@ async function main() {
             await evaluate('selectBandLandingGarment("buzo_cuello_redondo")');
             assert.deepEqual(await evaluate('getCatalogDesignResults().map(d=>d.designId)'), ['pantera-cfh-simbolo-rojo']);
             await evaluate('selectBandLandingGarment("remera")');
-            assert.equal(await evaluate('getCatalogDesignResults().length'), 33);
+            assert.equal(await evaluate('getCatalogDesignResults().length'), designs.filter(design=>design.previewsByGarment.remera.length).length);
             const simple = await evaluate(`(() => {cart.clearCart();openCatalogDesign('pantera-live-from-donington-94','remera_clasica');selectSize('M');selectColor('negro');selectPrintMode('simple');return {added:addToCartFromModal(),summary:cart.generateSummary()};})()`);
             assert(simple.added); assert(simple.summary.includes('Donington')); assert(simple.summary.includes('* Precio: $38.000'));
             await evaluate('selectRemeraVariant("oversize_unisex")');
@@ -114,7 +114,7 @@ async function main() {
         await send('Page.reload');
         await waitFor('currentCatalogDesign?.designId === "cd-pantera-tour-2000--p418"');
         assert.deepEqual(errors, []); assert.deepEqual(failedAssets, []);
-        console.log(JSON.stringify({status:'PASS',designs:36,remeras:33,hoodies:7,buzos:1,widths:[360,1440],collections:true,prices:true,frontAndBack:true,cartWhatsapp:true,directLink:true,errors,failedAssets,screenshots:reportDir}));
+        console.log(JSON.stringify({status:'PASS',designs:designs.length,widths:[360,1440],collections:true,prices:true,frontAndBack:true,cartWhatsapp:true,directLink:true,errors,failedAssets,screenshots:reportDir}));
 
     } finally {
         if (send) await send('Browser.close').catch(() => {});

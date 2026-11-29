@@ -76,7 +76,7 @@ async function main() {
                     ['cd-pantera-cowboys-from-hell--p4192', 'remera_pantera_cowboys_from_hell_frente.jpg', 'Cowboys From Hell · Logo Pantera'],
                     ['cd-pantera-far-beyond-driven--p4193', 'remera_pantera_far_beyond_driven_frente.jpg', 'Far Beyond Driven · Logo Pantera'],
                     ['cd-pantera-vulgar-display-of-power--p4191', 'remera_pantera_vulgar_display_of_power_frente.jpg', 'Vulgar Display of Power · Logo Pantera'],
-                    ['pantera-vulgar-display-of-power-alternativo', 'remera_pantera_vulgar_display_of_power_frente_v2.jpg', ''],
+                    ['pantera-vulgar-display-of-power-alternativo', 'vulgar_fmd.jpg', ''],
                     ['pantera-cfh-rojo-pecho', 'logo_rojo_cfh.jpg', '']
                 ]) {
                     await evaluate(`openCatalogDesign('${id}', 'remera_clasica'); selectColor('negro'); selectPrintMode('simple'); selectSize('M')`);

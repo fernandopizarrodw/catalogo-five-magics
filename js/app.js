@@ -8307,7 +8307,7 @@ const FEATURED_COLLECTION_ART = Object.freeze({
         image: 'images/banda_sugeridas/helloween/helloween_40_tour.jpg',
         alt: 'Remera Helloween 40 Years Anniversary Tour - Frente y dorso'
     },
-    pantera: { image: 'images/pantera/pantera_tour_2000_frente_dorso.jpg', alt: 'Remera Pantera Reinventing the Steel - Tour 2000 - Frente y dorso' },
+    pantera: { image: 'images/pantera/bonus-tracks/en-vivo-y-giras/pantera_tour_2000_frente_dorso.jpg', alt: 'Remera Pantera Reinventing the Steel - Tour 2000 - Frente y dorso' },
     metallica: { image: 'images/metallica/remera_metallica_ride_the_lightning.jpg', alt: 'Remera Metallica Ride the Lightning - Frente y dorso' }
 });
 
