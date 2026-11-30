@@ -365,8 +365,8 @@ async function main() {
             await evaluate('document.querySelector(".band-landing-hero a[href=\'#diseno-megadeth-hangar-18-outbreak-vaccination\']").click()');
             await waitFor('currentCatalogDesign?.designId === "megadeth-hangar-18-outbreak-vaccination"');
             await evaluate('closeModal(false,false)');
-            assert.equal(await evaluate('document.querySelector("#productsGrid [data-design-id]")?.dataset.designId'), 'megadeth-hangar-18-outbreak-vaccination');
-            await evaluate('document.querySelector("#productsGrid .catalog-design-card-main").click()');
+            assert.equal(await evaluate('document.querySelector("#productsGrid [data-design-id]")?.dataset.designId'), 'cd-megadeth-rust-in-peace--alternate');
+            await evaluate('openCatalogDesign("megadeth-hangar-18-outbreak-vaccination")');
             const megadeth = await evaluate('({images:currentModalSourceRefs.map(ref=>ref.image),back:currentCatalogDesign.backOptions.map(ref=>ref.image),selected:selectedCatalogFrontRef?.image})');
             assert.equal(megadeth.images.length, 5, JSON.stringify(megadeth));
             await evaluate('selectModalGarment("sin_mangas")');

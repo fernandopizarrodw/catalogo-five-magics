@@ -622,15 +622,15 @@
             title: 'Megadeth: remeras, hoodies y buzos | Five Magics Designs',
             description: 'Diseños de Megadeth en remeras, hoodies y buzos hechos a pedido. Explorá álbumes, Vic Rattlehead, Dave Mustaine, tours y ediciones FMD.',
             canonical: 'https://catalogo.fivemagicsdesigns.com/megadeth/',
-            image: '/images/albums/Rust_in_peace/rust_in_peace.jpg',
-            imageUrl: 'https://catalogo.fivemagicsdesigns.com/images/albums/Rust_in_peace/rust_in_peace.jpg',
-            heroTitle: 'REMERAS, HOODIES Y BUZOS',
-            heroCopy: 'Explorá clásicos, ediciones FMD y distintas eras de Megadeth. Elegí tu favorito y armá tu pedido.',
+            image: '/images/albums/Rust_in_peace/alternate-rip.jpg',
+            imageUrl: 'https://catalogo.fivemagicsdesigns.com/images/albums/Rust_in_peace/alternate-rip.jpg',
+            heroTitle: 'RUST IN PEACE · EDICIÓN CIRCULAR',
+            heroCopy: 'Elegí clásica o sin mangas, en negra o blanca. Pedila solo frente o combinada con el dorso Tracklist LP.',
             finalTitle: '¿BUSCABAS OTRO DISEÑO DE MEGADETH?',
             finalCopy: 'También hacemos diseños personalizados a partir de una tapa, imagen o idea.',
             whatsappMessage: 'Hola FMD! Quiero consultar por un diseño de Megadeth a partir de una tapa, imagen o idea.',
             defaultGarment: 'remera',
-            designOrder: ['megadeth-hangar-18-outbreak-vaccination'],
+            designOrder: ['cd-megadeth-rust-in-peace--alternate', 'megadeth-hangar-18-outbreak-vaccination'],
             allCollectionLabel: 'VER TODOS',
             prominentAllDesigns: {
                 kicker: 'ARCHIVO COMPLETO',
@@ -728,6 +728,7 @@
             ],
             collections: [
                 { id: 'featured', label: 'DESTACADOS MEGADETH FMD', match: { designIds: [
+                    'cd-megadeth-rust-in-peace--alternate',
                     'megadeth-hangar-18-outbreak-vaccination',
                     'cd-megadeth-aguante-megadeth--p6020',
                     'cd-megadeth-argentina-v1--p6014',
@@ -1760,6 +1761,7 @@
             title: 'Ozzy Osbourne: remeras, hoodies y buzos | Five Magics Designs',
             description: 'Diseños de Ozzy Osbourne en remeras, hoodies y buzos hechos a pedido. Elegí prenda, estampa, talle y color.',
             canonical: 'https://catalogo.fivemagicsdesigns.com/ozzy/',
+            designOrder: ["cd-ozzy-osbourne-blizzard-of-ozz--p5013","cd-ozzy-osbourne-blizzard-of-ozz-luna-azul--p5013","cd-ozzy-osbourne-diary-of-a-madman--p5013","cd-ozzy-osbourne-speak-of-the-devil--p5013","cd-ozzy-osbourne-bark-at-the-moon--p5013","cd-ozzy-osbourne-the-ultimate-sin--p5013","cd-ozzy-osbourne-ozzy--p5013","cd-ozzy-osbourne-ozzy-osbourne--p5013","cd-ozzy-osbourne-calavera-alada--p5013","cd-ozzy-osbourne-logo-ozzy-osbourne--p5013"],
             image: '/images/banda_sugeridas/ozzy/hoodie_ozzy_blizzard.jpg',
             imageUrl: 'https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/ozzy/hoodie_ozzy_blizzard.jpg',
             heroTitle: 'REMERAS, HOODIES Y BUZOS',
@@ -2421,6 +2423,7 @@
             title: 'Tarja Turunen: remeras, hoodies y buzos | Five Magics Designs',
             description: 'Diseños de Tarja Turunen en remeras, hoodies y buzos hechos a pedido. Elegí prenda, estampa, talle y color.',
             canonical: 'https://catalogo.fivemagicsdesigns.com/tarja/',
+            designOrder: ["cd-tarja-turunen-tarja-my-winter-storm--p5039","cd-tarja-turunen-tarja-die-alive--p5039","cd-tarja-turunen-tarja-spirits--p5039","cd-tarja-turunen-tarja-frission--p5039","cd-tarja-turunen-tarja-frission-v2--p5039","cd-tarja-turunen-tarja-frission-noir--p5039","cd-tarja-turunen-tarja-filth-idc--p5039","cd-tarja-turunen-tarja-live--p5039","cd-tarja-turunen-tarja-logo-2026--p5039"],
             image: '/images/banda_sugeridas/tarja/hoodie_tarja_my_winter_storm.jpg',
             imageUrl: 'https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/tarja/hoodie_tarja_my_winter_storm.jpg',
             heroTitle: 'REMERAS, HOODIES Y BUZOS',
@@ -2456,12 +2459,8 @@
             defaultGarment: 'remera',
             usesShownComposition: true,
             showSizeGuide: true,
-            designOrder: [
-                'cd-epica-the-phantom-agony--p5016',
-                'epica-retrospect',
-                'cd-epica-omega--p5016',
-                'cd-epica-the-holographic-principle--p5016'
-            ],
+            designOrder: ["cd-epica-the-phantom-agony--p5016","cd-epica-design-your-universe--p5016","cd-epica-the-quantum-enigma--p5016","cd-epica-the-holographic-principle--p5016","cd-epica-omega--p5016","cd-epica-aspiral--p5016","epica-retrospect","cd-epica-omega-alive-dvd--p5016","cd-epica-20th-anniversary--p5016","cd-epica-logo--p5016"],
+            collections: [{"id":"discos","label":"DISCOS","match":{"designIds":["cd-epica-the-phantom-agony--p5016","cd-epica-design-your-universe--p5016","cd-epica-the-quantum-enigma--p5016","cd-epica-the-holographic-principle--p5016","cd-epica-omega--p5016","cd-epica-aspiral--p5016"]}},{"id":"vivo-aniversarios","label":"EN VIVO Y ANIVERSARIOS","match":{"designIds":["epica-retrospect","cd-epica-omega-alive-dvd--p5016","cd-epica-20th-anniversary--p5016"]}},{"id":"logos","label":"LOGOS","match":{"designIds":["cd-epica-logo--p5016"]}}],
             garments: [
                 { key: 'hoodie', title: 'HOODIES', price: 'Frontal $53.000 · Doble $60.000', image: '/images/banda_sugeridas/epica/hoodie_epica_the_phantom_agony.jpg', alt: 'Hoodie EPICA The Phantom Agony' },
                 { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Frontal $51.000 · Doble $56.000', image: '/images/banda_sugeridas/epica/buzo_epica_quantum_enigma.jpg', alt: 'Buzo cuello redondo EPICA The Quantum Enigma' },
@@ -2638,23 +2637,8 @@
             showSizeGuide: true,
             catalogNoteTitle: 'REMERAS HECHAS A PEDIDO',
             catalogNoteCopy: 'Eleg\u00ed tu dise\u00f1o, talle y estampa: solo frente o frente y dorso.',
-            designOrder: [
-                'def-leppard-tour-2026',
-                'def-leppard-hysteria',
-                'def-leppard-pyromania',
-                'def-leppard-hysteria-white',
-                'def-leppard-pyromania-white',
-                'def-leppard-shattered-logo',
-                'def-leppard-rock-till-you-drop-1983',
-                'def-leppard-hysteria-1988-tour',
-                'def-leppard-logo-clasico',
-                'def-leppard-hysteria-leopardo-electrico',
-                'def-leppard-est-1977',
-                'def-leppard-rock-brigade',
-                'def-leppard-pyromania-leopardo',
-                'def-leppard-hysteria-rock-brigade',
-                'def-leppard-love-bites'
-            ],
+            designOrder: ["cd-def-leppard-rock-brigade--p5004","cd-def-leppard-pyromania--p5004","cd-def-leppard-pyromania-white--p5004","cd-def-leppard-pyromania-leopardo--p5004","cd-def-leppard-hysteria--p5004","cd-def-leppard-hysteria-white--p5004","cd-def-leppard-hysteria-leopardo-electrico--p5004","cd-def-leppard-hysteria-rock-brigade--p5004","cd-def-leppard-love-bites--p5004","cd-def-leppard-rock-till-you-drop-1983--p5004","cd-def-leppard-hysteria-1988-tour--p5004","cd-def-leppard-tour-2026--p5004","cd-def-leppard-est-1977--p5004","cd-def-leppard-logo-clasico--p5004","cd-def-leppard-shattered-logo--p5004"],
+            collections: [{"id":"discos","label":"DISCOS Y CANCIONES","match":{"designIds":["cd-def-leppard-rock-brigade--p5004","cd-def-leppard-pyromania--p5004","cd-def-leppard-pyromania-white--p5004","cd-def-leppard-pyromania-leopardo--p5004","cd-def-leppard-hysteria--p5004","cd-def-leppard-hysteria-white--p5004","cd-def-leppard-hysteria-leopardo-electrico--p5004","cd-def-leppard-hysteria-rock-brigade--p5004","cd-def-leppard-love-bites--p5004"]}},{"id":"tours","label":"TOURS","match":{"designIds":["cd-def-leppard-rock-till-you-drop-1983--p5004","cd-def-leppard-hysteria-1988-tour--p5004","cd-def-leppard-tour-2026--p5004"]}},{"id":"logos","label":"LOGOS","match":{"designIds":["cd-def-leppard-est-1977--p5004","cd-def-leppard-logo-clasico--p5004","cd-def-leppard-shattered-logo--p5004"]}}],
             garments: [
                 { key: 'remera', title: 'REMERAS', price: 'Frontal $38.000 \u00b7 Doble $45.000', image: '/images/banda_sugeridas/def_leppard/def 8.jpg', alt: 'Remera Def Leppard Tour 2026 Argentina' }
             ]

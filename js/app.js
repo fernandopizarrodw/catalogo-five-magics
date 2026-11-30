@@ -5737,6 +5737,8 @@ let cartReturnScrollPosition = null;
 let modalReturnElement = null;
 let modalReturnDesignId = '';
 let isScrolling = false;
+let carouselScrollTimer;
+let carouselTouchActive = false;
 let scrollTimeout;
 let currentView = 'grid';
 let currentCategory = BAND_LANDING_BAND || null;
@@ -6187,6 +6189,8 @@ function setModalCarouselNavigationVisibility(visible) {
 }
 
 function renderCurrentModalCarousel() {
+    clearTimeout(carouselScrollTimer);
+    carouselTouchActive = false;
     const modalImages = getModalImages();
     carousel.innerHTML = modalImages.map((v, index) => `
         <div class="carousel-slide">
@@ -6984,7 +6988,10 @@ function closeModal(fromHistory = false, shouldRestorePosition = true) {
     root.style.setProperty('scroll-behavior', 'auto', 'important');
     modal.classList.remove('active');
     // Remover listeners del carrusel para evitar fugas de memoria
+    clearTimeout(carouselScrollTimer);
+    carouselTouchActive = false;
     carousel.removeEventListener('scroll', onCarouselScroll);
+    carousel.removeEventListener('scrollend', settleCarouselSlide);
     carousel.removeEventListener('click', onCarouselClick);
     try { const existing = document.querySelector('.scroll-hint'); if(existing) existing.remove(); } catch(e){}
     document.body.classList.remove('modal-open');
@@ -7424,8 +7431,14 @@ function endModalZoomPointerDrag(e) {
 
 // Event listeners para carousel - se agregan en openModal() después de cargar imágenes
 function attachCarouselListeners() {
+    clearTimeout(carouselScrollTimer);
+    carouselTouchActive = false;
     // Remover listeners previos si existen
     carousel.removeEventListener('scroll', onCarouselScroll);
+    carousel.removeEventListener('scrollend', settleCarouselSlide);
+    carousel.removeEventListener('touchstart', onCarouselTouchStart);
+    carousel.removeEventListener('touchend', onCarouselTouchEnd);
+    carousel.removeEventListener('touchcancel', onCarouselTouchEnd);
     carousel.removeEventListener('click', onCarouselClick);
     carousel.removeEventListener('wheel', onModalZoomWheel);
     carousel.removeEventListener('touchstart', onModalZoomTouchStart);
@@ -7439,6 +7452,10 @@ function attachCarouselListeners() {
     
     // Agregár listeners frescos
     carousel.addEventListener('scroll', onCarouselScroll, { passive: true });
+    carousel.addEventListener('scrollend', settleCarouselSlide, { passive: true });
+    carousel.addEventListener('touchstart', onCarouselTouchStart, { passive: true });
+    carousel.addEventListener('touchend', onCarouselTouchEnd, { passive: true });
+    carousel.addEventListener('touchcancel', onCarouselTouchEnd, { passive: true });
     carousel.addEventListener('click', onCarouselClick);
     carousel.addEventListener('wheel', onModalZoomWheel, { passive: false });
     carousel.addEventListener('touchstart', onModalZoomTouchStart, { passive: false });
@@ -7455,7 +7472,23 @@ function attachCarouselListeners() {
 }
 
 function onCarouselScroll() {
-    if (isScrolling) return;
+    clearTimeout(carouselScrollTimer);
+    carouselScrollTimer = setTimeout(settleCarouselSlide, 150);
+}
+
+function onCarouselTouchStart() {
+    carouselTouchActive = true;
+    clearTimeout(carouselScrollTimer);
+}
+
+function onCarouselTouchEnd(event) {
+    carouselTouchActive = Boolean(event.touches?.length);
+    if (!carouselTouchActive) onCarouselScroll();
+}
+
+function settleCarouselSlide() {
+    if (isScrolling || carouselTouchActive || isModalImageZoomed() || !modal.classList.contains('active')) return;
+    clearTimeout(carouselScrollTimer);
     
     const slideWidth = carousel.offsetWidth;
     if (slideWidth <= 0) return;
@@ -7527,6 +7560,7 @@ function onCarouselClick(e) {
 }
 
 function goToSlide(index, smooth = true) {
+    clearTimeout(carouselScrollTimer);
     const images = getModalImages();
     if (!images.length) return;
     
@@ -7714,9 +7748,29 @@ function updateModalInfo() {
     updateProductCounter();
     
     const modalMetaLabel = currentCatalogDesign?.band || currentProduct.band || getCategoryLabel(currentProduct.category);
-    document.getElementById('modalMeta').textContent = currentCatalogDesign
-        ? modalMetaLabel
-        : formatCategoryMeta(currentProduct.year, modalMetaLabel);
+    const modalMeta = document.getElementById('modalMeta');
+    const band = getCatalogBandLabel(currentProduct);
+    const landingUrl = getBandLandingUrl(band);
+    const sameArchive = isBandLandingMode() && normalizeText(band) === normalizeText(BAND_LANDING_BAND);
+    const bandLink = document.createElement('a');
+    bandLink.className = 'modal-band-link';
+    bandLink.textContent = modalMetaLabel;
+    bandLink.href = sameArchive ? '#catalogoPrincipal' : landingUrl || `/?banda=${encodeURIComponent(band)}#catalogoPrincipal`;
+    bandLink.setAttribute('aria-label', `Ver todos los diseños de ${band}`);
+    bandLink.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        if (sameArchive || (!isBandLandingMode() && !landingUrl)) {
+            event.preventDefault();
+            closeModal(false, false);
+            if (sameArchive) {
+                showBandLandingFullArchive();
+                scrollToSection('catalogoPrincipal');
+            } else openBandAccess(band);
+        }
+    });
+    modalMeta.replaceChildren();
+    if (!currentCatalogDesign && currentProduct.year) modalMeta.append(`${currentProduct.year} · `);
+    modalMeta.appendChild(bandLink);
     const fmdBadge = currentCatalogDesign?.designId === 'iron-maiden-eddie-argentina-estadio-huracan-fmd'
         ? null
         : currentCatalogDesign?.badges?.length
@@ -9027,50 +9081,6 @@ window.addEventListener('keydown', (e) => {
     }
 });
 
-// Swipe handler AISLADO solo para el carrusel (sin interferir con modal scroll)
-(function enableCarouselSwipe(){
-    if (!carousel) return;
-    
-    let touchStartX = 0;
-    let isSwiping = false;
-    let isMultiTouch = false;
-    
-    carousel.addEventListener('touchstart', (e) => {
-        isMultiTouch = e.touches.length > 1;
-        if (isMultiTouch || isModalImageZoomed()) {
-            isSwiping = false;
-            return;
-        }
-        touchStartX = e.touches[0].clientX;
-        isSwiping = true;
-    }, { passive: true });
-    
-    carousel.addEventListener('touchend', (e) => {
-        if (isMultiTouch || isModalImageZoomed()) {
-            isSwiping = false;
-            if (!e.touches || e.touches.length === 0) isMultiTouch = false;
-            return;
-        }
-        if (!isSwiping) return;
-        
-        const touchEndX = e.changedTouches[0].clientX;
-        const diff = touchStartX - touchEndX;
-        const threshold = 30; // threshold más sensible para respuesta rápida
-        
-        if (Math.abs(diff) < threshold) return;
-        
-        // Swipe derecha → slide anterior
-        if (diff < 0) {
-            goToSlide(currentSlide - 1, false); // false = sin smooth animation
-        }
-        // Swipe izquierda → slide siguiente
-        else if (diff > 0) {
-            goToSlide(currentSlide + 1, false); // false = sin smooth animation
-        }
-        
-        isSwiping = false;
-    }, { passive: true });
-})();
 
 // Inicializar comportamiento de pestañas
 (function initSizeTabs(){
@@ -9876,6 +9886,7 @@ function renderCartPreview() {
         <div class="cart-preview-info" style="margin-top:12px;padding:12px;background:#0a0a0a;border:1px solid #222;border-radius:8px;font-size:0.8rem;color:#888;">
             <div style="margin-bottom:8px;">
                 <span style="color:#39ff14;">📦 ENVÍOS A TODO EL PAÍS:</span> Sucursal o punto de retiro desde $6.000 · Domicilio desde $9.000. 2 prendas: envío gratis a sucursal o punto de retiro; a domicilio abonás la tarifa de tu zona. 3 prendas o más: 10% OFF + envío gratis a todo el país. Retiro coordinado por Villa Martelli sin cargo.
+                <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
             </div>
             <div>
                 <span style="color:#39ff14;">💳 PAGO:</span> Transferencia o MercadoPago. Tarjeta de crédito: recargo fijo de $7.000.

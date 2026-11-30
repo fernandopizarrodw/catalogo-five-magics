@@ -10,9 +10,9 @@
 
     <meta property="og:title" content="Megadeth: remeras, hoodies y buzos | Five Magics Designs">
     <meta property="og:description" content="Diseños de Megadeth en remeras, hoodies y buzos hechos a pedido. Explorá álbumes, Vic Rattlehead, Dave Mustaine, tours y ediciones FMD.">
-    <meta property="og:image" content="https://catalogo.fivemagicsdesigns.com/images/albums/Rust_in_peace/rust_in_peace.jpg">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="1200">
+    <meta property="og:image" content="https://catalogo.fivemagicsdesigns.com/images/albums/Rust_in_peace/alternate-rip.jpg">
+    <meta property="og:image:width" content="1080">
+    <meta property="og:image:height" content="1340">
     <meta property="og:url" content="https://catalogo.fivemagicsdesigns.com/megadeth/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Five Magics Designs">
@@ -20,7 +20,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Megadeth: remeras, hoodies y buzos | Five Magics Designs">
     <meta name="twitter:description" content="Diseños de Megadeth en remeras, hoodies y buzos hechos a pedido. Explorá álbumes, Vic Rattlehead, Dave Mustaine, tours y ediciones FMD.">
-    <meta name="twitter:image" content="https://catalogo.fivemagicsdesigns.com/images/albums/Rust_in_peace/rust_in_peace.jpg">
+    <meta name="twitter:image" content="https://catalogo.fivemagicsdesigns.com/images/albums/Rust_in_peace/alternate-rip.jpg">
 
     <link rel="icon" type="image/png" href="/images/logo/MARCA DE AGUA.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/images/logo/MARCA DE AGUA.png">
@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles/main.css?v=band-sleeveless-20261117">
+    <link rel="stylesheet" href="/styles/main.css?v=shipping-service-20261130">
     <link rel="stylesheet" href="/styles/band-landing.css">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H3XPM82ED"></script>
@@ -42,9 +42,9 @@
 
         window.FMD_BAND_LANDING = Object.freeze({
             ...window.FMD_BAND_LANDING,
-            designOrder: ['megadeth-hangar-18-outbreak-vaccination', ...window.FMD_BAND_LANDING.designOrder],
+            designOrder: ['cd-megadeth-rust-in-peace--alternate', 'megadeth-hangar-18-outbreak-vaccination', ...window.FMD_BAND_LANDING.designOrder.filter(id => !['cd-megadeth-rust-in-peace--alternate', 'megadeth-hangar-18-outbreak-vaccination'].includes(id))],
             collections: window.FMD_BAND_LANDING.collections.map(collection => collection.id === 'featured'
-                ? { ...collection, match: { ...collection.match, designIds: ['megadeth-hangar-18-outbreak-vaccination', ...collection.match.designIds] } }
+                ? { ...collection, match: { ...collection.match, designIds: ['cd-megadeth-rust-in-peace--alternate', 'megadeth-hangar-18-outbreak-vaccination', ...collection.match.designIds.filter(id => !['cd-megadeth-rust-in-peace--alternate', 'megadeth-hangar-18-outbreak-vaccination'].includes(id))] } }
                 : collection)
         });
     </script>
@@ -79,25 +79,21 @@
 
     <main>
 
-        <section class="band-landing-hero" aria-labelledby="bandLandingTitle" style="background: linear-gradient(90deg, rgba(6, 8, 10, .94), rgba(6, 8, 10, .66)), url('/images/tours/Outbreak%20Vaccination%20of%20the%20Nations/fondo-portada.jpg') center / cover no-repeat #06080a;">
+        <section class="band-landing-hero" aria-labelledby="bandLandingTitle">
             <div class="band-landing-hero-copy">
-                <p class="band-landing-brand">DESTACADO DEL FINDE · FIVE MAGICS DESIGNS</p>
+                <p class="band-landing-brand">DISEÑO DESTACADO · FIVE MAGICS DESIGNS</p>
                 <h1 id="bandLandingTitle">MEGADETH</h1>
-                <h2>HANGAR 18 · OUTBREAK</h2>
-                <p>Vaccination of the Nations. Elegí clásica o sin mangas, en negra o blanca, solo frente o frente y dorso.</p>
+                <h2>RUST IN PEACE · EDICIÓN CIRCULAR</h2>
+                <p>Elegí clásica o sin mangas, en negra o blanca. Pedila solo frente o combinada con el dorso Tracklist LP.</p>
                 <div class="band-landing-hero-actions">
-                    <a class="band-landing-primary-cta" href="#diseno-megadeth-hangar-18-outbreak-vaccination">VER HANGAR 18</a>
+                    <a class="band-landing-primary-cta" href="#diseno-cd-megadeth-rust-in-peace--alternate">VER EDICIÓN CIRCULAR</a>
                     <a class="band-landing-secondary-cta" href="#catalogoPrincipal" onclick="showBandLandingFullArchive()">VER CATÁLOGO COMPLETO</a>
                 </div>
-                <details>
-                    <summary>Ver cortes y colores</summary>
-                    <a href="/images/tours/Outbreak%20Vaccination%20of%20the%20Nations/2-H182%20COLORES%20DOBLE.jpg" target="_blank" rel="noopener">Clásica y sin mangas negras</a><br>
-                    <a href="/images/tours/Outbreak%20Vaccination%20of%20the%20Nations/H182%20COLORES%20DOBLE.jpg" target="_blank" rel="noopener">Sin mangas en blanca y negra</a>
-                </details>
+                <a class="band-landing-secondary-cta" href="#diseno-megadeth-hangar-18-outbreak-vaccination">VER TAMBIÉN HANGAR 18 · OUTBREAK</a>
 
             </div>
             <div class="band-landing-hero-art">
-                <img src="/images/tours/Outbreak%20Vaccination%20of%20the%20Nations/vacc4-5%20IG%20DOBLE.jpg" alt="Remera Megadeth Hangar 18 · Outbreak, frente y dorso" width="1080" height="1350" fetchpriority="high">
+                <img src="/images/albums/Rust_in_peace/alternate-rip.jpg" alt="Remera negra Megadeth Rust in Peace · Edición circular" width="1080" height="1340" fetchpriority="high" decoding="async">
             </div>
         </section>
 
@@ -112,6 +108,7 @@
                 <span><b>2 PRENDAS</b><em>ENVÍO GRATIS a sucursal o punto de retiro</em></span>
                 <span class="is-best"><b>3 PRENDAS O MÁS</b><em>10% OFF + ENVÍO GRATIS</em></span>
             </div>
+            <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
         </section>
 
 
@@ -426,6 +423,7 @@
                         <span><b>1 prenda:</b> sucursal o punto de retiro desde $6.000 · domicilio desde $9.000, según zona</span>
                         <span><b>2 prendas:</b> sucursal o punto de retiro gratis · domicilio según zona (desde $9.000)</span>
                         <span><b>3 o más:</b> 10% OFF + envío gratis</span>
+                        <span class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</span>
                     </div>
 
                     <div class="modal-order-summary" id="modalOrderSummary" aria-live="polite">
@@ -573,6 +571,6 @@
 
     <script src="/js/band-archives-config.js" defer></script>
     <script src="/js/catalog-design.js" defer></script>
-    <script src="/js/app.js?v=rust-lp-combinations" defer></script>
+    <script src="/js/app.js?v=shipping-service-20261130" defer></script>
 </body>
 </html>

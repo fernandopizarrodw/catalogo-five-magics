@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles/main.css?v=purchase-steps-20261109">
+    <link rel="stylesheet" href="/styles/main.css?v=shipping-service-20261130">
     <link rel="stylesheet" href="/styles/band-landing.css">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H3XPM82ED"></script>
@@ -37,7 +37,7 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-1H3XPM82ED');
-        window.FMD_BAND_LANDING = Object.freeze({"band":"Def Leppard","slug":"def-leppard","defaultGarment":"remera","defaultCollection":"","usesShownComposition":true,"usesShownCompositionGarments":[],"collections":[],"designOrder":["def-leppard-tour-2026","def-leppard-hysteria","def-leppard-pyromania","def-leppard-hysteria-white","def-leppard-pyromania-white","def-leppard-shattered-logo","def-leppard-rock-till-you-drop-1983","def-leppard-hysteria-1988-tour","def-leppard-logo-clasico","def-leppard-hysteria-leopardo-electrico","def-leppard-est-1977","def-leppard-rock-brigade","def-leppard-pyromania-leopardo","def-leppard-hysteria-rock-brigade","def-leppard-love-bites"],"prominentAllDesigns":null,"retiredDesignIds":[],"curatedDesignCategories":{},"sharedDesignIds":[],"sharedBands":[],"albumOrder":[],"productionNotice":"","modalBackCarouselDesignIds":[],"suppressNewBadges":false,"cardImageOverrides":{},"editorialBadges":{},"showcase":null});
+        window.FMD_BAND_LANDING = Object.freeze({"band":"Def Leppard","slug":"def-leppard","defaultGarment":"remera","defaultCollection":"","usesShownComposition":true,"usesShownCompositionGarments":[],"collections":[{"id":"discos","label":"DISCOS Y CANCIONES","match":{"designIds":["cd-def-leppard-rock-brigade--p5004","cd-def-leppard-pyromania--p5004","cd-def-leppard-pyromania-white--p5004","cd-def-leppard-pyromania-leopardo--p5004","cd-def-leppard-hysteria--p5004","cd-def-leppard-hysteria-white--p5004","cd-def-leppard-hysteria-leopardo-electrico--p5004","cd-def-leppard-hysteria-rock-brigade--p5004","cd-def-leppard-love-bites--p5004"]}},{"id":"tours","label":"TOURS","match":{"designIds":["cd-def-leppard-rock-till-you-drop-1983--p5004","cd-def-leppard-hysteria-1988-tour--p5004","cd-def-leppard-tour-2026--p5004"]}},{"id":"logos","label":"LOGOS","match":{"designIds":["cd-def-leppard-est-1977--p5004","cd-def-leppard-logo-clasico--p5004","cd-def-leppard-shattered-logo--p5004"]}}],"designOrder":["cd-def-leppard-rock-brigade--p5004","cd-def-leppard-pyromania--p5004","cd-def-leppard-pyromania-white--p5004","cd-def-leppard-pyromania-leopardo--p5004","cd-def-leppard-hysteria--p5004","cd-def-leppard-hysteria-white--p5004","cd-def-leppard-hysteria-leopardo-electrico--p5004","cd-def-leppard-hysteria-rock-brigade--p5004","cd-def-leppard-love-bites--p5004","cd-def-leppard-rock-till-you-drop-1983--p5004","cd-def-leppard-hysteria-1988-tour--p5004","cd-def-leppard-tour-2026--p5004","cd-def-leppard-est-1977--p5004","cd-def-leppard-logo-clasico--p5004","cd-def-leppard-shattered-logo--p5004"],"prominentAllDesigns":null,"retiredDesignIds":[],"curatedDesignCategories":{},"sharedDesignIds":[],"sharedBands":[],"albumOrder":[],"productionNotice":"","modalBackCarouselDesignIds":[],"suppressNewBadges":false,"cardImageOverrides":{},"editorialBadges":{},"showcase":null});
 
 
     </script>
@@ -99,6 +99,7 @@
                 <span><b>2 PRENDAS</b><em>ENVÍO GRATIS a sucursal o punto de retiro</em></span>
                 <span class="is-best"><b>3 PRENDAS O MÁS</b><em>10% OFF + ENVÍO GRATIS</em></span>
             </div>
+            <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
         </section>
 
 
@@ -146,6 +147,12 @@
                 </div>
             </div>
             <nav id="categoryNav" hidden aria-hidden="true"></nav>
+            <nav class="band-landing-collections" id="bandLandingCollections" aria-label="Colecciones de Def Leppard">
+                <button type="button" class="band-landing-collection-btn active" data-band-landing-collection="" onclick="selectBandLandingCollection('')">TODOS <span data-collection-count=""></span></button>
+                <button type="button" class="band-landing-collection-btn" data-band-landing-collection="discos" onclick="selectBandLandingCollection('discos')">DISCOS Y CANCIONES <span data-collection-count="discos"></span></button>
+                <button type="button" class="band-landing-collection-btn" data-band-landing-collection="tours" onclick="selectBandLandingCollection('tours')">TOURS <span data-collection-count="tours"></span></button>
+                <button type="button" class="band-landing-collection-btn" data-band-landing-collection="logos" onclick="selectBandLandingCollection('logos')">LOGOS <span data-collection-count="logos"></span></button>
+            </nav>
 
 
             <div class="catalog-toolbar">
@@ -370,6 +377,7 @@
                         <span><b>1 prenda:</b> sucursal o punto de retiro desde $6.000 · domicilio desde $9.000, según zona</span>
                         <span><b>2 prendas:</b> sucursal o punto de retiro gratis · domicilio según zona (desde $9.000)</span>
                         <span><b>3 o más:</b> 10% OFF + envío gratis</span>
+                        <span class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</span>
                     </div>
 
                     <div class="modal-order-summary" id="modalOrderSummary" aria-live="polite">
@@ -517,6 +525,6 @@
 
     <script src="/js/band-archives-config.js" defer></script>
     <script src="/js/catalog-design.js" defer></script>
-    <script src="/js/app.js?v=purchase-steps-20261109b" defer></script>
+    <script src="/js/app.js?v=shipping-service-20261130" defer></script>
 </body>
 </html>

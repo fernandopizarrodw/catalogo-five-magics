@@ -28,7 +28,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles/main.css?v=band-sleeveless-20261117">
+    <link rel="stylesheet" href="/styles/main.css?v=shipping-service-20261130">
     <link rel="stylesheet" href="/styles/band-landing.css">
     <link rel="stylesheet" href="/styles/epica-feature.css?v=20261115">
 
@@ -38,7 +38,7 @@
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
         gtag('config', 'G-1H3XPM82ED');
-        window.FMD_BAND_LANDING = Object.freeze({"band":"Epica","slug":"epica","defaultGarment":"remera","defaultCollection":"","usesShownComposition":true,"usesShownCompositionGarments":[],"collections":[],"designOrder":["cd-epica-the-phantom-agony--p5016","epica-retrospect","cd-epica-omega--p5016","cd-epica-the-holographic-principle--p5016"],"prominentAllDesigns":null,"retiredDesignIds":[],"curatedDesignCategories":{},"sharedDesignIds":[],"sharedBands":[],"albumOrder":[],"productionNotice":"","modalBackCarouselDesignIds":[],"suppressNewBadges":false,"cardImageOverrides":{},"editorialBadges":{},"showcase":null});
+        window.FMD_BAND_LANDING = Object.freeze({"band":"Epica","slug":"epica","defaultGarment":"remera","defaultCollection":"","usesShownComposition":true,"usesShownCompositionGarments":[],"collections":[{"id":"discos","label":"DISCOS","match":{"designIds":["cd-epica-the-phantom-agony--p5016","cd-epica-design-your-universe--p5016","cd-epica-the-quantum-enigma--p5016","cd-epica-the-holographic-principle--p5016","cd-epica-omega--p5016","cd-epica-aspiral--p5016"]}},{"id":"vivo-aniversarios","label":"EN VIVO Y ANIVERSARIOS","match":{"designIds":["epica-retrospect","cd-epica-omega-alive-dvd--p5016","cd-epica-20th-anniversary--p5016"]}},{"id":"logos","label":"LOGOS","match":{"designIds":["cd-epica-logo--p5016"]}}],"designOrder":["cd-epica-the-phantom-agony--p5016","cd-epica-design-your-universe--p5016","cd-epica-the-quantum-enigma--p5016","cd-epica-the-holographic-principle--p5016","cd-epica-omega--p5016","cd-epica-aspiral--p5016","epica-retrospect","cd-epica-omega-alive-dvd--p5016","cd-epica-20th-anniversary--p5016","cd-epica-logo--p5016"],"prominentAllDesigns":null,"retiredDesignIds":[],"curatedDesignCategories":{},"sharedDesignIds":[],"sharedBands":[],"albumOrder":[],"productionNotice":"","modalBackCarouselDesignIds":[],"suppressNewBadges":false,"cardImageOverrides":{},"editorialBadges":{},"showcase":null});
 
 
     </script>
@@ -122,6 +122,7 @@
                 <span><b>2 PRENDAS</b><em>ENVÍO GRATIS a sucursal o punto de retiro</em></span>
                 <span class="is-best"><b>3 PRENDAS O MÁS</b><em>10% OFF + ENVÍO GRATIS</em></span>
             </div>
+            <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
         </section>
 
 
@@ -203,6 +204,12 @@
                 </div>
             </div>
             <nav id="categoryNav" hidden aria-hidden="true"></nav>
+            <nav class="band-landing-collections" id="bandLandingCollections" aria-label="Colecciones de Epica">
+                <button type="button" class="band-landing-collection-btn active" data-band-landing-collection="" onclick="selectBandLandingCollection('')">TODOS <span data-collection-count=""></span></button>
+                <button type="button" class="band-landing-collection-btn" data-band-landing-collection="discos" onclick="selectBandLandingCollection('discos')">DISCOS <span data-collection-count="discos"></span></button>
+                <button type="button" class="band-landing-collection-btn" data-band-landing-collection="vivo-aniversarios" onclick="selectBandLandingCollection('vivo-aniversarios')">EN VIVO Y ANIVERSARIOS <span data-collection-count="vivo-aniversarios"></span></button>
+                <button type="button" class="band-landing-collection-btn" data-band-landing-collection="logos" onclick="selectBandLandingCollection('logos')">LOGOS <span data-collection-count="logos"></span></button>
+            </nav>
 
 
             <div class="catalog-toolbar">
@@ -427,6 +434,7 @@
                         <span><b>1 prenda:</b> sucursal o punto de retiro desde $6.000 · domicilio desde $9.000, según zona</span>
                         <span><b>2 prendas:</b> sucursal o punto de retiro gratis · domicilio según zona (desde $9.000)</span>
                         <span><b>3 o más:</b> 10% OFF + envío gratis</span>
+                        <span class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</span>
                     </div>
 
                     <div class="modal-order-summary" id="modalOrderSummary" aria-live="polite">
@@ -574,6 +582,6 @@
 
     <script src="/js/band-archives-config.js" defer></script>
     <script src="/js/catalog-design.js" defer></script>
-    <script src="/js/app.js?v=band-sleeveless-20261117" defer></script>
+    <script src="/js/app.js?v=shipping-service-20261130" defer></script>
 </body>
 </html>

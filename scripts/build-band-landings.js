@@ -271,6 +271,7 @@ ${postShow.secondaryCtaLabel ? `                    <a class="band-landing-secon
                 <span><b>2 PRENDAS</b><em>ENVÍO GRATIS a sucursal o punto de retiro</em></span>
                 <span class="is-best"><b>3 PRENDAS O MÁS</b><em>10% OFF + ENVÍO GRATIS</em></span>
             </div>
+            <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
         </section>`;
     const completeArchive = config.hideProminentAllDesigns ? null : config.prominentAllDesigns || (collections.length ? {
         kicker: 'CATÁLOGO COMPLETO',
