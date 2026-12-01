@@ -3461,10 +3461,11 @@ function selectPrintMode(mode) {
         && !selectedCatalogBackRef
         && !selectedCatalogBackDeferred
         && (currentCatalogDesign.backOptions?.length === 1 || selectedCatalogFrontRef?.autoSelectBack || currentCatalogDesign.designId === 'megadeth-hangar-18-outbreak-vaccination')) {
-        const recommended = currentCatalogDesign.backOptions.find(ref => ref.selectionLabel === selectedCatalogFrontRef?.autoSelectBack)
+        const recommended = (BAND_LANDING_BAND === 'Slayer' ? getCatalogDesignBackChoices() : currentCatalogDesign.backOptions)
+            .find(ref => (ref.selectionLabel || ref.label) === selectedCatalogFrontRef?.autoSelectBack)
             || currentCatalogDesign.backOptions[0];
         selectedCatalogBackRef = getCatalogDesignBackChoices().find(ref => (
-            ref.productId === recommended.productId && ref.variantIndex === recommended.variantIndex
+            ref.productId === recommended?.productId && ref.variantIndex === recommended?.variantIndex
         )) || recommended;
         selectedBackIndex = -1;
     }
@@ -5806,7 +5807,29 @@ function enableSlayerCombinationPurchase() {
     if (!flow) return;
     flow.dataset.combination = 'true';
     flow.dataset.purchaseRoute = 'combination';
-    setModalPurchaseStep(1, false);
+    flow.dataset.quickPurchase = 'true';
+    flow.dataset.editBack = 'false';
+    flow.dataset.step = '4';
+    flow.dataset.proposedBackProduct = String(selectedCatalogBackRef.productId);
+    flow.dataset.proposedBackVariant = String(selectedCatalogBackRef.variantIndex);
+    const preset = flow.querySelector('.purchase-flow-preset');
+    preset.innerHTML = '<p></p><button type="button" data-quick-back>Cambiar dorso</button><button type="button" data-quick-simple>Pedir solo frente</button>';
+    preset.querySelector('[data-quick-back]').addEventListener('click', () => {
+        selectPrintMode('double');
+        if (!selectedCatalogBackRef) {
+            selectCatalogDesignBack(Number(flow.dataset.proposedBackProduct), Number(flow.dataset.proposedBackVariant));
+        }
+        setModalPurchaseStep(3);
+    });
+    preset.querySelector('[data-quick-simple]').addEventListener('click', () => {
+        flow.dataset.editBack = 'false';
+        flow.dataset.combination = 'false';
+        flow.dataset.purchaseRoute = 'custom';
+        selectPrintMode('simple');
+        trackCatalogEvent('combination_customize', getModalAnalyticsContext());
+    });
+    flow.querySelector('h3').after(preset);
+    updateModalInfo();
     trackSlayerPurchaseStep();
 }
 
@@ -5828,6 +5851,20 @@ function getModalPurchaseProblem(throughStep) {
 function setModalPurchaseStep(step, focus = true) {
     const flow = document.getElementById('modalPurchaseFlow');
     if (!flow) return;
+    if (BAND_LANDING_BAND === 'Slayer' && flow.dataset.quickPurchase === 'true') {
+        if (step === 3) {
+            flow.dataset.editBack = 'true';
+            flow.dataset.combination = 'false';
+            flow.dataset.purchaseRoute = 'custom';
+            trackCatalogEvent('combination_customize', getModalAnalyticsContext());
+        }
+        updateModalPurchaseFlow();
+        if (focus) {
+            const target = flow.querySelector(`[data-step="${step}"]`);
+            target?.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+        }
+        return;
+    }
     if (step === 3 && flow.dataset.combination === 'true') {
         flow.dataset.combination = 'false';
         flow.dataset.purchaseRoute = 'custom';
@@ -5872,6 +5909,22 @@ function updateModalPurchaseFlow() {
     const shownComposition = selectedPrintMode === 'double' && usesBandLandingShownComposition();
     const preset = flow.querySelector('.purchase-flow-preset');
     if (preset) preset.hidden = flow.dataset.combination !== 'true' || flow.dataset.step === '4' || selectedPrintMode !== 'double' || !selectedCatalogBackRef;
+    if (BAND_LANDING_BAND === 'Slayer' && flow.dataset.quickPurchase === 'true') {
+        flow.setAttribute('aria-label', 'Elegí tu prenda, color y talle');
+        flow.querySelector('.purchase-flow-progress').hidden = true;
+        flow.querySelector('.purchase-flow-nav').hidden = true;
+        flow.querySelector('.purchase-flow-edits').hidden = true;
+        flow.querySelector('h3').textContent = 'Elegí tu prenda y talle';
+        flow.querySelectorAll('.purchase-flow-panel').forEach(panel => {
+            panel.hidden = panel.dataset.step === '3' && flow.dataset.editBack !== 'true';
+        });
+        preset.hidden = false;
+        preset.querySelector('p').textContent = selectedPrintMode === 'double'
+            ? 'Frente + dorso incluidos. Podés revisar ambos en el resumen de tu pedido.'
+            : 'Solo frente seleccionado.';
+        preset.querySelector('[data-quick-back]').textContent = selectedPrintMode === 'double' ? 'Cambiar dorso' : 'Agregar dorso';
+        preset.querySelector('[data-quick-simple]').hidden = selectedPrintMode === 'simple';
+    }
     const composition = flow.querySelector('.purchase-flow-composition');
     composition.hidden = !shownComposition;
     composition.textContent = shownComposition ? 'El frente y el dorso son los que se muestran en la imagen de este diseño.' : '';
@@ -6169,7 +6222,8 @@ function renderModalCarouselIndicators(modalImages, activeIndex = 0) {
     return modalImages.map((item, index) => {
         const active = index === activeIndex ? ' active' : '';
         if (!showNames) return `<button type="button" class="carousel-dot${active}" data-index="${index}" aria-label="Ver variante ${index + 1}"></button>`;
-        const rawLabel = cleanPublicText(item?.name || `Versión ${index + 1}`);
+        let rawLabel = cleanPublicText(item?.name || `Versión ${index + 1}`);
+        if (BAND_LANDING_BAND === 'Slayer') rawLabel = rawLabel.replace(/\s*[-·]\s*Mock nuevo/gi, '');
         const label = rawLabel
             .replace(new RegExp(`^${String(currentCatalogDesign.publicName || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\s*[·-]?\\s*`, 'i'), '')
             .trim() || `Versión ${index + 1}`;
@@ -7509,6 +7563,8 @@ function settleCarouselSlide() {
 }
 
 function applyCatalogPreviewSelection(ref, fromCarousel = false) {
+    // In Slayer the gallery is for viewing; changing the order requires an explicit choice.
+    if (fromCarousel && BAND_LANDING_BAND === 'Slayer') return;
     if (fromCarousel && currentProduct?.carouselPreviewOnly) return;
     if (ref?.role === 'back' && normalizeText(currentCatalogDesign?.band) === 'slayer') {
         const choice = getCatalogDesignBackChoices().find(back => back.productId === ref.productId && back.variantIndex === ref.variantIndex);
@@ -7546,6 +7602,30 @@ function applyCatalogPreviewSelection(ref, fromCarousel = false) {
     selectedCatalogBackDeferred = false;
     selectedBackIndex = -1;
     if (selectedPrintMode !== 'double') selectPrintMode('double');
+}
+
+function updateSlayerGalleryChoice() {
+    let button = document.getElementById('slayerGalleryChoice');
+    if (BAND_LANDING_BAND !== 'Slayer') {
+        if (button) button.hidden = true;
+        return;
+    }
+    if (!button) {
+        button = document.createElement('button');
+        button.type = 'button';
+        button.id = 'slayerGalleryChoice';
+        button.addEventListener('click', () => {
+            applyCatalogPreviewSelection(currentModalSourceRefs[currentSlide]);
+            updateModalInfo();
+        });
+        carouselDots.after(button);
+    }
+    const ref = currentModalSourceRefs[currentSlide];
+    const selected = ref?.role === 'back' ? selectedCatalogBackRef : selectedCatalogFrontRef;
+    const same = ref && selected && Number(ref.productId) === Number(selected.productId)
+        && Number(ref.variantIndex) === Number(selected.variantIndex);
+    button.hidden = !ref || same || document.getElementById('modalPurchaseFlow')?.dataset.quickPurchase === 'true';
+    button.textContent = ref?.role === 'back' ? 'Usar este dorso' : 'Usar este frente';
 }
 
 function onCarouselClick(e) {
@@ -7715,6 +7795,7 @@ function getProductDisplayName(product, variantName = '') {
 }
 
 function updateModalInfo() {
+    updateSlayerGalleryChoice();
     if (!currentProduct) return;
     syncSelectedModalGarmentWithActiveVariant();
     updateModalGarmentUI();
@@ -7729,6 +7810,11 @@ function updateModalInfo() {
     if (slayerPreview) displayName = `${currentCatalogDesign.publicName} · ${slayerPreview.previewLabel || slayerPreview.label}`;
     const slayerGarmentLabel = currentProduct.category === 'Slayer' ? getSlayerPreferredGarmentLabel() : '';
     if (slayerGarmentLabel && !activeVariantName) displayName = `${cleanPublicText(currentProduct.name)} - ${slayerGarmentLabel}`;
+    if (BAND_LANDING_BAND === 'Slayer') {
+        displayName = document.getElementById('modalPurchaseFlow')?.dataset.quickPurchase === 'true'
+            ? currentCatalogDesign.publicName
+            : displayName.replace(/\s*[-·]\s*Mock nuevo/gi, '');
+    }
     document.getElementById('modalName').textContent = displayName;
     
     // Actualizar código del producto
@@ -10045,7 +10131,18 @@ function addToCartFromModal() {
     if (document.getElementById('modalPurchaseFlow')) {
         const problem = getModalPurchaseProblem(3);
         if (problem) {
-            setModalPurchaseStep(problem.step + 1);
+            const flow = document.getElementById('modalPurchaseFlow');
+            if (BAND_LANDING_BAND === 'Slayer' && flow.dataset.quickPurchase === 'true') {
+                const error = flow.querySelector('.purchase-flow-error');
+                error.textContent = problem.message;
+                error.hidden = false;
+                error.dataset.group = problem.group;
+                if (problem.step === 3) flow.dataset.editBack = 'true';
+                updateModalPurchaseFlow();
+                markSelectionError(problem.group);
+                document.getElementById(problem.group)?.scrollIntoView({ behavior: 'instant', block: 'nearest' });
+                trackCatalogEvent('purchase_step_blocked', { ...getModalAnalyticsContext(), missing_choice: problem.group });
+            } else setModalPurchaseStep(problem.step + 1);
             return false;
         }
     }

@@ -51,6 +51,10 @@
     });
     document.getElementById('slayerLaunchZoom')?.addEventListener('click', () => openZoom(image.src, image.alt));
     document.querySelectorAll('[data-slayer-show-design]').forEach(link => {
+        const price = document.createElement('strong');
+        price.className = 'slayer-combination-price';
+        price.textContent = `Clásica negra · Frente + dorso $${PRECIOS.doble.toLocaleString('es-AR')}`;
+        link.querySelector('span').before(price);
         link.addEventListener('click', event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
@@ -64,7 +68,16 @@
             const combination = currentModalSourceRefs.findIndex(ref =>
                 Number(ref.productId) === Number(link.dataset.showProduct)
                 && Number(ref.variantIndex) === Number(link.dataset.showVariant));
-            if (combination >= 0) goToSlide(combination, false);
+            if (combination >= 0) {
+                applyCatalogPreviewSelection(currentModalSourceRefs[combination]);
+                goToSlide(combination, false);
+            }
+            const back = getCatalogDesignBackChoices().find(ref =>
+                Number(ref.productId) === Number(link.dataset.showBackProduct)
+                && Number(ref.variantIndex) === Number(link.dataset.showBack));
+            if (back && (selectedCatalogBackRef?.productId !== back.productId || selectedCatalogBackRef?.variantIndex !== back.variantIndex)) {
+                selectCatalogDesignBack(back.productId, back.variantIndex);
+            }
             enableSlayerCombinationPurchase();
         });
     });
@@ -107,7 +120,10 @@
         if (view !== 'front') {
             const backName = view === 'argentina' ? 'Dorso Reign in Blood · Argentina 2026' : 'Dorso Reign in Blood · Logo rojo';
             const doubleIndex = currentModalSourceRefs.findIndex(ref => ref.autoSelectBack === backName);
-            if (doubleIndex >= 0) goToSlide(doubleIndex, false);
+            if (doubleIndex >= 0) {
+                applyCatalogPreviewSelection(currentModalSourceRefs[doubleIndex]);
+                goToSlide(doubleIndex, false);
+            }
             selectPrintMode('double');
             if (!selectedCatalogBackRef) selectCatalogDesignBack(7101, 2);
             enableSlayerCombinationPurchase();
