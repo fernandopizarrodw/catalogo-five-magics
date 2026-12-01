@@ -163,6 +163,22 @@ body[data-band="Slayer"] .band-landing-hero-art img {
 .slayer-3d-card img { display: block; width: 100%; height: auto; aspect-ratio: 1080 / 1340; object-fit: contain; }
 .slayer-3d-card span { display: block; padding: 12px; font: 600 1rem "Oswald", sans-serif; }
 .slayer-3d-card:focus-visible, .slayer-3d-card:hover { border-color: #ef6451; }
+.slayer-quick-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.slayer-quick-grid .slayer-3d-card img { max-height: 230px; background: #080808; }
+.slayer-quick-grid .slayer-3d-card span { text-align: center; }
+.slayer-quick-grid .slayer-3d-card:last-child { display: block; }
+.slayer-quick-sleeveless { display: flex; align-items: center; gap: 20px; margin-bottom: 14px; padding: 12px; border: 1px solid #50302b; border-radius: 10px; color: #fff; text-decoration: none; }
+.slayer-quick-sleeveless img { width: 90px; height: 110px; object-fit: contain; }
+.slayer-quick-sleeveless span { display: grid; gap: 8px; font: .85rem/1.4 "Oswald", sans-serif; }
+.slayer-quick-sleeveless strong { font-size: 1.3rem; }
+.slayer-quick-all { display: block; width: 100%; }
+body[data-band="Slayer"] #productsGrid { scroll-margin-top: 80px; }
+.slayer-quick-sleeveless:hover, .slayer-quick-sleeveless:focus-visible { border-color: #ef6451; outline: 2px solid #ef6451; outline-offset: 2px; }
+@media (max-width: 640px) {
+    .slayer-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .slayer-quick-grid .slayer-3d-card img { max-height: 190px; }
+    .slayer-quick-sleeveless { gap: 12px; }
+}
 .slayer-3d .band-landing-primary-cta { max-width: 100%; box-sizing: border-box; text-align: center; }
 .slayer-outerwear { margin-top: 16px; }
 .slayer-show-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }

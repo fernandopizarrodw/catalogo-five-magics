@@ -77,6 +77,39 @@ async function main() {
             await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<769});
             await navigate('/slayer/');
             assert.deepEqual(errors,[]);
+            const config = configs.find(config=>config.slug==='slayer');
+            assert.deepEqual(await evaluate('[...document.querySelectorAll(".slayer-quick-grid [data-slayer-access]")].map(link=>link.dataset.slayerAccess)'),['reign-in-blood','south-of-heaven','hell-awaits','seasons','aguila','argentina-2026']);
+            assert(await evaluate('[...document.querySelectorAll(".slayer-quick-grid a")].every(link=>getComputedStyle(link).display!=="none")'));
+            for(const access of ['reign-in-blood','south-of-heaven','hell-awaits','seasons','aguila','argentina-2026','sin_mangas','']){
+                await evaluate('currentSearch="no-match";document.getElementById("searchInput").value=currentSearch;selectBandLandingCollection("3d-fmd");selectBandLandingGarment("hoodie")');
+                await evaluate('document.querySelector('+JSON.stringify('[data-slayer-access="'+access+'"]').toString()+').click()');
+                const state=await evaluate('({search:currentSearch,collection:bandLandingCollection,garment:bandLandingGarment,ids:getCatalogDesignResults().map(design=>design.designId),top:document.getElementById("productsGrid").getBoundingClientRect().top})');
+                assert.equal(state.search,'');
+                assert.equal(state.collection,access==='sin_mangas'?'':access);
+                assert.equal(state.garment,access==='sin_mangas'?'sin_mangas':'');
+                assert(state.ids.length>0);
+                if(access && access!=='sin_mangas')assert.deepEqual([...state.ids].sort(),[...config.collections.find(collection=>collection.id===access).match.designIds].sort());
+                if(!access)assert.equal(state.ids.length,config.designOrder.length);
+                assert(state.top>=0&&state.top<180,'Direct scroll to products: '+access+' '+state.top);
+            }
+            await evaluate('document.getElementById("coleccionesSlayer").scrollIntoView({block:"start",behavior:"instant"});document.fonts.ready');
+            await pause(250);
+            await send('Page.captureScreenshot',{format:'png'}).then(shot=>fs.writeFileSync(path.join(reportDir,'access-'+width+'.png'),Buffer.from(shot.data,'base64')));
+            await evaluate('showBandLandingFullArchive()');
+            const inventory = await evaluate('catalogDesigns.filter(isCatalogDesignInScope).map(design=>design.designId)');
+            assert.deepEqual([...inventory].sort(),[...config.designOrder].sort(),'All Slayer designs remain ordered');
+            assert.equal(new Set(config.designOrder).size,config.designOrder.length);
+            assert.deepEqual(await evaluate('getCatalogDesignResults().map(design=>design.designId)'),config.designOrder);
+            assert.deepEqual(await evaluate('window.FMD_BAND_LANDING.designOrder'),config.designOrder);
+            for(const collection of config.collections.slice(0,6)){
+                await evaluate('document.querySelector('+JSON.stringify('[data-band-landing-collection="'+collection.id+'"]').toString()+').click()');
+                const found=await evaluate('getCatalogDesignResults().map(design=>design.designId)');
+                assert(found.length>0,collection.id);
+                assert(found.every(id=>collection.match.designIds.includes(id)),collection.id);
+            }
+            await evaluate('showBandLandingFullArchive()');
+            assert(await evaluate('document.getElementById("catalogoPrincipal").compareDocumentPosition(document.getElementById("argentina-2026")) & Node.DOCUMENT_POSITION_FOLLOWING'));
+            assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
             const count=await evaluate('document.querySelectorAll("[data-slayer-show-design]").length');
             assert.equal(count,5);
             assert(await evaluate('[...document.querySelectorAll(".slayer-combination-price")].every(el=>el.textContent.includes("$45.000"))'));

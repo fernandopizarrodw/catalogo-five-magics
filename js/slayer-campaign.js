@@ -50,6 +50,17 @@
         selectBandLandingGarment('sin_mangas');
     });
     document.getElementById('slayerLaunchZoom')?.addEventListener('click', () => openZoom(image.src, image.alt));
+    document.querySelectorAll('[data-slayer-access]').forEach(link => {
+        link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            const collection = link.dataset.slayerAccess;
+            showBandLandingFullArchive();
+            if (collection === 'sin_mangas') selectBandLandingGarment('sin_mangas');
+            else if (collection) selectBandLandingCollection(collection);
+            document.getElementById('productsGrid')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+        });
+    });
     document.querySelectorAll('[data-slayer-show-design]').forEach(link => {
         const price = document.createElement('strong');
         price.className = 'slayer-combination-price';
