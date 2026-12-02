@@ -28745,10 +28745,6 @@
     "carouselPreviewOnly": true,
     "catalogStartingPrice": 40000,
     "catalogGarments": ["remera"],
-    "modalPriceOverrides": {
-      "clasica": { "simple": 40000, "doble": 47000 },
-      "oversize": { "simple": 43000, "doble": 50000 }
-    },
     "isNew": true,
     "img": "images/iron_maiden/iron maiden fmd edition/IRON FMD.jpg",
     "desc": "Diseño conmemorativo original FMD de las dos noches de Iron Maiden en el Estadio Huracán.",

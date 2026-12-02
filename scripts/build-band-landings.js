@@ -269,7 +269,7 @@ ${postShow.secondaryCtaLabel ? `                    <a class="band-landing-secon
             <strong>${config.promoTitle || 'SUMÁ PRENDAS <em>Y APROVECHÁ LOS BENEFICIOS</em>'}</strong>
             <div class="shipping-promo-options">
                 <span><b>2 PRENDAS</b><em>ENVÍO GRATIS a sucursal o punto de retiro</em></span>
-                <span class="is-best"><b>3 PRENDAS O MÁS</b><em>10% OFF + ENVÍO GRATIS</em></span>
+                <span class="is-best"><b>3 PRENDAS O MÁS</b><em>10% OFF + ENVÍO GRATIS A PUNTO ANDREANI</em></span>
             </div>
             <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
         </section>`;
@@ -537,7 +537,7 @@ ${curatedCards.map((card, index) => `                <button type="button" data-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles/main.css">
+    <link rel="stylesheet" href="/styles/main.css?v=tarifario-20261202">
     <link rel="stylesheet" href="/styles/band-landing.css">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H3XPM82ED"></script>
@@ -778,7 +778,7 @@ ${postShow ? `    <script>
     </script>
 ` : ''}    <script src="/js/band-archives-config.js" defer></script>
     <script src="/js/catalog-design.js" defer></script>
-    <script src="/js/app.js" defer></script>
+    <script src="/js/app.js?v=tarifario-20261202" defer></script>
 </body>
 </html>
 `;

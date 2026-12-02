@@ -1,33 +1,52 @@
 // === CONFIGURACIÓN DE PRECIOS ===
 const PRECIOS = {
-    simple: 38000,
-    doble: 45000,
-    simple_personalizado: 43000,
-    doble_personalizado: 50000
+    simple: 40000,
+    doble: 49000,
+    simple_personalizado: 45000,
+    doble_personalizado: 56000
 };
+const PRECIOS_CLASICA_BLANCA = { simple: 38000, doble: 45000 };
+const PRECIOS_SIN_MANGAS_NEGRA = { simple: 38000, doble: 45000 };
 const PRECIOS_SIN_MANGAS_BLANCA = { simple: 35000, doble: 42000 };
 const PRECIOS_OVERSIZE = {
-    simple: 41000,
-    doble: 48000,
-    simple_personalizado: 46000,
-    doble_personalizado: 53000
+    simple: 45000,
+    doble: 54000,
+    simple_personalizado: 50000,
+    doble_personalizado: 61000
 };
+const PRECIOS_OVERSIZE_BLANCA = { simple: 41000, doble: 48000 };
 const PRECIOS_CHICOS = {
     simple: 33000,
     doble: 36000
 };
 const PRECIOS_HOODIES = {
-    simple: 53000,
+    simple: 56000,
+    doble: 65000
+};
+// White double hoodie retains its previous price until FMD defines a replacement.
+const PRECIOS_HOODIE_BLANCO = { simple: 53000, doble: 60000 };
+const PRECIOS_BUZO_REDONDO = {
+    simple: 54000,
     doble: 60000
 };
-const PRECIOS_BUZO_REDONDO = {
-    simple: 51000,
-    doble: 56000,
-    simple_personalizado: 56000,
-    doble_personalizado: 61000
-};
+const PRECIOS_BUZO_BLANCO = { simple: 51000, doble: 56000 };
 const PERSONALIZADO_EXTRA = 5000;
-const FECHA_VIGENCIA = "Agosto 2026";
+const PERSONALIZADO_AMBAS = 7000;
+const FECHA_VIGENCIA = "2 de diciembre de 2026";
+
+function getCommercialPrices({ category = '', cut = '', age = '', color = 'negro', garment = '' } = {}) {
+    const white = normalizeText(color).startsWith('blanc');
+    if (/hoodie/i.test(category) || garment === 'hoodie') return white ? PRECIOS_HOODIE_BLANCO : PRECIOS_HOODIES;
+    if (category === 'Buzo Cuello Redondo' || garment === 'buzo_cuello_redondo') return white ? PRECIOS_BUZO_BLANCO : PRECIOS_BUZO_REDONDO;
+    if (age === 'chico') return PRECIOS_CHICOS;
+    if (garment === 'sin_mangas' || cut === 'sin_mangas') return white ? PRECIOS_SIN_MANGAS_BLANCA : PRECIOS_SIN_MANGAS_NEGRA;
+    if (cut === 'oversize' || garment === 'oversize') return white ? PRECIOS_OVERSIZE_BLANCA : PRECIOS_OVERSIZE;
+    return white ? PRECIOS_CLASICA_BLANCA : PRECIOS;
+}
+
+function getPersonalizationExtra(isCustom, isDouble, customPrintCount = 1) {
+    return isCustom ? (isDouble && customPrintCount >= 2 ? PERSONALIZADO_AMBAS : PERSONALIZADO_EXTRA) : 0;
+}
 const WHATSAPP = "541169667685";
 const BAND_ARCHIVE_CONFIGS = Array.isArray(window.FMD_BAND_ARCHIVES)
     ? window.FMD_BAND_ARCHIVES
@@ -981,7 +1000,7 @@ function renderMegadethArchiveGrid() {
     const definitions = [
         { id: 'remera', label: 'Remeras Megadeth', price: 'Desde $38.000' },
         { id: 'hoodie', label: 'Hoodies Megadeth', price: 'Desde $53.000' },
-        { id: 'buzo', label: 'Buzos Megadeth', price: 'Frontal $51.000 · Doble $56.000' }
+        { id: 'buzo', label: 'Buzos Megadeth', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000' }
     ];
 
     grid.innerHTML = definitions.map(definition => {
@@ -2538,55 +2557,16 @@ function isWhiteSleevelessSelection() {
 }
 
 function resolveModalPriceConfig(product = currentProduct) {
-    if (!product) {
-        return {
-            simple: PRECIOS.simple,
-            doble: PRECIOS.doble,
-            isHoodie: false,
-            isCustom: false
-        };
-    }
-
-    const garmentCategory = getActiveGarmentCategory(product);
-    const isHoodie = garmentCategory === 'Hoodies FMD' || garmentCategory === 'Hoodies Otras Bandas';
-    const isBuzoRedondo = garmentCategory === 'Buzo Cuello Redondo';
-    const isOversize = selectedCut === 'oversize';
-    const isKids = selectedAge === 'chico';
+    const category = product ? getActiveGarmentCategory(product) : '';
+    const base = getCommercialPrices({ category, cut: selectedCut, age: selectedAge, color: selectedColor, garment: selectedModalGarment });
     const isCustom = isPersonalizedSelection(product);
-
-    let basePrices;
-    if (isHoodie) {
-        basePrices = PRECIOS_HOODIES;
-    } else if (isBuzoRedondo) {
-        basePrices = PRECIOS_BUZO_REDONDO;
-    } else if (isKids) {
-        basePrices = PRECIOS_CHICOS;
-    } else if (isOversize) {
-        basePrices = PRECIOS_OVERSIZE;
-    } else {
-        basePrices = PRECIOS;
-    }
-
-    const simple = isCustom
-        ? (basePrices.simple_personalizado ?? (basePrices.simple + PERSONALIZADO_EXTRA))
-        : basePrices.simple;
-    const doble = isCustom
-        ? (basePrices.doble_personalizado ?? (basePrices.doble + PERSONALIZADO_EXTRA))
-        : basePrices.doble;
-
-    const specialPriceKey = isOversize ? 'oversize' : 'clasica';
-    const specialPrices = !isHoodie && !isBuzoRedondo && !isKids && !isCustom
-        ? (isWhiteSleevelessSelection() ? PRECIOS_SIN_MANGAS_BLANCA : product?.modalPriceOverrides?.[specialPriceKey])
-        : null;
-    const specialSimple = Number(specialPrices?.simple);
-    const specialDoble = Number(specialPrices?.doble);
-
+    const customPrintCount = normalizeText(product?.category) === 'personalizados' ? 2 : 1;
     return {
-        simple: specialSimple > 0 ? specialSimple : simple,
-        doble: specialDoble > 0 ? specialDoble : doble,
-        priceOverride: specialSimple > 0 && specialDoble > 0 ? { simple: specialSimple, doble: specialDoble } : null,
-        isHoodie,
-        isBuzoRedondo,
+        simple: base.simple + getPersonalizationExtra(isCustom, false),
+        doble: base.doble + getPersonalizationExtra(isCustom, true, customPrintCount),
+        priceOverride: null,
+        isHoodie: /hoodie/i.test(category),
+        isBuzoRedondo: category === 'Buzo Cuello Redondo',
         isCustom
     };
 }
@@ -3097,9 +3077,9 @@ const DELIVERY_LABELS = {
 };
 
 const SHIPPING_ZONES = Object.freeze({
-    amba: { label: 'AMBA (CABA y GBA)', point: 6000, home: 9000 },
-    centro: { label: 'Interior de Buenos Aires + Región Centro', point: 8000, home: 11000 },
-    resto: { label: 'Resto del país', point: 9000, home: 12000 }
+    amba: { label: 'AMBA (CABA y GBA)', point: 6000, home: 11000 },
+    centro: { label: 'Interior de Buenos Aires + Región Centro', point: 8000, home: 13000 },
+    resto: { label: 'Resto del país', point: 9000, home: 15000 }
 });
 
 function shippingZoneOptions(value = '') {
@@ -3109,7 +3089,7 @@ function shippingZoneOptions(value = '') {
 
 function getShippingCost(method, quantity, zoneId) {
     if (!quantity || method === 'taller' || !method) return 0;
-    if (quantity >= 3 || (quantity >= 2 && method === 'retiro_andreani')) return 0;
+    if (quantity >= 2 && method === 'retiro_andreani') return 0;
     const zone = SHIPPING_ZONES[zoneId];
     if (!zone) return null;
     return method === 'retiro_andreani' ? zone.point : zone.home;
@@ -3635,9 +3615,13 @@ class CartSystem {
             customizationText: options.customizationText || '',
             publicGarmentLabel: options.publicGarmentLabel || '',
             priceOverride: options.priceOverride || null,
+            garment: options.garment || '',
+            customPrintCount: options.customPrintCount || 1,
             timestamp: Date.now()
         };
 
+        item.lockedUnitPrice = calculateItemBasePrice(item) + getPersonalizationExtra(item.isCustom, item.isDouble, item.customPrintCount);
+        item.pricingVersion = '2026-12-02';
         this.cart.push(item);
         this.saveCart();
         this.updateCartUI();
@@ -3683,6 +3667,7 @@ class CartSystem {
             const stored = localStorage.getItem('fmd_cart');
             const parsed = stored ? JSON.parse(stored) : [];
             if (!Array.isArray(parsed)) return [];
+            freezeLegacyCartPrices(parsed);
 
             let migrated = false;
             const cartItems = parsed.map(rawItem => {
@@ -3759,6 +3744,9 @@ class CartSystem {
             const additionalDetails = [];
             if (item.customizationText) {
                 additionalDetails.push(`Personalización: ${item.customizationText}`);
+            }
+            if (item.isCustom && item.pricingVersion !== 'legacy') {
+                additionalDetails.push(`Adicional de personalización incluido: $${getPersonalizationExtra(true, item.isDouble, item.customPrintCount).toLocaleString('es-AR')}`);
             }
             const frontCode = item.frontCode || item.code;
             const frontName = String(item.frontName || productName).replace(/^Frente\s+/i, '').trim();
@@ -4475,7 +4463,7 @@ function renderSlayerArchiveGrid() {
                 id: 'buzo',
                 label: 'Buzos Slayer',
                 meta: 'Cuello redondo unisex',
-                price: 'Frontal $51.000 · Doble $56.000',
+                price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000',
                 image: findGarmentImage('buzo')
             }
         ];
@@ -4534,7 +4522,7 @@ function renderEpicaArchiveGrid() {
                 id: 'buzo',
                 label: 'Buzos EPICA',
                 meta: 'Cuello redondo unisex',
-                price: 'Frontal $51.000 · Doble $56.000',
+                price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000',
                 image: findGarmentImage('buzo'),
                 count: getVariantsByGarment('buzo').length
             }
@@ -4738,7 +4726,7 @@ function renderMaidenArchiveGrid() {
     const cards = [
         { id: 'remera', title: 'Remeras Iron Maiden', price: 'Desde $38.000' },
         { id: 'hoodie', title: 'Hoodies Iron Maiden', price: 'Desde $53.000' },
-        { id: 'buzo', title: 'Buzos Iron Maiden', price: 'Frontal $51.000 · Doble $56.000' }
+        { id: 'buzo', title: 'Buzos Iron Maiden', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000' }
     ].map(card => ({ ...card, products: getMaidenArchiveProducts(card.id) }));
 
     if (!cards.some(card => card.products.length)) {
@@ -4901,26 +4889,26 @@ function formatPreciosDual(product = null) {
         const slayerGarment = product?.matchedGarment || slayerGarmentPreference;
         if (slayerGarment === 'hoodie') {
             return `<div class="dual-prices">
-        <div class="price-line"><span class="price-amount">$53.000</span><span class="price-label">Hoodie estampa frontal</span></div>
-        <div class="price-line"><span class="price-amount">$60.000</span><span class="price-label">Hoodie con frente y dorso</span></div>
+        <div class="price-line"><span class="price-amount">${formatCustomOrderPrice(PRECIOS_HOODIES.simple)}</span><span class="price-label">Hoodie estampa frontal</span></div>
+        <div class="price-line"><span class="price-amount">${formatCustomOrderPrice(PRECIOS_HOODIES.doble)}</span><span class="price-label">Hoodie con frente y dorso</span></div>
     </div>`;
         }
         if (slayerGarment === 'buzo') {
             return `<div class="dual-prices">
-        <div class="price-line"><span class="price-amount">$51.000</span><span class="price-label">Buzo estampa frontal</span></div>
-        <div class="price-line"><span class="price-amount">$56.000</span><span class="price-label">Buzo con frente y dorso</span></div>
+        <div class="price-line"><span class="price-amount">${formatCustomOrderPrice(PRECIOS_BUZO_REDONDO.simple)}</span><span class="price-label">Buzo estampa frontal</span></div>
+        <div class="price-line"><span class="price-amount">${formatCustomOrderPrice(PRECIOS_BUZO_REDONDO.doble)}</span><span class="price-label">Buzo con frente y dorso</span></div>
     </div>`;
         }
         if (slayerGarment === 'remera') {
             return `<div class="dual-prices">
-        <div class="price-line"><span class="price-amount">$38.000</span><span class="price-label">Remera estampa frontal</span></div>
-        <div class="price-line"><span class="price-amount">$45.000</span><span class="price-label">Remera con frente y dorso</span></div>
+        <div class="price-line"><span class="price-amount">$40.000</span><span class="price-label">Remera estampa frontal</span></div>
+        <div class="price-line"><span class="price-amount">$49.000</span><span class="price-label">Remera con frente y dorso</span></div>
     </div>`;
         }
         return `<div class="dual-prices">
-        <div class="price-line"><span class="price-amount">$45.000</span><span class="price-label">Remera con frente y dorso</span></div>
-        <div class="price-line"><span class="price-amount">$60.000</span><span class="price-label">Hoodie con frente y dorso</span></div>
-        <div class="price-line"><span class="price-amount">$56.000</span><span class="price-label">Buzo con frente y dorso</span></div>
+        <div class="price-line"><span class="price-amount">$49.000</span><span class="price-label">Remera con frente y dorso</span></div>
+        <div class="price-line"><span class="price-amount">${formatCustomOrderPrice(PRECIOS_HOODIES.doble)}</span><span class="price-label">Hoodie con frente y dorso</span></div>
+        <div class="price-line"><span class="price-amount">${formatCustomOrderPrice(PRECIOS_BUZO_REDONDO.doble)}</span><span class="price-label">Buzo con frente y dorso</span></div>
     </div>`;
     }
     const isHoodie = product && (product.matchedGarment === 'hoodie' || product.category === 'Hoodies FMD' || product.category === 'Hoodies Otras Bandas');
@@ -5109,9 +5097,10 @@ function getCustomOrderDetails() {
     const delivery = document.getElementById('customOrderDelivery')?.value || 'andreani';
     const isOversize = garment === 'oversize';
     const isDouble = print === 'double';
-    const productPrice = isOversize
-        ? (isDouble ? PRECIOS_OVERSIZE.doble_personalizado : PRECIOS_OVERSIZE.simple_personalizado)
-        : (isDouble ? PRECIOS.doble_personalizado : PRECIOS.simple_personalizado);
+    const color = document.getElementById('customOrderColor')?.value || 'Negra';
+    const prices = getCommercialPrices({ cut: isOversize ? 'oversize' : 'clasica', color });
+    const extra = getPersonalizationExtra(true, isDouble, isDouble ? 2 : 1);
+    const productPrice = prices[isDouble ? 'doble' : 'simple'] + extra;
     const zoneId = document.getElementById('customOrderZone')?.value || '';
     const method = delivery === 'domicilio' ? 'domicilio' : delivery === 'retiro' ? 'taller' : 'retiro_andreani';
     const shipping = getShippingCost(method, 1, zoneId);
@@ -5121,7 +5110,7 @@ function getCustomOrderDetails() {
         : delivery === 'retiro'
             ? 'Retiro coordinado Villa Martelli'
             : 'Envío a sucursal o punto de retiro';
-    return { garment, productPrice, shipping, total: productPrice + (shipping || 0), printLabel, deliveryLabel, zoneId };
+    return { garment, productPrice, extra, shipping, total: productPrice + (shipping || 0), printLabel, deliveryLabel, zoneId };
 }
 
 function updateCustomOrderQuote() {
@@ -5135,7 +5124,7 @@ function updateCustomOrderQuote() {
         zone.disabled = pickup;
         zone.closest('label').style.display = pickup ? 'none' : '';
     }
-    quote.innerHTML = `<span>REMERA PERSONALIZADA</span><strong>${formatCustomOrderPrice(details.productPrice)}</strong><small>${details.printLabel} · personalizado incluido (+$5.000)</small><div><span>${details.deliveryLabel}</span><b>${details.shipping === null ? 'Elegí tu zona' : details.shipping ? formatCustomOrderPrice(details.shipping) : 'GRATIS'}</b></div><div class="custom-order-total"><span>${details.shipping === null ? 'TOTAL SIN ENVÍO' : 'TOTAL'}</span><b>${formatCustomOrderPrice(details.total)}</b></div>`;
+    quote.innerHTML = `<span>REMERA PERSONALIZADA</span><strong>${formatCustomOrderPrice(details.productPrice)}</strong><small>${details.printLabel} · personalizado incluido (+${formatCustomOrderPrice(details.extra)})</small><div><span>${details.deliveryLabel}</span><b>${details.shipping === null ? 'Elegí tu zona' : details.shipping ? formatCustomOrderPrice(details.shipping) : 'GRATIS'}</b></div><div class="custom-order-total"><span>${details.shipping === null ? 'TOTAL SIN ENVÍO' : 'TOTAL'}</span><b>${formatCustomOrderPrice(details.total)}</b></div>`;
 }
 
 function openCustomOrderBuilder() {
@@ -6620,7 +6609,7 @@ function renderMaidenWhiteShirts() {
         const title = document.createElement('strong');
         title.textContent = design.publicName;
         const price = document.createElement('small');
-        price.textContent = `Desde $${(design.catalogStartingPrice || PRECIOS.simple).toLocaleString('es-AR')}`;
+        price.textContent = `Desde $${PRECIOS_CLASICA_BLANCA.simple.toLocaleString('es-AR')}`;
         button.append(img, title, price);
         return button;
     }));
@@ -7975,7 +7964,7 @@ window.showUniverse = showUniverse;
 window.showCompleteCatalog = showCompleteCatalog;
 
 function getCatalogDesignStartingPrice(design) {
-    if (Number(design?.catalogStartingPrice) > 0) return Number(design.catalogStartingPrice);
+    // All designs use the same garment tariff.
     return design?.isPersonalized ? PRECIOS.simple_personalizado : PRECIOS.simple;
 }
 
@@ -7990,33 +7979,12 @@ function getBandLandingDesignStartingPrice(design, garment = bandLandingGarment)
 }
 
 function getCatalogDesignCardPriceText(design, preview, selectedGarment = bandLandingGarment) {
-    if (!isBandLandingMode() && design?.catalogPriceText) {
-        return getPublicCommerceText(design.catalogPriceText);
-    }
-
-    if (isBandLandingMode() && selectedGarment === 'remera' && Number(design?.catalogStartingPrice) > 0) {
-        return `Desde $${Number(design.catalogStartingPrice).toLocaleString('es-AR')}`;
-    }
-
-    const printMode = normalizeText(preview?.defaultPrintMode || design?.defaultPrintMode || '');
-    const isDoubleComposition = printMode === 'double' || printMode === 'doble';
-    if (!isDoubleComposition) {
-        const startingPrice = (isBandLandingMode()
-            ? getBandLandingDesignStartingPrice(design, selectedGarment)
-            : getCatalogDesignStartingPrice(design)).toLocaleString('es-AR');
-        return `Desde $${startingPrice}`;
-    }
-
-    const garment = isBandLandingMode() && selectedGarment
-        ? selectedGarment
-        : preview?.garment || 'remera';
-    const personalizedExtra = design?.isPersonalized ? PERSONALIZADO_EXTRA : 0;
-    const doublePrice = garment === 'hoodie'
-        ? PRECIOS_HOODIES.doble
-        : garment === 'buzo_cuello_redondo'
-            ? PRECIOS_BUZO_REDONDO.doble
-            : PRECIOS.doble;
-    return `Frente y dorso $${(doublePrice + personalizedExtra).toLocaleString('es-AR')}`;
+    const garment = selectedGarment || preview?.garment || 'remera';
+    const prices = getCommercialPrices({ garment, color: preview?.color || 'negro' });
+    const double = /double|doble/.test(normalizeText(preview?.defaultPrintMode || design?.defaultPrintMode || ''));
+    const extra = getPersonalizationExtra(design?.isPersonalized, double, double ? 2 : 1);
+    return double ? `Frente y dorso $${(prices.doble + extra).toLocaleString('es-AR')}`
+        : `Desde $${(prices.simple + extra).toLocaleString('es-AR')}`;
 }
 
 function isSimpleFrontPreview(preview) {
@@ -9590,28 +9558,31 @@ function getProductImage(productId, variantIndex = 0) {
 }
 
 function calculateItemBasePrice(item) {
+    if (Number(item?.lockedUnitPrice) > 0) return Number(item.lockedUnitPrice);
     const override = Number(item?.priceOverride?.[item?.isDouble ? 'doble' : 'simple']);
     if (override > 0) return override;
+    const garment = item.garment || (/sin mangas/i.test(item.publicGarmentLabel || '') ? 'sin_mangas' : '');
+    const prices = getCommercialPrices({ ...item, garment });
+    return item.isDouble ? prices.doble : prices.simple;
+}
 
-    const isHoodie = item.category === 'Hoodies FMD' || item.category === 'Hoodies Otras Bandas';
-    const isBuzoRedondo = item.category === 'Buzo Cuello Redondo';
-    const isKids = item.age === 'chico';
-    const isOversize = item.cut === 'oversize';
-
-    let basePrices;
-    if (isHoodie) {
-        basePrices = PRECIOS_HOODIES;
-    } else if (isBuzoRedondo) {
-        basePrices = PRECIOS_BUZO_REDONDO;
-    } else if (isKids) {
-        basePrices = PRECIOS_CHICOS;
-    } else if (isOversize) {
-        basePrices = PRECIOS_OVERSIZE;
-    } else {
-        basePrices = PRECIOS;
-    }
-
-    return item.isDouble ? basePrices.doble : basePrices.simple;
+function freezeLegacyCartPrices(items) {
+    const charged = new Set();
+    items.forEach(item => {
+        if (!item || typeof item !== 'object') return;
+        if (Number(item.lockedUnitPrice) > 0) return;
+        const hoodie = /hoodie/i.test(item.category || '');
+        const buzo = item.category === 'Buzo Cuello Redondo';
+        const prices = hoodie ? [53000, 60000] : buzo ? [51000, 56000]
+            : item.age === 'chico' ? [33000, 36000] : item.cut === 'oversize' ? [41000, 48000] : [38000, 45000];
+        const override = Number(item.priceOverride?.[item.isDouble ? 'doble' : 'simple']);
+        const custom = item.isCustom || normalizeText(item.category) === 'personalizados';
+        const key = (item.designId || normalizeText(item.productName || item.frontName || item.code || String(item.id))) + '::' + normalizeText(item.customizationText || 'catalogo');
+        const extra = custom && !charged.has(key) ? 5000 : 0;
+        if (custom) charged.add(key);
+        item.lockedUnitPrice = (override > 0 ? override : prices[item.isDouble ? 1 : 0]) + extra;
+        item.pricingVersion = 'legacy';
+    });
 }
 
 function isHoodieItem(item) {
@@ -9645,14 +9616,9 @@ function getCustomDesignKey(item) {
 }
 
 function getCustomExtraAssignments(items) {
-    const chargedDesigns = new Set();
-
     return items.map(item => {
-        const designKey = getCustomDesignKey(item);
-        if (!designKey || chargedDesigns.has(designKey)) return 0;
-
-        chargedDesigns.add(designKey);
-        return PERSONALIZADO_EXTRA;
+        if (Number(item.lockedUnitPrice) > 0) return 0;
+        return getPersonalizationExtra(isCustomCartItem(item), item.isDouble, item.customPrintCount || 1);
     });
 }
 
@@ -9675,7 +9641,7 @@ function calculateVolumePromotion(items, deliveryMethod = selectedDeliveryMethod
             ? 'envío gratis a sucursal o punto de retiro'
             : deliveryMethod === 'taller'
                 ? 'retiro sin cargo en Villa Martelli'
-                : 'envío gratis a domicilio';
+                : 'envío a domicilio con tarifa según zona';
         return {
             id: 'general_3_plus',
             label: `3 prendas o más: 10% OFF + ${deliveryBenefit}`,
@@ -9683,7 +9649,7 @@ function calculateVolumePromotion(items, deliveryMethod = selectedDeliveryMethod
             subtotal: rawSubtotal,
             descuento: discount,
             total: rawSubtotal - discount,
-            envioGratis: true,
+            envioGratis: deliveryMethod === 'retiro_andreani' || deliveryMethod === 'taller',
             envioGratisPuntoAndreani: deliveryMethod === 'retiro_andreani'
         };
     }
@@ -9853,9 +9819,7 @@ function renderCartPreview() {
     const pointDeliveryLabel = totals.cantidad === 1
         ? `Sucursal o punto de retiro · ${zone ? `$${zone.point.toLocaleString('es-AR')}` : 'desde $6.000'}`
         : 'Sucursal o punto de retiro · GRATIS';
-    const homeDeliveryLabel = totals.cantidad >= 3
-        ? 'Domicilio · GRATIS'
-        : `Domicilio · ${zone ? `$${zone.home.toLocaleString('es-AR')}` : 'desde $9.000'}`;
+    const homeDeliveryLabel = `Domicilio · ${zone ? `$${zone.home.toLocaleString('es-AR')}` : 'desde $11.000'}`;
 
     const deliverySelector = `
         <div class="cart-customer-fields cart-delivery-checkout" id="cartDeliveryGroup">
@@ -9903,10 +9867,10 @@ function renderCartPreview() {
             </div>
             <div class="cart-customer-grid single"><div class="cart-cp-field"><label for="inputProvincia">Provincia</label><input type="text" id="inputProvincia" placeholder="Ej: Buenos Aires" autocomplete="address-level1"></div></div>`;
         customerHint = totals.cantidad >= 3
-            ? 'Con 3 prendas o más tenés 10% OFF y envío gratis a domicilio.'
+            ? 'Con 3 prendas o más tenés 10% OFF sobre las prendas. El envío a domicilio se abona según zona; a punto Andreani es gratis.'
             : totals.cantidad === 2
-                ? `Con 2 prendas, abonás únicamente la tarifa de domicilio correspondiente a tu zona${zone ? `: $${zone.home.toLocaleString('es-AR')}` : ' (desde $9.000)'}. El envío gratis es a sucursal o punto de retiro.`
-                : `Envío a domicilio ${zone ? `$${zone.home.toLocaleString('es-AR')}` : 'desde $9.000'}, según zona.`;
+                ? `Con 2 prendas, abonás únicamente la tarifa de domicilio correspondiente a tu zona${zone ? `: $${zone.home.toLocaleString('es-AR')}` : ' (desde $11.000)'}. El envío gratis es a sucursal o punto de retiro.`
+                : `Envío a domicilio ${zone ? `$${zone.home.toLocaleString('es-AR')}` : 'desde $11.000'}, según zona.`;
     } else if (selectedDeliveryMethod === 'retiro_andreani') {
         logisticsFields = `
             <div class="cart-customer-grid">
@@ -9971,7 +9935,7 @@ function renderCartPreview() {
         ${shippingForm}
         <div class="cart-preview-info" style="margin-top:12px;padding:12px;background:#0a0a0a;border:1px solid #222;border-radius:8px;font-size:0.8rem;color:#888;">
             <div style="margin-bottom:8px;">
-                <span style="color:#39ff14;">📦 ENVÍOS A TODO EL PAÍS:</span> Sucursal o punto de retiro desde $6.000 · Domicilio desde $9.000. 2 prendas: envío gratis a sucursal o punto de retiro; a domicilio abonás la tarifa de tu zona. 3 prendas o más: 10% OFF + envío gratis a todo el país. Retiro coordinado por Villa Martelli sin cargo.
+                <span style="color:#39ff14;">📦 ENVÍOS A TODO EL PAÍS:</span> Sucursal o punto de retiro desde $6.000 · Domicilio desde $11.000. 2 prendas: envío gratis a sucursal o punto de retiro; a domicilio abonás la tarifa de tu zona. 3 prendas o más: 10% OFF + envío gratis a punto Andreani; domicilio con tarifa según zona. Retiro coordinado por Villa Martelli sin cargo.
                 <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
             </div>
             <div>
@@ -10210,6 +10174,8 @@ function addToCartFromModal() {
         category: garmentCategory,
         backIndex: selectedBackIndex, // índice del dorso seleccionado
         isCustom: isCustom,
+        garment: selectedModalGarment,
+        customPrintCount: normalizeText(currentProduct.category) === 'personalizados' && isDouble ? 2 : 1,
         designId: currentCatalogDesign?.designId || '',
         customizationText: (document.getElementById('dorsoCustomInput')?.value || '').trim(),
         publicGarmentLabel: selectedModalGarment === 'sin_mangas' || usesBandLandingShownComposition() ? getModalGarmentLabel(currentProduct) : '',

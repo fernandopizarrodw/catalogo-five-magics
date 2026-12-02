@@ -79,6 +79,7 @@ async function main() {
             assert.deepEqual(errors,[]);
             const config = configs.find(config=>config.slug==='slayer');
             assert.deepEqual(await evaluate('[...document.querySelectorAll(".slayer-quick-grid [data-slayer-access]")].map(link=>link.dataset.slayerAccess)'),['reign-in-blood','south-of-heaven','hell-awaits','seasons','aguila','argentina-2026']);
+            assert.deepEqual(await evaluate('[...document.querySelectorAll(".slayer-quick-grid a span")].map(label=>label.textContent)'),['REIGN IN BLOOD · 1986','SOUTH OF HEAVEN · 1988','HELL AWAITS · 1985','SEASONS IN THE ABYSS · 1990','ÁGUILA SLAYER · EDICIONES 2026','SLAYER EN ARGENTINA · EDICIONES 2026']);
             assert(await evaluate('[...document.querySelectorAll(".slayer-quick-grid a")].every(link=>getComputedStyle(link).display!=="none")'));
             for(const access of ['reign-in-blood','south-of-heaven','hell-awaits','seasons','aguila','argentina-2026','sin_mangas','']){
                 await evaluate('currentSearch="no-match";document.getElementById("searchInput").value=currentSearch;selectBandLandingCollection("3d-fmd");selectBandLandingGarment("hoodie")');
