@@ -675,6 +675,12 @@
     font: 700 1.4rem/1.3 var(--font-body, Arial, sans-serif);
 }
 
+#modal.guided-purchase-modal .purchase-flow-start-price {
+    margin: 0 0 18px;
+    color: var(--magic-green);
+    font: 600 1.1rem/1.4 var(--font-body, Arial, sans-serif);
+}
+
 #modal.guided-purchase-modal .purchase-flow-panel[hidden],
 #modal.guided-purchase-modal .purchase-flow [hidden] {
     display: none !important;
@@ -7435,6 +7441,34 @@ header {
     overflow-wrap: anywhere;
 }
 
+body:not(.band-landing-page) .catalog-featured-collection-name {
+    font-size: 1.625rem;
+    line-height: 1.15;
+    min-height: 64px;
+}
+
+body:not(.band-landing-page) .catalog-toolbar.catalog-directory-active {
+    margin: 0 auto;
+    padding: 0;
+    min-height: 0;
+    border: 0;
+    background: transparent;
+}
+
+body:not(.band-landing-page) .catalog-directory-active > .search-box,
+body:not(.band-landing-page) .catalog-directory-active > .toolbar-row,
+body:not(.band-landing-page) .catalog-directory-active > .search-results-info,
+.catalog-band-directory-section[hidden] {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    body:not(.band-landing-page) .catalog-featured-collection-name {
+        font-size: 1.25rem;
+        min-height: 56px;
+    }
+}
+
 .catalog-featured-all-bands {
     display: block;
     width: min(100%, 420px);
@@ -7457,6 +7491,29 @@ header {
     border-color: var(--magic-green);
     background: rgba(57, 255, 20, 0.15);
 }
+
+body:not(.band-landing-page) .home-all-bands-btn,
+body:not(.band-landing-page) .catalog-featured-all-bands {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    min-height: 68px;
+    padding: 16px 20px;
+    border: 2px solid var(--magic-green);
+    border-radius: 12px;
+    background: var(--magic-green);
+    color: #080808;
+    font: 700 1.5rem/1.25 var(--font-title);
+    text-align: center;
+    cursor: pointer;
+}
+
+.home-all-bands-btn { margin: 18px 0; }
+.home-all-bands-btn strong { display: block; }
+.home-all-bands-btn span { display: block; margin-top: 6px; font: 500 1rem/1.4 var(--font-body); }
+.home-all-bands-btn:focus-visible,
+.catalog-featured-all-bands:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 
 .catalog-band-directory-grid.is-preview .catalog-band-card:nth-child(n + 9) {
     display: none;

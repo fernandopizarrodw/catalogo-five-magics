@@ -1733,10 +1733,14 @@ function showFullCatalog() {
 function showMoreBandsDirectory() {
     showFullCatalog();
     syncCatalogQuickFilters('more');
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-        setMoreBandsDirectoryExpanded(true);
-        document.querySelector('[data-directory-section="more"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }));
+    setMoreBandsDirectoryExpanded(true);
+    const section = document.querySelector('[data-directory-section="more"]');
+    section?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    const heading = section?.querySelector('h2');
+    if (heading) {
+        heading.tabIndex = -1;
+        heading.focus({ preventScroll: true });
+    }
 }
 
 let moreBandsDirectoryExpanded = (() => {
@@ -1752,6 +1756,8 @@ function setMoreBandsDirectoryExpanded(expanded) {
     const toggle = document.getElementById('catalogMoreBandsToggle');
     if (!grid || !toggle) return;
     moreBandsDirectoryExpanded = Boolean(expanded);
+    grid.closest('[data-directory-section="more"]').hidden = !moreBandsDirectoryExpanded;
+    document.getElementById('homeAllBandsBtn')?.setAttribute('aria-expanded', String(moreBandsDirectoryExpanded));
     grid.classList.toggle('is-preview', !moreBandsDirectoryExpanded);
     toggle.setAttribute('aria-expanded', String(expanded));
     toggle.textContent = expanded ? 'OCULTAR BANDAS' : 'VER TODAS LAS BANDAS';
@@ -5894,6 +5900,17 @@ function setModalPurchaseStep(step, focus = true) {
 function updateModalPurchaseFlow() {
     const flow = document.getElementById('modalPurchaseFlow');
     if (!flow) return;
+    const startPrice = flow.querySelector('.purchase-flow-start-price');
+    if (startPrice) {
+        const prices = selectedColor ? resolveModalPriceConfig() : getCommercialPrices({
+            category: getActiveGarmentCategory(currentProduct), cut: selectedCut, age: selectedAge,
+            garment: selectedModalGarment, color: 'blanco'
+        });
+        const double = selectedPrintMode === 'double';
+        const extra = selectedColor ? 0 : getPersonalizationExtra(isPersonalizedSelection(currentProduct), double,
+            normalizeText(currentProduct?.category) === 'personalizados' ? 2 : 1);
+        startPrice.textContent = `${selectedColor ? 'Precio' : 'Desde'} $${(prices[double ? 'doble' : 'simple'] + extra).toLocaleString('es-AR')} · ${double ? 'Frente + dorso' : 'Solo frente'}`;
+    }
     const shownComposition = selectedPrintMode === 'double' && usesBandLandingShownComposition();
     const preset = flow.querySelector('.purchase-flow-preset');
     if (preset) preset.hidden = flow.dataset.combination !== 'true' || flow.dataset.step === '4' || selectedPrintMode !== 'double' || !selectedCatalogBackRef;
@@ -5945,7 +5962,7 @@ function setupModalPurchaseFlow() {
     flow.id = 'modalPurchaseFlow';
     flow.className = 'purchase-flow';
     flow.setAttribute('aria-label', 'Configurá tu prenda en cuatro pasos');
-    flow.innerHTML = '<p class="purchase-flow-progress" aria-live="polite"></p><h3 tabindex="-1"></h3>';
+    flow.innerHTML = '<p class="purchase-flow-progress" aria-live="polite"></p><h3 tabindex="-1"></h3><p class="purchase-flow-start-price" aria-live="polite" data-flow-only></p>';
     const controls = [
         ['modalGarmentGroup', 'modalRemeraVariantGroup'],
         ['colorGroup', 'sizeGroup'],
@@ -7069,10 +7086,14 @@ function closeModal(fromHistory = false, shouldRestorePosition = true) {
         root.style.removeProperty('scroll-behavior');
     }
     resetModalImageZoom();
-    closeZoom();
+    closeZoom(true);
 }
 
 function requestModalClose() {
+    if (zoomOverlay.style.display === 'flex') {
+        closeZoom();
+        return;
+    }
     if (!modal.classList.contains('active')) return;
     if (history.state?.modal) {
         history.back();
@@ -7082,15 +7103,23 @@ function requestModalClose() {
 }
 
 function openZoom(src, alt = '') {
+    if (zoomOverlay.style.display !== 'flex') {
+        history.pushState({ ...history.state, fmdOverlay: 'zoom' }, '', window.location.href);
+    }
     zoomImg.src = src;
     zoomImg.alt = alt || 'Vista ampliada del diseño';
     resetFullImageZoom();
     zoomOverlay.style.display = 'flex';
-    setTimeout(() => zoomOverlay.classList.add('active'), 10);
+    setTimeout(() => { if (zoomOverlay.style.display === 'flex') zoomOverlay.classList.add('active'); }, 10);
 }
 
-function closeZoom() {
+function closeZoom(fromHistory = false) {
+    if (fromHistory !== true && zoomOverlay.style.display === 'flex' && history.state?.fmdOverlay === 'zoom') {
+        history.back();
+        return;
+    }
     zoomOverlay.classList.remove('active');
+    zoomOverlay.style.display = 'none';
     setTimeout(() => {
         zoomOverlay.style.display = 'none';
         resetFullImageZoom();
@@ -8249,6 +8278,8 @@ function setCatalogUniversalGarmentNoteVisible(visible) {
 }
 
 function renderCatalogDesignResults(designs) {
+    const homeSearch = document.querySelector('.home-band-search');
+    if (homeSearch) homeSearch.hidden = true;
     setCatalogUniversalGarmentNoteVisible(!isBandLandingMode());
     updateBandLandingFinalMessage();
     const visibleDesigns = designs.slice(0, catalogVisibleLimit);
@@ -8455,6 +8486,9 @@ const FEATURED_COLLECTION_ART = Object.freeze({
 });
 
 function renderCatalogBandDirectory(products) {
+    document.getElementById('homeAllBandsBtn')?.setAttribute('aria-expanded', String(moreBandsDirectoryExpanded));
+    const homeSearch = document.querySelector('.home-band-search');
+    if (homeSearch) homeSearch.hidden = false;
     setCatalogUniversalGarmentNoteVisible(false);
     const groups = new Map();
     products.forEach(product => {
@@ -8468,9 +8502,7 @@ function renderCatalogBandDirectory(products) {
     const initialLabels = ['Megadeth', 'Slayer', 'Iron Maiden', 'Ricardo Iorio', 'Helloween', 'Metallica', 'Pantera']
         .map(findLabel)
         .filter(Boolean);
-    const initialLabelKeys = new Set(initialLabels.map(normalizeText));
     const allLabels = [...groups.keys()]
-        .filter(label => !initialLabelKeys.has(normalizeText(label)))
         .sort((a, b) => a.localeCompare(b, 'es', { sensitivity: 'base' }));
 
     const renderBandCard = (label, emphasis = '') => {
@@ -8522,7 +8554,7 @@ function renderCatalogBandDirectory(products) {
         const isCollapsible = key === 'more';
         const isExpanded = isCollapsible && moreBandsDirectoryExpanded;
         return `
-        <section class="catalog-band-directory-section ${emphasis}" data-directory-section="${key}">
+        <section class="catalog-band-directory-section ${emphasis}" data-directory-section="${key}"${isCollapsible && !isExpanded ? ' hidden' : ''}>
             <div class="catalog-band-directory-head">
                 <h2>${title}</h2>
                 ${subtitle ? `<p>${subtitle}</p>` : ''}
@@ -8541,7 +8573,7 @@ function renderCatalogBandDirectory(products) {
     document.getElementById('productsCount').textContent = 'ELEGÍ UNA BANDA PARA VER SUS DISEÑOS';
     productsGrid.innerHTML = [
         renderSection('featured', 'COLECCIONES DESTACADAS', 'Una selección de nuestras colecciones para empezar a explorar.', initialLabels, 'is-primary'),
-        renderSection('more', 'MÁS BANDAS', 'Todo el catálogo sigue disponible.', allLabels)
+        renderSection('more', 'TODAS LAS BANDAS', 'Elegí una banda para ver todos sus diseños.', allLabels)
     ].join('');
     productsGrid.querySelectorAll('[data-band-filter]').forEach(button => {
         button.addEventListener('click', () => openBandAccess(decodeURIComponent(button.dataset.bandFilter)));
@@ -8549,12 +8581,7 @@ function renderCatalogBandDirectory(products) {
     document.getElementById('catalogMoreBandsToggle')?.addEventListener('click', event => {
         setMoreBandsDirectoryExpanded(event.currentTarget.getAttribute('aria-expanded') !== 'true');
     });
-    document.getElementById('catalogFeaturedAllBands')?.addEventListener('click', () => {
-        setMoreBandsDirectoryExpanded(true);
-        window.requestAnimationFrame(() => {
-            document.querySelector('[data-directory-section="more"]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-    });
+    document.getElementById('catalogFeaturedAllBands')?.addEventListener('click', showMoreBandsDirectory);
 
     ['megadethBackBtn', 'slayerBackBtn', 'maidenBackBtn'].forEach(id => {
         const button = document.getElementById(id);
@@ -8572,6 +8599,8 @@ function renderFilteredProducts(filtered) {
         renderCatalogBandDirectory(filtered);
         return;
     }
+    const homeSearch = document.querySelector('.home-band-search');
+    if (homeSearch) homeSearch.hidden = true;
     setCatalogUniversalGarmentNoteVisible(true);
     productsGrid.classList.remove('catalog-band-directory');
     document.querySelector('.catalog-toolbar')?.classList.remove('catalog-directory-active');
@@ -8984,6 +9013,9 @@ function openImageModal(src, alt) {
     }
 
     const imgModal = document.getElementById('imageModal');
+    if (!imgModal.classList.contains('active')) {
+        history.pushState({ ...history.state, fmdOverlay: 'image' }, '', window.location.href);
+    }
     const modalImage = document.getElementById('imageModalImg');
     modalImage.src = src;
     modalImage.alt = alt || 'Vista ampliada del diseño';
@@ -9100,7 +9132,11 @@ function openFmd3dPurchaseModal(src) {
     return true;
 }
 
-function closeImageModal() {
+function closeImageModal(fromHistory = false) {
+    if (fromHistory !== true && document.getElementById('imageModal').classList.contains('active') && history.state?.fmdOverlay === 'image') {
+        history.back();
+        return;
+    }
     document.getElementById('imageModal').classList.remove('active');
     if (!modal.classList.contains('active')) document.body.style.overflow = '';
 }
@@ -9117,7 +9153,17 @@ zoomImg.addEventListener('pointerdown', onFullZoomPointerDown);
 zoomImg.addEventListener('pointermove', onFullZoomPointerMove);
 zoomImg.addEventListener('pointerup', endFullZoomPointerDrag);
 zoomImg.addEventListener('pointercancel', endFullZoomPointerDrag);
-window.addEventListener('popstate', () => { if(modal.classList.contains('active')) closeModal(true); });
+window.addEventListener('popstate', () => {
+    if (zoomOverlay.style.display === 'flex') {
+        closeZoom(true);
+        return;
+    }
+    if (document.getElementById('imageModal').classList.contains('active')) {
+        closeImageModal(true);
+        return;
+    }
+    if (modal.classList.contains('active')) closeModal(true);
+});
 
 // Agregár soporte de teclado para navegación del carousel
 window.addEventListener('keydown', (e) => {
@@ -10318,7 +10364,8 @@ function loadProductFromHash() {
     if (hash.startsWith('diseno-')) {
         const designId = hash.slice('diseno-'.length);
         const design = catalogDesignById.get(designId);
-        if (design && isCatalogDesignInScope(design)) openCatalogDesign(designId);
+        if (design && isCatalogDesignInScope(design)
+            && !(modal.classList.contains('active') && currentCatalogDesign?.designId === designId)) openCatalogDesign(designId);
     } else if (hash.startsWith('producto-')) {
         const productId = parseInt(hash.split('-')[1]);
         const product = db.find(p => p.id === productId);

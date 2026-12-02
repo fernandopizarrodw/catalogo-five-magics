@@ -111,12 +111,10 @@
             <h1 class="hero-brand">FIVE MAGICS DESIGNS</h1>
             <h2 class="hero-tagline">REMERAS, HOODIES Y BUZOS DE METAL</h2>
             <div class="hero-divider"></div>
-            <p class="hero-description">Eleg&iacute; la banda, el dise&ntilde;o y la prenda. Tambi&eacute;n armamos personalizados a partir de tu idea, tapa o imagen.</p>
+            <p class="hero-description">Eleg&iacute; tu banda y encontr&aacute; tu pr&oacute;ximo dise&ntilde;o.</p>
             <div class="hero-actions">
-                <a href="#doble-estampa" class="hero-cta-btn">VER FRENTE + DORSO</a>
-                <a href="#catalogoPrincipal" class="hero-cta-btn" id="heroCtaBuzos" onclick="showFullCatalog(); return false;">EXPLORAR CAT&Aacute;LOGO</a>
-                <a href="#personalizado" class="hero-cta-btn hero-cta-btn-secondary" id="heroCtaWhatsapp">PEDIR DISEÑO PERSONALIZADO</a>
-                <a href="#sinMangas" class="hero-cta-btn hero-cta-btn-secondary">NUEVAS REMERAS SIN MANGAS</a>
+                <a href="#catalogoPrincipal" class="hero-cta-btn" id="heroCtaBuzos" onclick="showFullCatalog(); return false;">ELEGIR MI BANDA</a>
+                <a href="#doble-estampa" class="hero-cta-btn hero-cta-btn-secondary">VER FRENTE + DORSO</a>
             </div>
             <div class="hero-proof">
                 <span class="hero-proof-priority">IMPRESI&Oacute;N DTG &middot; NEGRO O BLANCO &middot; PRODUCCI&Oacute;N A PEDIDO</span>
@@ -130,6 +128,10 @@
         <div class="home-simple-head">
             <h2 id="homeBandSearchTitle">BUSCÁ TU BANDA O DISEÑO</h2>
         </div>
+        <button type="button" id="homeAllBandsBtn" class="home-all-bands-btn" aria-expanded="false" aria-controls="catalogMoreBandsGrid" onclick="showMoreBandsDirectory()">
+            <strong>VER TODAS LAS BANDAS</strong>
+            <span>Abrí la lista completa y elegí la tuya</span>
+        </button>
         <form id="homeBandSearchForm" role="search">
             <label class="home-band-search-label" for="homeBandSearchInput">Banda, disco, canción o código</label>
             <div class="search-box">
@@ -138,7 +140,104 @@
             </div>
         </form>
         <div id="homeBandSearchResults" class="home-band-search-results" hidden></div>
-        <a href="#catalogoPrincipal" class="catalog-quick-filter" onclick="showFullCatalog(); return false;">VER TODAS LAS BANDAS</a>
+    </section>
+
+    <!-- Toolbar: Buscador + Contador + Vista -->
+    <div class="catalog-toolbar" id="catalogoPrincipal">
+        <button type="button" class="megadeth-back-btn" id="megadethBackBtn" onclick="backToMegadethUniverse()" hidden>
+            ↑ VOLVER A UNIVERSO MEGADETH
+        </button>
+        <button type="button" class="megadeth-back-btn slayer-back-btn" id="slayerBackBtn" onclick="backToSlayerArchive()" hidden>
+            ↑ VOLVER A SLAYER EN ARGENTINA 2026
+        </button>
+        <button type="button" class="megadeth-back-btn maiden-back-btn" id="maidenBackBtn" onclick="backToMaidenArchive()" hidden>
+            ↑ VOLVER A MAIDEN EN ARGENTINA 2026
+        </button>
+        <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" />
+            </svg>
+            <input type="text" id="searchInput" placeholder="Buscar una banda o diseño...">
+            <button class="search-clear" id="searchClear">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <div class="catalog-quick-filters" aria-label="Accesos rápidos del catálogo">
+            <button type="button" class="catalog-quick-filter active" data-filter="all" onclick="showFullCatalog()">&larr; VOLVER A BANDAS</button>
+            <button type="button" class="catalog-quick-filter" data-filter="sin_mangas" onclick="filterByGarment('sin_mangas')">SIN MANGAS</button>
+            <button type="button" class="catalog-quick-filter" data-filter="Megadeth" onclick="openBandAccess('Megadeth')">MEGADETH</button>
+            <button type="button" class="catalog-quick-filter" data-filter="Slayer" onclick="openBandAccess('Slayer')">SLAYER</button>
+            <button type="button" class="catalog-quick-filter" data-filter="Iron Maiden" onclick="openBandAccess('Iron Maiden')">IRON MAIDEN</button>
+            <button type="button" class="catalog-quick-filter" data-filter="Metallica" onclick="openBandAccess('Metallica')">METALLICA</button>
+            <button type="button" class="catalog-quick-filter" data-filter="more" onclick="showMoreBandsDirectory()">MÁS BANDAS</button>
+        </div>
+
+        <!-- Filtros por banda (expandible para 100+ diseños) -->
+        <div class="band-filters">
+            <button class="filter-toggle" id="filterToggle">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                    <path d="M3 6h18M9 12h6M12 18h0" stroke="currentColor" stroke-width="2" fill="none"/>
+                </svg>
+                Filtros
+            </button>
+            <div class="filter-dropdown" id="filterDropdown">
+                <h3>Buscar por banda</h3>
+                <div class="filter-pills">
+                    <button class="filter-pill" data-filter="all">Todas</button>
+                    <button class="filter-pill" data-filter="Megadeth">Megadeth</button>
+                    <button class="filter-pill" data-filter="Pantera">Pantera</button>
+                    <button class="filter-pill" data-filter="Iron Maiden">Iron Maiden</button>
+                    <button class="filter-pill" data-filter="Metallica">Metallica</button>
+                    <button class="filter-pill" data-filter="Avenged Sevenfold">Avenged Sevenfold</button>
+                    <button class="filter-pill" data-filter="AC/DC">AC/DC</button>
+                    <button class="filter-pill" data-filter="Slayer">Slayer</button>
+                    <button class="filter-pill" data-filter="Epica">EPICA</button>
+                    <button class="filter-pill" data-filter="Rhapsody">RHAPSODY</button>
+                    <button class="filter-pill" data-filter="Personalizados">Personalizados</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="toolbar-row">
+            <span class="products-count" id="productsCount">38 diseños</span>
+            <div class="view-toggle">
+                <button class="view-btn active" id="viewGrid" title="Vista grilla">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                        <rect x="3" y="3" width="7" height="7" />
+                        <rect x="14" y="3" width="7" height="7" />
+                        <rect x="3" y="14" width="7" height="7" />
+                        <rect x="14" y="14" width="7" height="7" />
+                    </svg>
+                </button>
+                <button class="view-btn" id="viewGallery" title="Vista galería">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
+                        <rect x="3" y="3" width="18" height="4" />
+                        <rect x="3" y="10" width="18" height="4" />
+                        <rect x="3" y="17" width="18" height="4" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <div class="search-results-info" id="searchResultsInfo"></div>
+    </div>
+
+    <!-- Productos -->
+    <section class="products-section">
+        <div class="catalog-universal-garment-note is-hidden" id="catalogUniversalGarmentNote">
+            <strong>TU DISEÑO, TU PRENDA</strong>
+            <span>Remeras, hoodies y buzos con diseño solo al frente o frente y dorso.</span>
+        </div>
+        <div class="products-grid" id="productsGrid">
+            <!-- Se genera con JS -->
+        </div>
+        <div class="catalog-load-more" id="catalogLoadMore" hidden>
+            <p id="catalogLoadMoreStatus"></p>
+            <button type="button" onclick="loadMoreCatalogDesigns()">VER MÁS DISEÑOS</button>
+        </div>
     </section>
 
     <section class="home-sleeveless" id="doble-estampa" aria-labelledby="homeCombinationsTitle">
@@ -987,111 +1086,6 @@
             </div>
         </div>
     </nav>
-    <!-- CATALOGO PRINCIPAL -->
-    <section class="home-band-entry" aria-labelledby="homeBandEntryTitle">
-        <div class="home-simple-head">
-            <p>CATÁLOGO FMD</p>
-            <h2 id="homeBandEntryTitle">ELEGÍ TU BANDA</h2>
-            <span>Buscá una banda o elegí una de las opciones para ver sus diseños.</span>
-        </div>
-    </section>
-    <!-- Toolbar: Buscador + Contador + Vista -->
-    <div class="catalog-toolbar" id="catalogoPrincipal">
-        <button type="button" class="megadeth-back-btn" id="megadethBackBtn" onclick="backToMegadethUniverse()" hidden>
-            ↑ VOLVER A UNIVERSO MEGADETH
-        </button>
-        <button type="button" class="megadeth-back-btn slayer-back-btn" id="slayerBackBtn" onclick="backToSlayerArchive()" hidden>
-            ↑ VOLVER A SLAYER EN ARGENTINA 2026
-        </button>
-        <button type="button" class="megadeth-back-btn maiden-back-btn" id="maidenBackBtn" onclick="backToMaidenArchive()" hidden>
-            ↑ VOLVER A MAIDEN EN ARGENTINA 2026
-        </button>
-        <div class="search-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8" />
-                <path d="M21 21l-4.35-4.35" />
-            </svg>
-            <input type="text" id="searchInput" placeholder="Buscar una banda o diseño...">
-            <button class="search-clear" id="searchClear">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
-                    <path d="M18 6L6 18M6 6l12 12" />
-                </svg>
-            </button>
-        </div>
-
-        <div class="catalog-quick-filters" aria-label="Accesos rápidos del catálogo">
-            <button type="button" class="catalog-quick-filter active" data-filter="all" onclick="showFullCatalog()">&larr; VOLVER A BANDAS</button>
-            <button type="button" class="catalog-quick-filter" data-filter="sin_mangas" onclick="filterByGarment('sin_mangas')">SIN MANGAS</button>
-            <button type="button" class="catalog-quick-filter" data-filter="Megadeth" onclick="openBandAccess('Megadeth')">MEGADETH</button>
-            <button type="button" class="catalog-quick-filter" data-filter="Slayer" onclick="openBandAccess('Slayer')">SLAYER</button>
-            <button type="button" class="catalog-quick-filter" data-filter="Iron Maiden" onclick="openBandAccess('Iron Maiden')">IRON MAIDEN</button>
-            <button type="button" class="catalog-quick-filter" data-filter="Metallica" onclick="openBandAccess('Metallica')">METALLICA</button>
-            <button type="button" class="catalog-quick-filter" data-filter="more" onclick="showMoreBandsDirectory()">MÁS BANDAS</button>
-        </div>
-
-        <!-- Filtros por banda (expandible para 100+ diseños) -->
-        <div class="band-filters">
-            <button class="filter-toggle" id="filterToggle">
-                <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-                    <path d="M3 6h18M9 12h6M12 18h0" stroke="currentColor" stroke-width="2" fill="none"/>
-                </svg>
-                Filtros
-            </button>
-            <div class="filter-dropdown" id="filterDropdown">
-                <h3>Buscar por banda</h3>
-                <div class="filter-pills">
-                    <button class="filter-pill" data-filter="all">Todas</button>
-                    <button class="filter-pill" data-filter="Megadeth">Megadeth</button>
-                    <button class="filter-pill" data-filter="Pantera">Pantera</button>
-                    <button class="filter-pill" data-filter="Iron Maiden">Iron Maiden</button>
-                    <button class="filter-pill" data-filter="Metallica">Metallica</button>
-                    <button class="filter-pill" data-filter="Avenged Sevenfold">Avenged Sevenfold</button>
-                    <button class="filter-pill" data-filter="AC/DC">AC/DC</button>
-                    <button class="filter-pill" data-filter="Slayer">Slayer</button>
-                    <button class="filter-pill" data-filter="Epica">EPICA</button>
-                    <button class="filter-pill" data-filter="Rhapsody">RHAPSODY</button>
-                    <button class="filter-pill" data-filter="Personalizados">Personalizados</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="toolbar-row">
-            <span class="products-count" id="productsCount">38 diseños</span>
-            <div class="view-toggle">
-                <button class="view-btn active" id="viewGrid" title="Vista grilla">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
-                        <rect x="3" y="3" width="7" height="7" />
-                        <rect x="14" y="3" width="7" height="7" />
-                        <rect x="3" y="14" width="7" height="7" />
-                        <rect x="14" y="14" width="7" height="7" />
-                    </svg>
-                </button>
-                <button class="view-btn" id="viewGallery" title="Vista galería">
-                    <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18">
-                        <rect x="3" y="3" width="18" height="4" />
-                        <rect x="3" y="10" width="18" height="4" />
-                        <rect x="3" y="17" width="18" height="4" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-        <div class="search-results-info" id="searchResultsInfo"></div>
-    </div>
-
-    <!-- Productos -->
-    <section class="products-section">
-        <div class="catalog-universal-garment-note is-hidden" id="catalogUniversalGarmentNote">
-            <strong>TU DISEÑO, TU PRENDA</strong>
-            <span>Remeras, hoodies y buzos con diseño solo al frente o frente y dorso.</span>
-        </div>
-        <div class="products-grid" id="productsGrid">
-            <!-- Se genera con JS -->
-        </div>
-        <div class="catalog-load-more" id="catalogLoadMore" hidden>
-            <p id="catalogLoadMoreStatus"></p>
-            <button type="button" onclick="loadMoreCatalogDesigns()">VER MÁS DISEÑOS</button>
-        </div>
-    </section>
 
     <section class="home-custom-section" aria-labelledby="homeCustomTitle">
         <div>
