@@ -8475,7 +8475,7 @@ function getCatalogDirectoryImage(product) {
 }
 
 const FEATURED_COLLECTION_ART = Object.freeze({
-    megadeth: { image: 'images/doble_estampa_ejemplos/megadeth_rip_dbl.png', alt: 'Remera Megadeth Rust in Peace - Frente y dorso' },
+    megadeth: { image: 'images/albums/Rust_in_peace/rust_in_peace_portada.jpg', alt: 'Remera Megadeth Rust in Peace - Frente y dorso' },
     slayer: { image: 'images/slayer/dobles/remera_reign_in_blood_doble.jpg', alt: 'Remera Slayer Reign in Blood - Frente y dorso' },
     'iron maiden': { image: 'images/iron_maiden/iron_maiden_eddie_argentina_doble_estampa.jpg', alt: 'Remera Iron Maiden Eddie Argentina - Frente y dorso' },
     'ricardo iorio': { image: 'images/banda_sugeridas/ricardo_iorio/remera_v8_hermetica_almafuerte_iorio.jpg', alt: 'Remera Ricardo Iorio - V8, Hermética y Almafuerte - Frente y dorso' },
