@@ -1385,7 +1385,7 @@
             realProductProof: {
                 kicker: 'IRON MAIDEN',
                 title: 'PRODUCCIÓN FMD',
-                copy: 'Diseños que ya están saliendo del taller para octubre.',
+                copy: 'Una selección de nuestros trabajos terminados en el taller.',
                 specs: [
                     'Algodón peinado 24/1',
                     'Impresión DTG directa sobre la tela'

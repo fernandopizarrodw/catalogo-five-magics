@@ -41,19 +41,30 @@ function updateSelectedSitemap(selectedLandings) {
     return sitemap;
 }
 
-function extractSharedCommerceMarkup(source) {
-    const startMarker = '    <div class="zoom-overlay" id="zoomOverlay">';
-    const endMarker = '    <script src="js/band-archives-config.js" defer></script>';
-    const start = source.indexOf(startMarker);
-    const end = source.indexOf(endMarker);
-    if (start < 0 || end < 0 || end <= start) {
+function sharedCommerceRange(source) {
+    const start = source.indexOf('<div class="zoom-overlay" id="zoomOverlay">');
+    const custom = source.indexOf('<div id="customOrderModal"', start);
+    const formEnd = custom < 0 ? -1 : source.indexOf('</form>', custom);
+    const end = formEnd < 0 ? -1 : source.indexOf('</div>', formEnd) + '</div>'.length;
+    if (start < 0 || formEnd < 0 || end <= start) {
         throw new Error('No se pudo extraer el modal compartido desde index.html.');
     }
-    return source
-        .slice(start, end)
+    return { start, end };
+}
+
+function extractSharedCommerceMarkup(source) {
+    const { start, end } = sharedCommerceRange(source);
+    return source.slice(start, end)
         .replace(/\r\n?/g, '\n')
         .replace(/[ \t]+$/gm, '')
         .trim();
+}
+
+function syncExistingLanding(config, source, sharedMarkup) {
+    // Published HTML owns its editorial layout. Only the shared purchase UI is generated.
+    // Rebuilding an existing page from renderLanding would erase its hand-authored campaigns.
+    const { start, end } = sharedCommerceRange(source);
+    return source.slice(0, start) + customizeSharedCommerceMarkup(config, sharedMarkup) + source.slice(end);
 }
 
 function serializeInlineConfig(config) {
@@ -271,7 +282,7 @@ ${postShow.secondaryCtaLabel ? `                    <a class="band-landing-secon
                 <span><b>2 PRENDAS</b><em>ENVÍO GRATIS a sucursal o punto de retiro</em></span>
                 <span class="is-best"><b>3 PRENDAS O MÁS</b><em>10% OFF + ENVÍO GRATIS A PUNTO ANDREANI</em></span>
             </div>
-            <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
+            <p class="shipping-service-note">Podés combinar bandas, modelos, colores, talles y estampas simples o dobles. Domicilio siempre pago según zona. El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
         </section>`;
     const completeArchive = config.hideProminentAllDesigns ? null : config.prominentAllDesigns || (collections.length ? {
         kicker: 'CATÁLOGO COMPLETO',
@@ -511,7 +522,7 @@ ${curatedCards.map((card, index) => `                <button type="button" data-
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#050505">
     <title>${config.title}</title>
     <meta name="description" content="${config.description}">
@@ -537,7 +548,7 @@ ${curatedCards.map((card, index) => `                <button type="button" data-
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/styles/main.css?v=tarifario-final-20261202">
+    <link rel="stylesheet" href="/styles/main.css?v=audit-20261202">
     <link rel="stylesheet" href="/styles/band-landing.css">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H3XPM82ED"></script>
@@ -778,7 +789,7 @@ ${postShow ? `    <script>
     </script>
 ` : ''}    <script src="/js/band-archives-config.js" defer></script>
     <script src="/js/catalog-design.js" defer></script>
-    <script src="/js/app.js?v=tarifario-final-20261202" defer></script>
+    <script src="/js/app.js?v=audit-20261202" defer></script>
 </body>
 </html>
 `;
@@ -794,18 +805,26 @@ function main() {
     if (!selectedLandings.length) {
         throw new Error(`No existe una configuración para el archivo "${requestedSlug}".`);
     }
+    const changed = [];
     selectedLandings.forEach(config => {
         const outputPath = path.join(ROOT, config.output);
+        const existing = fs.existsSync(outputPath) ? fs.readFileSync(outputPath, 'utf8') : null;
+        const rendered = existing === null
+            ? renderLanding(config, sharedCommerceMarkup)
+            : syncExistingLanding(config, existing, sharedCommerceMarkup);
+        if (existing !== null && existing.replace(/\r\n/g, '\n') === rendered.replace(/\r\n/g, '\n')) {
+            process.stdout.write(`Sin cambios ${config.output}\n`);
+            return;
+        }
         fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-        fs.writeFileSync(outputPath, renderLanding(config, sharedCommerceMarkup), 'utf8');
-        process.stdout.write(`Generada ${path.relative(ROOT, outputPath)} para ${config.band}\n`);
+        fs.writeFileSync(outputPath, rendered, 'utf8');
+        changed.push(config);
+        process.stdout.write(`Actualizada ${path.relative(ROOT, outputPath)} para ${config.band}\n`);
     });
-    fs.writeFileSync(
-        SITEMAP_PATH,
-        requestedSlug ? updateSelectedSitemap(selectedLandings) : renderSitemap(),
-        'utf8'
-    );
-    process.stdout.write('Sitemap actualizado\n');
+    if (changed.length) {
+        fs.writeFileSync(SITEMAP_PATH, updateSelectedSitemap(changed), 'utf8');
+        process.stdout.write('Sitemap actualizado solo para paginas modificadas\n');
+    }
 }
 
 main();

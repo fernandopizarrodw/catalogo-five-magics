@@ -3201,7 +3201,8 @@ function updateModalOrderSummary() {
         if (document.getElementById('modalPurchaseFlow')) {
             const rows = [['Prenda', parts[0]], ['Color', parts[3]], ['Talle', selectedSize || 'Por elegir'], ['Estampa', parts[1]]];
             if (selectedPrintMode === 'double') {
-                rows.push(['Dorso', selectedCatalogBackRef?.selectionLabel || selectedCatalogBackRef?.label
+                rows.push([!selectedCatalogBackRef && selectedDorsoChips.size ? 'Idea de dorso' : 'Dorso', selectedCatalogBackRef?.selectionLabel || selectedCatalogBackRef?.label
+                    || (selectedDorsoChips.size ? `${Array.from(selectedDorsoChips).join(' + ')} · A confirmar` : '')
                     || (usesBandLandingShownComposition() ? 'Como se muestra en el mock' : 'A definir por WhatsApp')]);
             }
             summary.replaceChildren(...rows.map(([label, value]) => {
@@ -3607,6 +3608,7 @@ class CartSystem {
             backIndex: backIndex,
             backCode: backCode,
             backName: backName,
+            backIdeas: Array.isArray(options.backIdeas) ? [...options.backIdeas] : [],
             frontImage: options.frontImage || '',
             backImage: options.backImage || '',
             usesShownComposition: Boolean(options.usesShownComposition),
@@ -3760,7 +3762,7 @@ class CartSystem {
                 ? ''
                 : item.backCode && item.backName
                     ? `\n* Dorso: ${String(item.backName).replace(/^Dorso\s+/i, '').trim()} (${item.backCode})`
-                    : '\n* Dorso: a definir';
+                    : item.backIdeas?.length ? `\n* Idea de dorso: ${item.backIdeas.join(' + ')} · A confirmar` : '\n* Dorso: a definir';
             const extraLines = additionalDetails.length
                 ? `\n${additionalDetails.map(detail => `* ${detail}`).join('\n')}`
                 : '';
@@ -3829,7 +3831,7 @@ ${frontLine}${backLine}${extraLines}
                 : item.isDouble && item.backCode
                 ? `* Diseño 1: ${item.frontName || item.frontCode} (${item.frontCode})\n* Diseño 2: ${item.backName || item.backCode} (${item.backCode})`
                 : item.isDouble
-                    ? `* Diseño: ${item.frontName || item.frontCode}\n* Dorso: a definir`
+                    ? `* Diseño: ${item.frontName || item.frontCode}\n* ${item.backIdeas?.length ? 'Idea de dorso: '+item.backIdeas.join(' + ')+' · A confirmar' : 'Dorso: a definir'}`
                     : `* Diseño: ${item.frontName || item.code}`;
             const price = itemPrices[idx].toLocaleString('es-AR');
             return `${idx + 1}) ${item.productName}
@@ -4399,8 +4401,8 @@ function renderBandDesignShowcase() {
 // Cargar productos desde JSON
 async function loadProducts() {
     try {
-        const productsUrl = `${isBandLandingMode() ? '/data/products.json' : 'data/products.json'}?v=${Date.now()}`;
-        const response = await fetch(productsUrl);
+        const productsUrl = `${isBandLandingMode() ? '/data/products.json' : 'data/products.json'}?v=catalog-20261202`;
+        const response = await fetch(productsUrl, { cache: 'no-cache' });
         if (!response.ok) throw new Error('Error cargando productos');
         db = normalizeBandLandingProductAssets(repairCatalogEncoding(await response.json()));
         initializeCatalogDesigns();
@@ -5226,6 +5228,7 @@ function toggleChip(el){
         }
         selectedPrintMode = 'double';
         updateDobleWaLink();
+        updateModalOrderSummary();
     }catch(e){console.warn(e)}
 }
 
@@ -5836,7 +5839,7 @@ function getModalPurchaseProblem(throughStep) {
         if (!selectedSize) return { step: 2, group: 'sizeGroup', message: 'Elegí el talle para continuar. Podés consultar la tabla de medidas.' };
     }
     if (throughStep >= 3 && selectedPrintMode === 'double' && !usesBandLandingShownComposition()
-        && getCatalogDesignBackChoices().length && !selectedCatalogBackRef && !selectedCatalogBackDeferred) {
+        && getCatalogDesignBackChoices().length && !selectedCatalogBackRef && !selectedCatalogBackDeferred && !selectedDorsoChips.size) {
         return { step: 3, group: 'dorsoVariantsSection', message: 'Elegí un dorso o marcá que preferís definirlo por WhatsApp.' };
     }
     return null;
@@ -6254,7 +6257,7 @@ function renderCurrentModalCarousel() {
     carousel.innerHTML = modalImages.map((v, index) => `
         <div class="carousel-slide">
             ${renderModalDesignBadge(currentModalSourceIndexes[index])}
-            <img src="${v.img}" alt="${currentProduct?.name || ''}">
+            <img src="${v.img}" alt="${currentProduct?.name || ''}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">
         </div>
     `).join('');
     carouselDots.innerHTML = renderModalCarouselIndicators(modalImages, 0);
@@ -6739,7 +6742,7 @@ function openModal(id, variantIndex = undefined, scopedVariantIndexes = undefine
     carousel.innerHTML = modalImages.map((v, index) => `
         <div class="carousel-slide">
             ${renderModalDesignBadge(currentModalSourceIndexes[index])}
-            <img src="${v.img}" alt="${v.alt || currentCatalogDesign?.publicName || currentProduct.name}">
+            <img src="${v.img}" alt="${v.alt || currentCatalogDesign?.publicName || currentProduct.name}" loading="${index === 0 || index === currentSlide ? 'eager' : 'lazy'}" decoding="async">
         </div>
     `).join('');
     resetModalImageZoom();
@@ -9839,7 +9842,7 @@ function renderCartPreview() {
                         : ''}
                     ${item.isDouble && item.backName
                         ? `<div class="cart-preview-item-variant"><b>Dorso:</b> ${item.backName.replace(/^Dorso\s+/i, '')}</div>`
-                        : ''}
+                        : item.isDouble && item.backIdeas?.length ? `<div class="cart-preview-item-variant"><b>Idea de dorso:</b> ${item.backIdeas.join(' + ')} · A confirmar</div>` : ''}
                     ${item.isDouble ? '<span class="cart-preview-item-double">Frente y dorso</span>' : ''}
                     <div class="cart-preview-item-options">
                         <span class="cart-preview-option-tag">👤 ${edad}</span>
@@ -10198,7 +10201,7 @@ function addToCartFromModal() {
     const requiresCatalogBackDecision = isDouble
         && !usesBandLandingShownComposition()
         && catalogBackChoices.length > 0;
-    if (requiresCatalogBackDecision && !selectedCatalogBackRef && !selectedCatalogBackDeferred) {
+    if (requiresCatalogBackDecision && !selectedCatalogBackRef && !selectedCatalogBackDeferred && !selectedDorsoChips.size) {
         showNotification('Elegí un dorso o consultanos por WhatsApp.', 2600);
         markSelectionError('dorsoVariantsSection');
         const advancedPanel = document.getElementById('modalAdvancedPanel');
@@ -10230,6 +10233,7 @@ function addToCartFromModal() {
         orderCodeBase: getCurrentCatalogOrderCode(variantIndex) || '',
         usesShownComposition: isDouble && usesBandLandingShownComposition(),
         backName: selectedCatalogBackRef?.label || (selectedCatalogBackDeferred ? 'A definir por WhatsApp' : ''),
+        backIdeas: Array.from(selectedDorsoChips),
         backCode: selectedCatalogBackRef
             ? cart.generateCode(selectedCatalogBackRef.productId, selectedCatalogBackRef.variantIndex)
             : '',
