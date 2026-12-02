@@ -453,8 +453,8 @@
             defaultGarment: 'remera',
             showSizeGuide: true,
             garments: [
-                { key: 'remera', title: 'REMERAS', price: 'Desde $38.000', image: '/images/banda_sugeridas/kreator/kreator_extreme_aggression.jpg', alt: 'Remera Kreator Extreme Aggression frente y dorso' },
-                { key: 'sin_mangas', title: 'SIN MANGAS', price: 'Desde $38.000', image: '/images/banda_sugeridas/kreator/kreator sin mangas/violent sin mangas.jpg', alt: 'Remera sin mangas Kreator Violent Revolution' }
+                { key: 'remera', title: 'REMERAS', price: 'Desde $36.000', image: '/images/banda_sugeridas/kreator/kreator_extreme_aggression.jpg', alt: 'Remera Kreator Extreme Aggression frente y dorso' },
+                { key: 'sin_mangas', title: 'SIN MANGAS', price: 'Desde $35.000', image: '/images/banda_sugeridas/kreator/kreator sin mangas/violent sin mangas.jpg', alt: 'Remera sin mangas Kreator Violent Revolution' }
             ]
         },
         {
@@ -500,8 +500,8 @@
             ],
             garments: [
                 { key: 'hoodie', title: 'HOODIES', price: 'Desde $53.000', image: '/images/banda_sugeridas/nightwish/hoodie_nightwish_once.jpg', alt: 'Hoodie Nightwish Once' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/banda_sugeridas/nightwish/buzo_nightwish_once.jpg', alt: 'Buzo cuello redondo Nightwish Once' },
-                { key: 'remera', title: 'REMERAS', price: 'Desde $38.000', image: '/images/banda_sugeridas/nightwish/remera_nightwish_once.jpg', alt: 'Remera Nightwish Once' }
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/nightwish/buzo_nightwish_once.jpg', alt: 'Buzo cuello redondo Nightwish Once' },
+                { key: 'remera', title: 'REMERAS', price: 'Desde $36.000', image: '/images/banda_sugeridas/nightwish/remera_nightwish_once.jpg', alt: 'Remera Nightwish Once' }
             ]
         },
         {
@@ -595,9 +595,9 @@
                 'slayer-orange-skull-devil'
             ],
             garments: [
-                { key: 'remera', title: 'REMERAS', price: 'Desde $38.000', image: '/images/slayer/frente/slayer_reign_in_blood_frente.jpg', alt: 'Remera Slayer Reign in Blood' },
+                { key: 'remera', title: 'REMERAS', price: 'Desde $36.000', image: '/images/slayer/frente/slayer_reign_in_blood_frente.jpg', alt: 'Remera Slayer Reign in Blood' },
                 { key: 'hoodie', title: 'HOODIES', price: 'Desde $53.000', image: '/images/slayer/fmd_originals/hoodies/hoodie_slayer_fmd_angel_of_death.jpg', alt: 'Hoodie Slayer FMD Angel of Death' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/slayer/fmd_originals/buzos/buzo_slayer_fmd_angel_of_death.jpg', alt: 'Buzo cuello redondo Slayer FMD Angel of Death' }
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/slayer/fmd_originals/buzos/buzo_slayer_fmd_angel_of_death.jpg', alt: 'Buzo cuello redondo Slayer FMD Angel of Death' }
             ]
         },
         {
@@ -709,8 +709,8 @@
             ],
             garments: [
                 { key: 'hoodie', title: 'HOODIES', price: 'Desde $53.000', image: '/images/hoddies_fmd/rust_in_peace.jpg', alt: 'Hoodie Megadeth Rust in Peace' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/buzos cuello redondo/megadeth_rust_in_peace_original_fmd.jpg', alt: 'Buzo cuello redondo Megadeth Rust in Peace FMD' },
-                { key: 'remera', title: 'REMERAS', price: 'Desde $38.000', image: '/images/albums/Rust_in_peace/rust_in_peace.jpg', alt: 'Remera Megadeth Rust in Peace' }
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/buzos cuello redondo/megadeth_rust_in_peace_original_fmd.jpg', alt: 'Buzo cuello redondo Megadeth Rust in Peace FMD' },
+                { key: 'remera', title: 'REMERAS', price: 'Desde $36.000', image: '/images/albums/Rust_in_peace/rust_in_peace.jpg', alt: 'Remera Megadeth Rust in Peace' }
             ],
             collections: [
                 { id: 'featured', label: 'DESTACADOS MEGADETH FMD', match: { designIds: [
@@ -867,7 +867,7 @@
                 kicker: 'SELECCIÓN FMD',
                 title: '16 DISEÑOS PARA EMPEZAR',
                 copy: 'Eddies Argentinos, edición FMD y los nueve discos del tour en orden cronológico.',
-                priceLabel: 'Remeras desde $38.000',
+                priceLabel: 'Remeras desde $36.000',
                 ctaLabel: 'VER COLECCIÓN COMPLETA ·',
                 cards: [
                     { designId: 'cd-iron-maiden-eddie-gaucho-argentino--p7040', label: 'Eddie Gaucho Argentino', image: '/images/iron_maiden/remera_iron_maiden_eddie_gaucho_argentino_frente.jpg' },
@@ -1578,9 +1578,9 @@
                 'iron-maiden-somewhere-back-in-time-world-tour'
             ],
             garments: [
-                { key: 'remera', title: 'REMERAS', price: 'Desde $38.000', image: '/images/iron_maiden/9 discos 1 tour/iron_maiden_number.jpg', alt: 'Remera Iron Maiden The Number of the Beast' },
+                { key: 'remera', title: 'REMERAS', price: 'Desde $36.000', image: '/images/iron_maiden/9 discos 1 tour/iron_maiden_number.jpg', alt: 'Remera Iron Maiden The Number of the Beast' },
                 { key: 'hoodie', title: 'HOODIES', price: 'Desde $53.000', image: '/images/iron_maiden/9 discos 1 tour/hoodie_iron_maiden_killers.jpg', alt: 'Hoodie Iron Maiden Killers' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/iron_maiden/9 discos 1 tour/buzo_iron_maiden_number.jpg', alt: 'Buzo cuello redondo Iron Maiden The Number of the Beast' }
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/iron_maiden/9 discos 1 tour/buzo_iron_maiden_number.jpg', alt: 'Buzo cuello redondo Iron Maiden The Number of the Beast' }
             ]
         },
         {
@@ -1616,9 +1616,9 @@
                 'hermetica-interpretes'
             ],
             garments: [
-                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $65.000. Blanco: $53.000 / $60.000', image: '/images/banda_sugeridas/hermetica/hoodie_hermetica_acido.jpg', alt: 'Hoodie Hermética Ácido Argentino' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/banda_sugeridas/hermetica/buzo_hermetica_acido.jpg', alt: 'Buzo cuello redondo Hermética Ácido Argentino' },
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $40.000 · doble $49.000. Blanca: $38.000 / $45.000', image: '/images/banda_sugeridas/hermetica/remera_hermetica_acido.png', alt: 'Remera Hermética Ácido Argentino' }
+                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/banda_sugeridas/hermetica/hoodie_hermetica_acido.jpg', alt: 'Hoodie Hermética Ácido Argentino' },
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/hermetica/buzo_hermetica_acido.jpg', alt: 'Buzo cuello redondo Hermética Ácido Argentino' },
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/hermetica/remera_hermetica_acido.png', alt: 'Remera Hermética Ácido Argentino' }
             ]
         },
         {
@@ -1733,9 +1733,9 @@
                 'ricardo-iorio-blanco-y-negro'
             ],
             garments: [
-                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $65.000. Blanco: $53.000 / $60.000', image: '/images/banda_sugeridas/ricardo_iorio/hoodie_ioriov4.jpg', alt: 'Hoodie Ricardo Iorio solista' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/banda_sugeridas/hermetica/buzo_hermetica_acido.jpg', alt: 'Buzo Hermética Ácido Argentino' },
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $40.000 · doble $49.000. Blanca: $38.000 / $45.000', image: '/images/banda_sugeridas/ricardo_iorio/remera_almafuerte_album.jpg', alt: 'Remera Almafuerte' }
+                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/banda_sugeridas/ricardo_iorio/hoodie_ioriov4.jpg', alt: 'Hoodie Ricardo Iorio solista' },
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/hermetica/buzo_hermetica_acido.jpg', alt: 'Buzo Hermética Ácido Argentino' },
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/ricardo_iorio/remera_almafuerte_album.jpg', alt: 'Remera Almafuerte' }
             ]
         },
         {
@@ -1759,9 +1759,9 @@
             usesShownComposition: true,
             showSizeGuide: true,
             garments: [
-                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $65.000. Blanco: $53.000 / $60.000', image: '/images/banda_sugeridas/ozzy/hoodie_ozzy_blizzard.jpg', alt: 'Hoodie Ozzy Osbourne Blizzard of Ozz' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/banda_sugeridas/ozzy/buzo_bark_at_the_moon.jpg', alt: 'Buzo cuello redondo Ozzy Osbourne Bark at the Moon' },
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $40.000 · doble $49.000. Blanca: $38.000 / $45.000', image: '/images/banda_sugeridas/ozzy/remera_ozzy_blizzard_of_ozz.jpg', alt: 'Remera Ozzy Osbourne Blizzard of Ozz' }
+                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/banda_sugeridas/ozzy/hoodie_ozzy_blizzard.jpg', alt: 'Hoodie Ozzy Osbourne Blizzard of Ozz' },
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/ozzy/buzo_bark_at_the_moon.jpg', alt: 'Buzo cuello redondo Ozzy Osbourne Bark at the Moon' },
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/ozzy/remera_ozzy_blizzard_of_ozz.jpg', alt: 'Remera Ozzy Osbourne Blizzard of Ozz' }
             ]
         },
         {
@@ -2147,9 +2147,9 @@
                 ] } }
             ],
             garments: [
-                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $65.000. Blanco: $53.000 / $60.000', image: '/images/banda_sugeridas/helloween/hoodie_helloween_tour_40.jpg', alt: 'Hoodie Helloween 40 Years Anniversary Tour' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/banda_sugeridas/helloween/buzo_helloween_keeper_I.jpg', alt: 'Buzo cuello redondo Helloween Keeper of the Seven Keys Part I' },
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $40.000 · doble $49.000. Blanca: $38.000 / $45.000', image: '/images/banda_sugeridas/helloween/helloween_40_tour.jpg', alt: 'Remera Helloween 40 Tour' }
+                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/banda_sugeridas/helloween/hoodie_helloween_tour_40.jpg', alt: 'Hoodie Helloween 40 Years Anniversary Tour' },
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/helloween/buzo_helloween_keeper_I.jpg', alt: 'Buzo cuello redondo Helloween Keeper of the Seven Keys Part I' },
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/helloween/helloween_40_tour.jpg', alt: 'Remera Helloween 40 Tour' }
             ]
         },
         {
@@ -2395,9 +2395,9 @@
                 "cd-pantera-tour-2000--p418"
             ],
             garments: [
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $40.000 · doble $49.000. Blanca: $38.000 / $45.000', image: '/images/pantera/bonus-tracks/en-vivo-y-giras/remera_pantera_donington.jpg', alt: 'Remera Pantera Live From Donington 1994' },
-                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $65.000. Blanco: $53.000 / $60.000', image: '/images/pantera/discos/1996-the-great-southern-trendkill/hoodie_pantera_the_great_southern_trendkill.jpg', alt: 'Hoodie Pantera The Great Southern Trendkill' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/pantera/bonus-tracks/logos-y-cfh/buzo_pantera_logo_rojo.png', alt: 'Buzo Pantera CFH rojo, frente y dorso' }
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/pantera/bonus-tracks/en-vivo-y-giras/remera_pantera_donington.jpg', alt: 'Remera Pantera Live From Donington 1994' },
+                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/pantera/discos/1996-the-great-southern-trendkill/hoodie_pantera_the_great_southern_trendkill.jpg', alt: 'Hoodie Pantera The Great Southern Trendkill' },
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/pantera/bonus-tracks/logos-y-cfh/buzo_pantera_logo_rojo.png', alt: 'Buzo Pantera CFH rojo, frente y dorso' }
             ]
         },
         {
@@ -2421,9 +2421,9 @@
             usesShownComposition: true,
             showSizeGuide: true,
             garments: [
-                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $65.000. Blanco: $53.000 / $60.000', image: '/images/banda_sugeridas/tarja/hoodie_tarja_my_winter_storm.jpg', alt: 'Hoodie Tarja Turunen My Winter Storm' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/banda_sugeridas/tarja/buzo_tarja_my_winter_storm.jpg', alt: 'Buzo cuello redondo Tarja Turunen My Winter Storm' },
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $40.000 · doble $49.000. Blanca: $38.000 / $45.000', image: '/images/banda_sugeridas/tarja/remera_tarja_my_winter_storm.jpg', alt: 'Remera Tarja Turunen My Winter Storm' }
+                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/banda_sugeridas/tarja/hoodie_tarja_my_winter_storm.jpg', alt: 'Hoodie Tarja Turunen My Winter Storm' },
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/tarja/buzo_tarja_my_winter_storm.jpg', alt: 'Buzo cuello redondo Tarja Turunen My Winter Storm' },
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/tarja/remera_tarja_my_winter_storm.jpg', alt: 'Remera Tarja Turunen My Winter Storm' }
             ]
         },
         {
@@ -2448,9 +2448,9 @@
             designOrder: ["cd-epica-the-phantom-agony--p5016","cd-epica-design-your-universe--p5016","cd-epica-the-quantum-enigma--p5016","cd-epica-the-holographic-principle--p5016","cd-epica-omega--p5016","cd-epica-aspiral--p5016","epica-retrospect","cd-epica-omega-alive-dvd--p5016","cd-epica-20th-anniversary--p5016","cd-epica-logo--p5016"],
             collections: [{"id":"discos","label":"DISCOS","match":{"designIds":["cd-epica-the-phantom-agony--p5016","cd-epica-design-your-universe--p5016","cd-epica-the-quantum-enigma--p5016","cd-epica-the-holographic-principle--p5016","cd-epica-omega--p5016","cd-epica-aspiral--p5016"]}},{"id":"vivo-aniversarios","label":"EN VIVO Y ANIVERSARIOS","match":{"designIds":["epica-retrospect","cd-epica-omega-alive-dvd--p5016","cd-epica-20th-anniversary--p5016"]}},{"id":"logos","label":"LOGOS","match":{"designIds":["cd-epica-logo--p5016"]}}],
             garments: [
-                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $65.000. Blanco: $53.000 / $60.000', image: '/images/banda_sugeridas/epica/hoodie_epica_the_phantom_agony.jpg', alt: 'Hoodie EPICA The Phantom Agony' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/banda_sugeridas/epica/buzo_epica_quantum_enigma.jpg', alt: 'Buzo cuello redondo EPICA The Quantum Enigma' },
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $40.000 · doble $49.000. Blanca: $38.000 / $45.000', image: '/images/banda_sugeridas/epica/remera_epica_aspiral.jpg', alt: 'Remera EPICA Aspiral' }
+                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/banda_sugeridas/epica/hoodie_epica_the_phantom_agony.jpg', alt: 'Hoodie EPICA The Phantom Agony' },
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/epica/buzo_epica_quantum_enigma.jpg', alt: 'Buzo cuello redondo EPICA The Quantum Enigma' },
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/epica/remera_epica_aspiral.jpg', alt: 'Remera EPICA Aspiral' }
             ]
         },
         {
@@ -2484,9 +2484,9 @@
                 'dream-theater-logo'
             ],
             garments: [
-                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $65.000. Blanco: $53.000 / $60.000', image: '/images/banda_sugeridas/dream_theater/hoodie_dream_theater_images_and_words.jpg', alt: 'Hoodie Dream Theater Images and Words' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/banda_sugeridas/dream_theater/buzo_dream_theater_images_and_words.jpg', alt: 'Buzo cuello redondo Dream Theater Images and Words' },
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $40.000 · doble $49.000. Blanca: $38.000 / $45.000', image: '/images/banda_sugeridas/dream_theater/remera_dream_theater_images_and_words.jpg', alt: 'Remera Dream Theater Images and Words' }
+                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/banda_sugeridas/dream_theater/hoodie_dream_theater_images_and_words.jpg', alt: 'Hoodie Dream Theater Images and Words' },
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/dream_theater/buzo_dream_theater_images_and_words.jpg', alt: 'Buzo cuello redondo Dream Theater Images and Words' },
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/dream_theater/remera_dream_theater_images_and_words.jpg', alt: 'Remera Dream Theater Images and Words' }
             ]
         },
         {
@@ -2532,7 +2532,7 @@
                 'sonata-arctica-stones-grow-her-name'
             ],
             garments: [
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $40.000 · doble $49.000. Blanca: $38.000 / $45.000', image: '/images/banda_sugeridas/sonata_artica/remera_sonata_artica_30th_argentina_band_solo.jpg', alt: 'Remera Sonata Arctica 30th Anniversary Tour con la banda en Buenos Aires 2026' }
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/sonata_artica/remera_sonata_artica_30th_argentina_band_solo.jpg', alt: 'Remera Sonata Arctica 30th Anniversary Tour con la banda en Buenos Aires 2026' }
             ]
         },
         {
@@ -2593,7 +2593,7 @@
                 'cd-megadeth-marty-bn--p29'
             ],
             garments: [
-                { key: 'remera', title: 'REMERAS', price: 'Frontal $38.000 \u00b7 Doble $45.000', image: '/images/musicians/Marty_Friedman/TOUR 4.jpg', alt: 'Remera Marty Friedman Scenes 34th Anniversary Buenos Aires 2026' }
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/musicians/Marty_Friedman/TOUR 4.jpg', alt: 'Remera Marty Friedman Scenes 34th Anniversary Buenos Aires 2026' }
             ]
         },
         {
@@ -2626,7 +2626,7 @@
             designOrder: ["cd-def-leppard-rock-brigade--p5004","cd-def-leppard-pyromania--p5004","cd-def-leppard-pyromania-white--p5004","cd-def-leppard-pyromania-leopardo--p5004","cd-def-leppard-hysteria--p5004","cd-def-leppard-hysteria-white--p5004","cd-def-leppard-hysteria-leopardo-electrico--p5004","cd-def-leppard-hysteria-rock-brigade--p5004","cd-def-leppard-love-bites--p5004","cd-def-leppard-rock-till-you-drop-1983--p5004","cd-def-leppard-hysteria-1988-tour--p5004","cd-def-leppard-tour-2026--p5004","cd-def-leppard-est-1977--p5004","cd-def-leppard-logo-clasico--p5004","cd-def-leppard-shattered-logo--p5004"],
             collections: [{"id":"discos","label":"DISCOS Y CANCIONES","match":{"designIds":["cd-def-leppard-rock-brigade--p5004","cd-def-leppard-pyromania--p5004","cd-def-leppard-pyromania-white--p5004","cd-def-leppard-pyromania-leopardo--p5004","cd-def-leppard-hysteria--p5004","cd-def-leppard-hysteria-white--p5004","cd-def-leppard-hysteria-leopardo-electrico--p5004","cd-def-leppard-hysteria-rock-brigade--p5004","cd-def-leppard-love-bites--p5004"]}},{"id":"tours","label":"TOURS","match":{"designIds":["cd-def-leppard-rock-till-you-drop-1983--p5004","cd-def-leppard-hysteria-1988-tour--p5004","cd-def-leppard-tour-2026--p5004"]}},{"id":"logos","label":"LOGOS","match":{"designIds":["cd-def-leppard-est-1977--p5004","cd-def-leppard-logo-clasico--p5004","cd-def-leppard-shattered-logo--p5004"]}}],
             garments: [
-                { key: 'remera', title: 'REMERAS', price: 'Frontal $38.000 \u00b7 Doble $45.000', image: '/images/banda_sugeridas/def_leppard/def 8.jpg', alt: 'Remera Def Leppard Tour 2026 Argentina' }
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/def_leppard/def 8.jpg', alt: 'Remera Def Leppard Tour 2026 Argentina' }
             ]
         },
         {
@@ -2675,9 +2675,9 @@
             ],
             showSizeGuide: true,
             garments: [
-                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $65.000. Blanco: $53.000 / $60.000', image: '/images/argentina/hoodie_malvinas.jpg', alt: 'Hoodie negro Las Malvinas son Argentinas' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000', image: '/images/argentina/buzo_malvinas.jpg', alt: 'Buzo cuello redondo negro Las Malvinas son Argentinas' },
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $40.000 · doble $49.000. Blanca: $38.000 / $45.000', image: '/images/argentina/remera_malvinas.jpg', alt: 'Remera negra Las Malvinas son Argentinas' }
+                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/argentina/hoodie_malvinas.jpg', alt: 'Hoodie negro Las Malvinas son Argentinas' },
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/argentina/buzo_malvinas.jpg', alt: 'Buzo cuello redondo negro Las Malvinas son Argentinas' },
+                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/argentina/remera_malvinas.jpg', alt: 'Remera negra Las Malvinas son Argentinas' }
             ]
         }
     ]);

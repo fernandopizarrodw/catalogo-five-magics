@@ -1,35 +1,34 @@
 // === CONFIGURACIÓN DE PRECIOS ===
 const PRECIOS = {
-    simple: 40000,
-    doble: 49000,
-    simple_personalizado: 45000,
-    doble_personalizado: 56000
+    simple: 39000,
+    doble: 47000,
+    simple_personalizado: 44000,
+    doble_personalizado: 54000
 };
-const PRECIOS_CLASICA_BLANCA = { simple: 38000, doble: 45000 };
-const PRECIOS_SIN_MANGAS_NEGRA = { simple: 38000, doble: 45000 };
+const PRECIOS_CLASICA_BLANCA = { simple: 36000, doble: 44000 };
+const PRECIOS_SIN_MANGAS_NEGRA = { simple: 38000, doble: 46000 };
 const PRECIOS_SIN_MANGAS_BLANCA = { simple: 35000, doble: 42000 };
 const PRECIOS_OVERSIZE = {
-    simple: 45000,
-    doble: 54000,
-    simple_personalizado: 50000,
-    doble_personalizado: 61000
+    simple: 42000,
+    doble: 50000,
+    simple_personalizado: 47000,
+    doble_personalizado: 57000
 };
-const PRECIOS_OVERSIZE_BLANCA = { simple: 41000, doble: 48000 };
+const PRECIOS_OVERSIZE_BLANCA = { simple: 39000, doble: 46000 };
 const PRECIOS_CHICOS = {
     simple: 33000,
     doble: 36000
 };
 const PRECIOS_HOODIES = {
     simple: 56000,
-    doble: 65000
+    doble: 62000
 };
-// White double hoodie retains its previous price until FMD defines a replacement.
-const PRECIOS_HOODIE_BLANCO = { simple: 53000, doble: 60000 };
+const PRECIOS_HOODIE_BLANCO = { simple: 53000, doble: 59000 };
 const PRECIOS_BUZO_REDONDO = {
     simple: 54000,
     doble: 60000
 };
-const PRECIOS_BUZO_BLANCO = { simple: 51000, doble: 56000 };
+const PRECIOS_BUZO_BLANCO = { simple: 51000, doble: 57000 };
 const PERSONALIZADO_EXTRA = 5000;
 const PERSONALIZADO_AMBAS = 7000;
 const FECHA_VIGENCIA = "2 de diciembre de 2026";
@@ -998,9 +997,9 @@ function renderMegadethArchiveGrid() {
     if (!grid || !Array.isArray(db) || !db.length) return;
 
     const definitions = [
-        { id: 'remera', label: 'Remeras Megadeth', price: 'Desde $38.000' },
+        { id: 'remera', label: 'Remeras Megadeth', price: 'Desde $36.000' },
         { id: 'hoodie', label: 'Hoodies Megadeth', price: 'Desde $53.000' },
-        { id: 'buzo', label: 'Buzos Megadeth', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000' }
+        { id: 'buzo', label: 'Buzos Megadeth', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000' }
     ];
 
     grid.innerHTML = definitions.map(definition => {
@@ -3077,9 +3076,9 @@ const DELIVERY_LABELS = {
 };
 
 const SHIPPING_ZONES = Object.freeze({
-    amba: { label: 'AMBA (CABA y GBA)', point: 6000, home: 11000 },
-    centro: { label: 'Interior de Buenos Aires + Región Centro', point: 8000, home: 13000 },
-    resto: { label: 'Resto del país', point: 9000, home: 15000 }
+    amba: { label: 'AMBA (CABA y GBA)', point: 7000, home: 10000 },
+    centro: { label: 'Interior de Buenos Aires + Región Centro', point: 9000, home: 12000 },
+    resto: { label: 'Resto del país', point: 10000, home: 13000 }
 });
 
 function shippingZoneOptions(value = '') {
@@ -4449,7 +4448,7 @@ function renderSlayerArchiveGrid() {
                 id: 'remera',
                 label: 'Remeras Slayer',
                 meta: 'Clásicas y oversize',
-                price: 'Desde $38.000',
+                price: 'Desde $36.000',
                 image: findGarmentImage('remera')
             },
             {
@@ -4463,7 +4462,7 @@ function renderSlayerArchiveGrid() {
                 id: 'buzo',
                 label: 'Buzos Slayer',
                 meta: 'Cuello redondo unisex',
-                price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000',
+                price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000',
                 image: findGarmentImage('buzo')
             }
         ];
@@ -4506,7 +4505,7 @@ function renderEpicaArchiveGrid() {
                 id: 'remera',
                 label: 'Remeras EPICA',
                 meta: 'Estampa frontal',
-                price: 'Desde $38.000',
+                price: 'Desde $36.000',
                 image: findGarmentImage('remera'),
                 count: getVariantsByGarment('remera').length
             },
@@ -4522,7 +4521,7 @@ function renderEpicaArchiveGrid() {
                 id: 'buzo',
                 label: 'Buzos EPICA',
                 meta: 'Cuello redondo unisex',
-                price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000',
+                price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000',
                 image: findGarmentImage('buzo'),
                 count: getVariantsByGarment('buzo').length
             }
@@ -4724,9 +4723,9 @@ function renderMaidenArchiveGrid() {
     if (!grid || !section || !Array.isArray(db) || !db.length) return;
 
     const cards = [
-        { id: 'remera', title: 'Remeras Iron Maiden', price: 'Desde $38.000' },
+        { id: 'remera', title: 'Remeras Iron Maiden', price: 'Desde $36.000' },
         { id: 'hoodie', title: 'Hoodies Iron Maiden', price: 'Desde $53.000' },
-        { id: 'buzo', title: 'Buzos Iron Maiden', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $56.000' }
+        { id: 'buzo', title: 'Buzos Iron Maiden', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000' }
     ].map(card => ({ ...card, products: getMaidenArchiveProducts(card.id) }));
 
     if (!cards.some(card => card.products.length)) {
@@ -4901,12 +4900,12 @@ function formatPreciosDual(product = null) {
         }
         if (slayerGarment === 'remera') {
             return `<div class="dual-prices">
-        <div class="price-line"><span class="price-amount">$40.000</span><span class="price-label">Remera estampa frontal</span></div>
-        <div class="price-line"><span class="price-amount">$49.000</span><span class="price-label">Remera con frente y dorso</span></div>
+        <div class="price-line"><span class="price-amount">$39.000</span><span class="price-label">Remera estampa frontal</span></div>
+        <div class="price-line"><span class="price-amount">$47.000</span><span class="price-label">Remera con frente y dorso</span></div>
     </div>`;
         }
         return `<div class="dual-prices">
-        <div class="price-line"><span class="price-amount">$49.000</span><span class="price-label">Remera con frente y dorso</span></div>
+        <div class="price-line"><span class="price-amount">$47.000</span><span class="price-label">Remera con frente y dorso</span></div>
         <div class="price-line"><span class="price-amount">${formatCustomOrderPrice(PRECIOS_HOODIES.doble)}</span><span class="price-label">Hoodie con frente y dorso</span></div>
         <div class="price-line"><span class="price-amount">${formatCustomOrderPrice(PRECIOS_BUZO_REDONDO.doble)}</span><span class="price-label">Buzo con frente y dorso</span></div>
     </div>`;
@@ -9670,7 +9669,7 @@ function calculateVolumePromotion(items, deliveryMethod = selectedDeliveryMethod
     if (quantity === 1 && deliveryMethod === 'retiro_andreani') {
         return {
             id: 'volumen_una_prenda',
-            label: '1 prenda: envío a sucursal o punto de retiro desde $6.000 según zona',
+            label: '1 prenda: envío a sucursal o punto de retiro desde $7.000 según zona',
             description: 'Elegí dónde te queda más cómodo retirar.',
             subtotal: rawSubtotal,
             descuento: 0,
@@ -9817,9 +9816,9 @@ function renderCartPreview() {
     // Renderizar footer con resumen
     const zone = SHIPPING_ZONES[selectedShippingZone];
     const pointDeliveryLabel = totals.cantidad === 1
-        ? `Sucursal o punto de retiro · ${zone ? `$${zone.point.toLocaleString('es-AR')}` : 'desde $6.000'}`
+        ? `Sucursal o punto de retiro · ${zone ? `$${zone.point.toLocaleString('es-AR')}` : 'desde $7.000'}`
         : 'Sucursal o punto de retiro · GRATIS';
-    const homeDeliveryLabel = `Domicilio · ${zone ? `$${zone.home.toLocaleString('es-AR')}` : 'desde $11.000'}`;
+    const homeDeliveryLabel = `Domicilio · ${zone ? `$${zone.home.toLocaleString('es-AR')}` : 'desde $10.000'}`;
 
     const deliverySelector = `
         <div class="cart-customer-fields cart-delivery-checkout" id="cartDeliveryGroup">
@@ -9869,8 +9868,8 @@ function renderCartPreview() {
         customerHint = totals.cantidad >= 3
             ? 'Con 3 prendas o más tenés 10% OFF sobre las prendas. El envío a domicilio se abona según zona; a punto Andreani es gratis.'
             : totals.cantidad === 2
-                ? `Con 2 prendas, abonás únicamente la tarifa de domicilio correspondiente a tu zona${zone ? `: $${zone.home.toLocaleString('es-AR')}` : ' (desde $11.000)'}. El envío gratis es a sucursal o punto de retiro.`
-                : `Envío a domicilio ${zone ? `$${zone.home.toLocaleString('es-AR')}` : 'desde $11.000'}, según zona.`;
+                ? `Con 2 prendas, abonás únicamente la tarifa de domicilio correspondiente a tu zona${zone ? `: $${zone.home.toLocaleString('es-AR')}` : ' (desde $10.000)'}. El envío gratis es a sucursal o punto de retiro.`
+                : `Envío a domicilio ${zone ? `$${zone.home.toLocaleString('es-AR')}` : 'desde $10.000'}, según zona.`;
     } else if (selectedDeliveryMethod === 'retiro_andreani') {
         logisticsFields = `
             <div class="cart-customer-grid">
@@ -9878,7 +9877,7 @@ function renderCartPreview() {
                 <div class="cart-cp-field"><label for="inputLocalidad">Localidad</label><input type="text" id="inputLocalidad" placeholder="Ej: CABA" autocomplete="address-level2"></div>
             </div>`;
         customerHint = totals.cantidad === 1
-            ? `Envío a sucursal o punto de retiro ${zone ? `$${zone.point.toLocaleString('es-AR')}` : 'desde $6.000'}, según zona.`
+            ? `Envío a sucursal o punto de retiro ${zone ? `$${zone.point.toLocaleString('es-AR')}` : 'desde $7.000'}, según zona.`
             : 'Con 2 prendas o más, el envío a sucursal o punto de retiro es gratis.';
     } else if (selectedDeliveryMethod === 'taller') {
         customerHint = 'Villa Martelli, zona Tecnópolis · Lunes a viernes de 10 a 16 h. La dirección se coordina por WhatsApp.';
@@ -9935,7 +9934,7 @@ function renderCartPreview() {
         ${shippingForm}
         <div class="cart-preview-info" style="margin-top:12px;padding:12px;background:#0a0a0a;border:1px solid #222;border-radius:8px;font-size:0.8rem;color:#888;">
             <div style="margin-bottom:8px;">
-                <span style="color:#39ff14;">📦 ENVÍOS A TODO EL PAÍS:</span> Sucursal o punto de retiro desde $6.000 · Domicilio desde $11.000. 2 prendas: envío gratis a sucursal o punto de retiro; a domicilio abonás la tarifa de tu zona. 3 prendas o más: 10% OFF + envío gratis a punto Andreani; domicilio con tarifa según zona. Retiro coordinado por Villa Martelli sin cargo.
+                <span style="color:#39ff14;">📦 ENVÍOS A TODO EL PAÍS:</span> Sucursal o punto de retiro desde $7.000 · Domicilio desde $10.000. 2 prendas: envío gratis a sucursal o punto de retiro; a domicilio abonás la tarifa de tu zona. 3 prendas o más: 10% OFF + envío gratis a punto Andreani; domicilio con tarifa según zona. Retiro coordinado por Villa Martelli sin cargo.
                 <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
             </div>
             <div>

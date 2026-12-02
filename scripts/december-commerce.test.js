@@ -74,16 +74,16 @@ async function main() {
         for(const page of ['index.html',...configs.map(config=>config.output)]){
             const html=fs.readFileSync(path.join(root,page),'utf8');
             assert(html.includes('10% OFF + ENVÍO GRATIS A PUNTO ANDREANI'),page+' promotion');
-            assert(!html.includes('domicilio desde $9.000')&&!html.includes('Domicilio desde $9.000'),page+' shipping');
-            assert(html.includes('<option value="domicilio">Domicilio · desde $11.000</option>'),page+' custom delivery');
+            assert(!html.includes('domicilio desde $11.000')&&!html.includes('Domicilio desde $11.000'),page+' shipping');
+            assert(html.includes('<option value="domicilio">Domicilio · desde $10.000</option>'),page+' custom delivery');
             assert(!html.includes('desde value='),page+' valid markup');
         }
         const matrix=[
-            ['remera_clasica','negro',40000,49000],['remera_clasica','blanco',38000,45000],
-            ['oversize','negro',45000,54000],['oversize','blanco',41000,48000],
-            ['sin_mangas','negro',38000,45000],['sin_mangas','blanco',35000,42000],
-            ['chico','negro',33000,36000],['buzo','negro',54000,60000],['buzo','blanco',51000,56000],
-            ['hoodie','negro',56000,65000],['hoodie','blanco',53000,60000]
+            ['remera_clasica','negro',39000,47000],['remera_clasica','blanco',36000,44000],
+            ['oversize','negro',42000,50000],['oversize','blanco',39000,46000],
+            ['sin_mangas','negro',38000,46000],['sin_mangas','blanco',35000,42000],
+            ['chico','negro',33000,36000],['buzo','negro',54000,60000],['buzo','blanco',51000,57000],
+            ['hoodie','negro',56000,62000],['hoodie','blanco',53000,59000]
         ];
         for(const width of [390,1440]){
             await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<769});
@@ -111,45 +111,50 @@ async function main() {
                 }
                 return {
                     results,
-                    mixed:calculateVolumePromotion([item(),item(45000),item(54000)],'retiro_andreani'),
+                    mixed:calculateVolumePromotion([item(null,{isDouble:false}),item(),item(null,{cut:'oversize'})],'retiro_andreani'),
+                    simple:calculateVolumePromotion([item(null,{isDouble:false}),item(null,{isDouble:false}),item(null,{isDouble:false})],'retiro_andreani'),
+                    outerwear:calculateVolumePromotion([item(null,{category:'Hoodies FMD'}),item(null,{category:'Buzo Cuello Redondo'}),item(null,{isDouble:false})],'domicilio'),
                     custom:[calculateCartSubtotal([item(null,{isCustom:true,isDouble:false})]),calculateCartSubtotal([item(null,{isCustom:true,customPrintCount:1})]),calculateCartSubtotal([item(null,{isCustom:true,customPrintCount:2})]),calculateCartSubtotal([item(null,{isCustom:true,customPrintCount:2}),item(null,{isCustom:true,customPrintCount:2})])],
                     pending:getShippingCost('domicilio',3,''),
                     pickup:getShippingCost('taller',1,'')
                 };
             }.toString()+')()');
             for(const row of calculations.results){
-                assert.equal(row.subtotal,row.qty*49000);
+                assert.equal(row.subtotal,row.qty*47000);
                 assert.equal(row.discount,row.qty>=3?row.subtotal*.1:0);
-                const home={amba:11000,centro:13000,resto:15000}[row.zone],point={amba:6000,centro:8000,resto:9000}[row.zone];
+                const home={amba:10000,centro:12000,resto:13000}[row.zone],point={amba:7000,centro:9000,resto:10000}[row.zone];
                 assert.equal(row.shipping,row.method==='taller'?0:row.method==='domicilio'?home:row.qty>=2?0:point);
                 if(row.method==='domicilio')assert.equal(row.free,false);
             }
-            assert.deepEqual(calculations.custom,[45000,54000,56000,112000]);
-            assert.equal(calculations.mixed.subtotal,148000);assert.equal(calculations.mixed.total,133200);
-            assert.equal(calculations.mixed.total+11000,144200);
-            assert.equal(calculations.results.find(row=>row.qty===2&&row.zone==='amba'&&row.method==='retiro_andreani').total,98000);
-            assert.equal(calculations.results.find(row=>row.qty===3&&row.zone==='amba'&&row.method==='retiro_andreani').total,132300);
+            assert.deepEqual(calculations.custom,[44000,52000,54000,108000]);
+            assert.equal(calculations.mixed.subtotal,136000);assert.equal(calculations.mixed.total,122400);
+            assert.equal(calculations.mixed.total+10000,132400);
+            assert.equal(calculations.simple.descuento,11700);
+            assert.equal(calculations.outerwear.descuento,16100);
+            assert.equal(calculations.results.find(row=>row.qty===1&&row.zone==='amba'&&row.method==='domicilio').total,57000);
+            assert.equal(calculations.results.find(row=>row.qty===2&&row.zone==='amba'&&row.method==='retiro_andreani').total,94000);
+            assert.equal(calculations.results.find(row=>row.qty===3&&row.zone==='amba'&&row.method==='retiro_andreani').total,126900);
             assert.equal(calculations.pending,null);assert.equal(calculations.pickup,0);
             await evaluate('cart.cart=Array.from({length:3},()=>({id:7305,productName:"Prueba",frontName:"Frente",frontCode:"TEST",size:"M",category:"Bandas Sugeridas",color:"negro",age:"adulto",cut:"clasica",isDouble:true}));selectedDeliveryMethod="domicilio";selectedShippingZone="amba"');
-            assert.equal(await evaluate('calculateCartTotal().total'),143300);
+            assert.equal(await evaluate('calculateCartTotal().total'),136900);
             const message=await evaluate('cart.generateSummary()');
-            assert(message.includes('$147.000')&&message.includes('$14.700')&&message.includes('$11.000')&&message.includes('$143.300'),message);
+            assert(message.includes('$141.000')&&message.includes('$14.100')&&message.includes('$10.000')&&message.includes('$136.900'),message);
             await evaluate('openCartPreview()');
-            assert(await evaluate('document.querySelector("#cartPreviewModal").textContent.includes("Domicilio · $11.000")'));
+            assert(await evaluate('document.querySelector("#cartPreviewModal").textContent.includes("Domicilio · $10.000")'));
             assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
             await evaluate('document.getElementById("cartPreviewFooter").scrollIntoView({block:"start",behavior:"instant"})');
             await send('Page.captureScreenshot',{format:'png'}).then(shot=>fs.writeFileSync(path.join(reportDir,'cart-'+width+'.png'),Buffer.from(shot.data,'base64')));
             await evaluate('cart.clearCart();closeCartPreview();openCustomOrderBuilder();document.getElementById("customOrderGarment").value="clasica";document.getElementById("customOrderColor").value="Negra";document.getElementById("customOrderPrint").value="double";updateCustomOrderQuote()');
-            assert.equal(await evaluate('getCustomOrderDetails().productPrice'),56000);
+            assert.equal(await evaluate('getCustomOrderDetails().productPrice'),54000);
             assert(await evaluate('document.getElementById("customOrderQuote").textContent.includes("$7.000")'));
             assert(await evaluate('!document.getElementById("customOrderDelivery").textContent.includes("desde value=")'));
             await evaluate('document.getElementById("customOrderColor").value="Blanca";document.getElementById("customOrderColor").dispatchEvent(new Event("change"))');
-            assert.equal(await evaluate('getCustomOrderDetails().productPrice'),52000);
+            assert.equal(await evaluate('getCustomOrderDetails().productPrice'),51000);
             await evaluate('closeCustomOrderBuilder();localStorage.setItem("fmd_cart",JSON.stringify([{id:7305,category:"Bandas Sugeridas",color:"negro",cut:"clasica",age:"adulto",isDouble:true,size:"M"}]))');
             await navigate('/iron-maiden/');
             assert.equal(await evaluate('calculateCartSubtotal(cart.getCart())'),45000,'Legacy cart preserved');
             await evaluate('cart.clearCart()');
-            results.push({width,variants:matrix.length*2,shipping:calculations.results.length,examples:'A-D PASS',custom:true,legacy:true});
+            results.push({width,variants:matrix.length*2,shipping:calculations.results.length,examples:'A-E PASS',simpleAndMixedPromotions:true,custom:true,legacy:true});
         }
         assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
         console.log(JSON.stringify({status:'PASS',results,errors,failedAssets}));
