@@ -4,6 +4,28 @@ body[data-band="Slayer"] {
 }
 
 .slayer-header-chat { display: none; }
+.slayer-quick-grid .slayer-3d-card:last-child { display: block; }
+.band-landing-hero.slayer-simple-hero { grid-template-columns: minmax(0, 1fr); }
+.slayer-simple-hero .band-landing-hero-copy { max-width: 850px; }
+body[data-band="Slayer"] #productsGrid { scroll-margin-top: 90px; }
+.slayer-collection-filters { margin: 16px 0; }
+.slayer-collection-filters > summary,
+.slayer-optional-collection > summary {
+    min-height: 44px;
+    padding: 12px 0;
+    color: #fff;
+    font-family: "Oswald", sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+}
+.slayer-optional-collection:not([open]) { padding-block: 8px; }
+.slayer-quick-grid .slayer-3d-card span::after {
+    content: "VER VERSIONES";
+    display: block;
+    margin-top: 4px;
+    color: #fff;
+    font-size: .75rem;
+}
 .purchase-flow-preset:not([hidden]) { margin: 12px 0; padding: 12px; border: 1px solid #50302b; border-radius: 8px; }
 .purchase-flow-preset p { margin: 0 0 6px; font-size: .9rem; }
 .purchase-flow-preset button { min-height: 44px; padding: 8px 12px; background: #15100f; border: 1px solid #704039; border-radius: 6px; color: #fff; cursor: pointer; }
