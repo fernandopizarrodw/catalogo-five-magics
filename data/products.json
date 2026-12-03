@@ -18824,6 +18824,16 @@
         "img": "images/iron_maiden/dorsos opcionales/fmd_live_after_death_dorso.jpg",
         "name": "Dorso",
         "role": "back"
+      },
+      {
+        "img": "images/iron_maiden/fmd_live_after_death_frente_3D.jpg",
+        "name": "Live After Death · 3D FMD",
+        "designId": "iron-maiden-live-after-death-fmd",
+        "role": "front",
+        "selectionLabel": "Live After Death · 3D FMD",
+        "previewLabel": "Frente · 3D FMD",
+        "defaultPrintMode": "simple",
+        "isNew": true
       }
     ],
     "desc": "Diseno Iron Maiden edicion FMD 2026. Disponible para remera, hoodie y buzo cuello redondo.",
@@ -20672,6 +20682,22 @@
             "previewLabel": "Frente + dorso Live Undead · Logo rojo · Sin mangas"
           }
         ]
+      },
+      {
+        "img": "images/slayer/dobles/slayer_live_undead_frente_sin_mangas_doble_argentina.jpg",
+        "name": "Live Undead · Frente y dorso Argentina 2026",
+        "publicName": "Live Undead",
+        "designId": "slayer-live-undead",
+        "role": "front",
+        "garmentCategory": "Slayer",
+        "garmentStyle": "sin_mangas",
+        "color": "negro",
+        "selectionLabel": "Frente Live Undead",
+        "previewLabel": "Frente + dorso Argentina 2026 · Sin mangas",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Reign in Blood · Argentina 2026",
+        "orderVariantIndex": 0,
+        "isNew": true
       }
     ],
     "desc": "Slayer Live Undead doble estampa frente y dorso. Archivo Slayer FMD 2026.",
@@ -31174,5 +31200,35 @@
     "visibilityTier": "catalog",
     "garments": ["remera"],
     "img": "images/banda_sugeridas/primal_fear/primal fear im alive.jpg"
+  },
+  {
+    "id": 7370,
+    "band": "Avatar",
+    "category": "Bandas Sugeridas",
+    "name": "Don't Go in the Forest · Argentina 2027",
+    "designId": "avatar-dont-go-in-the-forest-argentina-2027",
+    "tipoPrecio": "doble",
+    "defaultPrintMode": "double",
+    "usesShownComposition": true,
+    "isNew": true,
+    "visibilityTier": "catalog",
+    "garments": ["remera"],
+    "img": "images/banda_sugeridas/avatar/avatar_hail_argentina.jpg",
+    "desc": "Avatar en Buenos Aires: 13 de enero de 2027, Teatro Flores. Frente Don't Go in the Forest y dorso rojo conmemorativo Argentina 2027, tal como se muestra en el mock."
+  },
+  {
+    "id": 7371,
+    "band": "Avatar",
+    "category": "Bandas Sugeridas",
+    "name": "Hail the Apocalypse",
+    "designId": "avatar-hail-the-apocalypse",
+    "tipoPrecio": "doble",
+    "defaultPrintMode": "double",
+    "usesShownComposition": true,
+    "isNew": true,
+    "visibilityTier": "catalog",
+    "garments": ["remera"],
+    "img": "images/banda_sugeridas/avatar/avatar_hail_v2.jpg",
+    "desc": "Avatar: frente Hail the Apocalypse y dorso con logo y símbolo rojo, tal como se muestra en el mock. Disponible con los cortes y talles del catálogo."
   }
 ]
