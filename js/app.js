@@ -116,6 +116,19 @@ const BAND_LANDING_URLS = Object.fromEntries(BAND_ARCHIVE_CONFIGS.map(config => 
     `/${String(config.slug || '').replace(/^\/+|\/+$/g, '')}/`
 ]));
 
+const FMD_ATTRIBUTION_KEY = 'fmd_campaign_attribution_v1';
+function getCampaignAttribution() {
+    let saved = {};
+    try { saved = JSON.parse(sessionStorage.getItem(FMD_ATTRIBUTION_KEY) || '{}'); } catch (_) {}
+    const query = new URLSearchParams(window.location.search);
+    const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    if (keys.some(key => query.has(key))) {
+        saved = Object.fromEntries(keys.map(key => [key, query.get(key)]).filter(([, value]) => value));
+        try { sessionStorage.setItem(FMD_ATTRIBUTION_KEY, JSON.stringify(saved)); } catch (_) {}
+    }
+    return saved;
+}
+getCampaignAttribution();
 function trackCatalogEvent(eventName, params = {}) {
     if (typeof gtag === 'undefined' || !eventName) return;
 
@@ -124,9 +137,7 @@ function trackCatalogEvent(eventName, params = {}) {
         page_path: window.location.pathname,
         archive: BAND_LANDING_BAND || 'catalogo_general',
         debug_mode: query.get('ga_debug') === '1' ? true : undefined,
-        utm_source: query.get('utm_source') || undefined,
-        utm_medium: query.get('utm_medium') || undefined,
-        utm_campaign: query.get('utm_campaign') || undefined
+        ...getCampaignAttribution()
     };
     const payload = Object.fromEntries(
         Object.entries({ ...context, ...params })
@@ -307,6 +318,12 @@ function selectBandLandingCollection(collectionId = '') {
             button.setAttribute('aria-selected', String(isActive));
         });
     }
+    if (BAND_LANDING_BAND === 'Slayer' && nextId) {
+        bandLandingGarment = '';
+        currentSearch = '';
+        if (searchInput) searchInput.value = '';
+        syncBandLandingFilterButtons();
+    }
     bandLandingCollection = nextId;
     trackCatalogEvent('archive_filter_collection', {
         band: BAND_LANDING_BAND,
@@ -319,6 +336,12 @@ function selectBandLandingCollection(collectionId = '') {
     });
     resetCatalogPagination();
     filterProducts();
+    if (BAND_LANDING_BAND === 'Slayer' && nextId) {
+        const combinations = document.getElementById('argentina-2026');
+        combinations.hidden = nextId !== 'argentina-2026';
+        if (!combinations.hidden) combinations.open = true;
+        document.querySelector('.products-section')?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    }
 }
 
 window.selectBandLandingCollection = selectBandLandingCollection;
@@ -587,7 +610,7 @@ let megadethGarmentPreference = null;
 let megadethSegmentPreference = 'all';
 const MEGADETH_PAGE_SIZE = 24;
 let megadethVisibleLimit = MEGADETH_PAGE_SIZE;
-const CATALOG_PAGE_SIZE = 24;
+const CATALOG_PAGE_SIZE = BAND_LANDING_BAND === 'Slayer' ? 12 : 24;
 const CATALOG_INITIAL_VISIBLE_LIMIT = Number.isFinite(Number(BAND_LANDING_CONFIG?.initialCatalogVisibleLimit))
     ? Math.max(1, Number(BAND_LANDING_CONFIG.initialCatalogVisibleLimit))
     : CATALOG_PAGE_SIZE;
@@ -2535,6 +2558,7 @@ function updateBandLandingModalSpecs() {
 
 function selectColor(color) {
     selectedColor = color;
+    if (BAND_LANDING_BAND === 'Slayer') trackCatalogEvent('color_select', { ...getModalAnalyticsContext(), color });
     clearSelectionError('colorGroup');
     const activeStyle = 'background:#e8432e;border:1px solid #e8432e;color:#fff;padding:6px 12px;border-radius:5px;font-size:0.8rem;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;';
     const inactiveStyle = 'background:#1a1a1a;border:1px solid #333;color:#888;padding:6px 12px;border-radius:5px;font-size:0.8rem;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;';
@@ -4410,6 +4434,7 @@ async function loadProducts() {
         updateCountsUI();
         if (ENABLE_UNIVERSE_SHOWCASES) renderUniverseShowcases();
         filterProducts(); // Renderizar después de cargar
+        window.dispatchEvent(new Event('fmd:catalog-ready'));
         renderBandDesignShowcase();
         renderHomeNews();
         window.FMDHomeSleeveless?.render();
@@ -5019,6 +5044,7 @@ function openWhatsapp(message, source = 'general') {
         ...getSlayerPurchaseContext(),
         event_category: 'engagement',
         event_label: source,
+        contact_type: source === 'cart_confirmar_pedido' ? 'configured_order' : currentProduct ? 'design_consultation' : 'general_consultation',
         band: currentCatalogDesign?.band || (currentProduct ? getCatalogBandLabel(currentProduct) : undefined),
         design_id: currentCatalogDesign?.designId,
         design_name: currentCatalogDesign?.publicName || currentProduct?.name || 'general',
@@ -5380,6 +5406,7 @@ function selectCatalogDesignBack(productId, variantIndex) {
         && Number(selectedCatalogBackRef.productId) === Number(choice.productId)
         && Number(selectedCatalogBackRef.variantIndex) === Number(choice.variantIndex);
     selectedCatalogBackRef = isSame ? null : choice;
+    if (BAND_LANDING_BAND === 'Slayer') trackCatalogEvent('back_select', { ...getModalAnalyticsContext(), back_code: selectedCatalogBackRef ? `${productId}:${variantIndex}` : 'none' });
     selectedCatalogBackDeferred = false;
     selectedBackIndex = -1;
     if (selectedCatalogBackRef) selectedPrintMode = 'double';
@@ -5781,7 +5808,9 @@ function getSlayerPurchaseContext() {
     const flow = document.getElementById('modalPurchaseFlow');
     return {
         purchase_route: flow?.dataset.purchaseRoute || 'custom',
-        entry_source: flow?.dataset.entrySource || 'catalog'
+        entry_source: flow?.dataset.entrySource || 'catalog',
+        collection: ({slayer_originals:'originals-only',slayer_threeD:'3d-fmd',slayer_anniversary:'reign-in-blood',argentina_2026:'argentina-2026'})[flow?.dataset.entrySource] || bandLandingCollection || undefined,
+        back_code: selectedCatalogBackRef ? `${selectedCatalogBackRef.productId}:${selectedCatalogBackRef.variantIndex}` : undefined
     };
 }
 
@@ -6492,6 +6521,7 @@ function openCatalogDesign(designId, initialGarment = '', entrySource = 'catalog
         band: design.band,
         design_id: design.designId,
         design_name: design.publicName,
+        collection: ({slayer_originals:'originals-only',slayer_threeD:'3d-fmd',slayer_anniversary:'reign-in-blood',argentina_2026:'argentina-2026'})[entrySource] || bandLandingCollection || undefined,
         initial_garment: requestedGarment || undefined
     });
     openModal(design.front.productId, design.front.variantIndex, undefined, 'catalog_design', designId, requestedGarment);
@@ -8082,6 +8112,7 @@ function selectCatalogBandGarment(garment = '') {
 window.selectCatalogBandGarment = selectCatalogBandGarment;
 
 function renderBandSleevelessShowcase(designs) {
+    if (BAND_LANDING_BAND === 'Slayer') return;
     let section = document.getElementById('catalogBandSleeveless');
     const band = isBandLandingMode() ? BAND_LANDING_BAND : currentCategory;
     const garment = isBandLandingMode() ? bandLandingGarment : currentGarmentFilter;
@@ -8249,6 +8280,13 @@ function getCatalogDesignResults() {
         if (priorityDiff) return priorityDiff;
         return a.publicName.localeCompare(b.publicName, 'es', { sensitivity: 'base' });
     });
+    if (BAND_LANDING_BAND === 'Slayer' && bandLandingCollection && !bandLandingGarment) {
+        return designs.flatMap(design => ['remera', 'sin_mangas', 'hoodie', 'buzo_cuello_redondo']
+            .filter(garment => garment === 'sin_mangas'
+                ? Boolean(getCatalogDesignSleevelessPreview(design))
+                : (design.previewsByGarment?.[garment] || []).some(ref => ref.garmentStyle !== 'sin_mangas'))
+            .map(displayGarment => ({ ...design, displayGarment })));
+    }
     return bandLandingOuterwear
         ? designs.flatMap(design => ['hoodie', 'buzo_cuello_redondo']
             .filter(garment => (design?.availableGarments || []).includes(garment))
@@ -8290,12 +8328,16 @@ function renderCatalogDesignResults(designs) {
     productsGrid.classList.add('catalog-design-grid');
     document.querySelector('.catalog-toolbar')?.classList.remove('catalog-directory-active');
 
+    const slayerCollection = BAND_LANDING_BAND === 'Slayer'
+        ? BAND_LANDING_COLLECTIONS.find(collection => collection.id === bandLandingCollection) : null;
+    if (BAND_LANDING_BAND === 'Slayer') document.getElementById('bandCatalogTitle').textContent = slayerCollection?.label || 'TODOS LOS DISEÑOS DE SLAYER';
     let heading = `${designs.length} DISEÑOS DISPONIBLES`;
     if (currentSearch) heading = `${designs.length} RESULTADOS`;
     else if (currentGarmentFilter === 'sin_mangas') heading = `${designs.length} DISEÑOS · SIN MANGAS`;
     else if (bandLandingOuterwear) heading = `${designs.length} OPCIONES · HOODIES Y BUZOS HELLOWEEN`;
     else if (isBandLandingMode() && bandLandingGarment) heading = `${designs.length} DISEÑOS · ${getBandLandingGarmentLabel()} ${BAND_LANDING_BAND.toUpperCase()}`;
     else if (currentCategory) heading = `${designs.length} DISEÑOS · ${String(currentCategory).toUpperCase()}`;
+    if (slayerCollection && !bandLandingGarment) heading = `${designs.length} OPCIONES · REMERAS, SIN MANGAS Y ABRIGOS`;
     document.getElementById('productsCount').textContent = heading;
 
     productsGrid.innerHTML = visibleDesigns.map(design => {
@@ -8365,8 +8407,8 @@ function renderCatalogDesignResults(designs) {
         const cardBadges = [...commercialBadges, ...explicitBadges]
             .filter((badge, index, all) => all.findIndex(item => normalizeText(item.label) === normalizeText(badge.label)) === index)
             .slice(0, 2);
-        return `<article class="catalog-design-card" data-design-id="${design.designId}">
-            <button type="button" class="catalog-design-card-main" onclick="${openAction}" aria-label="Ver diseño ${design.publicName}${design.displayGarment ? ` en ${design.displayGarment === 'hoodie' ? 'hoodie' : 'buzo'}` : ''}">
+        return `<article class="catalog-design-card" data-design-id="${design.designId}" data-display-garment="${cardGarment || preview.garment}">
+            <button type="button" class="catalog-design-card-main" onclick="${openAction}" aria-label="Ver diseño ${design.publicName}${design.displayGarment ? ` en ${getBandLandingGarmentLabel(design.displayGarment).toLowerCase()}` : ''}">
                 <span class="catalog-design-media">
                     ${cardBadges.length ? `<span class="catalog-design-badges">${cardBadges.map(badge => `<span class="catalog-design-badge ${badge.className}">${badge.label}</span>`).join('')}</span>` : ''}
                     <img src="${cardImage}" alt="${preview.alt || `${design.publicName} - ${design.band}`}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/logo/MARCA DE AGUA.png';">
@@ -8375,7 +8417,7 @@ function renderCatalogDesignResults(designs) {
                     <span class="catalog-design-band">${design.band}</span>
                     <strong>${design.publicName}</strong>
                     ${design.publicSubtitle ? `<span class="catalog-design-subtitle">${getPublicCommerceText(design.publicSubtitle)}</span>` : ''}
-                    ${design.displayGarment ? `<span class="catalog-design-garments"><b>Prenda:</b> ${design.displayGarment === 'hoodie' ? 'Hoodie' : 'Buzo'}</span>` : garmentLabels.length ? `<span class="catalog-design-garments"><b>Disponible en:</b> ${garmentLabels.join(' · ')}</span>` : ''}
+                    ${design.displayGarment ? `<span class="catalog-design-garments"><b>Prenda:</b> ${getBandLandingGarmentLabel(design.displayGarment)}</span>` : garmentLabels.length ? `<span class="catalog-design-garments"><b>Disponible en:</b> ${garmentLabels.join(' · ')}</span>` : ''}
                     <span class="catalog-design-price">${priceText}</span>
                     <span class="catalog-design-cta">VER DISEÑO</span>
                 </span>
@@ -9534,6 +9576,7 @@ function sendViaWhatsapp(postalCode = '', customerData = null) {
                 ? '¿Me confirmás el pedido y cómo seguimos con el pago?'
                 : '¿Me confirmás cómo seguimos?';
     const message = `Hola Five Magics!\n\nQuiero hacer este pedido:\n\n${summary}${shippingContext}\n\n${closing}`;
+    trackCatalogEvent('order_start', { order_type: 'configured_order', cart_items: cart.getCart().length, currency: 'ARS' });
     openWhatsapp(message, 'cart_confirmar_pedido');
 }
 
@@ -9979,6 +10022,7 @@ function renderCartPreview() {
                 <span class="value">$${totals.total.toLocaleString('es-AR')}</span>
             </div>
         </div>
+        ${BAND_LANDING_BAND === 'Slayer' ? `<p class="slayer-cart-benefit" role="status">${totals.cantidad === 1 ? 'Sumá una más y obtené envío gratis a punto de retiro.' : totals.cantidad === 2 ? 'Sumá una más y obtené 10% OFF + envío gratis a punto de retiro.' : 'Beneficios aplicados, según modalidad de entrega.'} Domicilio y moto se cotizan aparte.</p>` : ''}
         ${deliverySelector}
         ${shippingForm}
         <div class="cart-preview-info" style="margin-top:12px;padding:12px;background:#0a0a0a;border:1px solid #222;border-radius:8px;font-size:0.8rem;color:#888;">

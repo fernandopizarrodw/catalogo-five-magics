@@ -505,102 +505,312 @@
             ]
         },
         {
-            output: 'slayer/index.html',
-            slug: 'slayer',
-            band: 'Slayer',
-            displayName: 'SLAYER',
-            title: 'Slayer Argentina 2026 · Remeras y sin mangas | Five Magics Designs',
-            description: 'Colección Slayer Argentina 2026. Reign in Blood y clásicos en remeras y sin mangas, solo frente o frente y dorso. Producción a pedido y envíos a todo el país.',
-            canonical: 'https://catalogo.fivemagicsdesigns.com/slayer/',
-            image: '/images/slayer/dobles/remera_reign_in_blood_doble.jpg',
-            imageUrl: 'https://catalogo.fivemagicsdesigns.com/images/slayer/dobles/remera_reign_in_blood_doble.jpg',
-            heroTitle: 'ARGENTINA 2026 · 40 AÑOS DE REIGN IN BLOOD',
-            heroCopy: 'Reign in Blood y los clásicos de Slayer en remeras y sin mangas. Elegí tu diseño, color y estampa.',
-            finalTitle: '¿BUSCABAS OTRO DISEÑO DE SLAYER?',
-            finalCopy: 'También hacemos diseños personalizados a partir de una tapa, imagen o idea.',
-            whatsappMessage: 'Hola FMD! Quiero consultar por un diseño de Slayer a partir de una tapa, imagen o idea.',
-            defaultGarment: 'remera',
-            initialCatalogVisibleLimit: Number.MAX_SAFE_INTEGER,
-            usesShownComposition: true,
-            collections: [{"id":"reign-in-blood","label":"REIGN IN BLOOD · 1986","match":{"designIds":["cd-slayer-reign-in-blood--p7101","cd-slayer-reign-in-blood-40th-anniversary--p7113","slayer-reign-in-blood-tres-cruces","cd-slayer-fmd-originals--reign-in-blood-graphic","slayer-3d-fmd-reign-in-blood","slayer-3d-fmd-reign-in-blood-v2","cd-slayer-fmd-originals--reign-in-blood-3d"]}},{"id":"south-of-heaven","label":"SOUTH OF HEAVEN · 1988","match":{"designIds":["cd-slayer-south-of-heaven--p7103","cd-slayer-south-of-heaven-1988--p7103","cd-slayer-fmd-originals--south-of-heaven","cd-slayer-fmd-originals--south-of-heaven-graphic","slayer-3d-fmd-south-of-heaven","slayer-3d-fmd-south-of-heaven-original-1988"]}},{"id":"seasons","label":"SEASONS IN THE ABYSS · 1990","match":{"designIds":["cd-slayer-seasons-in-the-abyss--p7104","cd-slayer-seasons-v1--p7114","cd-slayer-fmd-originals--seasons-in-the-abyss","cd-slayer-fmd-originals--seasons-in-the-abyss-v2","slayer-3d-fmd-seasons-in-the-abyss"]}},{"id":"hell-awaits","label":"HELL AWAITS · 1985","match":{"designIds":["slayer-hell-awaits","slayer-hell-awaits-arte-alternativo","cd-slayer-fmd-originals--hell-awaits","slayer-3d-fmd-hell-awaits-roja","slayer-3d-fmd-hell-awaits-dorada"]}},{"id":"angel-of-death","label":"ANGEL OF DEATH · 1986","match":{"designIds":["cd-slayer-angel-of-death--p7102","cd-slayer-fmd-originals--angel-of-death","slayer-3d-fmd-angel-of-death"]}},{"id":"aguila","label":"ÁGUILA SLAYER · EDICIONES 2026","match":{"designIds":["slayer-aguila","slayer-3d-fmd-aguila"]}},{"id":"argentina-2026","label":"SLAYER EN ARGENTINA · EDICIONES 2026","match":{"designIds":["cd-slayer-reign-in-blood-argentina-2026--p7101","cd-slayer-goat-tour--p7122","slayer-aguila","slayer-3d-fmd-reign-in-blood"]}},{"id":"classics","label":"CLÁSICOS","match":{"albums":["Show No Mercy","Hell Awaits","South of Heaven","Seasons in the Abyss"]}},{"id":"3d-fmd","label":"3D FMD","match":{"designIds":["slayer-3d-fmd-reign-in-blood","slayer-3d-fmd-reign-in-blood-v2","slayer-3d-fmd-aguila","slayer-3d-fmd-angel-of-death","slayer-3d-fmd-south-of-heaven","slayer-3d-fmd-south-of-heaven-original-1988","slayer-3d-fmd-seasons-in-the-abyss","slayer-3d-fmd-hell-awaits-roja","slayer-3d-fmd-hell-awaits-dorada","slayer-3d-fmd-god-hates-us-all","slayer-3d-fmd-skull","slayer-3d-fmd-goat","slayer-3d-fmd-throne","slayer-3d-fmd-goat-flame","cd-slayer-fmd-originals--reign-in-blood-3d"]}},{"id":"fmd-originals","label":"EDICIONES FMD","match":{"designIds":["cd-slayer-fmd-originals--angel-of-death","cd-slayer-fmd-originals--hell-awaits","cd-slayer-fmd-originals--live-undead","cd-slayer-fmd-originals--logo","cd-slayer-fmd-originals--reign-in-blood-3d","cd-slayer-fmd-originals--reign-in-blood-graphic","cd-slayer-fmd-originals--seasons-in-the-abyss","cd-slayer-fmd-originals--seasons-in-the-abyss-v2","cd-slayer-fmd-originals--show-no-mercy","cd-slayer-fmd-originals--skull","cd-slayer-fmd-originals--soldiers","cd-slayer-fmd-originals--soldier-v2-graphic","cd-slayer-fmd-originals--south-of-heaven","cd-slayer-fmd-originals--south-of-heaven-graphic","cd-slayer-fmd-originals--throne","cd-slayer-fmd-originals--throne-remera-blanca","cd-slayer-remaster-fmd--p7121","cd-slayer-show-no-mercy-fmd--p7109","slayer-3d-fmd-reign-in-blood","slayer-3d-fmd-reign-in-blood-v2","slayer-3d-fmd-aguila","slayer-3d-fmd-angel-of-death","slayer-3d-fmd-south-of-heaven","slayer-3d-fmd-south-of-heaven-original-1988","slayer-3d-fmd-seasons-in-the-abyss","slayer-3d-fmd-hell-awaits-roja","slayer-3d-fmd-hell-awaits-dorada","slayer-3d-fmd-god-hates-us-all","slayer-3d-fmd-skull","slayer-3d-fmd-goat","slayer-3d-fmd-throne","slayer-3d-fmd-goat-flame"]}}],
-            designOrder: [
-                'cd-slayer-reign-in-blood--p7101',
-                'cd-slayer-reign-in-blood-40th-anniversary--p7113',
-                'slayer-reign-in-blood-tres-cruces',
-                'cd-slayer-fmd-originals--reign-in-blood-graphic',
-                'slayer-3d-fmd-reign-in-blood',
-                'slayer-3d-fmd-reign-in-blood-v2',
-                'cd-slayer-fmd-originals--reign-in-blood-3d',
-                'cd-slayer-angel-of-death--p7102',
-                'cd-slayer-fmd-originals--angel-of-death',
-                'slayer-3d-fmd-angel-of-death',
-                'cd-slayer-south-of-heaven--p7103',
-                'cd-slayer-south-of-heaven-1988--p7103',
-                'cd-slayer-fmd-originals--south-of-heaven',
-                'cd-slayer-fmd-originals--south-of-heaven-graphic',
-                'slayer-3d-fmd-south-of-heaven',
-                'slayer-3d-fmd-south-of-heaven-original-1988',
-                'cd-slayer-seasons-in-the-abyss--p7104',
-                'cd-slayer-seasons-v1--p7114',
-                'cd-slayer-fmd-originals--seasons-in-the-abyss',
-                'cd-slayer-fmd-originals--seasons-in-the-abyss-v2',
-                'slayer-3d-fmd-seasons-in-the-abyss',
-                'slayer-hell-awaits',
-                'slayer-hell-awaits-arte-alternativo',
-                'cd-slayer-fmd-originals--hell-awaits',
-                'slayer-3d-fmd-hell-awaits-roja',
-                'slayer-3d-fmd-hell-awaits-dorada',
-                'slayer-aguila',
-                'slayer-3d-fmd-aguila',
-                'cd-slayer-reign-in-blood-argentina-2026--p7101',
-                'cd-slayer-goat-tour--p7122',
-                'slayer-show-no-mercy',
-                'cd-slayer-show-no-mercy-v2--p7108',
-                'cd-slayer-show-no-mercy-fmd--p7109',
-                'cd-slayer-fmd-originals--show-no-mercy',
-                'slayer-live-undead',
-                'cd-slayer-fmd-originals--live-undead',
-                'cd-slayer-divine-intervention--p7118',
-                'cd-slayer-diabolus-in-musica--p7121',
-                'cd-slayer-remaster-fmd--p7121',
-                'slayer-3d-fmd-god-hates-us-all',
-                'cd-slayer-god-hates-us-all--p7112',
-                'cd-slayer-god-hates-us-all-v2--p7115',
-                'slayer-god-hates-us-all-corona-de-espinas',
-                'slayer-christ-illusion',
-                'cd-slayer-repentless--p7128',
-                'slayer-3d-fmd-goat-flame',
-                'slayer-3d-fmd-goat',
-                'slayer-3d-fmd-throne',
-                'slayer-3d-fmd-skull',
-                'slayer-kerry-king',
-                'cd-slayer-band--p7119',
-                'cd-slayer-demonic-admat--p7111',
-                'cd-slayer-logo--p7106',
-                'cd-slayer-fmd-originals--logo',
-                'cd-slayer-nation--p7110',
-                'cd-slayer-skull--p7116',
-                'cd-slayer-fmd-originals--skull',
-                'cd-slayer-slayer-v1--p7124',
-                'cd-slayer-slayer-v2--p7125',
-                'cd-slayer-slayer-v3--p7126',
-                'cd-slayer-slayer-v4--p7127',
-                'cd-slayer-skull-war--p7126',
-                'cd-slayer-fmd-originals--soldier-v2-graphic',
-                'cd-slayer-fmd-originals--soldiers',
-                'cd-slayer-fmd-originals--throne',
-                'cd-slayer-fmd-originals--throne-remera-blanca',
-                'slayer-logo-verde-calaveras-doradas',
-                'slayer-skull-rojo-logo-azul',
-                'slayer-soldier-en-llamas',
-                'slayer-orange-skull-devil'
+            "output": "slayer/index.html",
+            "slug": "slayer",
+            "band": "Slayer",
+            "displayName": "SLAYER",
+            "title": "Slayer Argentina 2026 · Remeras y sin mangas | Five Magics Designs",
+            "description": "Colección Slayer Argentina 2026. Reign in Blood y clásicos en remeras y sin mangas, solo frente o frente y dorso. Producción a pedido y envíos a todo el país.",
+            "canonical": "https://catalogo.fivemagicsdesigns.com/slayer/",
+            "image": "/images/slayer/dobles/remera_reign_in_blood_doble.jpg",
+            "imageUrl": "https://catalogo.fivemagicsdesigns.com/images/slayer/dobles/remera_reign_in_blood_doble.jpg",
+            "heroTitle": "ARGENTINA 2026 · 40 AÑOS DE REIGN IN BLOOD",
+            "heroCopy": "Reign in Blood y los clásicos de Slayer en remeras y sin mangas. Elegí tu diseño, color y estampa.",
+            "finalTitle": "¿BUSCABAS OTRO DISEÑO DE SLAYER?",
+            "finalCopy": "También hacemos diseños personalizados a partir de una tapa, imagen o idea.",
+            "whatsappMessage": "Hola FMD! Quiero consultar por un diseño de Slayer a partir de una tapa, imagen o idea.",
+            "defaultGarment": "remera",
+            "initialCatalogVisibleLimit": 9007199254740991,
+            "usesShownComposition": true,
+            "collections": [
+                {
+                    "id": "reign-in-blood",
+                    "label": "REIGN IN BLOOD · 1986",
+                    "match": {
+                        "designIds": [
+                            "cd-slayer-reign-in-blood--p7101",
+                            "cd-slayer-reign-in-blood-40th-anniversary--p7113",
+                            "slayer-reign-in-blood-tres-cruces",
+                            "cd-slayer-fmd-originals--reign-in-blood-graphic",
+                            "slayer-3d-fmd-reign-in-blood",
+                            "slayer-3d-fmd-reign-in-blood-v2",
+                            "cd-slayer-fmd-originals--reign-in-blood-3d"
+                        ]
+                    }
+                },
+                {
+                    "id": "south-of-heaven",
+                    "label": "SOUTH OF HEAVEN · 1988",
+                    "match": {
+                        "designIds": [
+                            "cd-slayer-south-of-heaven--p7103",
+                            "cd-slayer-south-of-heaven-1988--p7103",
+                            "cd-slayer-fmd-originals--south-of-heaven",
+                            "cd-slayer-fmd-originals--south-of-heaven-graphic",
+                            "slayer-3d-fmd-south-of-heaven",
+                            "slayer-3d-fmd-south-of-heaven-original-1988"
+                        ]
+                    }
+                },
+                {
+                    "id": "seasons",
+                    "label": "SEASONS IN THE ABYSS · 1990",
+                    "match": {
+                        "designIds": [
+                            "cd-slayer-seasons-in-the-abyss--p7104",
+                            "cd-slayer-seasons-v1--p7114",
+                            "cd-slayer-fmd-originals--seasons-in-the-abyss",
+                            "cd-slayer-fmd-originals--seasons-in-the-abyss-v2",
+                            "slayer-3d-fmd-seasons-in-the-abyss"
+                        ]
+                    }
+                },
+                {
+                    "id": "hell-awaits",
+                    "label": "HELL AWAITS · 1985",
+                    "match": {
+                        "designIds": [
+                            "slayer-hell-awaits",
+                            "slayer-hell-awaits-arte-alternativo",
+                            "cd-slayer-fmd-originals--hell-awaits",
+                            "slayer-3d-fmd-hell-awaits-roja",
+                            "slayer-3d-fmd-hell-awaits-dorada"
+                        ]
+                    }
+                },
+                {
+                    "id": "angel-of-death",
+                    "label": "ANGEL OF DEATH · 1986",
+                    "match": {
+                        "designIds": [
+                            "cd-slayer-angel-of-death--p7102",
+                            "cd-slayer-fmd-originals--angel-of-death",
+                            "slayer-3d-fmd-angel-of-death"
+                        ]
+                    }
+                },
+                {
+                    "id": "aguila",
+                    "label": "ÁGUILA SLAYER · EDICIONES 2026",
+                    "match": {
+                        "designIds": [
+                            "slayer-aguila",
+                            "slayer-3d-fmd-aguila"
+                        ]
+                    }
+                },
+                {
+                    "id": "argentina-2026",
+                    "label": "SLAYER EN ARGENTINA · EDICIONES 2026",
+                    "match": {
+                        "designIds": [
+                            "cd-slayer-reign-in-blood-argentina-2026--p7101",
+                            "cd-slayer-goat-tour--p7122",
+                            "slayer-aguila",
+                            "slayer-3d-fmd-reign-in-blood"
+                        ]
+                    }
+                },
+                {
+                    "id": "classics",
+                    "label": "CLÁSICOS",
+                    "match": {
+                        "albums": [
+                            "Show No Mercy",
+                            "Hell Awaits",
+                            "South of Heaven",
+                            "Seasons in the Abyss"
+                        ]
+                    }
+                },
+                {
+                    "id": "3d-fmd",
+                    "label": "3D FMD",
+                    "match": {
+                        "designIds": [
+                            "slayer-3d-fmd-reign-in-blood",
+                            "slayer-3d-fmd-reign-in-blood-v2",
+                            "slayer-3d-fmd-aguila",
+                            "slayer-3d-fmd-angel-of-death",
+                            "slayer-3d-fmd-south-of-heaven",
+                            "slayer-3d-fmd-south-of-heaven-original-1988",
+                            "slayer-3d-fmd-seasons-in-the-abyss",
+                            "slayer-3d-fmd-hell-awaits-roja",
+                            "slayer-3d-fmd-hell-awaits-dorada",
+                            "slayer-3d-fmd-god-hates-us-all",
+                            "slayer-3d-fmd-skull",
+                            "slayer-3d-fmd-goat",
+                            "slayer-3d-fmd-throne",
+                            "slayer-3d-fmd-goat-flame",
+                            "cd-slayer-fmd-originals--reign-in-blood-3d"
+                        ]
+                    }
+                },
+                {
+                    "id": "fmd-originals",
+                    "label": "EDICIONES FMD",
+                    "match": {
+                        "designIds": [
+                            "cd-slayer-fmd-originals--angel-of-death",
+                            "cd-slayer-fmd-originals--hell-awaits",
+                            "cd-slayer-fmd-originals--live-undead",
+                            "cd-slayer-fmd-originals--logo",
+                            "cd-slayer-fmd-originals--reign-in-blood-3d",
+                            "cd-slayer-fmd-originals--reign-in-blood-graphic",
+                            "cd-slayer-fmd-originals--seasons-in-the-abyss",
+                            "cd-slayer-fmd-originals--seasons-in-the-abyss-v2",
+                            "cd-slayer-fmd-originals--show-no-mercy",
+                            "cd-slayer-fmd-originals--skull",
+                            "cd-slayer-fmd-originals--soldiers",
+                            "cd-slayer-fmd-originals--soldier-v2-graphic",
+                            "cd-slayer-fmd-originals--south-of-heaven",
+                            "cd-slayer-fmd-originals--south-of-heaven-graphic",
+                            "cd-slayer-fmd-originals--throne",
+                            "cd-slayer-fmd-originals--throne-remera-blanca",
+                            "cd-slayer-remaster-fmd--p7121",
+                            "cd-slayer-show-no-mercy-fmd--p7109",
+                            "slayer-3d-fmd-reign-in-blood",
+                            "slayer-3d-fmd-reign-in-blood-v2",
+                            "slayer-3d-fmd-aguila",
+                            "slayer-3d-fmd-angel-of-death",
+                            "slayer-3d-fmd-south-of-heaven",
+                            "slayer-3d-fmd-south-of-heaven-original-1988",
+                            "slayer-3d-fmd-seasons-in-the-abyss",
+                            "slayer-3d-fmd-hell-awaits-roja",
+                            "slayer-3d-fmd-hell-awaits-dorada",
+                            "slayer-3d-fmd-god-hates-us-all",
+                            "slayer-3d-fmd-skull",
+                            "slayer-3d-fmd-goat",
+                            "slayer-3d-fmd-throne",
+                            "slayer-3d-fmd-goat-flame"
+                        ]
+                    }
+                },
+                {
+                    "id": "originals-only",
+                    "label": "FMD ORIGINALS",
+                    "match": {
+                        "designIds": [
+                            "cd-slayer-fmd-originals--angel-of-death",
+                            "cd-slayer-fmd-originals--hell-awaits",
+                            "cd-slayer-fmd-originals--live-undead",
+                            "cd-slayer-fmd-originals--logo",
+                            "cd-slayer-fmd-originals--reign-in-blood-3d",
+                            "cd-slayer-fmd-originals--reign-in-blood-graphic",
+                            "cd-slayer-fmd-originals--seasons-in-the-abyss",
+                            "cd-slayer-fmd-originals--seasons-in-the-abyss-v2",
+                            "cd-slayer-fmd-originals--show-no-mercy",
+                            "cd-slayer-fmd-originals--skull",
+                            "cd-slayer-fmd-originals--soldiers",
+                            "cd-slayer-fmd-originals--soldier-v2-graphic",
+                            "cd-slayer-fmd-originals--south-of-heaven",
+                            "cd-slayer-fmd-originals--south-of-heaven-graphic",
+                            "cd-slayer-fmd-originals--throne",
+                            "cd-slayer-fmd-originals--throne-remera-blanca"
+                        ]
+                    }
+                }
             ],
-            garments: [
-                { key: 'remera', title: 'REMERAS', price: 'Desde $36.000', image: '/images/slayer/frente/slayer_reign_in_blood_frente.jpg', alt: 'Remera Slayer Reign in Blood' },
-                { key: 'hoodie', title: 'HOODIES', price: 'Desde $53.000', image: '/images/slayer/fmd_originals/hoodies/hoodie_slayer_fmd_angel_of_death.jpg', alt: 'Hoodie Slayer FMD Angel of Death' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/slayer/fmd_originals/buzos/buzo_slayer_fmd_angel_of_death.jpg', alt: 'Buzo cuello redondo Slayer FMD Angel of Death' }
-            ]
+            "designOrder": [
+                "cd-slayer-reign-in-blood-argentina-2026--p7101",
+                "slayer-3d-fmd-aguila",
+                "cd-slayer-goat-tour--p7122",
+                "cd-slayer-reign-in-blood-40th-anniversary--p7113",
+                "cd-slayer-south-of-heaven--p7103",
+                "slayer-hell-awaits",
+                "cd-slayer-seasons-in-the-abyss--p7104",
+                "cd-slayer-angel-of-death--p7102",
+                "cd-slayer-fmd-originals--reign-in-blood-3d",
+                "cd-slayer-fmd-originals--south-of-heaven-graphic",
+                "slayer-3d-fmd-goat-flame",
+                "cd-slayer-fmd-originals--throne",
+                "cd-slayer-reign-in-blood--p7101",
+                "slayer-reign-in-blood-tres-cruces",
+                "cd-slayer-fmd-originals--reign-in-blood-graphic",
+                "slayer-3d-fmd-reign-in-blood",
+                "slayer-3d-fmd-reign-in-blood-v2",
+                "cd-slayer-fmd-originals--angel-of-death",
+                "slayer-3d-fmd-angel-of-death",
+                "cd-slayer-south-of-heaven-1988--p7103",
+                "cd-slayer-fmd-originals--south-of-heaven",
+                "slayer-3d-fmd-south-of-heaven",
+                "slayer-3d-fmd-south-of-heaven-original-1988",
+                "cd-slayer-seasons-v1--p7114",
+                "cd-slayer-fmd-originals--seasons-in-the-abyss",
+                "cd-slayer-fmd-originals--seasons-in-the-abyss-v2",
+                "slayer-3d-fmd-seasons-in-the-abyss",
+                "slayer-hell-awaits-arte-alternativo",
+                "cd-slayer-fmd-originals--hell-awaits",
+                "slayer-3d-fmd-hell-awaits-roja",
+                "slayer-3d-fmd-hell-awaits-dorada",
+                "slayer-aguila",
+                "slayer-show-no-mercy",
+                "cd-slayer-show-no-mercy-v2--p7108",
+                "cd-slayer-show-no-mercy-fmd--p7109",
+                "cd-slayer-fmd-originals--show-no-mercy",
+                "slayer-live-undead",
+                "cd-slayer-fmd-originals--live-undead",
+                "cd-slayer-divine-intervention--p7118",
+                "cd-slayer-diabolus-in-musica--p7121",
+                "cd-slayer-remaster-fmd--p7121",
+                "slayer-3d-fmd-god-hates-us-all",
+                "cd-slayer-god-hates-us-all--p7112",
+                "cd-slayer-god-hates-us-all-v2--p7115",
+                "slayer-god-hates-us-all-corona-de-espinas",
+                "slayer-christ-illusion",
+                "cd-slayer-repentless--p7128",
+                "slayer-3d-fmd-goat",
+                "slayer-3d-fmd-throne",
+                "slayer-3d-fmd-skull",
+                "slayer-kerry-king",
+                "cd-slayer-band--p7119",
+                "cd-slayer-demonic-admat--p7111",
+                "cd-slayer-logo--p7106",
+                "cd-slayer-fmd-originals--logo",
+                "cd-slayer-nation--p7110",
+                "cd-slayer-skull--p7116",
+                "cd-slayer-fmd-originals--skull",
+                "cd-slayer-slayer-v1--p7124",
+                "cd-slayer-slayer-v2--p7125",
+                "cd-slayer-slayer-v3--p7126",
+                "cd-slayer-slayer-v4--p7127",
+                "cd-slayer-skull-war--p7126",
+                "cd-slayer-fmd-originals--soldier-v2-graphic",
+                "cd-slayer-fmd-originals--soldiers",
+                "cd-slayer-fmd-originals--throne-remera-blanca",
+                "slayer-logo-verde-calaveras-doradas",
+                "slayer-skull-rojo-logo-azul",
+                "slayer-soldier-en-llamas",
+                "slayer-orange-skull-devil"
+            ],
+            "garments": [
+                {
+                    "key": "remera",
+                    "title": "REMERAS",
+                    "price": "Desde $36.000",
+                    "image": "/images/slayer/frente/slayer_reign_in_blood_frente.jpg",
+                    "alt": "Remera Slayer Reign in Blood"
+                },
+                {
+                    "key": "hoodie",
+                    "title": "HOODIES",
+                    "price": "Desde $53.000",
+                    "image": "/images/slayer/fmd_originals/hoodies/hoodie_slayer_fmd_angel_of_death.jpg",
+                    "alt": "Hoodie Slayer FMD Angel of Death"
+                },
+                {
+                    "key": "buzo_cuello_redondo",
+                    "title": "BUZOS",
+                    "price": "Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000",
+                    "image": "/images/slayer/fmd_originals/buzos/buzo_slayer_fmd_angel_of_death.jpg",
+                    "alt": "Buzo cuello redondo Slayer FMD Angel of Death"
+                }
+            ],
+            "editorialSelections": {
+                "specials": ["cd-slayer-fmd-originals--skull", "cd-slayer-fmd-originals--soldiers", "slayer-3d-fmd-goat-flame", "slayer-3d-fmd-throne"]
+            }
         },
+
         {
             output: 'megadeth/index.html',
             slug: 'megadeth',

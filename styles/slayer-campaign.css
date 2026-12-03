@@ -237,3 +237,59 @@ body[data-band="Slayer"] .july-shipping-promo strong { margin-top: 14px; font-si
     .slayer-3d-card:last-child { display: none; }
     .slayer-3d-card span { padding: 10px; font-size: .85rem; }
 }
+/* Commercial sections stay within the Slayer landing. */
+body[data-band="Slayer"] .slayer-benefits { width:min(1100px,calc(100% - 32px)); margin:18px auto; padding:16px; border:1px solid #50302b; border-radius:12px; box-sizing:border-box; display:grid; gap:8px; }
+body[data-band="Slayer"] .slayer-benefits strong { color:#ff806d; font:600 1rem 'Oswald',sans-serif; }
+body[data-band="Slayer"] .slayer-benefits p { margin:0; font-size:.85rem; line-height:1.5; color:#ccc; }
+body[data-band="Slayer"] .slayer-commerce-nav { display:flex; gap:8px; overflow-x:auto; width:min(1100px,calc(100% - 32px)); margin:16px auto; padding:4px 0 10px; }
+body[data-band="Slayer"] .slayer-commerce-nav a { flex:0 0 auto; display:flex; align-items:center; min-height:44px; padding:0 14px; border:1px solid #704039; border-radius:8px; color:#fff; text-decoration:none; font:600 .85rem 'Oswald',sans-serif; }
+body[data-band="Slayer"] .slayer-editorial-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:16px 0; }
+body[data-band="Slayer"] .slayer-editorial-card { display:flex; flex-direction:column; gap:8px; min-width:0; padding:0 0 12px; border:1px solid #50302b; border-radius:10px; background:#080808; color:#fff; cursor:pointer; text-align:left; overflow:hidden; font-family:inherit; }
+body[data-band="Slayer"] .slayer-editorial-card img { width:100%; height:auto; aspect-ratio:1080/1340; object-fit:contain; }
+body[data-band="Slayer"] .slayer-editorial-card strong, body[data-band="Slayer"] .slayer-editorial-card span { margin:0 12px; font-size:.9rem; }
+body[data-band="Slayer"] .slayer-editorial-card span:last-child { color:#ff806d; font:600 .85rem 'Oswald',sans-serif; min-height:44px; display:flex; align-items:center; margin-top:auto; }
+body[data-band="Slayer"] .slayer-editorial-card:focus-visible { outline:2px solid #ff806d; outline-offset:3px; }
+body[data-band="Slayer"] .slayer-editorial { scroll-margin-top:80px; }
+body[data-band="Slayer"] .slayer-editorial .band-landing-primary-cta { cursor:pointer; }
+body[data-band="Slayer"] .slayer-cart-benefit { padding:12px; border:1px solid #704039; border-radius:8px; color:#fff; font-size:.9rem; }
+@media(max-width:700px) {
+ body[data-band="Slayer"] .slayer-editorial-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+ body[data-band="Slayer"] .slayer-simple-hero { padding:20px; }
+ body[data-band="Slayer"] .slayer-simple-hero h1 { font-size:clamp(3rem,15vw,4.5rem); margin:4px 0; }
+ body[data-band="Slayer"] .slayer-simple-hero h2 { font-size:1.3rem; }
+ body[data-band="Slayer"] .slayer-simple-hero p { font-size:.88rem; line-height:1.5; margin:8px 0; }
+ body[data-band="Slayer"] .slayer-hero-actions { margin-top:14px; }
+ body[data-band="Slayer"] .slayer-show-grid { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:12px; }
+ body[data-band="Slayer"] .slayer-show-card { flex:0 0 78%; scroll-snap-align:start; }
+}
+
+@media(max-width:700px) {
+ body[data-band="Slayer"] .slayer-editorial-grid { display:grid; grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:46%; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:10px; }
+ body[data-band="Slayer"] .slayer-editorial-card { scroll-snap-align:start; }
+ body[data-band="Slayer"] .slayer-outerwear .band-landing-garment-grid { grid-template-columns:minmax(0,1fr); }
+ body[data-band="Slayer"] .slayer-outerwear .band-landing-garment-card { width:100%; min-width:0; }
+}
+
+/* Compact discovery: families filter the single catalog. */
+body[data-band="Slayer"] .slayer-family-grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:10px; }
+body[data-band="Slayer"] .slayer-family-card { min-width:0; display:block; color:#fff; text-decoration:none; text-align:center; border:1px solid #50302b; border-radius:8px; overflow:hidden; background:#080808; }
+body[data-band="Slayer"] .slayer-family-card img { display:block; width:100%; height:150px; object-fit:contain; }
+body[data-band="Slayer"] .slayer-family-card span { display:flex; min-height:44px; align-items:center; justify-content:center; padding:6px; font:600 .82rem/1.3 'Oswald',sans-serif; }
+body[data-band="Slayer"] .slayer-special-filters { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+body[data-band="Slayer"] .slayer-special-filters button { min-height:44px; padding:8px 14px; border:1px solid #704039; border-radius:8px; background:#15100f; color:#fff; font:600 .9rem 'Oswald',sans-serif; cursor:pointer; }
+body[data-band="Slayer"] #argentina-2026[hidden] { display:none; }
+body[data-band="Slayer"] .slayer-editorial-card strong { margin-bottom:6px; }
+body[data-band="Slayer"] .slayer-family-card:focus-visible { outline:2px solid #ff806d; outline-offset:2px; }
+@media(max-width:700px) {
+ body[data-band="Slayer"] .slayer-family-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+ body[data-band="Slayer"] .slayer-family-card img { height:110px; }
+ body[data-band="Slayer"] .slayer-family-card span { font-size:.73rem; }
+ body[data-band="Slayer"] .slayer-3d { margin-block:16px; padding:14px; }
+ body[data-band="Slayer"] .slayer-3d h2 { font-size:1.8rem; margin:0 0 12px; }
+ body[data-band="Slayer"] .slayer-benefits { margin-block:12px; gap:6px; }
+ body[data-band="Slayer"] .slayer-benefits strong { font-size:.88rem; }
+ body[data-band="Slayer"] .slayer-editorial-grid { margin-block:10px; }
+ body[data-band="Slayer"] .slayer-editorial-card img { max-height:180px; }
+}
+
+body[data-band="Slayer"] .products-section { scroll-margin-top: 85px; }
