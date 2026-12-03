@@ -9,7 +9,7 @@ module.exports = [
     ] },
     { key: 'angel-1986', product: 7102, variant: 0, front: 'slayer_angel_of_death_1986_frente', sleeve: 'slayer_angel_of_death_1986_frente_sin_mangas', label: 'Angel of Death · 1986', backs: [
         { art: 'slayer_angel_of_death_dorso_logo', label: 'Dorso Angel of Death · Logo blanco' },
-        { art: 'slayer_angel_of_death_dorso_tracklist', label: 'Dorso Angel of Death · Letra', existingDouble: 'images/slayer/remera_angel_of_death.jpg' }
+        { art: 'slayer_angel_of_death_dorso_tracklist', label: 'Dorso Angel of Death · Letra', existingDouble: 'images/slayer/dobles/remera_angel_of_death.jpg' }
     ] },
     { key: 'south-fmd', product: 7103, variant: 0, front: 'slayer_south_of_heaven_frente', sleeve: 'slayer_south_of_heaven_frente_sin_mangas', label: 'South of Heaven · FMD', backs: [{ art: 'slayer_south_of_heaven_dorso', label: 'Dorso Slayer · Logo rojo', double: 'remera_south_of_heaven_doble', sleeveDouble: 'remera_south_of_heaven_doble_sin_mangas' }] },
     { key: 'south-1988', product: 7103, publicName: 'South of Heaven · 1988', designId: 'cd-slayer-south-of-heaven-1988--p7103', front: 'slayer_south_of_heaven_1988_frente', sleeve: 'slayer_south_of_heaven_1988_frente_sin_mangas', label: 'South of Heaven · 1988', backs: [{ art: 'slayer_south_of_heaven_1988_dorso', label: 'Dorso South of Heaven · Canciones', double: 'remera_south_of_heaven_1988_doble', sleeveDouble: 'remera_south_of_heaven_1988_doble_sin_mangas' }] },

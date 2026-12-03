@@ -12782,7 +12782,7 @@
         "designId": "cd-slayer-fmd-originals--soldier-v2-graphic"
       },
       {
-        "img": "images/slayer/fmd_originals/remera_slayer_blanca_throne_blanca.jpg",
+        "img": "images/slayer/dobles/remera_slayer_blanca_throne_blanca.jpg",
         "name": "Slayer FMD Originals Throne - Remera blanca frente y dorso",
         "garmentCategory": "Slayer",
         "color": "blanco",
@@ -12908,7 +12908,7 @@
         "modalOrder": 2,
         "colorPreviews": [
           {
-            "img": "images/slayer/slayer_hell_awaits_sin_mangas_fmd_blanca.jpg",
+            "img": "images/slayer/dobles/slayer_hell_awaits_sin_mangas_fmd_blanca.jpg",
             "color": "blanco",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Sin mangas blanca - Frente y dorso",
@@ -13081,10 +13081,10 @@
     "tipoPrecio": "simple",
     "isNew": true,
     "priority": 196,
-    "img": "images/slayer/remera_slayer_v3.jpg",
+    "img": "images/slayer/frente/remera_slayer_v3.jpg",
     "variants": [
       {
-        "img": "images/slayer/remera_slayer_v3.jpg",
+        "img": "images/slayer/frente/remera_slayer_v3.jpg",
         "name": "Slayer V3 - Remera",
         "garmentCategory": "Slayer",
         "designId": "cd-slayer-slayer-v3--p7126",
@@ -13212,7 +13212,7 @@
         "designId": "cd-slayer-reign-in-blood--p7101"
       },
       {
-        "img": "images/slayer/hoodie_reign_in_blood.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_reign_in_blood.jpg",
         "name": "Slayer Reign In Blood - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas",
         "modalOrder": 10,
@@ -13412,7 +13412,7 @@
         ]
       },
       {
-        "img": "images/slayer/hoodie_angel_of_death.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_angel_of_death.jpg",
         "name": "Slayer Angel Of Death - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "cd-slayer-angel-of-death--p7102"
@@ -13454,7 +13454,7 @@
         ]
       },
       {
-        "img": "images/slayer/remera_angel_of_death.jpg",
+        "img": "images/slayer/dobles/remera_angel_of_death.jpg",
         "name": "Angel of Death · 1986 - Frente y dorso",
         "publicName": "Angel Of Death",
         "role": "front",
@@ -13525,7 +13525,7 @@
         ]
       },
       {
-        "img": "images/slayer/hoodie_south_of_heaven.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_south_of_heaven.jpg",
         "name": "Slayer South Of Heaven - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "cd-slayer-south-of-heaven--p7103"
@@ -13687,7 +13687,7 @@
         ]
       },
       {
-        "img": "images/slayer/hoodie_seasons_in_the_abbys.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_seasons_in_the_abbys.jpg",
         "name": "Slayer Seasons In The Abyss - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "cd-slayer-seasons-in-the-abyss--p7104"
@@ -13816,19 +13816,19 @@
         ]
       },
       {
-        "img": "images/slayer/remera_slayer_blanca_hell_awaits.jpg",
+        "img": "images/slayer/frente/remera_slayer_blanca_hell_awaits.jpg",
         "name": "Slayer Hell Awaits",
         "garmentCategory": "Slayer",
         "designId": "slayer-hell-awaits"
       },
       {
-        "img": "images/slayer/hoodie_hell_awaits.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_hell_awaits.jpg",
         "name": "Slayer Hell Awaits",
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "slayer-hell-awaits"
       },
       {
-        "img": "images/slayer/buzo_hell_awaits.jpg",
+        "img": "images/slayer/fmd_originals/buzos/buzo_hell_awaits.jpg",
         "name": "Slayer Hell Awaits",
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "slayer-hell-awaits"
@@ -14017,21 +14017,21 @@
         ]
       },
       {
-        "img": "images/slayer/remera_slayer_blanca_aguila.jpg",
+        "img": "images/slayer/frente/remera_slayer_blanca_aguila.jpg",
         "name": "Slayer Águila",
         "garmentCategory": "Slayer",
         "designId": "slayer-aguila",
         "alt": "Remera blanca Slayer Águila"
       },
       {
-        "img": "images/slayer/buzo_slayer_aguila.jpg",
+        "img": "images/slayer/fmd_originals/buzos/buzo_slayer_aguila.jpg",
         "name": "Slayer Águila",
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "slayer-aguila",
         "alt": "Buzo cuello redondo Slayer Águila"
       },
       {
-        "img": "images/slayer/hoodie_slayer_aguila_logo.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_slayer_aguila_logo.jpg",
         "name": "Slayer Aguila Logo - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "cd-slayer-logo--p7106"
@@ -19989,25 +19989,25 @@
         ]
       },
       {
-        "img": "images/slayer/remera_slayer_show_no_mercy.jpg",
+        "img": "images/slayer/frente/remera_slayer_show_no_mercy.jpg",
         "name": "Slayer Show No Mercy",
         "garmentCategory": "Slayer",
         "designId": "slayer-show-no-mercy"
       },
       {
-        "img": "images/slayer/remera_slayer_blanca_show_no_mercy.jpg",
+        "img": "images/slayer/frente/remera_slayer_blanca_show_no_mercy.jpg",
         "name": "Slayer Show No Mercy",
         "garmentCategory": "Slayer",
         "designId": "slayer-show-no-mercy"
       },
       {
-        "img": "images/slayer/hoodie_show_no_mercy.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_show_no_mercy.jpg",
         "name": "Slayer Show No Mercy",
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "slayer-show-no-mercy"
       },
       {
-        "img": "images/slayer/buzo_slayer_show_no_mercy.jpg",
+        "img": "images/slayer/fmd_originals/buzos/buzo_slayer_show_no_mercy.jpg",
         "name": "Slayer Show No Mercy",
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "slayer-show-no-mercy"
@@ -20089,22 +20089,22 @@
     "tipoPrecio": "doble",
     "isNew": true,
     "priority": 204,
-    "img": "images/slayer/remera_show_no_mercy_v2.jpg",
+    "img": "images/slayer/dobles/remera_show_no_mercy_v2.jpg",
     "variants": [
       {
-        "img": "images/slayer/remera_show_no_mercy_v2.jpg",
+        "img": "images/slayer/dobles/remera_show_no_mercy_v2.jpg",
         "name": "Slayer Show No Mercy V2 - Remera",
         "garmentCategory": "Slayer",
         "designId": "cd-slayer-show-no-mercy-v2--p7108"
       },
       {
-        "img": "images/slayer/hoodie_show_no_mercy_v2.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_show_no_mercy_v2.jpg",
         "name": "Slayer Show No Mercy V2 - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "cd-slayer-show-no-mercy-v2--p7108"
       },
       {
-        "img": "images/slayer/buzo_show_no_mercy_v2.jpg",
+        "img": "images/slayer/fmd_originals/buzos/buzo_show_no_mercy_v2.jpg",
         "name": "Slayer Show No Mercy V2 - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "cd-slayer-show-no-mercy-v2--p7108"
@@ -20146,10 +20146,10 @@
     "tipoPrecio": "doble",
     "isNew": true,
     "priority": 203,
-    "img": "images/slayer/hoodie_show_no_mercy_fmd.jpg",
+    "img": "images/slayer/fmd_originals/hoodies/hoodie_show_no_mercy_fmd.jpg",
     "variants": [
       {
-        "img": "images/slayer/hoodie_show_no_mercy_fmd.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_show_no_mercy_fmd.jpg",
         "name": "Slayer Show No Mercy FMD - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "cd-slayer-show-no-mercy-fmd--p7109"
@@ -20298,10 +20298,10 @@
     "tipoPrecio": "simple",
     "isNew": true,
     "priority": 209,
-    "img": "images/slayer/remera_god_hates_all.jpg",
+    "img": "images/slayer/frente/remera_god_hates_all.jpg",
     "variants": [
       {
-        "img": "images/slayer/remera_god_hates_all.jpg",
+        "img": "images/slayer/frente/remera_god_hates_all.jpg",
         "name": "Slayer God Hates Us All - Remera",
         "garmentCategory": "Slayer",
         "designId": "cd-slayer-god-hates-us-all--p7112"
@@ -20360,7 +20360,7 @@
         ]
       },
       {
-        "img": "images/slayer/hoodie_40_anniversary.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_40_anniversary.jpg",
         "name": "Slayer Reign In Blood 40th Anniversary - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "cd-slayer-reign-in-blood-40th-anniversary--p7113"
@@ -20628,7 +20628,7 @@
         "modalOrder": 0
       },
       {
-        "img": "images/slayer/remera_slayer_blanca_live_undead.jpg",
+        "img": "images/slayer/frente/remera_slayer_blanca_live_undead.jpg",
         "name": "Slayer Live Undead",
         "garmentCategory": "Slayer",
         "designId": "slayer-live-undead"
@@ -20962,13 +20962,13 @@
         ]
       },
       {
-        "img": "images/slayer/hoodie_slayer_goat.jpg",
+        "img": "images/slayer/fmd_originals/hoodies/hoodie_slayer_goat.jpg",
         "name": "Slayer Goat Tour - Hoodie",
         "garmentType": "hoodie",
         "designId": "cd-slayer-goat-tour--p7122"
       },
       {
-        "img": "images/slayer/buzo_slayer_goat_tour.jpg",
+        "img": "images/slayer/fmd_originals/buzos/buzo_slayer_goat_tour.jpg",
         "name": "Slayer Goat Tour - Buzo cuello redondo",
         "garmentType": "buzo_redondo",
         "designId": "cd-slayer-goat-tour--p7122"
