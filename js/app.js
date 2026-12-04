@@ -3136,8 +3136,31 @@ const SHIPPING_ZONES = Object.freeze({
 });
 
 function shippingZoneOptions(value = '') {
+    const labels = { centro: 'Región Centro: Córdoba, Santa Fe, Entre Ríos, La Pampa e interior de Buenos Aires' };
     return '<option value="">Elegí tu zona</option>' + Object.entries(SHIPPING_ZONES)
-        .map(([id, zone]) => `<option value="${id}"${id === value ? ' selected' : ''}>${zone.label}</option>`).join('');
+        .map(([id, zone]) => `<option value="${id}"${id === value ? ' selected' : ''}>${labels[id] || zone.label}</option>`).join('');
+}
+
+function inferShippingZone(data = {}) {
+    const province = normalizeText(data.provincia || '').replace(/^provincia (?:de|del)\s+/, '').trim();
+    if (['caba', 'capital federal', 'ciudad autonoma de buenos aires', 'ciudad de buenos aires'].includes(province)) return 'amba';
+    if (['cordoba', 'santa fe', 'entre rios', 'la pampa'].includes(province)) return 'centro';
+    if (['catamarca', 'chaco', 'chubut', 'corrientes', 'formosa', 'jujuy', 'la rioja', 'mendoza', 'misiones', 'neuquen', 'rio negro', 'salta', 'san juan', 'san luis', 'santa cruz', 'santiago del estero', 'tierra del fuego', 'tucuman'].includes(province)) return 'resto';
+    // Only this confirmed city/postal pair is inferred without an explicit province.
+    if (!province && normalizeText(data.localidad || '').trim() === 'rosario' && normalizePostalCode(data.cp) === '2000') return 'centro';
+    // Buenos Aires alone cannot distinguish GBA from the provincial interior.
+    return '';
+}
+
+function syncShippingZoneFromCustomerData(data) {
+    if (!selectedDeliveryMethod || selectedDeliveryMethod === 'taller') return false;
+    const inferred = inferShippingZone(data);
+    if (!inferred && !shippingZoneWasInferred) return false;
+    shippingZoneWasInferred = Boolean(inferred);
+    if (inferred === selectedShippingZone) return false;
+    selectedShippingZone = inferred;
+    saveOrderCheckoutState();
+    return true;
 }
 
 function getShippingCost(method, quantity, zoneId) {
@@ -3185,10 +3208,14 @@ selectedDeliveryMethod = DELIVERY_LABELS[loadOrderCheckoutState().deliveryMethod
 let selectedShippingZone = SHIPPING_ZONES[loadOrderCheckoutState().shippingZone]
     ? loadOrderCheckoutState().shippingZone
     : '';
+let shippingZoneWasInferred = false;
 
 function selectShippingZone(zoneId) {
-    saveShippingCustomerDataToStorage(getShippingCustomerData());
-    selectedShippingZone = SHIPPING_ZONES[zoneId] ? zoneId : '';
+    const data = getShippingCustomerData();
+    saveShippingCustomerDataToStorage(data);
+    const inferred = inferShippingZone(data);
+    shippingZoneWasInferred = Boolean(inferred);
+    selectedShippingZone = inferred || (SHIPPING_ZONES[zoneId] ? zoneId : '');
     saveOrderCheckoutState();
     renderCartPreview();
 }
@@ -9425,7 +9452,7 @@ function hydrateAndBindShippingForm() {
             input.value = String(value);
         }
 
-        input.addEventListener('input', () => {
+        const onShippingInput = () => {
             if (inputId === 'inputCP') {
                 input.value = normalizePostalCode(input.value);
             }
@@ -9434,11 +9461,27 @@ function hydrateAndBindShippingForm() {
             }
             input.removeAttribute('aria-invalid');
             input.closest('.cart-cp-field')?.classList.remove('field-required-error');
-            saveShippingCustomerDataToStorage(getShippingCustomerData());
+            const data = getShippingCustomerData();
+            saveShippingCustomerDataToStorage(data);
+            if (syncShippingZoneFromCustomerData(data)) {
+                const start = input.selectionStart;
+                const end = input.selectionEnd;
+                renderCartPreview();
+                const restored = document.getElementById(inputId);
+                restored?.focus({ preventScroll: true });
+                if (restored && start !== null && end !== null) restored.setSelectionRange(start, end);
+                return;
+            }
             updateCheckoutWhatsappAvailability();
-        });
+        };
+        input.addEventListener('input', onShippingInput);
+        input.addEventListener('change', onShippingInput);
     });
 
+    if (syncShippingZoneFromCustomerData(getShippingCustomerData())) {
+        renderCartPreview();
+        return;
+    }
     updateCheckoutWhatsappAvailability();
 }
 
@@ -10103,6 +10146,7 @@ function confirmAndSendWhatsapp() {
     }
 
     const customerData = getShippingCustomerData();
+    if (syncShippingZoneFromCustomerData(customerData)) renderCartPreview();
     const missing = getMissingShippingFields(customerData, selectedDeliveryMethod);
 
     if (missing.length) {
