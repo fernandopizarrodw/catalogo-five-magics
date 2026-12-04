@@ -5,7 +5,6 @@
         { product: 7305, variant: 2, file: 'remera_eddie_arg_doble_sin_mangas.jpg', band: 'Iron Maiden', name: 'Eddie Argentina · Estadio Huracán', backProduct: 7305, backVariant: 1 },
         { product: 7101, variant: 3, file: 'remera_reign_in_blood_doble_sin_mangas.jpg', band: 'Slayer', name: 'Reign in Blood', backProduct: 7101, backVariant: 2 },
         { product: 4, variant: 0, file: 'remera_rust_in_peace_doble_sin_mangas.jpg', band: 'Megadeth', name: 'Rust in Peace', backName: 'Dorso Rust in Peace · Canciones' },
-        { product: 46, variant: 0, file: 'remera_pantera_doble_sin_mangas.jpg', band: 'Pantera', name: 'Dimebag Darrell · Blanco y negro', backName: 'Dorso Dimebag Darrell · Firma y Pantera' },
         { product: 18, newFront: true, designId: 'megadeth-hidden-treasures-clasico', file: 'megadeth_hidden_sin_mangas.jpg', band: 'Megadeth', name: 'Hidden Treasures · Arte clásico', backName: 'Dorso Hidden Treasures · Canciones' },
         { product: 1061, variant: 2, file: 'remera_master_doble_sin_mangas.jpg', band: 'Metallica', name: 'Master of Puppets · Realista', backProduct: 1061, backVariant: 3 },
         { product: 5009, variant: 21, file: 'remera_helloween_doble_sin_mangas.jpg', band: 'Helloween', name: 'Keeper of the Seven Keys Part I', backProduct: 5009, backVariant: 22 },

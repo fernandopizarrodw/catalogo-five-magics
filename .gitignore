@@ -16,3 +16,6 @@ CATALOGO FIVE MAGICS/
 .remote_index.html
 backup.txt
 CATALOGO_COMPACTO_GPT.json
+
+# Artefacto público local; los respaldos privados están fuera del proyecto.
+dist/

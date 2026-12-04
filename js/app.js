@@ -1,3 +1,29 @@
+const WITHDRAWN_PRODUCT_IDS = new Set([46, 47, 48, 323, 324, 326, 327, 328, 329, 410, 411, 412, 413, 414, 415, 417, 418, 4190, 4191, 4192, 4193, 4194, 5126, 6002, 6008, 7227, 7228, 7229, 7233, 7234, 7235, 7336, 7337, 7343, 7367, 7368]);
+function isWithdrawnCatalogItem(item) {
+    if (!item) return false;
+    const tokens = /pantera|dimebag|darrell|cowboys[\s_-]*from[\s_-]*hell|(?:^|[^a-z0-9])cfh(?:$|[^a-z0-9])/i;
+    if (typeof item === 'string') return tokens.test(item);
+    if (WITHDRAWN_PRODUCT_IDS.has(Number(item.id || item.productId))) return true;
+    const fields = ['name','designName','band','category','designId','productName','variantName','frontName','backName','frontImage','backImage','customizationText','backIdeas','img','variants','stylePreviews'];
+    if (tokens.test(fields.map(key => JSON.stringify(item[key] || '')).join(' '))) return true;
+    return ['backCode','frontCode','code'].some(key => {
+        const match = String(item[key] || '').match(/-(\d+)(?:\.|$)/);
+        return match && WITHDRAWN_PRODUCT_IDS.has(Number(match[1]));
+    });
+}
+function archiveWithdrawnCartItems(items) {
+    const withdrawn = items.filter(isWithdrawnCatalogItem);
+    if (!withdrawn.length) return items;
+    const active = items.filter(item => !isWithdrawnCatalogItem(item));
+    try {
+        const history = JSON.parse(localStorage.getItem('fmd_withdrawn_cart_private_v1') || '[]');
+        history.push({ archivedAt: new Date().toISOString(), items: withdrawn });
+        localStorage.setItem('fmd_withdrawn_cart_private_v1', JSON.stringify(history));
+        localStorage.setItem('fmd_cart', JSON.stringify(active));
+    } catch (_) { /* Keep the original stored record if storage is unavailable. */ }
+    return active;
+}
+
 // === CONFIGURACIÓN DE PRECIOS ===
 const PRECIOS = {
     simple: 39000,
@@ -652,10 +678,9 @@ const ACTIVE_HOME_CAMPAIGN = {
     ]
 };
 
-const FEATURED_OUTERWEAR_PRODUCT_IDS = [5062, 7123, 7040, 1061, 6008, 6021];
+const FEATURED_OUTERWEAR_PRODUCT_IDS = [5062, 7123, 7040, 1061, 6021];
 
 const SECONDARY_HOME_ACCESS = [
-    { label: 'PANTERA', filter: 'Pantera' },
     { label: 'AC/DC', filter: 'AC/DC' },
     { label: 'SEPULTURA', filter: 'Sepultura' },
     { label: 'AVENGED SEVENFOLD', filter: 'Avenged Sevenfold' },
@@ -1546,7 +1571,6 @@ function buscar(query) {
         'marty': 'MF', 'friedman': 'MF',
         'nick': 'NM', 'menza': 'NM',
         'tour': 'TOUR',
-        'pantera': 'PAN', 'pan': 'PAN',
         'iron maiden': 'IM', 'maiden': 'IM', 'im': 'IM',
         'metallica': 'MET', 'met': 'MET',
         'personali': 'CUSTOM'
@@ -2089,7 +2113,7 @@ function productBelongsToUniverse(product, universe) {
 }
 
 function isPublicProduct(product) {
-    return PUBLIC_VISIBILITY_TIERS.has(product?.visibilityTier);
+    return !isWithdrawnCatalogItem(product) && PUBLIC_VISIBILITY_TIERS.has(product?.visibilityTier);
 }
 
 function compareAlbumProductsByYearAscThenId(a, b) {
@@ -3440,10 +3464,6 @@ function usesMatchedPrintPreview(design) {
         || design?.designId === 'cd-slayer-seasons-in-the-abyss--p7104'
         || design?.designId === 'cd-slayer-fmd-originals--hell-awaits'
         || design?.designId === 'iron-maiden-run-for-your-lives-japan-edition'
-        || design?.designId === 'cd-pantera-dimebag-darrell-bn--p46'
-        || design?.designId === 'cd-pantera-vulgar-display-of-power--p4191'
-        || design?.designId === 'cd-pantera-cowboys-from-hell--p4192'
-        || design?.designId === 'cd-pantera-far-beyond-driven--p4193'
         || design?.designId === 'cd-megadeth-rust-in-peace--rust-in-peace'
         || design?.designId === 'cd-megadeth-rust-in-peace--alternate';
 }
@@ -3591,7 +3611,7 @@ class CartSystem {
     // Agregár al carrito con soporte para dorso específico
     addToCart(productId, variantIndex = 0, isDouble = false, options = {}) {
         const product = db.find(p => p.id === productId);
-        if (!product) return false;
+        if (!product || isWithdrawnCatalogItem(product) || isWithdrawnCatalogItem(options)) return false;
 
         let forceDouble = isDouble;
         const garmentCategory = options.category || getVariantGarmentCategory(product, variantIndex);
@@ -3672,6 +3692,7 @@ class CartSystem {
 
     // Obtener carrito
     getCart() {
+        this.cart = archiveWithdrawnCartItems(this.cart);
         return this.cart;
     }
 
@@ -3698,10 +3719,11 @@ class CartSystem {
             const stored = localStorage.getItem('fmd_cart');
             const parsed = stored ? JSON.parse(stored) : [];
             if (!Array.isArray(parsed)) return [];
-            freezeLegacyCartPrices(parsed);
+            const activeItems = archiveWithdrawnCartItems(parsed);
+            freezeLegacyCartPrices(activeItems);
 
             let migrated = false;
-            const cartItems = parsed.map(rawItem => {
+            const cartItems = activeItems.map(rawItem => {
                 const item = rawItem && typeof rawItem === 'object' ? { ...rawItem } : {};
                 ['delivery', 'deliveryMethod', 'shippingMethod', 'postalCode', 'codigoPostal', 'cp'].forEach(key => {
                     if (Object.prototype.hasOwnProperty.call(item, key)) {
@@ -4425,10 +4447,10 @@ function renderBandDesignShowcase() {
 // Cargar productos desde JSON
 async function loadProducts() {
     try {
-        const productsUrl = `${isBandLandingMode() ? '/data/products.json' : 'data/products.json'}?v=catalog-20261202`;
+        const productsUrl = `${isBandLandingMode() ? '/data/products.json' : 'data/products.json'}?v=withdrawal-20261204`;
         const response = await fetch(productsUrl, { cache: 'no-cache' });
         if (!response.ok) throw new Error('Error cargando productos');
-        db = normalizeBandLandingProductAssets(repairCatalogEncoding(await response.json()));
+        db = normalizeBandLandingProductAssets(repairCatalogEncoding(await response.json())).filter(product => !isWithdrawnCatalogItem(product));
         initializeCatalogDesigns();
         buildDorsoAutocompletePool();
         updateCountsUI();
@@ -5038,6 +5060,7 @@ function buildWhatsappFallbackMessage() {
 
 // Abrir WhatsApp con mensaje
 function openWhatsapp(message, source = 'general') {
+    if (isWithdrawnCatalogItem(message)) { showNotification('Este diseño no está disponible.', 3000); return false; }
     const finalMessage = (message && String(message).trim()) ? message : buildWhatsappFallbackMessage();
 
     trackCatalogEvent('whatsapp_click', {
@@ -5220,7 +5243,7 @@ window.submitCustomOrder = submitCustomOrder;
 window.updateCustomOrderQuote = updateCustomOrderQuote;
 
 const BASE_URL = window.location.origin + window.location.pathname;
-const DORSO_CATEGORIES = new Set(['Album','Tour','Musician','Dave Mustaine','Metallica','Pantera','Iron Maiden','Avenged Sevenfold']);
+const DORSO_CATEGORIES = new Set(['Album','Tour','Musician','Dave Mustaine','Metallica','Iron Maiden','Avenged Sevenfold']);
 
 let selectedDorsoChips = new Set();
 let selectedBacks = new Set();
@@ -8081,7 +8104,6 @@ function getBandLandingDesignPreview(design, garment = bandLandingGarment) {
         ? garmentPreviews.filter(ref => ref.garmentStyle !== 'sin_mangas')
         : garmentPreviews;
     if (garmentPreviews.length && !previews.length) return null;
-    if (normalizeText(BAND_LANDING_BAND) === 'pantera' && !previews.length) return null;
     if (normalizeText(BAND_LANDING_BAND) === 'helloween') {
         return chooseCleanCatalogPreview(previews) || design?.front || null;
     }
@@ -8526,7 +8548,6 @@ const FEATURED_COLLECTION_ART = Object.freeze({
         image: 'images/banda_sugeridas/helloween/helloween_40_tour.jpg',
         alt: 'Remera Helloween 40 Years Anniversary Tour - Frente y dorso'
     },
-    pantera: { image: 'images/pantera/bonus-tracks/en-vivo-y-giras/pantera_tour_2000_frente_dorso.jpg', alt: 'Remera Pantera Reinventing the Steel - Tour 2000 - Frente y dorso' },
     metallica: { image: 'images/metallica/remera_metallica_ride_the_lightning.jpg', alt: 'Remera Metallica Ride the Lightning - Frente y dorso' }
 });
 
@@ -8544,7 +8565,7 @@ function renderCatalogBandDirectory(products) {
     groups.forEach(group => group.sort(compareProductsByVisibilityThenPriority));
 
     const findLabel = label => [...groups.keys()].find(groupLabel => normalizeText(groupLabel) === normalizeText(label));
-    const initialLabels = ['Megadeth', 'Slayer', 'Iron Maiden', 'Ricardo Iorio', 'Helloween', 'Metallica', 'Pantera']
+    const initialLabels = ['Megadeth', 'Slayer', 'Iron Maiden', 'Ricardo Iorio', 'Helloween', 'Metallica']
         .map(findLabel)
         .filter(Boolean);
     const allLabels = [...groups.keys()]
@@ -8918,7 +8939,6 @@ const CATEGORY_LABELS = {
     'Tour': 'Tours',
     'VicRattlehead': 'Vic Rattlehead',
     'AC/DC': 'AC/DC',
-    'Pantera': 'Pantera',
     'Iron Maiden': 'Iron Maiden',
     'Slayer': 'Slayer',
     'Metallica': 'Metallica',
@@ -8987,7 +9007,6 @@ function updateCountsUI(){
         setNavBadge('Orígenes', byCategory['Orígenes']||0);
         setNavBadge('Avenged Sevenfold', byCategory['Avenged Sevenfold']||0);
         setNavBadge('AC/DC', byCategory['AC/DC']||0);
-        setNavBadge('Pantera', byCategory['Pantera']||0);
         setNavBadge('Iron Maiden', byCategory['Iron Maiden']||0);
         setNavBadge('Slayer', byCategory['Slayer']||0);
         setNavBadge('Epica', epicaDesignCount);
@@ -9023,7 +9042,6 @@ function updateCountsUI(){
         setPill('Hoodies Otras Bandas', getCategoryLabel('Hoodies Otras Bandas'));
         setPill('Buzo Cuello Redondo', getCategoryLabel('Buzo Cuello Redondo'));
         setPill('Dave Mustaine', 'Dave Mustaine');
-        setPill('Pantera', 'Pantera');
         setPill('Iron Maiden', 'Iron Maiden');
         setPill('Slayer', 'Slayer');
         setPill('Epica', 'EPICA');

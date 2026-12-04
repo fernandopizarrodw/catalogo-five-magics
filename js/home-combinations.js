@@ -24,17 +24,6 @@
         "band": "Iron Maiden"
     },
     {
-        "file": "DARRELL 4-5 IG DOBLE.jpg",
-        "product": 46,
-        "front": 0,
-        "backProduct": 46,
-        "back": 1,
-        "preview": 2,
-        "designId": "cd-pantera-dimebag-darrell-bn--p46",
-        "name": "Dimebag Darrell",
-        "band": "Pantera"
-    },
-    {
         "file": "EPICA - 4-5 IG DOBLE.jpg",
         "product": 5016,
         "front": 8,
