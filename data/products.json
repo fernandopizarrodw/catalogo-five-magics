@@ -12988,6 +12988,12 @@
         "modalOrder": 0,
         "stylePreviews": [
           {
+            "img": "images/slayer/frente/slayer_goat_throne_sin_mangas_v3.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          },
+          {
             "img": "images/slayer/frente/slayer_goat_art_frente_sin_mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Solo frente · Sin mangas"
@@ -13303,7 +13309,15 @@
         "role": "front",
         "designId": "cd-slayer-reign-in-blood--p7101",
         "color": "negro",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_reign_in_blood_frente._sin_mangas_v2.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/doble más vendidos/goat 4-5 IG DOBLE.jpg",
@@ -14089,6 +14103,12 @@
         "defaultPrintMode": "simple",
         "modalOrder": 0,
         "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_logo.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          },
           {
             "img": "images/slayer/frente/slayer_logo_sin_mangas.jpg",
             "garmentStyle": "sin_mangas",
@@ -19992,6 +20012,12 @@
         "modalOrder": 0,
         "stylePreviews": [
           {
+            "img": "images/slayer/frente/slayer_show_no_mercy_sin_mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          },
+          {
             "img": "images/slayer/frente/slayer_show_no_mercy_frente_sin_mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Solo frente · Sin mangas"
@@ -20002,7 +20028,15 @@
         "img": "images/slayer/frente/remera_slayer_show_no_mercy.jpg",
         "name": "Slayer Show No Mercy",
         "garmentCategory": "Slayer",
-        "designId": "slayer-show-no-mercy"
+        "designId": "slayer-show-no-mercy",
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_show_no_mercy_sin_mangas_v2.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/slayer/frente/remera_slayer_blanca_show_no_mercy.jpg",
@@ -20461,7 +20495,15 @@
         "img": "images/slayer/frente/slayer_seasons_V2_frente.jpg",
         "name": "Slayer Seasons V1 - Remera",
         "garmentCategory": "Slayer",
-        "designId": "cd-slayer-seasons-v1--p7114"
+        "designId": "cd-slayer-seasons-v1--p7114",
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_seasons_v2_sin_mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       }
     ],
     "desc": "Slayer Seasons V1 estampa frontal. Archivo Slayer FMD 2026.",
@@ -29085,13 +29127,24 @@
     "usesShownComposition": false,
     "img": "images/slayer/3D editions/slayer_reign_3D.jpg",
     "desc": "Portadas y diseños clásicos de Slayer remasterizados en tres dimensiones por Five Magics Designs.",
-    "garments": ["remera"],
-    "collections": ["Slayer", "Ediciones 3D FMD"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Slayer",
+      "Ediciones 3D FMD"
+    ],
     "fmdBadge": "ORIGINAL FMD",
     "isNew": true,
     "commercialPriority": 86,
     "visibilityTier": "catalog",
-    "tags": ["Slayer", "3D", "FMD", "Five Magics Designs", "remera"],
+    "tags": [
+      "Slayer",
+      "3D",
+      "FMD",
+      "Five Magics Designs",
+      "remera"
+    ],
     "variants": [
       {
         "img": "images/slayer/3D editions/slayer_reign_3D.jpg",
@@ -29099,7 +29152,10 @@
         "publicName": "Reign in Blood - 3D FMD",
         "selectionLabel": "Frente Reign in Blood - 3D FMD",
         "designId": "slayer-3d-fmd-reign-in-blood",
-        "collectionIds": ["3d-fmd", "reign-in-blood"],
+        "collectionIds": [
+          "3d-fmd",
+          "reign-in-blood"
+        ],
         "role": "front"
       },
       {
@@ -29108,7 +29164,10 @@
         "publicName": "Reign in Blood - 3D FMD V2",
         "selectionLabel": "Frente Reign in Blood - 3D FMD V2",
         "designId": "slayer-3d-fmd-reign-in-blood-v2",
-        "collectionIds": ["3d-fmd", "reign-in-blood"],
+        "collectionIds": [
+          "3d-fmd",
+          "reign-in-blood"
+        ],
         "role": "front"
       },
       {
@@ -29117,8 +29176,18 @@
         "publicName": "Águila - 3D FMD",
         "selectionLabel": "Frente Águila - 3D FMD",
         "designId": "slayer-3d-fmd-aguila",
-        "collectionIds": ["3d-fmd"],
-        "role": "front"
+        "collectionIds": [
+          "3d-fmd"
+        ],
+        "role": "front",
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_aguila_sin_mangas_v2.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/slayer/3D editions/slayer_angel_3D.jpg",
@@ -29126,7 +29195,10 @@
         "publicName": "Angel of Death - 3D FMD",
         "selectionLabel": "Frente Angel of Death - 3D FMD",
         "designId": "slayer-3d-fmd-angel-of-death",
-        "collectionIds": ["3d-fmd", "reign-in-blood"],
+        "collectionIds": [
+          "3d-fmd",
+          "reign-in-blood"
+        ],
         "role": "front"
       },
       {
@@ -29135,8 +29207,19 @@
         "publicName": "South of Heaven - 3D FMD",
         "selectionLabel": "Frente South of Heaven - 3D FMD",
         "designId": "slayer-3d-fmd-south-of-heaven",
-        "collectionIds": ["3d-fmd", "classics"],
-        "role": "front"
+        "collectionIds": [
+          "3d-fmd",
+          "classics"
+        ],
+        "role": "front",
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_south_original.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/slayer/3D editions/slayer_god_3D.jpg",
@@ -29144,7 +29227,9 @@
         "publicName": "God Hates Us All - 3D FMD",
         "selectionLabel": "Frente God Hates Us All - 3D FMD",
         "designId": "slayer-3d-fmd-god-hates-us-all",
-        "collectionIds": ["3d-fmd"],
+        "collectionIds": [
+          "3d-fmd"
+        ],
         "role": "front"
       },
       {
@@ -29153,8 +29238,18 @@
         "publicName": "Skull - 3D FMD",
         "selectionLabel": "Frente Skull - 3D FMD",
         "designId": "slayer-3d-fmd-skull",
-        "collectionIds": ["3d-fmd"],
-        "role": "front"
+        "collectionIds": [
+          "3d-fmd"
+        ],
+        "role": "front",
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_skull.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/slayer/3D editions/slayer_goat_3D.jpg",
@@ -29162,7 +29257,9 @@
         "publicName": "Goat - 3D FMD",
         "selectionLabel": "Frente Goat - 3D FMD",
         "designId": "slayer-3d-fmd-goat",
-        "collectionIds": ["3d-fmd"],
+        "collectionIds": [
+          "3d-fmd"
+        ],
         "role": "front"
       },
       {
@@ -29171,8 +29268,18 @@
         "publicName": "Throne - 3D FMD",
         "selectionLabel": "Frente Throne - 3D FMD",
         "designId": "slayer-3d-fmd-throne",
-        "collectionIds": ["3d-fmd"],
-        "role": "front"
+        "collectionIds": [
+          "3d-fmd"
+        ],
+        "role": "front",
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_goat_throne_sin_mangas_v2.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/slayer/3D editions/slayer_goat_flame_3D.jpg",
@@ -29180,9 +29287,19 @@
         "publicName": "Goat Flame - 3D FMD",
         "selectionLabel": "Frente Goat Flame - 3D FMD",
         "designId": "slayer-3d-fmd-goat-flame",
-        "collectionIds": ["3d-fmd"],
+        "collectionIds": [
+          "3d-fmd"
+        ],
         "role": "front",
-        "modalOrder": 0
+        "modalOrder": 0,
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_goat_throne_v3_sin_mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/slayer/3D editions/slayer_goat_flame_3D_doble.jpg",
@@ -29211,9 +29328,20 @@
         "publicName": "South of Heaven - Original 1988 - 3D FMD",
         "selectionLabel": "Frente South of Heaven - Original 1988 - 3D FMD",
         "designId": "slayer-3d-fmd-south-of-heaven-original-1988",
-        "collectionIds": ["3d-fmd", "classics"],
+        "collectionIds": [
+          "3d-fmd",
+          "classics"
+        ],
         "role": "front",
-        "isNew": true
+        "isNew": true,
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_south_3D.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/slayer/dobles argentina 2026/slayer_reign_argentina_3D_doble.jpg",
@@ -31230,5 +31358,32 @@
     "garments": ["remera"],
     "img": "images/banda_sugeridas/avatar/avatar_hail_v2.jpg",
     "desc": "Avatar: frente Hail the Apocalypse y dorso con logo y símbolo rojo, tal como se muestra en el mock. Disponible con los cortes y talles del catálogo."
+  },
+  {
+    "id": 7372,
+    "band": "Slayer",
+    "category": "Slayer",
+    "album": "Haunting the Chapel",
+    "name": "Haunting the Chapel",
+    "designId": "slayer-haunting-the-chapel",
+    "img": "images/slayer/frente/slayer_haunting.jpg",
+    "visibilityTier": "catalog",
+    "commercialPriority": 80,
+    "isNew": true,
+    "tipoPrecio": "simple",
+    "garments": [
+      "remera"
+    ],
+    "variants": [
+      {
+        "name": "Haunting the Chapel · Sin mangas",
+        "img": "images/slayer/frente/slayer_haunting.jpg",
+        "designId": "slayer-haunting-the-chapel",
+        "role": "front",
+        "garmentStyle": "sin_mangas",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
   }
 ]

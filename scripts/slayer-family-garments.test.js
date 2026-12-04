@@ -149,8 +149,24 @@ async function main() {
             }
             await evaluate('showBandLandingFullArchive()');
             const ids=await evaluate('getCatalogDesignResults().map(d=>d.designId)');
-            assert.equal(ids.length,70);
+            assert.equal(ids.length,71);
             for(const id of ids)await exercise('#productsGrid [data-design-id="'+id+'"] button','catalog:'+id);
+            const newFiles=["slayer_aguila_sin_mangas_v2.jpg", "slayer_goat_throne_sin_mangas_v2.jpg", "slayer_goat_throne_sin_mangas_v3.jpg", "slayer_goat_throne_v3_sin_mangas.jpg", "slayer_logo.jpg", "slayer_reign_in_blood_frente._sin_mangas_v2.jpg", "slayer_seasons_v2_sin_mangas.jpg", "slayer_show_no_mercy_sin_mangas.jpg", "slayer_show_no_mercy_sin_mangas_v2.jpg", "slayer_skull.jpg", "slayer_south_3D.jpg", "slayer_south_original.jpg", "slayer_haunting.jpg"];
+            for(const file of newFiles) {
+                const result=await evaluate(`(()=>{
+                    const pair=catalogDesigns.flatMap(d=>getCatalogDesignFrontRefs(d).map(ref=>({d,ref}))).find(x=>x.ref.image.endsWith(${JSON.stringify(file)}));
+                    if(!pair)return {error:'New image not linked'};
+                    openCatalogDesignForGarment(pair.d.designId,'sin_mangas');
+                    applyCatalogPreviewSelection(pair.ref);
+                    selectColor('negro');selectSize('M');selectPrintMode('simple');
+                    const selected=selectedCatalogFrontRef?.image;
+                    const added=addToCartFromModal();
+                    closeModal(false,false);cart.clearCart();
+                    return {selected,added};
+                })()`);
+                assert(result.added,file+': cannot add to cart');
+                assert(result.selected.endsWith(file),file+': wrong front selected '+result.selected);
+            }
             for(const key of ['specials'])for(let i=0;i<4;i++)await exercise('[data-slayer-editorial='+key+'] button:nth-child('+(i+1)+')',key+':'+i);
             await evaluate('selectBandLandingCollection("argentina-2026");document.getElementById("argentina-2026").open=true');
             for(let i=0;i<5;i++)await exercise('[data-slayer-show-design]:nth-child('+(i+1)+')','combination:'+i);

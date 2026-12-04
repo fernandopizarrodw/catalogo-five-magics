@@ -781,7 +781,8 @@
                 "slayer-logo-verde-calaveras-doradas",
                 "slayer-skull-rojo-logo-azul",
                 "slayer-soldier-en-llamas",
-                "slayer-orange-skull-devil"
+                "slayer-orange-skull-devil",
+                "slayer-haunting-the-chapel"
             ],
             "garments": [
                 {

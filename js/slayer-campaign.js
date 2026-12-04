@@ -1,13 +1,13 @@
 (function initSlayerCampaign() {
     'use strict';
     // Only card images receive derivatives; modal artwork stays at full resolution.
-    fetch('/data/slayer-thumbnails.json?v=20261203').then(response => {
+    fetch('/data/slayer-thumbnails.json?v=20261204-assets3').then(response => {
         if (!response.ok) throw new Error('Thumbnail manifest unavailable');
         return response.json();
     }).then(manifest => {
         const apply = () => document.querySelectorAll('main img, #productsGrid img').forEach(img => {
             const path = decodeURIComponent(new URL(img.getAttribute('src'), location.href).pathname);
-            const variants = manifest[path];
+            const variants = manifest[path]?.map(url => `${url}?v=20261204-assets3`);
             if (!variants || img.dataset.optimized) return;
             img.dataset.optimized = 'true';
             img.srcset = `${variants[0]} 360w, ${variants[1]} 640w`;
