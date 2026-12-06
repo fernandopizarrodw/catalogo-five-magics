@@ -1823,10 +1823,12 @@
                 "hermetica-interpretes",
                 "hermetica-acido-argentino",
                 "hermetica-formacion",
+                "hermetica-en-vivo-1993",
                 "hermetica-victimas-del-vaciamiento",
                 "hermetica-victimas-del-vaciamiento-banda",
                 "hermetica-en-concierto",
-                "hermetica-logo-y-simbolo"
+                "hermetica-logo-y-simbolo",
+                "hermetica-v8-el-metal-nunca-muere"
             ],
             "garments": [
                 {
@@ -1856,6 +1858,7 @@
                 "Hermética",
                 "Intérpretes",
                 "Ácido Argentino",
+                "En vivo 1993 Argentina",
                 "Víctimas del Vaciamiento"
             ],
             "collections": [

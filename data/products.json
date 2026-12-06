@@ -30019,5 +30019,99 @@
         "modalOrder": -29
       }
     ]
+  },
+  {
+    "id": 7374,
+    "visibilityTier": "catalog",
+    "catalogGarments": ["remera"],
+    "availableGarments": ["remera"],
+    "band": "Hermetica",
+    "category": "Bandas Sugeridas",
+    "name": "Hermética · En vivo 1993",
+    "designId": "hermetica-en-vivo-1993",
+    "designSlug": "hermetica-en-vivo-1993",
+    "year": "1993",
+    "album": "En vivo 1993 Argentina",
+    "img": "images/banda_sugeridas/hermetica/hermetica en vivo 1993.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "isNew": true,
+    "garments": [
+      "remera"
+    ],
+    "tags": [
+      "Hermetica",
+      "Argentina Heavy",
+      "Hermética · En vivo 1993"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica en vivo 1993.jpg",
+        "name": "Hermética · En vivo 1993 · Remera negra",
+        "publicName": "Hermética · En vivo 1993",
+        "designId": "hermetica-en-vivo-1993",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      }
+    ]
+  },
+  {
+    "id": 7375,
+    "visibilityTier": "catalog",
+    "catalogGarments": ["remera"],
+    "availableGarments": ["remera"],
+    "band": "Hermetica",
+    "category": "Bandas Sugeridas",
+    "name": "V8 / Hermética · El metal nunca muere",
+    "designId": "hermetica-v8-el-metal-nunca-muere",
+    "designSlug": "hermetica-v8-el-metal-nunca-muere",
+    "year": null,
+    "album": null,
+    "img": "images/banda_sugeridas/hermetica/v8 hermetica el metal nunca muere.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "isNew": true,
+    "garments": [
+      "remera"
+    ],
+    "tags": [
+      "Hermetica",
+      "Argentina Heavy",
+      "V8 / Hermética · El metal nunca muere"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/hermetica/v8 hermetica el metal nunca muere.jpg",
+        "name": "V8 / Hermética · El metal nunca muere · Remera negra",
+        "publicName": "V8 / Hermética · El metal nunca muere",
+        "designId": "hermetica-v8-el-metal-nunca-muere",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/v8 hermetica el metal nunca muere sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "El metal nunca muere · Sin mangas negra",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/v8 hermetica el metal nunca muere blanca.jfif",
+        "name": "V8 / Hermética · El metal nunca muere · Remera blanca",
+        "publicName": "V8 / Hermética · El metal nunca muere",
+        "designId": "hermetica-v8-el-metal-nunca-muere",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple",
+        "preferredPreview": false
+      }
+    ]
   }
 ]

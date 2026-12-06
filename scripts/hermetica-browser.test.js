@@ -82,11 +82,11 @@ async function main() {
         for(const width of [360,390,430,1440]){
             await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<769});
             await navigate('/hermetica/');
-            await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length===27');
+            await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length===31');
             assert.deepEqual(await evaluate('[...new Set([...document.querySelectorAll("#productsGrid > [data-design-id]")].map(c=>c.dataset.designId))]'),config.designOrder);
             assert.equal(await evaluate('document.querySelectorAll(".hermetica-group").length'),0);
             assert(await evaluate('[...document.getElementById("productsGrid").children].every(c=>c.classList.contains("catalog-design-card"))'));
-            assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),27);
+            assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),31);
             assert.equal(await evaluate('document.getElementById("catalogLoadMore")'),null);
             assert(await evaluate('document.getElementById("bandCustomTitle").textContent.includes("OTRO DISEÑO")'));
             assert(await evaluate('[...document.querySelectorAll("#productsGrid [data-garment]")].every(c=>!["hoodie","buzo_cuello_redondo"].includes(c.dataset.garment))'));
@@ -104,7 +104,7 @@ async function main() {
                 await evaluate('closeModal(false,false);cart.clearCart()');
             }
             const previews=await evaluate('catalogDesigns.filter(isCatalogDesignInScope).flatMap(design=>{const seen=new Set();return getCatalogDesignFrontRefs(design).filter(r=>r.role==="front").sort((a,b)=>Number(b.preferredPreview)-Number(a.preferredPreview)||(a.modalOrder??1e6)-(b.modalOrder??1e6)).flatMap(ref=>{const garment=ref.garmentStyle==="sin_mangas"?"sin_mangas":ref.garment;const mode=/double|doble/.test(ref.defaultPrintMode||"")?"double":"simple";const key=garment+":"+(ref.color||"negro")+":"+mode;if(seen.has(key))return [];seen.add(key);return [{image:ref.image,id:design.designId,garment,mode}]})})');
-            const newImages=fs.readdirSync(path.join(root,'images/banda_sugeridas/hermetica')).filter(name=>/^hermetica [a-z]/.test(name)||name==='victimas banda doble.jpg');
+            const newImages=fs.readdirSync(path.join(root,'images/banda_sugeridas/hermetica')).filter(name=>/^(hermetica [a-z]|v8 hermetica)/.test(name)||name==='victimas banda doble.jpg');
             for(const name of newImages)assert(previews.some(ref=>decodeURIComponent(ref.image).endsWith('/'+name)),name+' is directly available');
             for(const preview of previews){
                 await evaluate('openCatalogDesignPreview('+JSON.stringify(preview.id)+','+JSON.stringify(preview.garment==='buzo_cuello_redondo'?'buzo':preview.garment)+','+JSON.stringify(preview.mode)+','+JSON.stringify(preview.image)+');selectSize("L")');
@@ -121,7 +121,7 @@ async function main() {
                 assert.equal(await evaluate('calculateCartSubtotal(cart.getCart())'),expected[await evaluate('selectedPrintMode==="double"')?1:0]);
                 await evaluate('closeModal(false,false);cart.clearCart()');
             }
-            for(const [mode,count] of [['black',12],['sleeveless',8],['white',7],['double',7],['all',27],['hoodie',3],['buzo',3]]){
+            for(const [mode,count] of [['black',14],['sleeveless',9],['white',8],['double',7],['all',31],['hoodie',3],['buzo',3]]){
                 await evaluate(`document.querySelector('[data-hermetica-filter="${mode}"]').click()`);
                 await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length==='+count);
                 assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),count);
@@ -161,7 +161,7 @@ async function main() {
             await evaluate('document.querySelectorAll("main img").forEach(i=>i.loading="eager");window.scrollTo(0,0)');
             await pause(2200);
             await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true}).then(shot=>fs.writeFileSync(path.join(reportDir,'hermetica-'+width+'.png'),Buffer.from(shot.data,'base64')));
-            results.push({width,designs:8,newImages:newImages.length,modalVariants:previews.length,cleanCards:true,singleGrid:true,shirtOptions:27,groups:0,allVisible:true,chronology:true,prices:true,promotions:true,filters:true,crossBandCart:true});
+            results.push({width,designs:10,newImages:newImages.length,modalVariants:previews.length,cleanCards:true,singleGrid:true,shirtOptions:31,groups:0,allVisible:true,chronology:true,prices:true,promotions:true,filters:true,crossBandCart:true});
         }
         assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
         fs.writeFileSync(path.join(reportDir,'results.json'),JSON.stringify({results,errors,failedAssets},null,2));
