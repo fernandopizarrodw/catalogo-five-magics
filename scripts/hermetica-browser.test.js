@@ -83,11 +83,14 @@ async function main() {
             await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<769});
             await navigate('/hermetica/');
             await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length===8');
-            assert.deepEqual(await evaluate('getCatalogDesignResults().map(d=>d.designId)'),config.designOrder);
+            assert.deepEqual(await evaluate('[...document.querySelectorAll("[data-hermetica-group=albums] [data-design-id]")].map(c=>c.dataset.designId)'),['hermetica-1989','hermetica-interpretes','hermetica-acido-argentino','hermetica-victimas-del-vaciamiento']);
+            assert.equal(await evaluate('document.querySelectorAll(".hermetica-group").length'),2);
             assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),8);
             assert.equal(await evaluate('document.getElementById("catalogLoadMore")'),null);
             assert.equal(await evaluate('document.getElementById("catalogBandSleeveless")'),null);
-            assert(await evaluate('[...document.querySelectorAll(".hermetica-variants")].every(area=>area.getBoundingClientRect().bottom<=area.closest(".catalog-design-card").getBoundingClientRect().bottom+1)'));
+            assert.equal(await evaluate('document.querySelectorAll(".hermetica-variants").length'),0);
+            assert(await evaluate('[...document.querySelectorAll("#productsGrid .catalog-design-card")].every(c=>c.querySelectorAll("img").length===1 && c.querySelectorAll("button").length===1)'));
+            if(width<769)assert(await evaluate('document.querySelector("#productsGrid .catalog-design-card").getBoundingClientRect().top<900'));
             assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'));
             assert(await evaluate('[...document.querySelectorAll("#productsGrid img")].every(i=>i.loading==="lazy")'));
             assert(await evaluate(`!!document.querySelector('.band-landing-hero a[href="/ricardo-iorio/"]')`));
@@ -97,11 +100,11 @@ async function main() {
                 assert(await evaluate('addToCartFromModal()'),id);
                 await evaluate('closeModal(false,false);cart.clearCart()');
             }
-            const previews=await evaluate('[...document.querySelectorAll(".hermetica-variants button")].map(b=>({image:b.dataset.preview,id:b.closest("[data-design-id]").dataset.designId,garment:b.dataset.garment}))');
+            const previews=await evaluate('catalogDesigns.filter(isCatalogDesignInScope).flatMap(design=>{const seen=new Set();return getCatalogDesignFrontRefs(design).filter(r=>r.role==="front").sort((a,b)=>Number(b.preferredPreview)-Number(a.preferredPreview)||(a.modalOrder??1e6)-(b.modalOrder??1e6)).flatMap(ref=>{const garment=ref.garmentStyle==="sin_mangas"?"sin_mangas":ref.garment;const mode=/double|doble/.test(ref.defaultPrintMode||"")?"double":"simple";const key=garment+":"+(ref.color||"negro")+":"+mode;if(seen.has(key))return [];seen.add(key);return [{image:ref.image,id:design.designId,garment,mode}]})})');
             const newImages=fs.readdirSync(path.join(root,'images/banda_sugeridas/hermetica')).filter(name=>/^hermetica [a-z]/.test(name)||name==='victimas banda doble.jpg');
             for(const name of newImages)assert(previews.some(ref=>decodeURIComponent(ref.image).endsWith('/'+name)),name+' is directly available');
             for(const preview of previews){
-                await evaluate(`document.querySelector(${JSON.stringify('#productsGrid [data-design-id="'+preview.id+'"] button[data-preview="'+preview.image+'"]')}).click();selectSize("L")`);
+                await evaluate('openCatalogDesignPreview('+JSON.stringify(preview.id)+','+JSON.stringify(preview.garment==='buzo_cuello_redondo'?'buzo':preview.garment)+','+JSON.stringify(preview.mode)+','+JSON.stringify(preview.image)+');selectSize("L")');
                 assert.equal(await evaluate('selectedCatalogFrontRef.image'),preview.image,preview.image+' must select its pictured front');
                 const color=await evaluate('selectedColor');
                 if(!color)await evaluate('selectColor("negro")');
@@ -115,28 +118,38 @@ async function main() {
                 assert.equal(await evaluate('calculateCartSubtotal(cart.getCart())'),expected[await evaluate('selectedPrintMode==="double"')?1:0]);
                 await evaluate('closeModal(false,false);cart.clearCart()');
             }
-            for(const garment of ['remera','sin_mangas','hoodie','buzo_cuello_redondo']){
-                await evaluate('selectBandLandingGarment('+JSON.stringify(garment)+')');
-                assert(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length>0'));
-                assert(await evaluate('[...document.querySelectorAll(".hermetica-variants button")].every(b=>b.dataset.garment==='+JSON.stringify(garment)+')'));
-                await evaluate('document.querySelector("[data-hermetica-all]").click()');
-                assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),8);
+            for(const [mode,count] of [['black',8],['sleeveless',2],['white',2],['double',5],['all',8],['hoodie',3],['buzo',3]]){
+                await evaluate(`document.querySelector('[data-hermetica-filter="${mode}"]').click()`);
+                await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length==='+count);
+                assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),count);
+                const cards=await evaluate('[...document.querySelectorAll("#productsGrid [data-design-id]")].map(c=>({id:c.dataset.designId,image:c.dataset.preview,garment:c.dataset.garment}))');
+                assert.equal(new Set(cards.map(c=>c.id)).size,count);
+                for(const card of cards){
+                    await evaluate(`document.querySelector('[data-design-id="${card.id}"] .catalog-design-card-main').click();selectSize("M");if(!selectedColor)selectColor("negro")`);
+                    assert.equal(await evaluate('selectedCatalogFrontRef.image'),card.image);
+                    if(mode==='white')assert.equal(await evaluate('selectedColor'),'blanco');
+                    if(mode==='sleeveless')assert.equal(await evaluate('selectedModalGarment'),'sin_mangas');
+                    if(mode==='double')assert.equal(await evaluate('selectedPrintMode'),'double');
+                    assert(await evaluate('addToCartFromModal()'),mode+' '+card.id);
+                    await evaluate('closeModal(false,false);cart.clearCart()');
+                }
             }
+            await evaluate(`document.querySelector('[data-hermetica-filter="all"]').click()`);
             await evaluate('window.FMDYearEnd?.setPreview?.("2026-12-06T12:00:00-03:00");cart.addToCart(5010,3,false,{age:"adulto",size:"M",cut:"clasica",color:"negro",category:"Bandas Sugeridas"});cart.addToCart(7373,0,false,{age:"adulto",size:"L",cut:"clasica",color:"negro",category:"Bandas Sugeridas"})');
             assert.equal(await evaluate('calculateVolumePromotion(cart.getCart(),"retiro_andreani").envioGratisPuntoAndreani'),true);
             await evaluate('cart.addToCart(7043,0,false,{age:"adulto",size:"S",cut:"clasica",color:"negro",category:"Bandas Sugeridas"})');
             assert.equal(await evaluate('calculateVolumePromotion(cart.getCart(),"retiro_andreani").descuento'),11700);
             await evaluate('cart.clearCart()');
             await evaluate('selectBandLandingCollection("interpretes")');assert.equal(await evaluate('getCatalogDesignResults().length'),1);
-            await evaluate('document.querySelector("[data-hermetica-all]").click();currentSearch="1989";filterProducts()');assert(await evaluate('getCatalogDesignResults().some(d=>d.designId==="hermetica-1989")'));
-            await evaluate('showBandLandingFullArchive();cart.addToCart(5010,3,false,{age:"adulto",size:"M",cut:"clasica",color:"negro",category:"Bandas Sugeridas"})');
+            await evaluate(`document.querySelector('[data-hermetica-filter="all"]').click();currentSearch="1989";filterProducts()`);assert(await evaluate('getCatalogDesignResults().some(d=>d.designId==="hermetica-1989")'));
+            await evaluate(`document.querySelector('[data-hermetica-filter=all]').click();cart.addToCart(5010,3,false,{age:"adulto",size:"M",cut:"clasica",color:"negro",category:"Bandas Sugeridas"})`);
             await navigate('/ricardo-iorio/');assert.equal(await evaluate('cart.getCart().length'),1);
             assert(await evaluate(`!!document.querySelector('.band-landing-hero a[href="/hermetica/"]')`));
             await evaluate('cart.clearCart()');await navigate('/hermetica/#diseno-hermetica-1989');await waitFor('modal.classList.contains("active")');await evaluate('closeModal(false,false)');
             await evaluate('document.querySelectorAll("main img").forEach(i=>i.loading="eager");window.scrollTo(0,0)');
             await pause(2200);
             await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true}).then(shot=>fs.writeFileSync(path.join(reportDir,'hermetica-'+width+'.png'),Buffer.from(shot.data,'base64')));
-            results.push({width,designs:8,newImages:newImages.length,previewPurchases:previews.length,allVisible:true,chronology:true,prices:true,promotions:true,filters:true,crossBandCart:true});
+            results.push({width,designs:8,newImages:newImages.length,modalVariants:previews.length,cleanCards:true,groups:2,allVisible:true,chronology:true,prices:true,promotions:true,filters:true,crossBandCart:true});
         }
         assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
         fs.writeFileSync(path.join(reportDir,'results.json'),JSON.stringify({results,errors,failedAssets},null,2));

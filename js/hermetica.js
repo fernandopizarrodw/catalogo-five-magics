@@ -1,47 +1,116 @@
-﻿(()=>{
- 'use strict';
- let thumbnails={};
- const garmentRank=ref=>ref.garmentStyle==='sin_mangas'?1:({remera:0,hoodie:2,buzo_cuello_redondo:3}[ref.garment]??4);
- const garmentLabel=g=>({remera:'Remera',sin_mangas:'Sin mangas',hoodie:'Hoodie',buzo_cuello_redondo:'Buzo'})[g]||g;
- function enhance(){
-  document.getElementById('catalogBandSleeveless')?.remove();
-  document.querySelectorAll('#productsGrid .catalog-design-card').forEach(card=>{
-   if(card.dataset.hermeticaEnhanced)return;
-   const design=catalogDesignById.get(card.dataset.designId);if(!design)return;
-   card.dataset.hermeticaEnhanced='1';
-   const refs=getCatalogDesignFrontRefs(design).filter(r=>r.role==='front');
-   const available=refs.filter(r=>!bandLandingGarment||(bandLandingGarment==='sin_mangas'?r.garmentStyle==='sin_mangas':r.garment===bandLandingGarment&&r.garmentStyle!=='sin_mangas'));
-   const sorted=[...available].sort((a,b)=>garmentRank(a)-garmentRank(b)||Number(b.preferredPreview)-Number(a.preferredPreview)||(a.modalOrder??1e6)-(b.modalOrder??1e6));
-   const primary=sorted.find(r=>r.garmentStyle!=='sin_mangas')||sorted[0];
-   const open=ref=>{
-    const garment=ref.garmentStyle==='sin_mangas'?'sin_mangas':ref.garment;
-    openCatalogDesignPreview(design.designId,getBandLandingModalGarment(garment), /double|doble/.test(ref.defaultPrintMode||'')?'double':'simple',ref.image);
-   };
-   if(primary){const image=card.querySelector('.catalog-design-media img');image.src=primary.image;image.removeAttribute('srcset');delete image.dataset.hermeticaThumb;image.alt=primary.alt||design.publicName;const main=card.querySelector('.catalog-design-card-main');main.onclick=()=>open(primary);card.querySelector('.catalog-design-price').textContent=getCatalogDesignCardPriceText(design,primary,primary.garmentStyle==='sin_mangas'?'sin_mangas':primary.garment);}
-   const area=document.createElement('div');area.className='hermetica-variants';area.setAttribute('aria-label','Versiones de '+design.publicName);
-   const keys=new Set();
-   sorted.forEach(ref=>{
-    const garment=ref.garmentStyle==='sin_mangas'?'sin_mangas':ref.garment;
-    const mode=/double|doble/.test(ref.defaultPrintMode||'')?'double':'simple';
-    const key=garment+':'+(ref.color||'negro')+':'+mode;
-    if(keys.has(key))return;keys.add(key);
-    const button=document.createElement('button');button.type='button';button.dataset.preview=ref.image;button.dataset.garment=garment;
-    const img=document.createElement('img');img.src=ref.image;img.alt='';img.loading='lazy';img.decoding='async';img.width=90;img.height=110;
-    const outer=['hoodie','buzo_cuello_redondo'].includes(garment);
-    const color=ref.color==='blanco'?(outer?'blanco':'blanca'):(outer?'negro':'negra');
-    const text=document.createElement('span');text.textContent=`${garmentLabel(garment)} ${color} · ${mode==='double'?'frente y dorso':'solo frente'}`;
-    button.append(img,text);button.onclick=()=>open(ref);area.append(button);
-   });
-   card.append(area);
-  });
-  document.querySelectorAll('main img').forEach(img=>{
-   const key=decodeURIComponent(new URL(img.src,location.href).pathname);const variants=thumbnails[key];if(!variants||img.dataset.hermeticaThumb)return;
-   img.dataset.hermeticaThumb='1';img.srcset=`${variants[0]} 360w, ${variants[1]} 720w`;img.sizes=img.closest('.hermetica-variants')?'90px':'(max-width:700px) 46vw, 350px';img.src=variants[0];
-  });
- }
- new MutationObserver(enhance).observe(document.getElementById('productsGrid'),{childList:true});
- window.addEventListener('fmd:catalog-ready',enhance);
- document.querySelector('[data-hermetica-all]').onclick=()=>{showBandLandingFullArchive();document.getElementById('productsGrid').scrollIntoView({block:'start',behavior:'instant'});};
- fetch('/images/banda_sugeridas/hermetica/thumbnails/manifest.json?v=20261206').then(r=>r.json()).then(data=>{thumbnails=data;enhance();}).catch(()=>{});
- enhance();
+(() => {
+    'use strict';
+    if (document.body.dataset.band !== 'Hermetica') return;
+    const grid = document.getElementById('productsGrid');
+    const albums = ['hermetica-1989', 'hermetica-interpretes', 'hermetica-acido-argentino', 'hermetica-victimas-del-vaciamiento'];
+    const labels = {all:'TODOS', black:'NEGRAS', sleeveless:'SIN MANGAS', white:'BLANCAS', double:'DOBLES', hoodie:'HOODIES', buzo:'BUZOS'};
+    let mode = ({sin_mangas:'sleeveless', hoodie:'hoodie', buzo_cuello_redondo:'buzo'})[bandLandingGarment] || 'all';
+    let thumbnails = {};
+    const isDouble = ref => /double|doble/.test(ref.defaultPrintMode || '');
+    const garment = ref => ref.garmentStyle === 'sin_mangas' ? 'sin_mangas' : ref.garment;
+    const matches = ref => {
+        if (ref.role !== 'front') return false;
+        if (mode === 'sleeveless') return garment(ref) === 'sin_mangas';
+        if (mode === 'hoodie' || mode === 'buzo') return ref.garment === (mode === 'buzo' ? 'buzo_cuello_redondo' : 'hoodie');
+        if (ref.garment !== 'remera' || ref.garmentStyle === 'sin_mangas') return false;
+        if (mode === 'white') return ref.color === 'blanco';
+        if (mode === 'black') return ref.color !== 'blanco';
+        return mode !== 'double' || isDouble(ref);
+    };
+    function optimizeImages() {
+        document.querySelectorAll('main img').forEach(img => {
+            const variants = thumbnails[decodeURIComponent(new URL(img.src, location.href).pathname)];
+            if (!variants || img.dataset.hermeticaThumb) return;
+            img.dataset.hermeticaThumb = '1';
+            img.srcset = `${variants[0]} 360w, ${variants[1]} 720w`;
+            img.sizes = '(max-width:700px) 46vw, 350px';
+            img.src = variants[0];
+        });
+    }
+    function enhance() {
+        observer.disconnect();
+        try {
+            document.getElementById('catalogBandSleeveless')?.remove();
+            const cards = [...grid.querySelectorAll('.catalog-design-card')];
+            const groups = [[], []];
+            cards.forEach(card => {
+                const design = catalogDesignById.get(card.dataset.designId);
+                if (!design) return;
+                const refs = getCatalogDesignFrontRefs(design).filter(matches).sort((a, b) =>
+                    Number(b.preferredPreview) - Number(a.preferredPreview) || (a.modalOrder ?? 1e6) - (b.modalOrder ?? 1e6));
+                const preview = refs[0];
+                if (!preview) return;
+                card.dataset.hermeticaEnhanced = '1';
+                card.dataset.preview = preview.image;
+                card.dataset.garment = garment(preview);
+                const image = card.querySelector('.catalog-design-media img');
+                if (card.dataset.hermeticaImage !== preview.image) {
+                    image.src = preview.image;
+                    image.removeAttribute('srcset');
+                    delete image.dataset.hermeticaThumb;
+                    card.dataset.hermeticaImage = preview.image;
+                }
+                image.alt = preview.alt || design.publicName;
+                card.querySelector('.catalog-design-price').textContent = getCatalogDesignCardPriceText(design, preview, garment(preview));
+                card.querySelector('.catalog-design-cta').textContent = 'ELEGIR Y COMPRAR';
+                card.querySelector('.catalog-design-card-main').onclick = () => openCatalogDesignPreview(
+                    design.designId, getBandLandingModalGarment(garment(preview)), isDouble(preview) ? 'double' : 'simple', preview.image);
+                groups[albums.includes(design.designId) ? 0 : 1].push(card);
+            });
+            groups[0].sort((a, b) => albums.indexOf(a.dataset.designId) - albums.indexOf(b.dataset.designId));
+            const fragment = document.createDocumentFragment();
+            groups.forEach((items, index) => {
+                if (!items.length) return;
+                const section = document.createElement('section');
+                section.className = 'hermetica-group';
+                section.dataset.hermeticaGroup = index ? 'bonus' : 'albums';
+                const title = document.createElement('h3');
+                title.id = index ? 'hermeticaBonusTitle' : 'hermeticaAlbumsTitle';
+                title.textContent = index ? 'BONUS TRACKS' : 'DISCOS';
+                section.setAttribute('aria-labelledby', title.id);
+                const list = document.createElement('div');
+                list.className = 'products-grid catalog-design-grid';
+                list.append(...items);
+                section.append(title, list);
+                fragment.append(section);
+            });
+            if (cards.length) {
+                grid.replaceChildren(fragment);
+                if (!grid.childElementCount) {
+                    const empty = document.createElement('p');
+                    empty.className = 'hermetica-empty';
+                    empty.textContent = 'No hay diseños con esta combinación. Probá otro filtro o VER TODO.';
+                    grid.append(empty);
+                }
+            }
+            const count = groups.reduce((sum, items) => sum + items.length, 0);
+            document.getElementById('productsCount').textContent = `${count} DISEÑOS · ${labels[mode]}`;
+            document.querySelectorAll('[data-hermetica-filter]').forEach(button => {
+                const active = button.dataset.hermeticaFilter === mode;
+                button.classList.toggle('active', active);
+                button.setAttribute('aria-pressed', String(active));
+            });
+            optimizeImages();
+        } finally {
+            observer.observe(grid, {childList: true});
+        }
+    }
+    const observer = new MutationObserver(enhance);
+    observer.observe(grid, {childList: true});
+    window.addEventListener('fmd:catalog-ready', enhance);
+    document.querySelectorAll('[data-hermetica-filter]').forEach(button => {
+        button.onclick = () => {
+            mode = button.dataset.hermeticaFilter;
+            if (mode === 'all') showBandLandingFullArchive();
+            else {
+                bandLandingCollection = '';
+                selectBandLandingGarment(({sleeveless:'sin_mangas', hoodie:'hoodie', buzo:'buzo_cuello_redondo'})[mode] || 'remera');
+            }
+            trackCatalogEvent('archive_filter_garment', {band:'Hermetica', garment:mode});
+            document.getElementById('bandCatalogTitle').scrollIntoView({block:'start', behavior:'instant'});
+        };
+    });
+    fetch('/images/banda_sugeridas/hermetica/thumbnails/manifest.json?v=20261206')
+        .then(response => response.json()).then(data => { thumbnails = data; enhance(); }).catch(() => {});
+    enhance();
 })();
