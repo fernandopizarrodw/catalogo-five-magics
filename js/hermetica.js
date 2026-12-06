@@ -2,6 +2,8 @@
     'use strict';
     if (document.body.dataset.band !== 'Hermetica') return;
     const grid = document.getElementById('productsGrid');
+    const finalSection = document.getElementById('bandLandingFinal');
+    const finalMarkup = finalSection.innerHTML;
     const labels = {all:'TODOS', black:'NEGRAS', sleeveless:'SIN MANGAS', white:'BLANCAS', double:'DOBLES', hoodie:'HOODIES', buzo:'BUZOS'};
     let mode = ({sin_mangas:'sleeveless', hoodie:'hoodie', buzo_cuello_redondo:'buzo'})[bandLandingGarment] || 'all';
     let thumbnails = {};
@@ -11,7 +13,10 @@
         if (ref.role !== 'front') return false;
         if (mode === 'sleeveless') return garment(ref) === 'sin_mangas';
         if (mode === 'hoodie' || mode === 'buzo') return ref.garment === (mode === 'buzo' ? 'buzo_cuello_redondo' : 'hoodie');
-        if (ref.garment !== 'remera' || ref.garmentStyle === 'sin_mangas') return false;
+        if (ref.garment !== 'remera') return false;
+        if (mode === 'all') return true;
+        if (mode === 'double') return isDouble(ref);
+        if (ref.garmentStyle === 'sin_mangas') return false;
         if (mode === 'white') return ref.color === 'blanco';
         if (mode === 'black') return ref.color !== 'blanco';
         return mode !== 'double' || isDouble(ref);
@@ -30,15 +35,23 @@
         observer.disconnect();
         try {
             document.getElementById('catalogBandSleeveless')?.remove();
-            const cards = [...grid.querySelectorAll('.catalog-design-card')];
+            if (finalSection.classList.contains('band-landing-custom-growing')) {
+                finalSection.innerHTML = finalMarkup;
+                finalSection.classList.remove('band-landing-custom-growing');
+            }
+            const cards = [...new Map([...grid.querySelectorAll('.catalog-design-card')].map(card => [card.dataset.designId, card])).values()];
             const visibleCards = [];
-            cards.forEach(card => {
-                const design = catalogDesignById.get(card.dataset.designId);
+            cards.forEach(template => {
+                const design = catalogDesignById.get(template.dataset.designId);
                 if (!design) return;
                 const refs = getCatalogDesignFrontRefs(design).filter(matches).sort((a, b) =>
                     Number(b.preferredPreview) - Number(a.preferredPreview) || (a.modalOrder ?? 1e6) - (b.modalOrder ?? 1e6));
-                const preview = refs[0];
-                if (!preview) return;
+                const seen = new Set();
+                refs.forEach(preview => {
+                const key = [garment(preview), preview.color || 'negro', isDouble(preview)].join(':');
+                if (seen.has(key)) return;
+                seen.add(key);
+                const card = template.cloneNode(true);
                 card.dataset.hermeticaEnhanced = '1';
                 card.dataset.preview = preview.image;
                 card.dataset.garment = garment(preview);
@@ -52,9 +65,15 @@
                 image.alt = preview.alt || design.publicName;
                 card.querySelector('.catalog-design-price').textContent = getCatalogDesignCardPriceText(design, preview, garment(preview));
                 card.querySelector('.catalog-design-cta').textContent = 'ELEGIR Y COMPRAR';
-                card.querySelector('.catalog-design-card-main').onclick = () => openCatalogDesignPreview(
-                    design.designId, getBandLandingModalGarment(garment(preview)), isDouble(preview) ? 'double' : 'simple', preview.image);
+                let variant = card.querySelector('.catalog-design-subtitle');
+                if (!variant) { variant = document.createElement('span'); variant.className = 'catalog-design-subtitle'; card.querySelector('.catalog-design-price').before(variant); }
+                variant.textContent = `${garment(preview) === 'sin_mangas' ? 'Sin mangas' : garment(preview) === 'hoodie' ? 'Hoodie' : garment(preview) === 'buzo_cuello_redondo' ? 'Buzo' : 'Remera'} ${preview.color === 'blanco' ? 'blanca' : 'negra'} · ${isDouble(preview) ? 'Frente y dorso' : 'Solo frente'}`;
+                card.querySelector('.catalog-design-card-main').onclick = () => {
+                    openCatalogDesignPreview(design.designId, getBandLandingModalGarment(garment(preview)), isDouble(preview) ? 'double' : 'simple', preview.image);
+                    if (!selectedColor) selectColor(preview.color || 'negro');
+                };
                 visibleCards.push(card);
+                });
             });
             if (cards.length) {
                 grid.replaceChildren(...visibleCards);
@@ -66,7 +85,7 @@
                 }
             }
             const count = visibleCards.length;
-            document.getElementById('productsCount').textContent = `${count} DISEÑOS · ${labels[mode]}`;
+            document.getElementById('productsCount').textContent = `${count} OPCIONES · ${labels[mode]}`;
             document.querySelectorAll('[data-hermetica-filter]').forEach(button => {
                 const active = button.dataset.hermeticaFilter === mode;
                 button.classList.toggle('active', active);
