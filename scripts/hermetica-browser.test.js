@@ -83,8 +83,9 @@ async function main() {
             await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<769});
             await navigate('/hermetica/');
             await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length===8');
-            assert.deepEqual(await evaluate('[...document.querySelectorAll("[data-hermetica-group=albums] [data-design-id]")].map(c=>c.dataset.designId)'),['hermetica-1989','hermetica-interpretes','hermetica-acido-argentino','hermetica-victimas-del-vaciamiento']);
-            assert.equal(await evaluate('document.querySelectorAll(".hermetica-group").length'),2);
+            assert.deepEqual(await evaluate('[...document.querySelectorAll("#productsGrid > [data-design-id]")].map(c=>c.dataset.designId)'),config.designOrder);
+            assert.equal(await evaluate('document.querySelectorAll(".hermetica-group").length'),0);
+            assert(await evaluate('[...document.getElementById("productsGrid").children].every(c=>c.classList.contains("catalog-design-card"))'));
             assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),8);
             assert.equal(await evaluate('document.getElementById("catalogLoadMore")'),null);
             assert.equal(await evaluate('document.getElementById("catalogBandSleeveless")'),null);
@@ -158,7 +159,7 @@ async function main() {
             await evaluate('document.querySelectorAll("main img").forEach(i=>i.loading="eager");window.scrollTo(0,0)');
             await pause(2200);
             await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true}).then(shot=>fs.writeFileSync(path.join(reportDir,'hermetica-'+width+'.png'),Buffer.from(shot.data,'base64')));
-            results.push({width,designs:8,newImages:newImages.length,modalVariants:previews.length,cleanCards:true,groups:2,allVisible:true,chronology:true,prices:true,promotions:true,filters:true,crossBandCart:true});
+            results.push({width,designs:8,newImages:newImages.length,modalVariants:previews.length,cleanCards:true,singleGrid:true,groups:0,allVisible:true,chronology:true,prices:true,promotions:true,filters:true,crossBandCart:true});
         }
         assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
         fs.writeFileSync(path.join(reportDir,'results.json'),JSON.stringify({results,errors,failedAssets},null,2));

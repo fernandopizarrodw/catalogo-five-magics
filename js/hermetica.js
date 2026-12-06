@@ -2,7 +2,6 @@
     'use strict';
     if (document.body.dataset.band !== 'Hermetica') return;
     const grid = document.getElementById('productsGrid');
-    const albums = ['hermetica-1989', 'hermetica-interpretes', 'hermetica-acido-argentino', 'hermetica-victimas-del-vaciamiento'];
     const labels = {all:'TODOS', black:'NEGRAS', sleeveless:'SIN MANGAS', white:'BLANCAS', double:'DOBLES', hoodie:'HOODIES', buzo:'BUZOS'};
     let mode = ({sin_mangas:'sleeveless', hoodie:'hoodie', buzo_cuello_redondo:'buzo'})[bandLandingGarment] || 'all';
     let thumbnails = {};
@@ -32,7 +31,7 @@
         try {
             document.getElementById('catalogBandSleeveless')?.remove();
             const cards = [...grid.querySelectorAll('.catalog-design-card')];
-            const groups = [[], []];
+            const visibleCards = [];
             cards.forEach(card => {
                 const design = catalogDesignById.get(card.dataset.designId);
                 if (!design) return;
@@ -55,27 +54,10 @@
                 card.querySelector('.catalog-design-cta').textContent = 'ELEGIR Y COMPRAR';
                 card.querySelector('.catalog-design-card-main').onclick = () => openCatalogDesignPreview(
                     design.designId, getBandLandingModalGarment(garment(preview)), isDouble(preview) ? 'double' : 'simple', preview.image);
-                groups[albums.includes(design.designId) ? 0 : 1].push(card);
-            });
-            groups[0].sort((a, b) => albums.indexOf(a.dataset.designId) - albums.indexOf(b.dataset.designId));
-            const fragment = document.createDocumentFragment();
-            groups.forEach((items, index) => {
-                if (!items.length) return;
-                const section = document.createElement('section');
-                section.className = 'hermetica-group';
-                section.dataset.hermeticaGroup = index ? 'bonus' : 'albums';
-                const title = document.createElement('h3');
-                title.id = index ? 'hermeticaBonusTitle' : 'hermeticaAlbumsTitle';
-                title.textContent = index ? 'BONUS TRACKS' : 'DISCOS';
-                section.setAttribute('aria-labelledby', title.id);
-                const list = document.createElement('div');
-                list.className = 'products-grid catalog-design-grid';
-                list.append(...items);
-                section.append(title, list);
-                fragment.append(section);
+                visibleCards.push(card);
             });
             if (cards.length) {
-                grid.replaceChildren(fragment);
+                grid.replaceChildren(...visibleCards);
                 if (!grid.childElementCount) {
                     const empty = document.createElement('p');
                     empty.className = 'hermetica-empty';
@@ -83,7 +65,7 @@
                     grid.append(empty);
                 }
             }
-            const count = groups.reduce((sum, items) => sum + items.length, 0);
+            const count = visibleCards.length;
             document.getElementById('productsCount').textContent = `${count} DISEÑOS · ${labels[mode]}`;
             document.querySelectorAll('[data-hermetica-filter]').forEach(button => {
                 const active = button.dataset.hermeticaFilter === mode;
