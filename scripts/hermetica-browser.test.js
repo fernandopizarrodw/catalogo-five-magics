@@ -118,20 +118,29 @@ async function main() {
                 assert.equal(await evaluate('calculateCartSubtotal(cart.getCart())'),expected[await evaluate('selectedPrintMode==="double"')?1:0]);
                 await evaluate('closeModal(false,false);cart.clearCart()');
             }
-            for(const [mode,count] of [['black',8],['sleeveless',2],['white',2],['double',5],['all',8],['hoodie',3],['buzo',3]]){
+            for(const [mode,count] of [['black',8],['sleeveless',7],['white',6],['double',5],['all',8],['hoodie',3],['buzo',3]]){
                 await evaluate(`document.querySelector('[data-hermetica-filter="${mode}"]').click()`);
                 await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length==='+count);
                 assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),count);
                 const cards=await evaluate('[...document.querySelectorAll("#productsGrid [data-design-id]")].map(c=>({id:c.dataset.designId,image:c.dataset.preview,garment:c.dataset.garment}))');
                 assert.equal(new Set(cards.map(c=>c.id)).size,count);
                 for(const card of cards){
-                    await evaluate(`document.querySelector('[data-design-id="${card.id}"] .catalog-design-card-main').click();selectSize("M");if(!selectedColor)selectColor("negro")`);
+                    await evaluate(`document.querySelector('[data-design-id="${card.id}"] .catalog-design-card-main').click();selectSize("M")`);
                     assert.equal(await evaluate('selectedCatalogFrontRef.image'),card.image);
                     if(mode==='white')assert.equal(await evaluate('selectedColor'),'blanco');
-                    if(mode==='sleeveless')assert.equal(await evaluate('selectedModalGarment'),'sin_mangas');
+                    if(mode==='sleeveless'){
+                        assert.equal(await evaluate('selectedModalGarment'),'sin_mangas');
+                        assert.equal(await evaluate('selectedColor'),'negro');
+                    }
                     if(mode==='double')assert.equal(await evaluate('selectedPrintMode'),'double');
+                    if(!await evaluate('selectedColor'))await evaluate('selectColor("negro")');
                     assert(await evaluate('addToCartFromModal()'),mode+' '+card.id);
                     await evaluate('closeModal(false,false);cart.clearCart()');
+                }
+                if(['white','sleeveless'].includes(mode) && [390,1440].includes(width)){
+                    await evaluate('document.querySelectorAll("#productsGrid img").forEach(i=>i.loading="eager");Promise.all([...document.querySelectorAll("#productsGrid img")].map(i=>i.decode()))');
+                    await evaluate('window.scrollTo(0,0)');
+                    await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true}).then(shot=>fs.writeFileSync(path.join(reportDir,'hermetica-'+mode+'-'+width+'.png'),Buffer.from(shot.data,'base64')));
                 }
             }
             await evaluate(`document.querySelector('[data-hermetica-filter="all"]').click()`);

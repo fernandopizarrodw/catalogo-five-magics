@@ -9990,12 +9990,21 @@
       },
       {
         "img": "images/banda_sugeridas/hermetica/hermetica acido argentino.jpg",
+        "color": "negro",
         "name": "Ácido Argentino - Remera clásica",
         "designId": "hermetica-acido-argentino",
         "preferredPreview": true,
         "defaultPrintMode": "simple",
         "modalOrder": -30,
-        "publicName": "Ácido Argentino · 1991"
+        "publicName": "Ácido Argentino · 1991",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/hermetica acido sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Ácido Argentino · 1991 · Sin mangas negra · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/hermetica/hermetica acido argentino doble.jpg",
@@ -10014,6 +10023,16 @@
         "selectionLabel": "Dorso Ácido Argentino · Logo blanco",
         "role": "back",
         "backTargetDesignId": "hermetica-acido-argentino"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica blanca acido argentino.jpg",
+        "name": "Ácido Argentino · 1991 · Remera blanca · Solo frente",
+        "publicName": "Ácido Argentino · 1991",
+        "designId": "hermetica-acido-argentino",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple",
+        "modalOrder": -29
       }
     ],
     "desc": "Hermética - Ácido Argentino. Composición de frente y dorso disponible en remera, hoodie y buzo cuello redondo.",
@@ -18359,7 +18378,25 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "preferredPreview": true,
-        "publicName": "Intérpretes · 1990"
+        "publicName": "Intérpretes · 1990",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/hermetica interpretes sin mangas frente .jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Intérpretes · 1990 · Sin mangas negra · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica interpretes blanca frente .jpg",
+        "name": "Intérpretes · 1990 · Remera blanca · Solo frente",
+        "publicName": "Intérpretes · 1990",
+        "designId": "hermetica-interpretes",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple",
+        "modalOrder": -29
       }
     ]
   },
@@ -18374,26 +18411,36 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "isNew": true,
-    "img": "images/banda_sugeridas/hermetica/hermetica 1- 4-5 FOR IG MOCK REMERA.jpg",
+    "img": "images/banda_sugeridas/hermetica/hermetica banda 1991.jpg",
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica 1- 4-5 FOR IG MOCK REMERA.jpg",
+        "img": "images/banda_sugeridas/hermetica/hermetica banda 1991.jpg",
         "name": "Hermética - Formación",
         "alt": "Remera negra Hermética con la formación de la banda y logo blanco",
         "designId": "hermetica-formacion",
         "color": "negro",
-        "preferredPreview": false,
-        "publicName": "Formación · 1991"
+        "preferredPreview": true,
+        "publicName": "Formación · 1991",
+        "defaultPrintMode": "simple",
+        "modalOrder": -30,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/hermetica sin mangas banda 1991.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Formación · 1991 · Sin mangas negra · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica banda 1991.jpg",
-        "name": "Formación · 1991",
+        "img": "images/banda_sugeridas/hermetica/hermetica blanca banda 1991.jpg",
+        "name": "Formación · 1991 · Remera blanca · Solo frente",
         "designId": "hermetica-formacion",
         "role": "front",
-        "color": "negro",
+        "color": "blanco",
         "defaultPrintMode": "simple",
-        "preferredPreview": true,
-        "modalOrder": -30,
+        "preferredPreview": false,
+        "modalOrder": -29,
         "publicName": "Formación · 1991"
       }
     ],
@@ -18523,6 +18570,7 @@
       },
       {
         "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento banda.jpg",
+        "color": "negro",
         "name": "Víctimas del Vaciamiento Banda - Remera",
         "publicName": "Víctimas del Vaciamiento · Banda · 1994",
         "designId": "hermetica-victimas-del-vaciamiento-banda",
@@ -18531,7 +18579,15 @@
         "defaultPrintMode": "simple",
         "orderVariantIndex": 0,
         "preferredPreview": true,
-        "modalOrder": -20
+        "modalOrder": -20,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/hermetica victimas sin mangas banda.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Víctimas del Vaciamiento · Banda · 1994 · Sin mangas negra · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/hermetica/victimas banda doble.jpg",
@@ -29925,7 +29981,15 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "preferredPreview": true,
-        "publicName": "Hermética · 1989"
+        "publicName": "Hermética · 1989",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/hermetica sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Hermética · 1989 · Sin mangas negra · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/hermetica/remera_hermetica_interpretes.jpg",
@@ -29943,6 +30007,16 @@
         "selectionLabel": "Dorso Hermética 1989 · Logo blanco",
         "role": "back",
         "backTargetDesignId": "hermetica-1989"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica frente blanca.jpg",
+        "name": "Hermética · 1989 · Remera blanca · Solo frente",
+        "publicName": "Hermética · 1989",
+        "designId": "hermetica-1989",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple",
+        "modalOrder": -29
       }
     ]
   }
