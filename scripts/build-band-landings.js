@@ -789,7 +789,10 @@ ${postShow ? `    <script>
     </script>
 ` : ''}    <script src="/js/band-archives-config.js" defer></script>
     <script src="/js/catalog-design.js" defer></script>
-    <script src="/js/app.js?v=shipping-destination-20261204" defer></script>
+    <script src="/js/year-end-campaign.js?v=20261205" defer></script>
+    <script src="/js/app.js?v=year-end-20261205" defer></script>
+    <script src="/js/year-end-ui.js?v=20261205" defer></script>
+    <link rel="stylesheet" href="/styles/year-end-campaign.css?v=20261205">
 </body>
 </html>
 `;

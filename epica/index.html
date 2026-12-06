@@ -562,15 +562,15 @@
         <form class="custom-order-modal-card" onsubmit="submitCustomOrder(event)" aria-labelledby="customOrderTitle">
             <button type="button" class="custom-order-close" onclick="closeCustomOrderBuilder()" aria-label="Cerrar">×</button>
             <p>PERSONALIZADOS FMD</p>
-            <h2 id="customOrderTitle">ARMÁ TU REMERA</h2>
-            <span>Elegí las opciones y el mensaje sale con el precio final calculado.</span>
+            <h2 id="customOrderTitle">TU DISEÑO PERSONALIZADO</h2>
+            <span>Bandas, dibujos, fotos y otras temáticas, estén o no en el catálogo. Contanos tu idea y elegí cómo querés tu remera; el precio se calcula con las opciones seleccionadas.</span>
             <div class="custom-order-fields">
                 <label>MODELO<select id="customOrderGarment" onchange="updateCustomOrderQuote()"><option value="clasica">Remera clásica</option><option value="oversize">Remera oversize</option></select></label>
                 <label>ESTAMPADO<select id="customOrderPrint" onchange="updateCustomOrderQuote()"><option value="simple-front">Solo frente</option><option value="simple-back">Solo dorso</option><option value="double">Frente + dorso</option></select></label>
                 <label>TALLE<input id="customOrderSize" type="text" placeholder="Ej: 2XL" required></label>
                 <label>COLOR<select id="customOrderColor" onchange="updateCustomOrderQuote()"><option value="Negra">Negra</option><option value="Blanca">Blanca</option></select></label>
-                <label class="custom-order-wide">DISEÑO O REFERENCIA<textarea id="customOrderReference" rows="2" placeholder="Ej: portada de Grind Bastard en la espalda" required></textarea></label>
-                <label>BANDA / ARTISTA<input id="customOrderBand" type="text" placeholder="Ej: Benediction"></label>
+                <label class="custom-order-wide">DISEÑO O REFERENCIA<textarea id="customOrderReference" rows="2" placeholder="Contanos qué imagen, foto, dibujo o arte querés y dónde te gustaría estamparlo" required></textarea></label>
+                <label>BANDA / TEMÁTICA (OPCIONAL)<input id="customOrderBand" type="text" placeholder="Banda, artista, personaje o tema"></label>
                 <label>CÓDIGO POSTAL<input id="customOrderCP" type="text" inputmode="numeric" maxlength="8" placeholder="Ej: B1643"></label>
                 <label class="custom-order-wide">ENTREGA<select id="customOrderDelivery" onchange="updateCustomOrderQuote()"><option value="andreani">Sucursal o punto de retiro · desde $7.000</option><option value="domicilio">Domicilio · desde $10.000</option><option value="retiro">Retiro coordinado Villa Martelli · Gratis</option></select></label>
                 <label class="custom-order-wide">ZONA DE ENVÍO<select id="customOrderZone" onchange="updateCustomOrderQuote()" required><option value="">Elegí tu zona</option><option value="amba">AMBA (CABA y GBA)</option><option value="centro">Interior de Buenos Aires + Región Centro</option><option value="resto">Resto del país</option></select><small>Región Centro: Córdoba, Santa Fe, Entre Ríos y La Pampa. Confirmamos el valor según localidad y CP.</small></label>
@@ -582,6 +582,9 @@
 
     <script src="/js/band-archives-config.js" defer></script>
     <script src="/js/catalog-design.js" defer></script>
-    <script src="/js/app.js?v=shipping-destination-20261204" defer></script>
+    <script src="/js/year-end-campaign.js?v=20261205" defer></script>
+    <script src="/js/app.js?v=year-end-20261205" defer></script>
+    <script src="/js/year-end-ui.js?v=20261205" defer></script>
+    <link rel="stylesheet" href="/styles/year-end-campaign.css?v=20261205">
 </body>
 </html>
