@@ -1,0 +1,23 @@
+﻿body[data-band="Hermetica"] .hermetica-filters{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+body[data-band="Hermetica"] .hermetica-filters button{min-height:44px;padding:8px 12px;border:1px solid #3b5d37;border-radius:7px;background:#111;color:#fff;font:600 .85rem Oswald,sans-serif;cursor:pointer}
+body[data-band="Hermetica"] .hermetica-variants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px;border-top:1px solid #333}
+body[data-band="Hermetica"] .hermetica-variants button{display:flex;align-items:center;gap:6px;min-width:0;text-align:left;border:1px solid #333;border-radius:5px;background:#111;color:#eee;padding:5px;cursor:pointer}
+body[data-band="Hermetica"] .hermetica-variants img{width:42px;height:54px;object-fit:contain;flex-shrink:0}
+body[data-band="Hermetica"] .hermetica-variants span{font-size:.72rem;line-height:1.3}
+body[data-band="Hermetica"] #productsGrid{scroll-margin-top:80px}
+body[data-band="Hermetica"] #hermeticaAbrigos{margin-top:24px}
+body[data-band="Hermetica"] .band-landing-related-archive{min-height:48px}
+@media(max-width:700px){body[data-band="Hermetica"] .hermetica-variants{grid-template-columns:minmax(0,1fr)}body[data-band="Hermetica"] .band-landing-hero{padding:18px;gap:14px}body[data-band="Hermetica"] .band-landing-hero-art img{max-height:240px}body[data-band="Hermetica"] .band-landing-primary-cta{min-height:44px}}
+
+body[data-band="Hermetica"] .catalog-design-card{display:flex;flex-direction:column}
+body[data-band="Hermetica"] .catalog-design-card-main{height:auto;flex:none}
+body[data-band="Hermetica"] .catalog-design-copy{flex:none}
+body[data-band="Hermetica"] .catalog-design-garments{display:none}
+body[data-band="Hermetica"] .hermetica-variants{margin-top:auto}
+body[data-band="Hermetica"] #catalogBandSleeveless{display:none}
+body[data-band="Hermetica"] .band-landing-section-head{margin-top:16px}
+@media(max-width:700px){body[data-band="Hermetica"] .band-landing-hero-art img{max-height:160px}body[data-band="Hermetica"] .band-landing-hero h1{font-size:3.5rem}body[data-band="Hermetica"] .band-landing-hero-copy p{font-size:.93rem;line-height:1.5;margin-block:10px}}
+
+@media(max-width:700px){body[data-band="Hermetica"] .band-landing-hero-art{min-height:0;height:160px}body[data-band="Hermetica"] .band-landing-hero-art img{height:160px;object-fit:contain}}
+
+body[data-band="Hermetica"] .hermetica-filters button.active{border-color:var(--magic-green);background:#10200f}

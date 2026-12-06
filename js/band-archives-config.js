@@ -1796,43 +1796,110 @@
             ]
         },
         {
-            output: 'hermetica/index.html',
-            slug: 'hermetica',
-            publishedAt: '2026-07-29',
-            band: 'Hermetica',
-            displayName: 'HERMÉTICA',
-            title: 'Hermética: remeras, hoodies y buzos | Five Magics Designs',
-            description: 'Diseños de Hermética en remeras, hoodies y buzos hechos a pedido. Elegí solo frente o frente y dorso, talle, color y forma de entrega.',
-            canonical: 'https://catalogo.fivemagicsdesigns.com/hermetica/',
-            image: '/images/banda_sugeridas/hermetica/remera_hermetica_acido.png',
-            imageUrl: 'https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/hermetica/remera_hermetica_acido.png',
-            heroTitle: 'REMERAS, HOODIES Y BUZOS',
-            heroCopy: 'Explorá diseños de Hermética y homenajes a Ricardo Iorio. Elegí tu favorito y armá tu pedido.',
-            relatedArchive: {
-                label: 'SEGUÍ RECORRIENDO',
-                title: 'RICARDO IORIO',
-                href: '/ricardo-iorio/'
+            "output": "hermetica/index.html",
+            "slug": "hermetica",
+            "publishedAt": "2026-07-29",
+            "band": "Hermetica",
+            "displayName": "HERMÉTICA",
+            "title": "Hermética: remeras, hoodies y buzos | Five Magics Designs",
+            "description": "Diseños de Hermética en remeras, hoodies y buzos hechos a pedido. Elegí solo frente o frente y dorso, talle, color y forma de entrega.",
+            "canonical": "https://catalogo.fivemagicsdesigns.com/hermetica/",
+            "image": "/images/banda_sugeridas/hermetica/remera_hermetica_acido.png",
+            "imageUrl": "https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/hermetica/remera_hermetica_acido.png",
+            "heroTitle": "REMERAS, HOODIES Y BUZOS",
+            "heroCopy": "Explorá diseños de Hermética y homenajes a Ricardo Iorio. Elegí tu favorito y armá tu pedido.",
+            "relatedArchive": {
+                "label": "SEGUÍ RECORRIENDO",
+                "title": "RICARDO IORIO",
+                "href": "/ricardo-iorio/"
             },
-            finalTitle: '¿BUSCABAS OTRO DISEÑO DE HERMÉTICA?',
-            finalCopy: 'También hacemos diseños personalizados a partir de una tapa, imagen o idea.',
-            whatsappMessage: 'Hola FMD! Quiero consultar por un diseño de Hermética a partir de una tapa, imagen o idea.',
-            defaultGarment: 'remera',
-            usesShownComposition: true,
-            designOrder: [
-                'hermetica-logo-y-simbolo',
-                'hermetica-formacion',
-                'hermetica-acido-argentino',
-                'hermetica-victimas-del-vaciamiento',
-                'hermetica-victimas-del-vaciamiento-banda',
-                'hermetica-en-concierto',
-                'hermetica-interpretes'
+            "finalTitle": "¿BUSCABAS OTRO DISEÑO DE HERMÉTICA?",
+            "finalCopy": "También hacemos diseños personalizados a partir de una tapa, imagen o idea.",
+            "whatsappMessage": "Hola FMD! Quiero consultar por un diseño de Hermética a partir de una tapa, imagen o idea.",
+            "defaultGarment": "",
+            "usesShownComposition": false,
+            "designOrder": [
+                "hermetica-1989",
+                "hermetica-interpretes",
+                "hermetica-acido-argentino",
+                "hermetica-formacion",
+                "hermetica-victimas-del-vaciamiento",
+                "hermetica-victimas-del-vaciamiento-banda",
+                "hermetica-en-concierto",
+                "hermetica-logo-y-simbolo"
             ],
-            garments: [
-                { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/banda_sugeridas/hermetica/hoodie_hermetica_acido.jpg', alt: 'Hoodie Hermética Ácido Argentino' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/hermetica/buzo_hermetica_acido.jpg', alt: 'Buzo cuello redondo Hermética Ácido Argentino' },
-                { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/hermetica/remera_hermetica_acido.png', alt: 'Remera Hermética Ácido Argentino' }
+            "garments": [
+                {
+                    "key": "remera",
+                    "title": "REMERAS",
+                    "price": "Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000",
+                    "image": "/images/banda_sugeridas/hermetica/remera_hermetica_acido.png",
+                    "alt": "Remera Hermética Ácido Argentino"
+                },
+                {
+                    "key": "hoodie",
+                    "title": "HOODIES",
+                    "price": "Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000",
+                    "image": "/images/banda_sugeridas/hermetica/hoodie_hermetica_acido.jpg",
+                    "alt": "Hoodie Hermética Ácido Argentino"
+                },
+                {
+                    "key": "buzo_cuello_redondo",
+                    "title": "BUZOS",
+                    "price": "Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000",
+                    "image": "/images/banda_sugeridas/hermetica/buzo_hermetica_acido.jpg",
+                    "alt": "Buzo cuello redondo Hermética Ácido Argentino"
+                }
+            ],
+            "initialCatalogVisibleLimit": 9007199254740991,
+            "albumOrder": [
+                "Hermética",
+                "Intérpretes",
+                "Ácido Argentino",
+                "Víctimas del Vaciamiento"
+            ],
+            "collections": [
+                {
+                    "id": "hermetica-1989",
+                    "label": "HERMÉTICA · 1989",
+                    "match": {
+                        "designIds": [
+                            "hermetica-1989"
+                        ]
+                    }
+                },
+                {
+                    "id": "interpretes",
+                    "label": "INTÉRPRETES · 1990",
+                    "match": {
+                        "designIds": [
+                            "hermetica-interpretes"
+                        ]
+                    }
+                },
+                {
+                    "id": "acido-argentino",
+                    "label": "ÁCIDO ARGENTINO · 1991",
+                    "match": {
+                        "designIds": [
+                            "hermetica-acido-argentino",
+                            "hermetica-formacion"
+                        ]
+                    }
+                },
+                {
+                    "id": "victimas",
+                    "label": "VÍCTIMAS DEL VACIAMIENTO · 1994",
+                    "match": {
+                        "designIds": [
+                            "hermetica-victimas-del-vaciamiento",
+                            "hermetica-victimas-del-vaciamiento-banda"
+                        ]
+                    }
+                }
             ]
         },
+
         {
             output: 'ricardo-iorio/index.html',
             slug: 'ricardo-iorio',
