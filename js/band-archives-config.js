@@ -1818,18 +1818,7 @@
             "whatsappMessage": "Hola FMD! Quiero consultar por un diseño de Hermética a partir de una tapa, imagen o idea.",
             "defaultGarment": "",
             "usesShownComposition": false,
-            "designOrder": [
-                "hermetica-1989",
-                "hermetica-interpretes",
-                "hermetica-acido-argentino",
-                "hermetica-formacion",
-                "hermetica-en-vivo-1993",
-                "hermetica-victimas-del-vaciamiento",
-                "hermetica-victimas-del-vaciamiento-banda",
-                "hermetica-en-concierto",
-                "hermetica-logo-y-simbolo",
-                "hermetica-v8-el-metal-nunca-muere"
-            ],
+            "designOrder": ["hermetica-1989", "hermetica-interpretes", "hermetica-acido-argentino", "hermetica-acido-argentino-original", "hermetica-acido-argentino-original-logo-blanco", "hermetica-acido-argentino-logo-argentino", "hermetica-formacion", "hermetica-en-vivo-1993", "hermetica-victimas-del-vaciamiento", "hermetica-victimas-logo-blanco", "hermetica-victimas-del-vaciamiento-banda", "hermetica-en-concierto", "hermetica-logo-y-simbolo", "hermetica-v8-el-metal-nunca-muere"],
             "garments": [
                 {
                     "key": "remera",
@@ -2444,7 +2433,7 @@
             title: 'Tarja Turunen: remeras, hoodies y buzos | Five Magics Designs',
             description: 'Diseños de Tarja Turunen en remeras, hoodies y buzos hechos a pedido. Elegí prenda, estampa, talle y color.',
             canonical: 'https://catalogo.fivemagicsdesigns.com/tarja/',
-            designOrder: ["cd-tarja-turunen-tarja-my-winter-storm--p5039","cd-tarja-turunen-tarja-die-alive--p5039","cd-tarja-turunen-tarja-spirits--p5039","cd-tarja-turunen-tarja-frission--p5039","cd-tarja-turunen-tarja-frission-v2--p5039","cd-tarja-turunen-tarja-frission-noir--p5039","cd-tarja-turunen-tarja-filth-idc--p5039","cd-tarja-turunen-tarja-live--p5039","cd-tarja-turunen-tarja-logo-2026--p5039"],
+            designOrder: ["tarja-the-spirit-of-christmas", "tarja-the-spirit-of-christmas-setlist", "cd-tarja-turunen-tarja-my-winter-storm--p5039", "cd-tarja-turunen-tarja-die-alive--p5039", "cd-tarja-turunen-tarja-spirits--p5039", "cd-tarja-turunen-tarja-frission--p5039", "cd-tarja-turunen-tarja-frission-v2--p5039", "cd-tarja-turunen-tarja-frission-noir--p5039", "cd-tarja-turunen-tarja-filth-idc--p5039", "cd-tarja-turunen-tarja-live--p5039", "cd-tarja-turunen-tarja-logo-2026--p5039"],
             image: '/images/banda_sugeridas/tarja/hoodie_tarja_my_winter_storm.jpg',
             imageUrl: 'https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/tarja/hoodie_tarja_my_winter_storm.jpg',
             heroTitle: 'REMERAS, HOODIES Y BUZOS',
@@ -2452,7 +2441,7 @@
             finalTitle: '¿BUSCABAS OTRO DISEÑO DE TARJA?',
             finalCopy: 'También hacemos diseños personalizados a partir de una tapa, imagen o idea.',
             whatsappMessage: 'Hola FMD! Quiero consultar por un diseño de Tarja Turunen a partir de una tapa, imagen o idea.',
-            defaultGarment: 'hoodie',
+            defaultGarment: 'remera',
             usesShownComposition: true,
             showSizeGuide: true,
             garments: [

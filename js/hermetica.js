@@ -111,7 +111,7 @@
             document.getElementById('bandCatalogTitle').scrollIntoView({block:'start', behavior:'instant'});
         };
     });
-    fetch('/images/banda_sugeridas/hermetica/thumbnails/manifest.json?v=3f86b246e4')
+    fetch('/images/banda_sugeridas/hermetica/thumbnails/manifest.json?v=631be4fbc6')
         .then(response => response.json()).then(data => { thumbnails = data; enhance(); }).catch(() => {});
     enhance();
 })();

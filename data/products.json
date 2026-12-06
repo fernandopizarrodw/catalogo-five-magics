@@ -18314,7 +18314,7 @@
     "publishedAt": "2026-07-29",
     "tipoPrecio": "doble",
     "defaultPrintMode": "doble",
-    "usesShownComposition": true,
+    "usesShownComposition": false,
     "isNew": true,
     "img": "images/banda_sugeridas/hermetica/remera.jpg",
     "desc": "Hermética En Concierto. Composición de frente y dorso mostrada.",
@@ -18335,6 +18335,33 @@
       "Argentina Heavy",
       "En Concierto",
       "remera"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/hermetica/remera.jpg",
+        "name": "En Concierto · Frente y dorso",
+        "publicName": "En Concierto",
+        "designId": "hermetica-en-concierto",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso En Concierto"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/en concierto H.jpg",
+        "name": "En Concierto · Solo frente",
+        "publicName": "En Concierto",
+        "designId": "hermetica-en-concierto",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/remera.jpg",
+        "name": "Dorso En Concierto",
+        "selectionLabel": "Dorso En Concierto",
+        "role": "back",
+        "backTargetDesignId": "hermetica-en-concierto"
+      }
     ]
   },
   {
@@ -30023,8 +30050,12 @@
   {
     "id": 7374,
     "visibilityTier": "catalog",
-    "catalogGarments": ["remera"],
-    "availableGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
     "band": "Hermetica",
     "category": "Bandas Sugeridas",
     "name": "Hermética · En vivo 1993",
@@ -30054,7 +30085,15 @@
         "role": "front",
         "color": "negro",
         "defaultPrintMode": "simple",
-        "preferredPreview": true
+        "preferredPreview": true,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/SIN MANGAS 1993.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "En vivo 1993 · Sin mangas negra",
+            "defaultPrintMode": "simple"
+          }
+        ]
       }
     ]
   },
@@ -30111,6 +30150,247 @@
         "color": "blanco",
         "defaultPrintMode": "simple",
         "preferredPreview": false
+      }
+    ]
+  },
+  {
+    "id": 7376,
+    "band": "Hermetica",
+    "category": "Bandas Sugeridas",
+    "name": "Ácido Argentino · Arte original",
+    "designId": "hermetica-acido-argentino-original",
+    "designSlug": "hermetica-acido-argentino-original",
+    "year": "1991",
+    "visibilityTier": "catalog",
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "garments": [
+      "remera"
+    ],
+    "img": "images/banda_sugeridas/hermetica/ORIGINAL.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "isNew": true,
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/hermetica/ORIGINAL.jpg",
+        "name": "Ácido Argentino · Arte original",
+        "publicName": "Ácido Argentino · Arte original",
+        "designId": "hermetica-acido-argentino-original",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/ORIGINAL SIN MANGAS.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Ácido Argentino · Original · Sin mangas negra",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7377,
+    "band": "Hermetica",
+    "category": "Bandas Sugeridas",
+    "name": "Ácido Argentino · Original / Logo blanco",
+    "designId": "hermetica-acido-argentino-original-logo-blanco",
+    "designSlug": "hermetica-acido-argentino-original-logo-blanco",
+    "year": "1991",
+    "visibilityTier": "catalog",
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "garments": [
+      "remera"
+    ],
+    "img": "images/banda_sugeridas/hermetica/hermetica acido argentino original.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "isNew": true,
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica acido argentino original.jpg",
+        "name": "Ácido Argentino · Original / Logo blanco",
+        "publicName": "Ácido Argentino · Original / Logo blanco",
+        "designId": "hermetica-acido-argentino-original-logo-blanco",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/acido doble.jpg",
+        "name": "Ácido Argentino · Original · Frente y dorso",
+        "publicName": "Ácido Argentino · Original / Logo blanco",
+        "designId": "hermetica-acido-argentino-original-logo-blanco",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Ácido Argentino · Banda y canciones"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/acido doble.jpg",
+        "name": "Dorso Ácido Argentino · Banda y canciones",
+        "selectionLabel": "Dorso Ácido Argentino · Banda y canciones",
+        "role": "back",
+        "backTargetDesignId": "hermetica-acido-argentino-original-logo-blanco"
+      }
+    ]
+  },
+  {
+    "id": 7378,
+    "band": "Hermetica",
+    "category": "Bandas Sugeridas",
+    "name": "Ácido Argentino · Logo argentino",
+    "designId": "hermetica-acido-argentino-logo-argentino",
+    "designSlug": "hermetica-acido-argentino-logo-argentino",
+    "year": "1991",
+    "visibilityTier": "catalog",
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "garments": [
+      "remera"
+    ],
+    "img": "images/banda_sugeridas/hermetica/LOGO ARGENTINO VERSIONADO.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "isNew": true,
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/hermetica/LOGO ARGENTINO VERSIONADO.jpg",
+        "name": "Ácido Argentino · Logo argentino",
+        "publicName": "Ácido Argentino · Logo argentino",
+        "designId": "hermetica-acido-argentino-logo-argentino",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      }
+    ]
+  },
+  {
+    "id": 7379,
+    "band": "Hermetica",
+    "category": "Bandas Sugeridas",
+    "name": "Víctimas del Vaciamiento · Logo blanco",
+    "designId": "hermetica-victimas-logo-blanco",
+    "designSlug": "hermetica-victimas-logo-blanco",
+    "year": "1994",
+    "visibilityTier": "catalog",
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "garments": [
+      "remera"
+    ],
+    "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente V1.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "isNew": true,
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente V1.jpg",
+        "name": "Víctimas del Vaciamiento · Logo blanco",
+        "publicName": "Víctimas del Vaciamiento · Logo blanco",
+        "designId": "hermetica-victimas-logo-blanco",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      }
+    ]
+  },
+  {
+    "id": 7380,
+    "band": "Tarja Turunen",
+    "category": "Bandas Sugeridas",
+    "name": "Tarja · The Spirit of Christmas",
+    "designId": "tarja-the-spirit-of-christmas",
+    "designSlug": "tarja-the-spirit-of-christmas",
+    "year": "2026",
+    "visibilityTier": "catalog",
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "garments": [
+      "remera"
+    ],
+    "img": "images/banda_sugeridas/tarja/tarja the spirit of christmas doble.jpg",
+    "tipoPrecio": "doble",
+    "defaultPrintMode": "double",
+    "usesShownComposition": true,
+    "isNew": true,
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/tarja/tarja the spirit of christmas doble.jpg",
+        "name": "Tarja · The Spirit of Christmas",
+        "publicName": "Tarja · The Spirit of Christmas",
+        "designId": "tarja-the-spirit-of-christmas",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "preferredPreview": true
+      }
+    ]
+  },
+  {
+    "id": 7381,
+    "band": "Tarja Turunen",
+    "category": "Bandas Sugeridas",
+    "name": "Tarja · The Spirit of Christmas / Setlist",
+    "designId": "tarja-the-spirit-of-christmas-setlist",
+    "designSlug": "tarja-the-spirit-of-christmas-setlist",
+    "year": "2026",
+    "visibilityTier": "catalog",
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "garments": [
+      "remera"
+    ],
+    "img": "images/banda_sugeridas/tarja/tarja the spirit of christmas set list doble.jpg",
+    "tipoPrecio": "doble",
+    "defaultPrintMode": "double",
+    "usesShownComposition": true,
+    "isNew": true,
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/tarja/tarja the spirit of christmas set list doble.jpg",
+        "name": "Tarja · The Spirit of Christmas / Setlist",
+        "publicName": "Tarja · The Spirit of Christmas / Setlist",
+        "designId": "tarja-the-spirit-of-christmas-setlist",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "preferredPreview": true
       }
     ]
   }
