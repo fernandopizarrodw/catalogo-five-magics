@@ -1,0 +1,26 @@
+body[data-band="Nightwish"] .nightwish-filters { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+body[data-band="Nightwish"] .nightwish-filters button,
+body[data-band="Nightwish"] #nightwishAbrigos button { min-height:44px; padding:8px 12px; border:1px solid #3b5d37; border-radius:7px; background:#111; color:#fff; font:600 .85rem Oswald,sans-serif; cursor:pointer; }
+body[data-band="Nightwish"] .nightwish-filters button.active { border-color:var(--magic-green); background:#10200f; }
+body[data-band="Nightwish"] #productsGrid { display:grid; scroll-margin-top:80px; }
+body[data-band="Nightwish"] .nightwish-catalog-title { margin:0; color:#fff; font:2.5rem 'Bebas Neue',sans-serif; scroll-margin-top:75px; }
+body[data-band="Nightwish"] .catalog-design-garments,
+body[data-band="Nightwish"] #catalogBandSleeveless { display:none; }
+body[data-band="Nightwish"] #nightwishAbrigos { width:min(1180px,calc(100% - 32px)); margin:24px auto; display:flex; flex-wrap:wrap; align-items:center; gap:10px; color:#aaa; }
+body[data-band="Nightwish"] #nightwishAbrigos button { color:#bbb; border-color:#333; font-size:.8rem; }
+body[data-band="Nightwish"] .band-landing-related-archive { min-height:44px; }
+body[data-band="Nightwish"] .nightwish-empty { color:#ccc; padding:20px 0; }
+@media(max-width:700px) {
+    body[data-band="Nightwish"] .band-landing-hero { padding:18px; gap:12px; }
+    body[data-band="Nightwish"] .band-landing-hero-art { display:none; }
+    body[data-band="Nightwish"] .band-landing-hero h1 { font-size:3.5rem; }
+    body[data-band="Nightwish"] .band-landing-hero h2 { font-size:1.35rem; }
+    body[data-band="Nightwish"] .band-landing-hero-copy > p:not(.band-landing-brand) { font-size:.93rem; line-height:1.4; margin:10px 0; }
+    body[data-band="Nightwish"] .band-landing-primary-cta { min-height:44px; }
+    body[data-band="Nightwish"] .band-landing-catalog { margin-top:20px; }
+    body[data-band="Nightwish"] .nightwish-catalog-title { font-size:2rem; }
+    body[data-band="Nightwish"] .nightwish-filters { gap:6px; }
+    body[data-band="Nightwish"] .nightwish-filters button { padding:8px 10px; }
+}
+
+@media(min-width:1100px) { body[data-band="Nightwish"] #productsGrid { grid-template-columns:repeat(4,minmax(0,1fr)); } }

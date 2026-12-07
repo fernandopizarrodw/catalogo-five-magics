@@ -10115,7 +10115,10 @@
             "defaultPrintMode": "double",
             "autoSelectBack": "Dorso Once · Canciones"
           }
-        ]
+        ],
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Once"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_century_child.jpg",
@@ -10123,7 +10126,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-century-child",
         "designSlug": "nightwish-century-child",
-        "alt": "Remera Nightwish Century Child con estampa frontal y dorso"
+        "alt": "Remera Nightwish Century Child con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Century Child"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_human_nature.jpg",
@@ -10131,7 +10137,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-human-nature",
         "designSlug": "nightwish-human-nature",
-        "alt": "Remera Nightwish Human Nature con estampa frontal y dorso"
+        "alt": "Remera Nightwish Human Nature con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Human Nature"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_oceanborn_v1.jpg",
@@ -10139,7 +10148,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-oceanborn-v1",
         "designSlug": "nightwish-oceanborn-v1",
-        "alt": "Remera Nightwish Oceanborn V1 con estampa frontal y dorso"
+        "alt": "Remera Nightwish Oceanborn V1 con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Oceanborn V1"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_oceanborn_v2.jpg",
@@ -10147,7 +10159,9 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-oceanborn-v2",
         "designSlug": "nightwish-oceanborn-v2",
-        "alt": "Remera Nightwish Oceanborn V2 con estampa frontal"
+        "alt": "Remera Nightwish Oceanborn V2 con estampa frontal",
+        "defaultPrintMode": "simple",
+        "color": "negro"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_wishmaster.jpg",
@@ -10155,7 +10169,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-wishmaster",
         "designSlug": "nightwish-wishmaster",
-        "alt": "Remera Nightwish Wishmaster con estampa frontal y dorso"
+        "alt": "Remera Nightwish Wishmaster con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Wishmaster"
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_century_child.jpg",
@@ -10163,7 +10180,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-century-child",
         "designSlug": "nightwish-century-child",
-        "alt": "Hoodie Nightwish Century Child con estampa frontal y dorso"
+        "alt": "Hoodie Nightwish Century Child con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/buzo_nightwish_century_child.jpg",
@@ -10171,7 +10191,10 @@
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "nightwish-century-child",
         "designSlug": "nightwish-century-child",
-        "alt": "Buzo cuello redondo Nightwish Century Child con estampa frontal y dorso"
+        "alt": "Buzo cuello redondo Nightwish Century Child con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_human_nature.jpg",
@@ -10179,7 +10202,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-human-nature",
         "designSlug": "nightwish-human-nature",
-        "alt": "Hoodie Nightwish Human Nature con estampa frontal y dorso"
+        "alt": "Hoodie Nightwish Human Nature con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/buzo_nightwish_human_nature.jpg",
@@ -10187,7 +10213,10 @@
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "nightwish-human-nature",
         "designSlug": "nightwish-human-nature",
-        "alt": "Buzo cuello redondo Nightwish Human Nature con estampa frontal y dorso"
+        "alt": "Buzo cuello redondo Nightwish Human Nature con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_oceanborn.jpg",
@@ -10195,7 +10224,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-oceanborn-v1",
         "designSlug": "nightwish-oceanborn-v1",
-        "alt": "Hoodie Nightwish Oceanborn V1 con estampa frontal y dorso"
+        "alt": "Hoodie Nightwish Oceanborn V1 con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/buzo_nightwish_oceanborn.jpg",
@@ -10203,7 +10235,10 @@
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "nightwish-oceanborn-v1",
         "designSlug": "nightwish-oceanborn-v1",
-        "alt": "Buzo cuello redondo Nightwish Oceanborn V1 con estampa frontal y dorso"
+        "alt": "Buzo cuello redondo Nightwish Oceanborn V1 con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_once.jpg",
@@ -10211,7 +10246,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-once",
         "designSlug": "nightwish-once",
-        "alt": "Hoodie Nightwish Once con estampa frontal y dorso"
+        "alt": "Hoodie Nightwish Once con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/buzo_nightwish_once.jpg",
@@ -10219,7 +10257,10 @@
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "nightwish-once",
         "designSlug": "nightwish-once",
-        "alt": "Buzo cuello redondo Nightwish Once con estampa frontal y dorso"
+        "alt": "Buzo cuello redondo Nightwish Once con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_wishmaster.jpg",
@@ -10227,7 +10268,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-wishmaster",
         "designSlug": "nightwish-wishmaster",
-        "alt": "Hoodie Nightwish Wishmaster con estampa frontal y dorso"
+        "alt": "Hoodie Nightwish Wishmaster con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/buzo_nightwish_wishmaster.jpg",
@@ -10235,7 +10279,10 @@
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "nightwish-wishmaster",
         "designSlug": "nightwish-wishmaster",
-        "alt": "Buzo cuello redondo Nightwish Wishmaster con estampa frontal y dorso"
+        "alt": "Buzo cuello redondo Nightwish Wishmaster con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_2003_band.jpg",
@@ -10243,7 +10290,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-band-2003",
         "designSlug": "nightwish-band-2003",
-        "alt": "Remera Nightwish Band 2003 con estampa frontal y dorso"
+        "alt": "Remera Nightwish Band 2003 con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Band 2003"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_2005_band.jpg",
@@ -10251,7 +10301,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-band-2005",
         "designSlug": "nightwish-band-2005",
-        "alt": "Remera Nightwish Band 2005 con estampa frontal y dorso"
+        "alt": "Remera Nightwish Band 2005 con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Band 2005"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_2012_band.jpg",
@@ -10259,7 +10312,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-band-2012",
         "designSlug": "nightwish-band-2012",
-        "alt": "Remera Nightwish Band 2012 con estampa frontal y dorso"
+        "alt": "Remera Nightwish Band 2012 con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Band 2012"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_century_band.jpg",
@@ -10267,7 +10323,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-century-child-band",
         "designSlug": "nightwish-century-child-band",
-        "alt": "Remera Nightwish Century Child Band con estampa frontal y dorso"
+        "alt": "Remera Nightwish Century Child Band con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Century Child Band"
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_century_child_band.jpg",
@@ -10275,7 +10334,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-century-child-band",
         "designSlug": "nightwish-century-child-band",
-        "alt": "Hoodie Nightwish Century Child Band con estampa frontal y dorso"
+        "alt": "Hoodie Nightwish Century Child Band con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_century_child_band_dbl.jpg",
@@ -10283,7 +10345,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-century-child-album-band",
         "designSlug": "nightwish-century-child-album-band",
-        "alt": "Remera Nightwish Century Child con arte del álbum al frente y banda al dorso"
+        "alt": "Remera Nightwish Century Child con arte del álbum al frente y banda al dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Century Child Album + Band"
       },
       {
         "img": "images/banda_sugeridas/nightwish/buzo_nightwish_century_child_band.jpg",
@@ -10291,7 +10356,10 @@
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "nightwish-century-child-album-band",
         "designSlug": "nightwish-century-child-album-band",
-        "alt": "Buzo Nightwish Century Child con arte del álbum al frente y banda al dorso"
+        "alt": "Buzo Nightwish Century Child con arte del álbum al frente y banda al dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_dark_passion_play.jpg",
@@ -10299,7 +10367,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-dark-passion-play",
         "designSlug": "nightwish-dark-passion-play",
-        "alt": "Remera Nightwish Dark Passion Play con estampa frontal y dorso"
+        "alt": "Remera Nightwish Dark Passion Play con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Dark Passion Play"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_decades.jpg",
@@ -10307,7 +10378,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-decades",
         "designSlug": "nightwish-decades",
-        "alt": "Remera Nightwish Decades con estampa frontal y dorso"
+        "alt": "Remera Nightwish Decades con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Decades"
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_decades.jpg",
@@ -10315,7 +10389,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-decades",
         "designSlug": "nightwish-decades",
-        "alt": "Hoodie Nightwish Decades con estampa frontal y dorso"
+        "alt": "Hoodie Nightwish Decades con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_end_of_an_era.jpg",
@@ -10323,7 +10400,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-end-of-an-era",
         "designSlug": "nightwish-end-of-an-era",
-        "alt": "Remera Nightwish End of an Era con estampa frontal y dorso"
+        "alt": "Remera Nightwish End of an Era con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso End of an Era"
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_end_of_an_era.jpg",
@@ -10331,7 +10411,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-end-of-an-era",
         "designSlug": "nightwish-end-of-an-era",
-        "alt": "Hoodie Nightwish End of an Era con estampa frontal y dorso"
+        "alt": "Hoodie Nightwish End of an Era con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_endless_forms_most_beautiful.jpg",
@@ -10339,7 +10422,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-endless-forms-most-beautiful",
         "designSlug": "nightwish-endless-forms-most-beautiful",
-        "alt": "Remera Nightwish Endless Forms Most Beautiful con estampa frontal y dorso"
+        "alt": "Remera Nightwish Endless Forms Most Beautiful con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Endless Forms Most Beautiful"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_imaginarium.jpg",
@@ -10347,7 +10433,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-imaginaerum",
         "designSlug": "nightwish-imaginaerum",
-        "alt": "Remera Nightwish Imaginaerum con estampa frontal y dorso"
+        "alt": "Remera Nightwish Imaginaerum con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Imaginaerum"
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_imaginarium.jpg",
@@ -10355,7 +10444,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-imaginaerum",
         "designSlug": "nightwish-imaginaerum",
-        "alt": "Hoodie Nightwish Imaginaerum con estampa frontal y dorso"
+        "alt": "Hoodie Nightwish Imaginaerum con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_logo_dove.jpg",
@@ -10363,7 +10455,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-logo-owl",
         "designSlug": "nightwish-logo-owl",
-        "alt": "Remera Nightwish con logo y búho en estampa frontal y dorso"
+        "alt": "Remera Nightwish con logo y búho en estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Nightwish Logo Owl"
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_logo_dove.jpg",
@@ -10371,7 +10466,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-logo-owl",
         "designSlug": "nightwish-logo-owl",
-        "alt": "Hoodie Nightwish con logo y búho en estampa frontal y dorso"
+        "alt": "Hoodie Nightwish con logo y búho en estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_the_crow.jpg",
@@ -10379,7 +10477,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-the-crow-the-owl-and-the-dove",
         "designSlug": "nightwish-the-crow-the-owl-and-the-dove",
-        "alt": "Remera Nightwish The Crow, the Owl and the Dove con estampa frontal y dorso"
+        "alt": "Remera Nightwish The Crow, the Owl and the Dove con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso The Crow, the Owl and the Dove"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_tuomas.jpg",
@@ -10387,7 +10488,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-tuomas",
         "designSlug": "nightwish-tuomas",
-        "alt": "Remera Nightwish Tuomas con estampa frontal y dorso"
+        "alt": "Remera Nightwish Tuomas con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Tuomas"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_angels.jpg",
@@ -10395,7 +10499,10 @@
         "garmentCategory": "Bandas Sugeridas",
         "designId": "nightwish-angels-fall-first",
         "designSlug": "nightwish-angels-fall-first",
-        "alt": "Remera Nightwish Angels Fall First con estampa frontal y dorso"
+        "alt": "Remera Nightwish Angels Fall First con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Angels Fall First"
       },
       {
         "img": "images/banda_sugeridas/nightwish/hoodie_nightwish_angels.jpg",
@@ -10403,7 +10510,10 @@
         "garmentCategory": "Hoodies Otras Bandas",
         "designId": "nightwish-angels-fall-first",
         "designSlug": "nightwish-angels-fall-first",
-        "alt": "Hoodie Nightwish Angels Fall First con estampa frontal y dorso"
+        "alt": "Hoodie Nightwish Angels Fall First con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/buzo_nightwish_angels.jpg",
@@ -10411,7 +10521,10 @@
         "garmentCategory": "Buzo Cuello Redondo",
         "designId": "nightwish-angels-fall-first",
         "designSlug": "nightwish-angels-fall-first",
-        "alt": "Buzo cuello redondo Nightwish Angels Fall First con estampa frontal y dorso"
+        "alt": "Buzo cuello redondo Nightwish Angels Fall First con estampa frontal y dorso",
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "usesShownComposition": true
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_highest_hopes.jpg",
@@ -10420,7 +10533,10 @@
         "designId": "nightwish-highest-hopes",
         "designSlug": "nightwish-highest-hopes",
         "alt": "Remera Nightwish Highest Hopes con estampa frontal y dorso",
-        "isNew": true
+        "isNew": true,
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Highest Hopes"
       },
       {
         "img": "images/banda_sugeridas/nightwish/remera_nightwish_yesterwynde.jpg",
@@ -10429,7 +10545,10 @@
         "designId": "nightwish-yesterwynde",
         "designSlug": "nightwish-yesterwynde",
         "alt": "Remera Nightwish Yesterwynde con estampa frontal y dorso",
-        "isNew": true
+        "isNew": true,
+        "defaultPrintMode": "double",
+        "color": "negro",
+        "autoSelectBack": "Dorso Yesterwynde"
       },
       {
         "img": "images/remeras sin mangas/remera_once_doble_sin_mangas.jpg",
@@ -10438,6 +10557,194 @@
         "previewLabel": "Referencia sin mangas - Frente y dorso",
         "role": "back",
         "backTargetDesignId": "nightwish-once"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_once.jpg",
+        "name": "Dorso Once",
+        "selectionLabel": "Dorso Once",
+        "role": "back",
+        "backTargetDesignId": "nightwish-once",
+        "alt": "Remera Nightwish Once con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_century_child.jpg",
+        "name": "Dorso Century Child",
+        "selectionLabel": "Dorso Century Child",
+        "role": "back",
+        "backTargetDesignId": "nightwish-century-child",
+        "alt": "Remera Nightwish Century Child con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_human_nature.jpg",
+        "name": "Dorso Human Nature",
+        "selectionLabel": "Dorso Human Nature",
+        "role": "back",
+        "backTargetDesignId": "nightwish-human-nature",
+        "alt": "Remera Nightwish Human Nature con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_oceanborn_v1.jpg",
+        "name": "Dorso Oceanborn V1",
+        "selectionLabel": "Dorso Oceanborn V1",
+        "role": "back",
+        "backTargetDesignId": "nightwish-oceanborn-v1",
+        "alt": "Remera Nightwish Oceanborn V1 con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_wishmaster.jpg",
+        "name": "Dorso Wishmaster",
+        "selectionLabel": "Dorso Wishmaster",
+        "role": "back",
+        "backTargetDesignId": "nightwish-wishmaster",
+        "alt": "Remera Nightwish Wishmaster con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_2003_band.jpg",
+        "name": "Dorso Band 2003",
+        "selectionLabel": "Dorso Band 2003",
+        "role": "back",
+        "backTargetDesignId": "nightwish-band-2003",
+        "alt": "Remera Nightwish Band 2003 con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_2005_band.jpg",
+        "name": "Dorso Band 2005",
+        "selectionLabel": "Dorso Band 2005",
+        "role": "back",
+        "backTargetDesignId": "nightwish-band-2005",
+        "alt": "Remera Nightwish Band 2005 con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_2012_band.jpg",
+        "name": "Dorso Band 2012",
+        "selectionLabel": "Dorso Band 2012",
+        "role": "back",
+        "backTargetDesignId": "nightwish-band-2012",
+        "alt": "Remera Nightwish Band 2012 con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_century_band.jpg",
+        "name": "Dorso Century Child Band",
+        "selectionLabel": "Dorso Century Child Band",
+        "role": "back",
+        "backTargetDesignId": "nightwish-century-child-band",
+        "alt": "Remera Nightwish Century Child Band con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_century_child_band_dbl.jpg",
+        "name": "Dorso Century Child Album + Band",
+        "selectionLabel": "Dorso Century Child Album + Band",
+        "role": "back",
+        "backTargetDesignId": "nightwish-century-child-album-band",
+        "alt": "Remera Nightwish Century Child con arte del álbum al frente y banda al dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_dark_passion_play.jpg",
+        "name": "Dorso Dark Passion Play",
+        "selectionLabel": "Dorso Dark Passion Play",
+        "role": "back",
+        "backTargetDesignId": "nightwish-dark-passion-play",
+        "alt": "Remera Nightwish Dark Passion Play con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_decades.jpg",
+        "name": "Dorso Decades",
+        "selectionLabel": "Dorso Decades",
+        "role": "back",
+        "backTargetDesignId": "nightwish-decades",
+        "alt": "Remera Nightwish Decades con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_end_of_an_era.jpg",
+        "name": "Dorso End of an Era",
+        "selectionLabel": "Dorso End of an Era",
+        "role": "back",
+        "backTargetDesignId": "nightwish-end-of-an-era",
+        "alt": "Remera Nightwish End of an Era con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_endless_forms_most_beautiful.jpg",
+        "name": "Dorso Endless Forms Most Beautiful",
+        "selectionLabel": "Dorso Endless Forms Most Beautiful",
+        "role": "back",
+        "backTargetDesignId": "nightwish-endless-forms-most-beautiful",
+        "alt": "Remera Nightwish Endless Forms Most Beautiful con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_imaginarium.jpg",
+        "name": "Dorso Imaginaerum",
+        "selectionLabel": "Dorso Imaginaerum",
+        "role": "back",
+        "backTargetDesignId": "nightwish-imaginaerum",
+        "alt": "Remera Nightwish Imaginaerum con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_logo_dove.jpg",
+        "name": "Dorso Nightwish Logo Owl",
+        "selectionLabel": "Dorso Nightwish Logo Owl",
+        "role": "back",
+        "backTargetDesignId": "nightwish-logo-owl",
+        "alt": "Remera Nightwish con logo y búho en estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_the_crow.jpg",
+        "name": "Dorso The Crow, the Owl and the Dove",
+        "selectionLabel": "Dorso The Crow, the Owl and the Dove",
+        "role": "back",
+        "backTargetDesignId": "nightwish-the-crow-the-owl-and-the-dove",
+        "alt": "Remera Nightwish The Crow, the Owl and the Dove con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_tuomas.jpg",
+        "name": "Dorso Tuomas",
+        "selectionLabel": "Dorso Tuomas",
+        "role": "back",
+        "backTargetDesignId": "nightwish-tuomas",
+        "alt": "Remera Nightwish Tuomas con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_angels.jpg",
+        "name": "Dorso Angels Fall First",
+        "selectionLabel": "Dorso Angels Fall First",
+        "role": "back",
+        "backTargetDesignId": "nightwish-angels-fall-first",
+        "alt": "Remera Nightwish Angels Fall First con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_highest_hopes.jpg",
+        "name": "Dorso Highest Hopes",
+        "selectionLabel": "Dorso Highest Hopes",
+        "role": "back",
+        "backTargetDesignId": "nightwish-highest-hopes",
+        "alt": "Remera Nightwish Highest Hopes con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_yesterwynde.jpg",
+        "name": "Dorso Yesterwynde",
+        "selectionLabel": "Dorso Yesterwynde",
+        "role": "back",
+        "backTargetDesignId": "nightwish-yesterwynde",
+        "alt": "Remera Nightwish Yesterwynde con estampa frontal y dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_oceanborn_tracklist.jpg",
+        "name": "Oceanborn V2 · Frente y dorso / Tracklist",
+        "designId": "nightwish-oceanborn-v2",
+        "designSlug": "nightwish-oceanborn-v2",
+        "publicName": "Oceanborn V2",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Oceanborn · Tracklist",
+        "alt": "Remera Nightwish Oceanborn con portada al frente y canciones al dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/nightwish/remera_nightwish_oceanborn_dorso_tracklist.jpg",
+        "name": "Dorso Oceanborn · Tracklist",
+        "selectionLabel": "Dorso Oceanborn · Tracklist",
+        "role": "back",
+        "backTargetDesignId": "nightwish-oceanborn-v2",
+        "alt": "Dorso Nightwish Oceanborn con listado de canciones"
       }
     ],
     "desc": "Diseños Nightwish disponibles en remera, hoodie y buzo cuello redondo, con estampa frontal o doble.",

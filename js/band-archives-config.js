@@ -472,8 +472,9 @@
             finalTitle: '¿BUSCABAS OTRO DISEÑO DE NIGHTWISH?',
             finalCopy: 'También hacemos diseños personalizados a partir de una tapa, imagen o idea.',
             whatsappMessage: 'Hola FMD! Quiero consultar por un diseño de Nightwish a partir de una tapa, imagen o idea.',
-            defaultGarment: 'hoodie',
-            usesShownComposition: true,
+            defaultGarment: '',
+            usesShownComposition: false,
+            initialCatalogVisibleLimit: Number.MAX_SAFE_INTEGER,
             designOrder: [
                 'nightwish-angels-fall-first',
                 'nightwish-oceanborn-v1',
