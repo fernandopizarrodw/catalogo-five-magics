@@ -30625,7 +30625,32 @@
         "role": "front",
         "color": "negro",
         "defaultPrintMode": "simple",
-        "preferredPreview": true
+        "preferredPreview": true,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente V1 sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Víctimas · Logo blanco · Sin mangas negra",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente doble con tracklist.jpg",
+        "name": "Víctimas del Vaciamiento · Logo blanco · Frente y dorso / Tracklist",
+        "publicName": "Víctimas del Vaciamiento · Logo blanco",
+        "designId": "hermetica-victimas-logo-blanco",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Víctimas · Logo blanco y tracklist"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente doble con tracklist.jpg",
+        "name": "Dorso Víctimas · Logo blanco y tracklist",
+        "selectionLabel": "Dorso Víctimas · Logo blanco y tracklist",
+        "role": "back",
+        "backTargetDesignId": "hermetica-victimas-logo-blanco"
       }
     ]
   },

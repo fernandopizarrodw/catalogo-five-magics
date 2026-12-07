@@ -82,11 +82,11 @@ async function main() {
         for(const width of [360,390,430,1440]){
             await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<769});
             await navigate('/hermetica/');
-            await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length===39');
+            await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length===41');
             assert.deepEqual(await evaluate('[...new Set([...document.querySelectorAll("#productsGrid > [data-design-id]")].map(c=>c.dataset.designId))]'),config.designOrder);
             assert.equal(await evaluate('document.querySelectorAll(".hermetica-group").length'),0);
             assert(await evaluate('[...document.getElementById("productsGrid").children].every(c=>c.classList.contains("catalog-design-card"))'));
-            assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),39);
+            assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),41);
             assert.equal(await evaluate('document.getElementById("catalogLoadMore")'),null);
             assert(await evaluate('document.getElementById("bandCustomTitle").textContent.includes("OTRO DISEÑO")'));
             assert(await evaluate('[...document.querySelectorAll("#productsGrid [data-garment]")].every(c=>!["hoodie","buzo_cuello_redondo"].includes(c.dataset.garment))'));
@@ -121,7 +121,7 @@ async function main() {
                 assert.equal(await evaluate('calculateCartSubtotal(cart.getCart())'),expected[await evaluate('selectedPrintMode==="double"')?1:0]);
                 await evaluate('closeModal(false,false);cart.clearCart()');
             }
-            for(const [mode,count] of [['black',20],['sleeveless',11],['white',8],['double',8],['all',39],['hoodie',3],['buzo',3]]){
+            for(const [mode,count] of [['black',21],['sleeveless',12],['white',8],['double',9],['all',41],['hoodie',3],['buzo',3]]){
                 await evaluate(`document.querySelector('[data-hermetica-filter="${mode}"]').click()`);
                 await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length==='+count);
                 assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-card").length'),count);
@@ -171,7 +171,7 @@ async function main() {
             await evaluate('document.querySelectorAll("main img").forEach(i=>i.loading="eager");window.scrollTo(0,0)');
             await pause(2200);
             await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:true}).then(shot=>fs.writeFileSync(path.join(reportDir,'hermetica-'+width+'.png'),Buffer.from(shot.data,'base64')));
-            results.push({width,designs:14,newImages:newImages.length,modalVariants:previews.length,cleanCards:true,singleGrid:true,shirtOptions:39,groups:0,allVisible:true,chronology:true,prices:true,promotions:true,filters:true,crossBandCart:true});
+            results.push({width,designs:14,newImages:newImages.length,modalVariants:previews.length,cleanCards:true,singleGrid:true,shirtOptions:41,groups:0,allVisible:true,chronology:true,prices:true,promotions:true,filters:true,crossBandCart:true});
         }
         assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
         fs.writeFileSync(path.join(reportDir,'results.json'),JSON.stringify({results,errors,failedAssets},null,2));
