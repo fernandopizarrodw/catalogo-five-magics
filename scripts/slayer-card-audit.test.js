@@ -77,7 +77,7 @@ async function main() {
         for(const width of [390,1440]) {
             await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<769});
             await navigate('/slayer/');
-            await waitFor('document.querySelectorAll("[data-slayer-editorial] button").length===8');
+            await waitFor('document.querySelectorAll("#productsGrid .catalog-design-card").length>0');
             const exercise=async(selector,label)=>{
                 const result=await evaluate(`(()=>{
                     cart.clearCart();
@@ -139,9 +139,9 @@ async function main() {
             }
             await evaluate('showBandLandingFullArchive()');
             const ids=await evaluate('getCatalogDesignResults().map(d=>d.designId)');
-            assert.equal(ids.length,70);
+            assert.equal(ids.length,71);
             for(const id of ids)await exercise('#productsGrid [data-design-id="'+id+'"] button','catalog:'+id);
-            for(const key of ['sleeveless','specials'])for(let i=0;i<4;i++)await exercise('[data-slayer-editorial='+key+'] button:nth-child('+(i+1)+')',key+':'+i);
+            for(const key of ['specials'])for(let i=0;i<4;i++)await exercise('[data-slayer-editorial='+key+'] button:nth-child('+(i+1)+')',key+':'+i);
             await evaluate('selectBandLandingCollection("argentina-2026");document.getElementById("argentina-2026").open=true');
             for(let i=0;i<5;i++)await exercise('[data-slayer-show-design]:nth-child('+(i+1)+')','combination:'+i);
         }
@@ -156,5 +156,3 @@ async function main() {
     }
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
-
-

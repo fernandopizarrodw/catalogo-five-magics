@@ -19591,10 +19591,10 @@
     "tipoPrecio": "doble",
     "isNew": true,
     "priority": 206,
-    "img": "images/slayer/frente/slayer_nation_frente.jpg",
+    "img": "images/slayer/frente/slayer nation frente.jpg",
     "variants": [
       {
-        "img": "images/slayer/frente/slayer_nation_frente.jpg",
+        "img": "images/slayer/frente/slayer nation frente.jpg",
         "name": "Slayer Nation - Remera",
         "garmentCategory": "Slayer",
         "designId": "cd-slayer-nation--p7110",
@@ -19613,7 +19613,7 @@
         ]
       }
     ],
-    "desc": "Slayer Nation doble estampa frente y dorso. Archivo Slayer FMD 2026.",
+    "desc": "Slayer Nation. Estampa frontal disponible en remera y sin mangas; dorso opcional desde el configurador.",
     "band": "Slayer",
     "collections": [
       "Slayer Archive FMD"

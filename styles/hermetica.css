@@ -24,3 +24,5 @@ body[data-band="Hermetica"] .hermetica-empty { color:#ccc; padding:20px 0; }
 }
 
 @media(min-width:1100px) { body[data-band="Hermetica"] #productsGrid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+
+body[data-band="Hermetica"] #productsGrid .catalog-design-subtitle { display:block; color:#ccc; font-size:.78rem; line-height:1.4; margin:6px 0; }
