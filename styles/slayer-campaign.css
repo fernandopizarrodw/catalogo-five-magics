@@ -323,3 +323,42 @@ body[data-band="Slayer"] .slayer-show-deadline .slayer-show-deadline-action {
     body[data-band="Slayer"] .slayer-show-deadline { padding: 14px; }
     body[data-band="Slayer"] .slayer-show-deadline p { font-size: .9rem; }
 }
+
+body[data-band="Slayer"] .slayer-show-deadline {
+    border-color: #ff705a;
+    background: #35110c;
+}
+body[data-band="Slayer"] .slayer-show-deadline h3 { color: #fff; }
+body[data-band="Slayer"] .slayer-deadline-badge {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 7px 10px;
+    border-radius: 5px;
+    background: #b92e1b;
+    color: #fff;
+    font: 700 .9rem/1.35 "Oswald", sans-serif;
+    letter-spacing: .04em;
+}
+body[data-band="Slayer"] #modal .slayer-modal-deadline {
+    flex-shrink: 0;
+    padding: 10px 16px;
+    background: #35110c;
+    border-bottom: 2px solid #e8432e;
+    color: #fff;
+}
+body[data-band="Slayer"] #modal .slayer-modal-deadline strong {
+    display: block;
+    font: 700 .95rem/1.35 "Oswald", sans-serif;
+}
+body[data-band="Slayer"] #modal .slayer-modal-deadline span {
+    display: block;
+    margin-top: 4px;
+    color: #f2d8d2;
+    font-size: .8rem;
+    line-height: 1.4;
+}
+@media (max-width: 700px) {
+    body[data-band="Slayer"] #modal .slayer-modal-deadline { padding: 9px 12px; }
+    body[data-band="Slayer"] #modal .slayer-modal-deadline strong { font-size: .85rem; }
+    body[data-band="Slayer"] #modal .slayer-modal-deadline span { font-size: .75rem; }
+}
