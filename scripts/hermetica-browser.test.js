@@ -82,6 +82,7 @@ async function main() {
         for(const width of [360,390,430,1440]){
             await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<769});
             await navigate('/hermetica/');
+            assert.equal(await evaluate('cart.generateCode(7377,0)'),"CAOLB-7377.V1");
             await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length===41');
             assert.deepEqual(await evaluate('[...new Set([...document.querySelectorAll("#productsGrid > [data-design-id]")].map(c=>c.dataset.designId))]'),config.designOrder);
             assert.equal(await evaluate('document.querySelectorAll(".hermetica-group").length'),0);
@@ -114,6 +115,7 @@ async function main() {
                 assert(await evaluate('selectedPrintMode!=="double" || usesBandLandingShownComposition() || !!selectedCatalogBackRef'),preview.image+' selects its pictured back');
                 if(['hoodie','buzo_cuello_redondo'].includes(preview.garment))assert(await evaluate('usesBandLandingShownComposition() && selectedPrintMode==="double"'),preview.image+' keeps its shown composition');
                 assert(await evaluate('addToCartFromModal()'),preview.image);
+                assert(await evaluate('cart.generateConsultationSummary().includes("* Código: "+cart.getCart()[0].frontCode)'));
                 const prices=await evaluate('resolveModalPriceConfig()');
                 const white=await evaluate('selectedColor==="blanco"');
                 const expected=preview.garment==='sin_mangas'?(white?[35000,42000]:[38000,46000]):preview.garment==='hoodie'?(white?[53000,59000]:[56000,62000]):preview.garment==='buzo_cuello_redondo'?(white?[51000,57000]:[54000,60000]):white?[36000,44000]:[39000,47000];

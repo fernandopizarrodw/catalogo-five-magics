@@ -3944,6 +3944,7 @@ ${frontLine}${backLine}${extraLines}
 * Talle: ${item.size || 'A confirmar'}
 * Color: ${color}
 * Estampa: ${item.isDouble ? 'Frente y dorso' : 'Solo frente'}
+* Código: ${item.frontCode || item.code}
 ${designLines}
 * Precio: $${price}${warning}`;
         }).join('\n\n');
