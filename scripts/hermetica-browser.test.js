@@ -97,6 +97,14 @@ async function main() {
             await navigate('/hermetica/?fmd_preview_at=2026-12-09T12:00:00-03:00');
             await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length===7 && document.getElementById("hermeticaTrilogyPrice").textContent.includes("126.900")');
             assert.equal(await evaluate('cart.generateCode(7377,0)'),"CAOLB-7377.V1");
+            assert.equal(await evaluate('document.getElementById("hermeticaTrilogyPrice").textContent'),'$126.900');
+            assert.equal(await evaluate('document.getElementById("hermeticaTrilogyOriginalPrice").textContent'),'$141.000');
+            assert(await evaluate('!document.getElementById("hermeticaTrilogySaving").hidden'));
+            assert.equal(await evaluate('document.querySelectorAll("#productsGrid .catalog-design-band,#productsGrid .catalog-design-badge.is-new").length'),0);
+            assert(await evaluate('[...document.querySelectorAll("#productsGrid .catalog-design-copy > strong")].every(n=>!/^Herm[ée]tica\\s*[·:–-]/iu.test(n.textContent))'));
+            assert.equal(await evaluate('document.querySelectorAll("main > .purchase-volume-promo").length'),0);
+            assert(await evaluate('getComputedStyle(document.getElementById("hermeticaTrilogyConsult")).borderTopWidth==="0px"'));
+
             assert.deepEqual(await evaluate('[...document.querySelectorAll("[data-trilogy-design]")].map(c=>c.dataset.trilogyDesign)'),featured);
             assert.equal(await evaluate('document.getElementById("catalogLoadMore")'),null);
             assert.equal(await evaluate('document.getElementById("catalogBandSleeveless")'),null);
@@ -199,6 +207,7 @@ async function main() {
             await phase('2026-12-12T12:00:00-03:00');
             await waitFor('document.getElementById("hermeticaTrilogyPrice").textContent.includes("141.000") && document.getElementById("hermeticaTrilogyBenefit").textContent.includes("regalo")');
             assert(await evaluate('!document.querySelector(".hermetica-trilogy-offer").textContent.includes("10% OFF") && !document.querySelector(".hermetica-trilogy-offer").textContent.includes("126.900")'));
+            assert(await evaluate('document.getElementById("hermeticaTrilogySaving").hidden'));
             await screenshot('trilogy-anniversary-'+width);
             await evaluate('document.getElementById("hermeticaTrilogyForm").requestSubmit()');
             await waitFor('cart.getCart().length===3');

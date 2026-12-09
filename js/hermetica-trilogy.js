@@ -46,19 +46,19 @@
         document.querySelector('[data-trilogy-open]').disabled = resolveEntries().some(entry=>!entry);
         if (!value) {
             setText(priceNode,'Consultando promoción vigente…');
-            setText(benefitNode,'');setText(savingNode,'');
+            setText(benefitNode,'');savingNode.hidden=true;
             form.querySelector('[type=submit]').disabled=true;
             return;
         }
         form.querySelector('[type=submit]').disabled=pending;
-        setText(priceNode,'Las tres por '+money(value.total));
+        setText(priceNode,money(value.total));
         const gift = value.giftAllowed;
         setText(benefitNode, gift
-            ? 'Campaña de aniversario: comprás las tres y elegís una cuarta remera de estampa simple de regalo. Envío según destino; retiro en Villa Martelli sin cargo.'
-            : '10% OFF + envío gratis a punto o sucursal Andreani llevando las tres remeras.');
-        setText(savingNode, value.descuento>0
-            ? 'Por separado: '+money(value.subtotal)+' · Ahorrás '+money(value.descuento)+'.'
-            : 'Tres prendas pagas: '+money(value.subtotal)+'. El regalo se elige desde tu pedido.');
+            ? 'Llevate una cuarta remera de estampa simple de regalo. Envío según destino; retiro en Villa Martelli sin cargo.'
+            : '10% OFF + envío gratis a punto Andreani.');
+        savingNode.hidden = value.descuento <= 0;
+        setText(document.getElementById('hermeticaTrilogyOriginalPrice'), value.descuento>0 ? money(value.subtotal) : '');
+        setText(document.getElementById('hermeticaTrilogySavingText'), value.descuento>0 ? ' · Ahorrás '+money(value.descuento) : '');
         setText(document.getElementById('hermeticaTrilogyFormQuote'), 'Total de las tres remeras: '+money(value.total)+(gift?' + una remera simple de regalo a elección.':' · Ahorrás '+money(value.descuento)+' + envío gratis a punto Andreani.'));
         clearTimeout(clockTimer);
         const now=FMDYearEnd.now();

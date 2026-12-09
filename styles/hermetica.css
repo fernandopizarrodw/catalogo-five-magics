@@ -45,7 +45,7 @@ body[data-band="Hermetica"] .hermetica-trilogy-copy > span { display:block; marg
 body[data-band="Hermetica"] .hermetica-trilogy-offer { padding:20px 0 0; text-align:center; }
 body[data-band="Hermetica"] .hermetica-trilogy-offer h2 { font:2rem/1.1 'Bebas Neue',sans-serif; margin:0 0 8px; }
 body[data-band="Hermetica"] .hermetica-trilogy-offer p { font-size:.92rem; line-height:1.4; color:#ccc; margin:8px 0; }
-body[data-band="Hermetica"] #hermeticaTrilogyPrice { display:block; color:#fff; font:700 1.6rem/1.25 Oswald,sans-serif; margin:10px 0; }
+body[data-band="Hermetica"] #hermeticaTrilogyPrice { display:block; color:#fff; font:700 2.15rem/1.25 Oswald,sans-serif; margin:10px 0; }
 body[data-band="Hermetica"] .hermetica-trilogy-offer button { cursor:pointer; margin:12px auto 10px; border:0; }
 body[data-band="Hermetica"] .hermetica-trilogy-offer > a { display:block; padding:8px; color:#ccc; font-size:.9rem; }
 body[data-band="Hermetica"] .hermetica-trilogy-form[hidden],
@@ -56,10 +56,9 @@ body[data-band="Hermetica"] .hermetica-trilogy-form p { font-size:.88rem; color:
 body[data-band="Hermetica"] .hermetica-trilogy-sizes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
 body[data-band="Hermetica"] .hermetica-trilogy-sizes label { display:flex; flex-direction:column; gap:8px; font-size:.95rem; }
 body[data-band="Hermetica"] .hermetica-trilogy-sizes select { width:100%; min-height:48px; padding:8px; background:#151515; color:#fff; border:1px solid #555; border-radius:6px; font:inherit; }
-body[data-band="Hermetica"] .hermetica-trilogy-form button,
-body[data-band="Hermetica"] .hermetica-trilogy-consult { min-height:44px; padding:10px 14px; border:1px solid #54724d; border-radius:6px; background:#182415; color:#fff; cursor:pointer; font:600 .95rem/1.4 Oswald,sans-serif; }
+body[data-band="Hermetica"] .hermetica-trilogy-form button { min-height:44px; padding:10px 14px; border:1px solid #54724d; border-radius:6px; background:#182415; color:#fff; cursor:pointer; font:600 .95rem/1.4 Oswald,sans-serif; }
 body[data-band="Hermetica"] .hermetica-trilogy-form [type="submit"] { background:var(--magic-green); color:#080808; width:100%; margin:10px 0 0; }
-body[data-band="Hermetica"] .hermetica-trilogy-consult { display:block; width:100%; background:transparent; margin-top:10px; }
+body[data-band="Hermetica"] .hermetica-trilogy-consult { display:block; margin:4px auto 0; padding:10px 8px; min-height:44px; background:transparent; border:0; color:#aaa; font:inherit; font-size:.82rem; text-decoration:underline; cursor:pointer; }
 body[data-band="Hermetica"] .hermetica-trilogy-measures { overflow:auto; margin:10px 0; }
 body[data-band="Hermetica"] .hermetica-trilogy-measures table { border-collapse:collapse; width:100%; font-size:.85rem; }
 body[data-band="Hermetica"] .hermetica-trilogy-measures td,
@@ -86,3 +85,8 @@ body[data-band="Hermetica"] .hermetica-trilogy button:disabled { opacity:.6; cur
     body[data-band="Hermetica"] .hermetica-trilogy-sizes { grid-template-columns:1fr; }
     body[data-band="Hermetica"] .hermetica-trilogy-form { padding:16px; }
 }
+
+body[data-band="Hermetica"] #hermeticaTrilogySaving[hidden] { display:none; }
+body[data-band="Hermetica"] #hermeticaTrilogyOriginalPrice { color:#aaa; }
+body[data-band="Hermetica"] .hermetica-catalog-intro { margin:10px 0; max-width:760px; color:#ccc; font-size:.95rem; line-height:1.5; }
+body[data-band="Hermetica"] .hermetica-catalog-title + .hermetica-catalog-intro + .hermetica-models { margin:8px 0 12px; }

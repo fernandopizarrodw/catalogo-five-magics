@@ -84,12 +84,14 @@
                 image.removeAttribute('srcset');
                 delete image.dataset.hermeticaThumb;
                 image.alt = preview.alt || design.publicName;
-                card.querySelector('.catalog-design-copy > strong').textContent = family?.title || design.publicName;
+                card.querySelector('.catalog-design-copy > strong').textContent = (family?.title || design.publicName).replace(/^Herm[ée]tica\s*[·:–-]\s*/iu, '');
+                card.querySelector('.catalog-design-band')?.remove();
+                card.querySelectorAll('.catalog-design-badge.is-new').forEach(badge=>badge.remove());
+                const badges=card.querySelector('.catalog-design-badges');
+                if(badges && !badges.childElementCount)badges.remove();
                 card.querySelector('.catalog-design-price').textContent = getCatalogDesignCardPriceText(design, preview, garment(preview));
                 card.querySelector('.catalog-design-cta').textContent = 'VER OPCIONES Y COMPRAR';
-                let variant = card.querySelector('.catalog-design-subtitle');
-                if (!variant) { variant = document.createElement('span'); variant.className = 'catalog-design-subtitle'; card.querySelector('.catalog-design-price').before(variant); }
-                variant.textContent = family ? 'Artes, modelos y estampas dentro del diseño' : 'Elegí modelo, color y estampa';
+                card.querySelector('.catalog-design-subtitle')?.remove();
                 const main = card.querySelector('.catalog-design-card-main');
                 main.setAttribute('aria-label', 'Ver opciones de '+(family?.title || design.publicName));
                 main.onclick = () => {
