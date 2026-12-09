@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/main.css?v=audit-20261202">
     <link rel="stylesheet" href="/styles/band-landing.css">
-    <link rel="stylesheet" href="/styles/hermetica.css?v=20261208-clarity">
+    <link rel="stylesheet" href="/styles/hermetica.css?v=20261209-trilogy">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H3XPM82ED"></script>
     <script>
@@ -72,28 +72,65 @@
 
     <main>
 
-        <section class="band-landing-hero" aria-labelledby="bandLandingTitle">
+        <section class="band-landing-hero hermetica-commercial-hero" aria-labelledby="bandLandingTitle">
             <div class="band-landing-hero-copy">
-                <p class="band-landing-brand">FIVE MAGICS DESIGNS</p>
+                <p class="band-landing-brand">FIVE MAGICS DESIGNS · METAL ARGENTINO</p>
                 <h1 id="bandLandingTitle">HERMÉTICA</h1>
-                <h2>REMERAS CLÁSICAS Y SIN MANGAS</h2>
-
-                <p>Elegí tu diseño, prenda y talle. Armá tu pedido.</p>
-
-                <a class="band-landing-primary-cta" href="#catalogoPrincipal">VER DISEÑOS</a>
-                <a class="band-landing-related-archive" href="/ricardo-iorio/" aria-label="SEGUÍ RECORRIENDO: RICARDO IORIO">
-                    <span>SEGUÍ RECORRIENDO</span>
-                    <strong>VER COLECCIÓN RICARDO IORIO</strong>
-                    <span aria-hidden="true">→</span>
-                </a>
+                <h2>LOS TRES DISCOS DE ESTUDIO</h2>
+                <p class="hermetica-trilogy-years">1989 · 1991 · 1994</p>
+                <p>Las tres portadas, disponibles con frente y dorso y los tracklists completos.</p>
+                <p class="hermetica-models">Clásicas · Oversize · Sin mangas</p>
             </div>
-            <div class="band-landing-hero-art">
-                <img src="/images/banda_sugeridas/hermetica/thumbnails/da09d96536938e-720.webp" srcset="/images/banda_sugeridas/hermetica/thumbnails/da09d96536938e-360.webp 360w, /images/banda_sugeridas/hermetica/thumbnails/da09d96536938e-720.webp 720w" sizes="(max-width:700px) 90vw, 480px" alt="Hermética · 1989 · Remera negra" width="1200" height="1200">
+        </section>
+        <section id="hermeticaTrilogy" class="hermetica-trilogy" aria-labelledby="hermeticaTrilogyTitle">
+            <div class="hermetica-trilogy-grid">
+                <article class="catalog-design-card" data-design-id="hermetica-1989" data-display-garment="remera">
+                    <button type="button" class="hermetica-trilogy-card" data-trilogy-design="hermetica-1989" data-trilogy-image="/images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas.jpg" aria-label="Ver opciones de Hermética">
+                        <img src="/images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas.jpg" alt="Hermética · Remera negra con frente y dorso y tracklist" width="1080" height="1340" loading="eager" decoding="async">
+                        <span class="catalog-design-copy hermetica-trilogy-copy"><strong>Hermética</strong><span>1989 · Frente + dorso</span></span>
+                    </button>
+                </article>
+                <article class="catalog-design-card" data-design-id="hermetica-acido-argentino-original-logo-blanco" data-display-garment="remera">
+                    <button type="button" class="hermetica-trilogy-card" data-trilogy-design="hermetica-acido-argentino-original-logo-blanco" data-trilogy-image="/images/banda_sugeridas/hermetica/acido argentino doble con lista de temas.jpg" aria-label="Ver opciones de Ácido Argentino">
+                        <img src="/images/banda_sugeridas/hermetica/acido argentino doble con lista de temas.jpg" alt="Ácido Argentino · Remera negra con frente y dorso y tracklist" width="1080" height="1340" loading="lazy" decoding="async">
+                        <span class="catalog-design-copy hermetica-trilogy-copy"><strong>Ácido Argentino</strong><span>1991 · Frente + dorso</span></span>
+                    </button>
+                </article>
+                <article class="catalog-design-card" data-design-id="hermetica-victimas-del-vaciamiento" data-display-garment="remera">
+                    <button type="button" class="hermetica-trilogy-card" data-trilogy-design="hermetica-victimas-del-vaciamiento" data-trilogy-image="/images/banda_sugeridas/hermetica/hermetica victimas con lista de temas.jpg" aria-label="Ver opciones de Víctimas del Vaciamiento">
+                        <img src="/images/banda_sugeridas/hermetica/hermetica victimas con lista de temas.jpg" alt="Víctimas del Vaciamiento · Remera negra con frente y dorso y tracklist" width="1080" height="1340" loading="lazy" decoding="async">
+                        <span class="catalog-design-copy hermetica-trilogy-copy"><strong>Víctimas del Vaciamiento</strong><span>1994 · Frente + dorso</span></span>
+                    </button>
+                </article>
             </div>
+            <div class="hermetica-trilogy-offer">
+                <h2 id="hermeticaTrilogyTitle">LLEVATE LA TRILOGÍA COMPLETA</h2>
+                <p>3 remeras clásicas negras · Frente y dorso · Un talle por disco</p>
+                <strong id="hermeticaTrilogyPrice" aria-live="polite">Consultando promoción vigente…</strong>
+                <p id="hermeticaTrilogyBenefit"></p>
+                <p id="hermeticaTrilogySaving"></p>
+                <button type="button" class="band-landing-primary-cta" data-trilogy-open disabled>ARMÁ TU TRILOGÍA</button>
+                <a href="#catalogoPrincipal" data-hermetica-explore>O explorá todos los diseños de LA H</a>
+            </div>
+            <form id="hermeticaTrilogyForm" class="hermetica-trilogy-form" hidden>
+                <h3>ELEGÍ UN TALLE PARA CADA DISCO</h3>
+                <p>Clásicas de hombre, negras, con frente y dorso. Para otros modelos y colores, abrí las opciones de cada diseño.</p>
+                <button type="button" class="hermetica-size-guide">VER TABLA DE TALLES</button>
+                <div class="hermetica-trilogy-sizes">
+                    <label>Hermética · 1989<select name="size1989" required aria-label="Talle de Hermética 1989"><option value="">Elegí talle</option></select></label>
+                    <label>Ácido Argentino · 1991<select name="size1991" required aria-label="Talle de Ácido Argentino"><option value="">Elegí talle</option></select></label>
+                    <label>Víctimas del Vaciamiento · 1994<select name="size1994" required aria-label="Talle de Víctimas del Vaciamiento"><option value="">Elegí talle</option></select></label>
+                </div>
+                <p id="hermeticaTrilogyFormQuote" aria-live="polite"></p>
+                <p id="hermeticaTrilogyError" role="status"></p>
+                <button type="submit">AGREGAR LAS TRES A MI PEDIDO</button>
+                <p>Se suman a tu carrito. El beneficio se recalcula según todas las prendas y la entrega que elijas.</p>
+            </form>
+            <button type="button" id="hermeticaTrilogyConsult" class="hermetica-trilogy-consult">CONSULTAR POR WHATSAPP: QUIERO LA TRILOGÍA COMPLETA</button>
         </section>
 
         <section class="band-landing-catalog" id="catalogoPrincipal" aria-labelledby="bandCatalogTitle">
-            <h2 id="bandCatalogTitle" class="hermetica-catalog-title">DISEÑOS DE HERMÉTICA</h2>
+            <h2 id="bandCatalogTitle" class="hermetica-catalog-title">MÁS DISEÑOS DE LA H</h2>
             <div class="hermetica-filters" role="group" aria-label="Ver remeras">
                 <button type="button" data-hermetica-filter="black" aria-pressed="false">NEGRAS</button>
                 <button type="button" data-hermetica-filter="sleeveless" aria-pressed="false">SIN MANGAS</button>
@@ -139,6 +176,7 @@
             </section>
         </section>
 
+        <a class="band-landing-related-archive hermetica-iorio-link" href="/ricardo-iorio/"><span>SEGUÍ RECORRIENDO</span><strong>VER COLECCIÓN RICARDO IORIO</strong><span aria-hidden="true">→</span></a>
         <section id="hermeticaAbrigos" aria-label="Otras prendas">
             <span>También en abrigos</span>
             <button type="button" data-hermetica-filter="hoodie" aria-pressed="false">VER HOODIES</button>
@@ -491,6 +529,7 @@
     <script src="/js/app.js?v=order-code-20261209" defer></script>
     <script src="/js/year-end-ui.js?v=20261205" defer></script>
     <link rel="stylesheet" href="/styles/year-end-campaign.css?v=20261205">
-    <script src="/js/hermetica.js?v=20261208-clarity" defer></script>
+    <script src="/js/hermetica.js?v=20261209-trilogy" defer></script>
+    <script src="/js/hermetica-trilogy.js?v=20261209" defer></script>
 </body>
 </html>

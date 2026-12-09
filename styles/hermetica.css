@@ -26,3 +26,63 @@ body[data-band="Hermetica"] .hermetica-empty { color:#ccc; padding:20px 0; }
 @media(min-width:1100px) { body[data-band="Hermetica"] #productsGrid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 
 body[data-band="Hermetica"] #productsGrid .catalog-design-subtitle { display:block; color:#ccc; font-size:.78rem; line-height:1.4; margin:6px 0; }
+
+/* Trilogía de estudio: intervención comercial exclusiva de Hermética. */
+body[data-band="Hermetica"] .hermetica-commercial-hero { min-height:0; grid-template-columns:minmax(0,1fr); padding:24px 28px; margin-bottom:16px; }
+body[data-band="Hermetica"] .hermetica-commercial-hero .band-landing-hero-copy { max-width:none; }
+body[data-band="Hermetica"] .hermetica-commercial-hero h1 { font-size:clamp(3rem,6vw,5rem); margin:4px 0 8px; }
+body[data-band="Hermetica"] .hermetica-commercial-hero h2 { font-size:clamp(1.3rem,2vw,1.8rem); margin:0 0 6px; }
+body[data-band="Hermetica"] .hermetica-commercial-hero .band-landing-hero-copy > p:not(.band-landing-brand) { margin:6px 0; line-height:1.4; }
+body[data-band="Hermetica"] .hermetica-commercial-hero .hermetica-trilogy-years { font-weight:700; letter-spacing:.12em; color:#ccc; }
+body[data-band="Hermetica"] .hermetica-models { color:#b9d7b4; font-size:.88rem; }
+body[data-band="Hermetica"] .hermetica-trilogy { width:min(1180px,calc(100% - 32px)); margin:0 auto 28px; }
+body[data-band="Hermetica"] .hermetica-trilogy-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+body[data-band="Hermetica"] .hermetica-trilogy-card { display:block; width:100%; height:100%; padding:0; border:0; background:#101010; color:white; cursor:pointer; text-align:left; }
+body[data-band="Hermetica"] .hermetica-trilogy-card img { width:100%; height:auto; max-height:300px; aspect-ratio:1080/1340; object-fit:contain; display:block; }
+body[data-band="Hermetica"] .hermetica-trilogy-copy { display:block; padding:10px 12px; }
+body[data-band="Hermetica"] .hermetica-trilogy-copy strong { display:block; font:600 1.15rem/1.3 Oswald,sans-serif; }
+body[data-band="Hermetica"] .hermetica-trilogy-copy > span { display:block; margin-top:4px; color:#ccc; font-size:.8rem; }
+body[data-band="Hermetica"] .hermetica-trilogy-offer { padding:20px 0 0; text-align:center; }
+body[data-band="Hermetica"] .hermetica-trilogy-offer h2 { font:2rem/1.1 'Bebas Neue',sans-serif; margin:0 0 8px; }
+body[data-band="Hermetica"] .hermetica-trilogy-offer p { font-size:.92rem; line-height:1.4; color:#ccc; margin:8px 0; }
+body[data-band="Hermetica"] #hermeticaTrilogyPrice { display:block; color:#fff; font:700 1.6rem/1.25 Oswald,sans-serif; margin:10px 0; }
+body[data-band="Hermetica"] .hermetica-trilogy-offer button { cursor:pointer; margin:12px auto 10px; border:0; }
+body[data-band="Hermetica"] .hermetica-trilogy-offer > a { display:block; padding:8px; color:#ccc; font-size:.9rem; }
+body[data-band="Hermetica"] .hermetica-trilogy-form[hidden],
+body[data-band="Hermetica"] .hermetica-trilogy-measures[hidden] { display:none; }
+body[data-band="Hermetica"] .hermetica-trilogy-form { padding:20px; margin:16px 0; border:1px solid #375334; border-radius:10px; background:#0d120d; scroll-margin-top:80px; }
+body[data-band="Hermetica"] .hermetica-trilogy-form h3 { font:1.6rem Oswald,sans-serif; margin:0 0 10px; }
+body[data-band="Hermetica"] .hermetica-trilogy-form p { font-size:.88rem; color:#ccc; line-height:1.5; margin:10px 0; }
+body[data-band="Hermetica"] .hermetica-trilogy-sizes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+body[data-band="Hermetica"] .hermetica-trilogy-sizes label { display:flex; flex-direction:column; gap:8px; font-size:.95rem; }
+body[data-band="Hermetica"] .hermetica-trilogy-sizes select { width:100%; min-height:48px; padding:8px; background:#151515; color:#fff; border:1px solid #555; border-radius:6px; font:inherit; }
+body[data-band="Hermetica"] .hermetica-trilogy-form button,
+body[data-band="Hermetica"] .hermetica-trilogy-consult { min-height:44px; padding:10px 14px; border:1px solid #54724d; border-radius:6px; background:#182415; color:#fff; cursor:pointer; font:600 .95rem/1.4 Oswald,sans-serif; }
+body[data-band="Hermetica"] .hermetica-trilogy-form [type="submit"] { background:var(--magic-green); color:#080808; width:100%; margin:10px 0 0; }
+body[data-band="Hermetica"] .hermetica-trilogy-consult { display:block; width:100%; background:transparent; margin-top:10px; }
+body[data-band="Hermetica"] .hermetica-trilogy-measures { overflow:auto; margin:10px 0; }
+body[data-band="Hermetica"] .hermetica-trilogy-measures table { border-collapse:collapse; width:100%; font-size:.85rem; }
+body[data-band="Hermetica"] .hermetica-trilogy-measures td,
+body[data-band="Hermetica"] .hermetica-trilogy-measures th { padding:8px; border:1px solid #444; text-align:center; }
+body[data-band="Hermetica"] .hermetica-iorio-link { width:min(1180px,calc(100% - 32px)); margin:16px auto; }
+body[data-band="Hermetica"] #hermeticaArtChoices { display:flex; flex-wrap:wrap; gap:6px; margin:12px 0; }
+body[data-band="Hermetica"] #hermeticaArtChoices > strong { flex-basis:100%; font-size:.75rem; color:#bbb; }
+body[data-band="Hermetica"] #hermeticaArtChoices button { padding:8px 10px; min-height:44px; background:#181818; border:1px solid #555; color:#fff; border-radius:5px; cursor:pointer; }
+body[data-band="Hermetica"] #hermeticaArtChoices button[aria-pressed="true"] { border-color:var(--magic-green); }
+body[data-band="Hermetica"] .hermetica-trilogy button:focus-visible,
+body[data-band="Hermetica"] .hermetica-trilogy a:focus-visible { outline:2px solid #a1d68f; outline-offset:3px; }
+body[data-band="Hermetica"] .hermetica-trilogy button:disabled { opacity:.6; cursor:wait; }
+@media(max-width:700px) {
+    body[data-band="Hermetica"] .hermetica-commercial-hero { padding:16px 18px; margin-top:12px; }
+    body[data-band="Hermetica"] .hermetica-commercial-hero .band-landing-brand { font-size:.7rem; letter-spacing:.1em; }
+    body[data-band="Hermetica"] .hermetica-commercial-hero h1 { font-size:3.2rem; }
+    body[data-band="Hermetica"] .hermetica-trilogy-grid { gap:7px; }
+    body[data-band="Hermetica"] .hermetica-trilogy-copy { padding:8px 6px; }
+    body[data-band="Hermetica"] .hermetica-trilogy-copy strong { font-size:.87rem; }
+    body[data-band="Hermetica"] .hermetica-trilogy-copy > span { font-size:.67rem; }
+    body[data-band="Hermetica"] .hermetica-trilogy-offer { padding-top:16px; }
+    body[data-band="Hermetica"] .hermetica-trilogy-offer h2 { font-size:1.8rem; }
+    body[data-band="Hermetica"] .hermetica-trilogy-offer p { font-size:.85rem; }
+    body[data-band="Hermetica"] .hermetica-trilogy-sizes { grid-template-columns:1fr; }
+    body[data-band="Hermetica"] .hermetica-trilogy-form { padding:16px; }
+}

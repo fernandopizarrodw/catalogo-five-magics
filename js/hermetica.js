@@ -7,6 +7,13 @@
     const labels = {all:'TODOS', black:'NEGRAS', sleeveless:'SIN MANGAS', white:'BLANCAS', double:'DOBLES', hoodie:'HOODIES', buzo:'BUZOS'};
     let mode = ({sin_mangas:'sleeveless', hoodie:'hoodie', buzo_cuello_redondo:'buzo'})[bandLandingGarment] || 'all';
     let thumbnails = {};
+    let browsingAll = false;
+    const families = [
+        {key:'acido', title:'Ácido Argentino · 1991', primary:'hermetica-acido-argentino-original-logo-blanco', ids:['hermetica-acido-argentino','hermetica-acido-argentino-original','hermetica-acido-argentino-original-logo-blanco','hermetica-acido-argentino-logo-argentino'], labels:['Ilustración','Arte original','Logo blanco','Logo argentino']},
+        {key:'victimas', title:'Víctimas del Vaciamiento · 1994', primary:'hermetica-victimas-del-vaciamiento', ids:['hermetica-victimas-del-vaciamiento','hermetica-victimas-logo-blanco'], labels:['Logo rojo','Logo blanco']}
+    ];
+    const featuredIds = new Set(['hermetica-1989', ...families.flatMap(f=>f.ids)]);
+    const familyFor = id => families.find(f=>f.ids.includes(id));
     const isDouble = ref => /double|doble/.test(ref.defaultPrintMode || '');
     const garment = ref => ref.garmentStyle === 'sin_mangas' ? 'sin_mangas' : ref.garment;
     const matches = ref => {
@@ -41,39 +48,55 @@
             }
             const cards = [...new Map([...grid.querySelectorAll('.catalog-design-card')].map(card => [card.dataset.designId, card])).values()];
             const visibleCards = [];
+            const seenFamilies = new Set();
+            const focused = browsingAll || mode !== 'all' || currentSearch || bandLandingCollection;
             cards.forEach(template => {
-                const design = catalogDesignById.get(template.dataset.designId);
-                if (!design) return;
-                const refs = getCatalogDesignFrontRefs(design).filter(matches).sort((a, b) =>
-                    Number(b.preferredPreview) - Number(a.preferredPreview) || (a.modalOrder ?? 1e6) - (b.modalOrder ?? 1e6));
-                const seen = new Set();
-                refs.forEach(preview => {
-                const key = [garment(preview), preview.color || 'negro', isDouble(preview)].join(':');
-                if (seen.has(key)) return;
-                seen.add(key);
+                const id = template.dataset.designId;
+                const family = familyFor(id);
+                const key = family?.key || id;
+                if (seenFamilies.has(key)) return;
+                seenFamilies.add(key);
+                if (!focused && featuredIds.has(id)) return;
+                const members = (family?.ids || [id]).filter(member => !currentSearch || getCatalogDesignResults().some(design=>design.designId===member));
+                const refs = members.flatMap(member => {
+                    const design = catalogDesignById.get(member);
+                    return design ? getCatalogDesignFrontRefs(design).filter(matches).map(ref=>({...ref, design})) : [];
+                }).sort((a,b) => Number(b.design.designId === family?.primary) - Number(a.design.designId === family?.primary)
+                    || Number(b.preferredPreview)-Number(a.preferredPreview) || (a.modalOrder??1e6)-(b.modalOrder??1e6));
+                let preview = refs[0];
+                if (currentSearch) {
+                    for (const member of members) {
+                        const design = catalogDesignById.get(member);
+                        const exact = getCatalogDesignExactCodeRef(design, currentSearch);
+                        if (exact) { preview = {...exact, design, defaultPrintMode:exact.role==='back'?'double':exact.defaultPrintMode}; break; }
+                    }
+                }
+                if (!preview) return;
+                const design = preview.design;
                 const card = template.cloneNode(true);
                 card.dataset.hermeticaEnhanced = '1';
+                card.dataset.hermeticaFamily = key;
+                card.dataset.designId = design.designId;
                 card.dataset.preview = preview.image;
                 card.dataset.garment = garment(preview);
                 const image = card.querySelector('.catalog-design-media img');
-                if (card.dataset.hermeticaImage !== preview.image) {
-                    image.src = preview.image;
-                    image.removeAttribute('srcset');
-                    delete image.dataset.hermeticaThumb;
-                    card.dataset.hermeticaImage = preview.image;
-                }
+                image.src = preview.image;
+                image.removeAttribute('srcset');
+                delete image.dataset.hermeticaThumb;
                 image.alt = preview.alt || design.publicName;
+                card.querySelector('.catalog-design-copy > strong').textContent = family?.title || design.publicName;
                 card.querySelector('.catalog-design-price').textContent = getCatalogDesignCardPriceText(design, preview, garment(preview));
-                card.querySelector('.catalog-design-cta').textContent = 'ELEGIR Y COMPRAR';
+                card.querySelector('.catalog-design-cta').textContent = 'VER OPCIONES Y COMPRAR';
                 let variant = card.querySelector('.catalog-design-subtitle');
                 if (!variant) { variant = document.createElement('span'); variant.className = 'catalog-design-subtitle'; card.querySelector('.catalog-design-price').before(variant); }
-                variant.textContent = `${garment(preview) === 'sin_mangas' ? 'Sin mangas' : garment(preview) === 'hoodie' ? 'Hoodie' : garment(preview) === 'buzo_cuello_redondo' ? 'Buzo' : 'Remera'} ${preview.color === 'blanco' ? 'blanca' : 'negra'} · ${isDouble(preview) ? 'Frente y dorso' : 'Solo frente'}`;
-                card.querySelector('.catalog-design-card-main').onclick = () => {
+                variant.textContent = family ? 'Artes, modelos y estampas dentro del diseño' : 'Elegí modelo, color y estampa';
+                const main = card.querySelector('.catalog-design-card-main');
+                main.setAttribute('aria-label', 'Ver opciones de '+(family?.title || design.publicName));
+                main.onclick = () => {
                     openCatalogDesignPreview(design.designId, getBandLandingModalGarment(garment(preview)), isDouble(preview) ? 'double' : 'simple', preview.image);
                     if (!selectedColor) selectColor(preview.color || 'negro');
                 };
                 visibleCards.push(card);
-                });
             });
             if (cards.length) {
                 grid.replaceChildren(...visibleCards);
@@ -85,7 +108,7 @@
                 }
             }
             const count = visibleCards.length;
-            document.getElementById('productsCount').textContent = `${count} OPCIONES · ${labels[mode]}`;
+            document.getElementById('productsCount').textContent = `${count} DISEÑOS · ${focused ? labels[mode] : "MÁS DISEÑOS DE LA H"}`;
             document.querySelectorAll('[data-hermetica-filter]').forEach(button => {
                 const active = button.dataset.hermeticaFilter === mode;
                 button.classList.toggle('active', active);
@@ -101,6 +124,7 @@
     window.addEventListener('fmd:catalog-ready', enhance);
     document.querySelectorAll('[data-hermetica-filter]').forEach(button => {
         button.onclick = () => {
+            browsingAll = true;
             mode = button.dataset.hermeticaFilter;
             if (mode === 'all') showBandLandingFullArchive();
             else {
@@ -111,7 +135,39 @@
             document.getElementById('bandCatalogTitle').scrollIntoView({block:'start', behavior:'instant'});
         };
     });
-    fetch('/images/banda_sugeridas/hermetica/thumbnails/manifest.json?v=bf1f6fe8d3')
+    document.querySelector('[data-hermetica-explore]').onclick = event => {
+        event.preventDefault();
+        document.querySelector('[data-hermetica-filter="all"]').click();
+    };
+    function updateArtChoices() {
+        const modal = document.getElementById('modal');
+        if (!modal.classList.contains('active')) return;
+        const family = familyFor(currentCatalogDesign?.designId);
+        let nav = document.getElementById('hermeticaArtChoices');
+        if (!family) { nav?.remove(); return; }
+        const state = family.key+':'+currentCatalogDesign.designId;
+        if (nav?.dataset.state === state) return;
+        if (!nav) { nav=document.createElement('div'); nav.id='hermeticaArtChoices'; document.getElementById('modalName').after(nav); }
+        nav.dataset.state=state;
+        nav.setAttribute('aria-label','Otras versiones de '+family.title);
+        const label=document.createElement('strong');label.textContent='VERSIONES DEL DISEÑO';
+        nav.replaceChildren(label);
+        family.ids.forEach((id,index)=>{
+            const button=document.createElement('button');button.type='button';button.textContent=family.labels[index];
+            button.setAttribute('aria-pressed', String(id===currentCatalogDesign.designId));
+            button.onclick=()=>{
+                const previous={garment:selectedModalGarment,color:selectedColor,size:selectedSize};
+                openCatalogDesign(id,previous.garment);
+                if(previous.color)selectColor(previous.color);
+                if(previous.size && selectedModalGarment===previous.garment)selectSize(previous.size);
+                updateArtChoices();
+            };
+            nav.append(button);
+        });
+    }
+    new MutationObserver(updateArtChoices).observe(document.getElementById('modal'),{attributes:true,attributeFilter:['class']});
+    new MutationObserver(updateArtChoices).observe(document.getElementById('modalName'),{childList:true});
+    fetch('/images/banda_sugeridas/hermetica/thumbnails/manifest.json?v=23b7152eb8')
         .then(response => response.json()).then(data => { thumbnails = data; enhance(); }).catch(() => {});
     enhance();
 })();
