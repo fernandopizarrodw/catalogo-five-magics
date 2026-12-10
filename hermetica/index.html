@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/main.css?v=audit-20261202">
     <link rel="stylesheet" href="/styles/band-landing.css">
-    <link rel="stylesheet" href="/styles/hermetica.css?v=20261210-trilogy-offer">
+    <link rel="stylesheet" href="/styles/hermetica.css?v=20261210-trilogy-views">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H3XPM82ED"></script>
     <script>
@@ -82,22 +82,28 @@
             </div>
         </section>
         <section id="hermeticaTrilogy" class="hermetica-trilogy" aria-labelledby="hermeticaTrilogyTitle">
+            <div class="hermetica-trilogy-views" role="group" aria-label="Vista de las remeras">
+                <button type="button" data-trilogy-view="front" aria-pressed="true">VER FRENTES</button>
+                <button type="button" data-trilogy-view="back" aria-pressed="false">VER DORSOS</button>
+                <button type="button" data-trilogy-view="double" aria-pressed="false">VER DOBLES</button>
+            </div>
+            <p id="hermeticaTrilogyViewNote" class="hermetica-trilogy-view-note" hidden>Hermética 1989: el dorso se muestra junto al frente.</p>
             <div class="hermetica-trilogy-grid">
                 <article class="catalog-design-card" data-design-id="hermetica-1989" data-display-garment="remera">
-                    <button type="button" class="hermetica-trilogy-card" data-trilogy-design="hermetica-1989" data-trilogy-image="/images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas.jpg" aria-label="Ver opciones de Hermética">
-                        <img src="/images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas.jpg" alt="Hermética · Remera negra con frente y dorso y tracklist" width="1080" height="1340" loading="eager" decoding="async">
+                    <button type="button" class="hermetica-trilogy-card" data-trilogy-design="hermetica-1989" data-trilogy-image="/images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas.jpg" data-trilogy-front="/images/banda_sugeridas/hermetica/hermetica frente.jpg" data-trilogy-back="/images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas.jpg" aria-label="Ver opciones de Hermética">
+                        <img src="/images/banda_sugeridas/hermetica/hermetica frente.jpg" alt="Hermética · Remera negra con estampa frontal" width="1080" height="1340" loading="eager" decoding="async">
                         <span class="catalog-design-copy hermetica-trilogy-copy"><strong>Hermética</strong><span>1989</span></span>
                     </button>
                 </article>
                 <article class="catalog-design-card" data-design-id="hermetica-acido-argentino-original-logo-blanco" data-display-garment="remera">
-                    <button type="button" class="hermetica-trilogy-card" data-trilogy-design="hermetica-acido-argentino-original-logo-blanco" data-trilogy-image="/images/banda_sugeridas/hermetica/acido argentino doble con lista de temas.jpg" aria-label="Ver opciones de Ácido Argentino">
-                        <img src="/images/banda_sugeridas/hermetica/acido argentino doble con lista de temas.jpg" alt="Ácido Argentino · Remera negra con frente y dorso y tracklist" width="1080" height="1340" loading="lazy" decoding="async">
+                    <button type="button" class="hermetica-trilogy-card" data-trilogy-design="hermetica-acido-argentino-original-logo-blanco" data-trilogy-image="/images/banda_sugeridas/hermetica/acido argentino doble con lista de temas.jpg" data-trilogy-front="/images/banda_sugeridas/hermetica/hermetica acido argentino original.jpg" data-trilogy-back="/images/banda_sugeridas/hermetica/dorso acido argentino.jpg" aria-label="Ver opciones de Ácido Argentino">
+                        <img src="/images/banda_sugeridas/hermetica/hermetica acido argentino original.jpg" alt="Ácido Argentino · Remera negra con estampa frontal" width="1080" height="1340" loading="lazy" decoding="async">
                         <span class="catalog-design-copy hermetica-trilogy-copy"><strong>Ácido Argentino</strong><span>1991</span></span>
                     </button>
                 </article>
                 <article class="catalog-design-card" data-design-id="hermetica-victimas-del-vaciamiento" data-display-garment="remera">
-                    <button type="button" class="hermetica-trilogy-card" data-trilogy-design="hermetica-victimas-del-vaciamiento" data-trilogy-image="/images/banda_sugeridas/hermetica/victimas doble estampa logo rojo.jpg" aria-label="Ver opciones de Víctimas del Vaciamiento">
-                        <img src="/images/banda_sugeridas/hermetica/victimas doble estampa logo rojo.jpg" alt="Víctimas del Vaciamiento · Remera negra con frente y dorso y tracklist" width="1080" height="1340" loading="lazy" decoding="async">
+                    <button type="button" class="hermetica-trilogy-card" data-trilogy-design="hermetica-victimas-del-vaciamiento" data-trilogy-image="/images/banda_sugeridas/hermetica/victimas doble estampa logo rojo.jpg" data-trilogy-front="/images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente.jpg" data-trilogy-back="/images/banda_sugeridas/hermetica/dorso victimas del vaciamiento.jpg" aria-label="Ver opciones de Víctimas del Vaciamiento">
+                        <img src="/images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente.jpg" alt="Víctimas del Vaciamiento · Remera negra con estampa frontal" width="1080" height="1340" loading="lazy" decoding="async">
                         <span class="catalog-design-copy hermetica-trilogy-copy"><strong>Víctimas del Vaciamiento</strong><span>1994</span></span>
                     </button>
                 </article>
@@ -529,6 +535,6 @@
     <script src="/js/year-end-ui.js?v=20261205" defer></script>
     <link rel="stylesheet" href="/styles/year-end-campaign.css?v=20261205">
     <script src="/js/hermetica.js?v=20261210-trilogy-offer" defer></script>
-    <script src="/js/hermetica-trilogy.js?v=20261210-trilogy-offer" defer></script>
+    <script src="/js/hermetica-trilogy.js?v=20261210-trilogy-views" defer></script>
 </body>
 </html>
