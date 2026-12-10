@@ -138,6 +138,7 @@ async function main() {
                     await navigate(new URL(entry.url).pathname+new URL(entry.url).search+new URL(entry.url).hash);
                     await waitFor('currentCatalogDesign?.designId==='+JSON.stringify(id)+' && modal.classList.contains("active")');
                     assert.equal(await evaluate('getProductUrl()'),entry.url);
+                    if(id==='hermetica-acido-argentino-original-logo-blanco'){await evaluate('selectColor("blanco")');assert.equal(await evaluate('selectedColor'),'blanco','Quoted white color for original logo art');}
                     assert(await evaluate('buildModalConsultationWhatsappMessage().includes('+JSON.stringify(entry.url)+')'));
                     await evaluate('selectModalGarment("remera_clasica");selectColor("negro");selectPrintMode("simple");selectSize("M")');
                     assert(await evaluate('addToCartFromModal()'));assert.equal(await evaluate('calculateItemBasePrice(cart.getCart().at(-1))'),39000);
@@ -147,6 +148,16 @@ async function main() {
                     await evaluate('cart.clearCart()');
                 }
             }
+            // A quoted color/model must retain that selection and price in the client configurator.
+            await navigate('/hermetica/#diseno-hermetica-acido-argentino');
+            await waitFor('currentCatalogDesign?.designId==="hermetica-acido-argentino"');
+            for(const model of ['remera_clasica','mujer','oversize','sin_mangas','hoodie','buzo_cuello_redondo'])for(const color of ['negro','blanco']){
+                await evaluate('selectModalGarment('+JSON.stringify(model==='buzo_cuello_redondo'?'buzo':model)+');selectColor('+JSON.stringify(color)+')');
+                assert.equal(await evaluate('selectedColor'),color,'Quoted color retained for '+model);
+                const expected=await evaluate('getCommercialPrices({garment:'+JSON.stringify(model)+',color:'+JSON.stringify(color)+'})');
+                const modalPrices=await evaluate('resolveModalPriceConfig()');assert.equal(modalPrices.simple,expected.simple);assert.equal(modalPrices.doble,expected.doble);
+            }
+            await evaluate('closeModal(false,false)');
             // Continue adding across band collections, then prepare WhatsApp without sending.
             for(const [index,id] of ['cd-ac-dc-holy-shit--p5101','hermetica-acido-argentino-original-logo-blanco','cd-slayer-reign-in-blood--p7101'].entries()){
                 const entry=definitions.find(d=>d.id===id),u=new URL(entry.url);

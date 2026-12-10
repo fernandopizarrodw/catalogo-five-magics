@@ -2980,7 +2980,7 @@ function selectCatalogDesignPreviewForGarment(modalGarment) {
         if (reference.length) goToSlide(Math.max(0, index), false);
     }
     selectedPrintMode = preservedSelection.printMode;
-    if (normalizeText(currentCatalogDesign.band) === 'slayer' || modalGarment === 'sin_mangas') {
+    if (preservedSelection.color || normalizeText(currentCatalogDesign.band) === 'slayer' || modalGarment === 'sin_mangas') {
         selectedColor = preservedSelection.color;
         document.querySelectorAll('#colorSelector button').forEach(button => {
             button.classList.toggle('active', button.dataset.color === selectedColor);
