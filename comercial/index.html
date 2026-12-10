@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow,noarchive">
+    <meta name="googlebot" content="noindex,nofollow,noarchive">
+    <title>Herramientas comerciales · FIVE MAGICS DESIGNS</title>
+    <link rel="icon" type="image/png" href="/images/logo/MARCA%20DE%20AGUA.png">
+    <link rel="stylesheet" href="/styles/commercial-tools.css?v=20261209">
+    <script src="/js/band-archives-config.js" defer></script>
+    <script src="/js/catalog-design.js" defer></script>
+    <script src="/js/catalog-commerce.js?v=20261209" defer></script>
+    <script src="/js/commercial-tools.js?v=20261209" defer></script>
+</head>
+<body>
+    <header>
+        <a href="/" target="_blank" rel="noopener">FIVE <span>MAGICS</span> DESIGNS</a>
+        <h1>Herramientas comerciales</h1>
+        <p>Buscá el diseño y compartí el enlace o la respuesta con sus precios.</p>
+    </header>
+    <main>
+        <form id="commercialSearch" role="search">
+            <label class="search">Banda, álbum, diseño o código<input id="commercialQuery" type="search" autocomplete="off" placeholder="Ej.: Hermética Ácido Argentino" autofocus></label>
+            <label>Banda<select id="commercialBand"><option value="">Todas las bandas</option></select></label>
+            <label>Modelo para cotizar<select id="commercialGarment"><option value="remera_clasica">Remera clásica hombre</option><option value="mujer">Remera clásica mujer</option><option value="oversize">Remera oversize unisex</option><option value="sin_mangas">Remera sin mangas unisex</option><option value="hoodie">Hoodie</option><option value="buzo_cuello_redondo">Buzo cuello redondo</option></select></label>
+            <label>Color para cotizar<select id="commercialColor"><option value="negro">Negro</option><option value="blanco">Blanco</option></select></label>
+            <button type="button" id="commercialReset">Limpiar búsqueda</button>
+        </form>
+        <p id="commercialCount" role="status">Cargando catálogo…</p>
+        <div id="commercialResults"></div>
+        <button type="button" id="commercialMore" hidden>Mostrar más resultados</button>
+        <button type="button" id="commercialRetry" hidden>Reintentar carga</button>
+        <section id="commercialManual" hidden aria-labelledby="commercialManualTitle">
+            <h2 id="commercialManualTitle">Seleccioná y copiá el texto</h2>
+            <textarea id="commercialManualText" rows="9" readonly aria-label="Texto para copiar"></textarea>
+            <button type="button" id="commercialManualClose">Cerrar</button>
+        </section>
+    </main>
+    <p id="commercialStatus" role="status" aria-live="polite"></p>
+    <footer>Uso operativo · Esta dirección no tiene contraseña. Solo muestra información pública del catálogo.</footer>
+</body>
+</html>
