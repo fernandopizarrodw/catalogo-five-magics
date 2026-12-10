@@ -113,17 +113,10 @@
         selects[0].focus({preventScroll:true});
         trackCatalogEvent('trilogy_open',{band:'Hermetica',entry_source:'hermetica_trilogy'});
     };
-    // Viewing the artwork does not change the selected purchase format.
-    document.querySelectorAll('[data-trilogy-view]').forEach(button=>button.onclick=()=>{
-        const view=button.dataset.trilogyView;
-        cards.forEach(card=>{
-            const image=card.querySelector('img');
-            image.src=view==='front'?card.dataset.trilogyFront:view==='back'?card.dataset.trilogyBack:card.dataset.trilogyImage;
-            const label=card.querySelector('strong').textContent;
-            const combined=view==='double'||(view==='back'&&isSameAssetPath(card.dataset.trilogyBack,card.dataset.trilogyImage));
-            image.alt=label+' · '+(view==='front'?'Remera negra con estampa frontal':combined?'Frente y dorso con tracklist':'Dorso con tracklist');
-        });
-        document.querySelectorAll('[data-trilogy-view]').forEach(control=>control.setAttribute('aria-pressed',String(control===button)));
+    document.querySelectorAll('[data-trilogy-back-preview]').forEach(button=>button.onclick=()=>{
+        const image=button.querySelector('img');
+        const card=button.closest("article").querySelector("[data-trilogy-design]");
+        openZoom(card.dataset.trilogyBack,image.alt);
     });
     cards.forEach(card=>card.onclick=()=>{
         const entries=resolveEntries();
