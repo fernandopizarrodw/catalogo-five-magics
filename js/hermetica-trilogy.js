@@ -18,7 +18,8 @@
             const design = catalogDesignById.get(card.dataset.trilogyDesign);
             const image = card.dataset.trilogyImage;
             const front = design && getCatalogDesignFrontRefs(design).find(ref => ref.role === 'front' && isSameAssetPath(ref.image, image));
-            const back = design?.backOptions.find(ref => isSameAssetPath(ref.image, image));
+            const back = design?.backOptions.find(ref => front?.autoSelectBack && FMDCatalogDesign.normalizeText(ref.selectionLabel || ref.label) === FMDCatalogDesign.normalizeText(front.autoSelectBack))
+                || design?.backOptions.find(ref => isSameAssetPath(ref.image, image));
             return front && back ? {design, front, back} : null;
         });
     }

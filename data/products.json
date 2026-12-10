@@ -12151,7 +12151,14 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "modalOrder": 0,
-        "stylePreviews": [{"img":"images/slayer/frente/slayer_hell_awaits_frente_fmd_sin_mangas.jpg","garmentStyle":"sin_mangas","previewLabel":"Sin mangas - Solo frente","defaultPrintMode":"simple"}],
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer_hell_awaits_frente_fmd_sin_mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ],
         "garmentCategory": "Slayer",
         "fmdBadge": "ORIGINAL FMD",
         "fmdBadgeDescription": "Arte original FMD Hell Awaits del universo Slayer, adaptado a remera.",
@@ -12206,12 +12213,18 @@
         "designId": "cd-slayer-fmd-originals--skull"
       },
       {
-        "img": "images/slayer/fmd_originals/remeras/remera_slayer_fmd_soldiers.jpg",
+        "img": "images/slayer/dobles/slayer soldiers death.jpg",
         "name": "Slayer FMD Originals Soldiers - Remera",
+        "publicName": "Soldiers · Skull",
         "garmentCategory": "Slayer",
         "fmdBadge": "ORIGINAL FMD",
         "fmdBadgeDescription": "Arte original FMD Soldiers del universo Slayer, adaptado a remera.",
-        "designId": "cd-slayer-fmd-originals--soldiers"
+        "designId": "cd-slayer-fmd-originals--soldiers",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "selectionLabel": "Frente Soldiers · Skull / FMD",
+        "autoSelectBack": "Dorso Soldiers · Skull"
       },
       {
         "img": "images/slayer/fmd_originals/remeras/remera_slayer_fmd_south_of_heaven.jpg",
@@ -12508,6 +12521,15 @@
         "previewLabel": "Referencia frente y dorso",
         "role": "back",
         "backTargetDesignId": "cd-slayer-fmd-originals--hell-awaits"
+      },
+      {
+        "img": "images/slayer/dobles/slayer soldiers death.jpg",
+        "name": "Dorso Soldiers · Skull",
+        "selectionLabel": "Dorso Soldiers · Skull",
+        "role": "back",
+        "garmentCategory": "Slayer",
+        "backTargetDesignId": "cd-slayer-fmd-originals--soldiers",
+        "carouselPreview": true
       }
     ],
     "desc": "Card especial con artes originales y reinterpretaciones exclusivas FMD del universo Slayer. Carrusel por prenda: remeras, hoodies y buzos cuello redondo.",
@@ -12930,7 +12952,7 @@
         "name": "Reign in Blood - Argentina 2026 - Doble estampa",
         "publicName": "Reign in Blood - Argentina 2026",
         "selectionLabel": "Frente Reign in Blood - Argentina 2026",
-        "previewLabel": "Frente y dorso Argentina 2026 - Mock nuevo",
+        "previewLabel": "Frente y dorso · Argentina 2026",
         "designId": "cd-slayer-reign-in-blood-argentina-2026--p7101",
         "role": "front",
         "garmentCategory": "Slayer",
@@ -13635,7 +13657,7 @@
         "designId": "cd-slayer-logo--p7106"
       },
       {
-        "img": "images/slayer/dorso/slayer_aguila_fmd_dorso.jpg",
+        "img": "images/slayer/dorso/slayer_aguila_fmd_dorso_V2.jpg",
         "name": "Dorso Reign in Blood · Buenos Aires 2026",
         "selectionLabel": "Dorso Reign in Blood · Buenos Aires 2026",
         "previewLabel": "Dorso Reign in Blood · Buenos Aires 2026",
@@ -13712,17 +13734,92 @@
         "isNew": true
       },
       {
-        "img": "images/slayer/dobles argentina 2026/slayer_reign_argentina_aguila.jpg",
+        "img": "images/slayer/dobles/slayer_reign_argentina_aguila.jpg",
         "name": "Aguila - Argentina 2026 - Frente y dorso",
         "publicName": "Aguila - Argentina 2026",
         "selectionLabel": "Frente Aguila FMD - Argentina 2026",
-        "previewLabel": "Frente y dorso Argentina 2026 - Mock nuevo",
+        "previewLabel": "Frente y dorso · Argentina 2026",
         "designId": "slayer-aguila",
         "role": "front",
         "garmentCategory": "Slayer",
         "defaultPrintMode": "double",
         "autoSelectBack": "Dorso Reign in Blood - Buenos Aires 2026",
         "isNew": true
+      },
+      {
+        "img": "images/slayer/dorso/dorso_banda_40th_anniversary.jpg",
+        "name": "Dorso Banda · 40th Anniversary Argentina 2026",
+        "selectionLabel": "Dorso Banda · 40th Anniversary Argentina 2026",
+        "role": "back",
+        "garmentCategory": "Slayer",
+        "backTargetDesignId": "slayer-aguila",
+        "carouselPreview": true
+      },
+      {
+        "img": "images/slayer/dobles/dorso slayer argentina obelisco.jpg",
+        "name": "Dorso Slayer · Argentina 2026 · Obelisco",
+        "selectionLabel": "Dorso Slayer · Argentina 2026 · Obelisco",
+        "role": "back",
+        "garmentCategory": "Slayer",
+        "backTargetDesignId": "slayer-aguila",
+        "carouselPreview": true
+      },
+      {
+        "img": "images/slayer/dorso/dorso_aguila_40th_anniversary.jpg",
+        "name": "Dorso Águila · 40th Anniversary Argentina 2026",
+        "selectionLabel": "Dorso Águila · 40th Anniversary Argentina 2026",
+        "role": "back",
+        "garmentCategory": "Slayer",
+        "backTargetDesignId": "slayer-aguila",
+        "carouselPreview": true
+      },
+      {
+        "img": "images/slayer/dobles/aguila argentina obelisco.jpg",
+        "name": "Águila · Argentina 2026 / Obelisco · Frente y dorso",
+        "publicName": "Águila · Argentina 2026 / Obelisco",
+        "designId": "slayer-aguila",
+        "role": "front",
+        "garmentCategory": "Slayer",
+        "color": "negro",
+        "selectionLabel": "Frente Aguila FMD - Argentina 2026",
+        "previewLabel": "Frente y dorso",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Slayer · Argentina 2026 · Obelisco",
+        "orderVariantIndex": 9,
+        "stylePreviews": [
+          {
+            "img": "images/slayer/dobles/aguila argentina sin mangas obelisco.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Frente y dorso · Sin mangas"
+          }
+        ]
+      },
+      {
+        "img": "images/slayer/dobles/aguila argentina dorso banda.jpg",
+        "name": "Águila · Argentina 2026 / Banda · Frente y dorso",
+        "publicName": "Águila · Argentina 2026 / Banda",
+        "designId": "slayer-aguila",
+        "role": "front",
+        "garmentCategory": "Slayer",
+        "color": "negro",
+        "selectionLabel": "Frente Aguila FMD - Argentina 2026",
+        "previewLabel": "Frente y dorso",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Banda · 40th Anniversary Argentina 2026",
+        "orderVariantIndex": 9
+      },
+      {
+        "img": "images/slayer/dobles/Sslayer doble frente aguila dorso arg.jpg",
+        "name": "Águila dorada · Pecho / Banda Argentina 2026 · Frente y dorso",
+        "publicName": "Águila dorada · Pecho / Banda Argentina 2026",
+        "designId": "slayer-aguila",
+        "role": "front",
+        "garmentCategory": "Slayer",
+        "color": "negro",
+        "selectionLabel": "Frente Águila dorada · Pecho",
+        "previewLabel": "Frente y dorso",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Banda · 40th Anniversary Argentina 2026"
       }
     ],
     "desc": "Archivo Slayer FMD 2026. Diseno Slayer Aguila disponible en remera, hoodie y buzo cuello redondo.",
@@ -19525,7 +19622,7 @@
         "backTargetDesignId": "hermetica-victimas-del-vaciamiento"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica victimas con lista de temas.jpg",
+        "img": "images/banda_sugeridas/hermetica/victimas doble estampa logo rojo.jpg",
         "name": "Víctimas del Vaciamiento · 1994 · Frente y dorso / Tracklist",
         "publicName": "Víctimas del Vaciamiento · 1994",
         "designId": "hermetica-victimas-del-vaciamiento",
@@ -19536,7 +19633,7 @@
         "modalOrder": -24
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica victimas con lista de temas.jpg",
+        "img": "images/banda_sugeridas/hermetica/dorso victimas del vaciamiento.jpg",
         "name": "Dorso Víctimas · Logo rojo y tracklist",
         "selectionLabel": "Dorso Víctimas · Logo rojo y tracklist",
         "role": "back",
@@ -20274,6 +20371,18 @@
             "previewLabel": "Frente + dorso Reign in Blood · 40th Anniversary · Sin mangas"
           }
         ]
+      },
+      {
+        "img": "images/slayer/frente/Reign In Blood 40 Anniversary Tour.jpg",
+        "name": "Reign in Blood · 40th Anniversary Tour",
+        "publicName": "Reign in Blood · 40th Anniversary Tour",
+        "designId": "slayer-reign-in-blood-40th-anniversary-tour",
+        "role": "front",
+        "garmentCategory": "Slayer",
+        "color": "negro",
+        "selectionLabel": "Frente Reign in Blood · 40th Anniversary Tour",
+        "defaultPrintMode": "simple",
+        "modalOrder": 0
       }
     ],
     "desc": "Slayer Reign In Blood 40th Anniversary 1986-2026 doble estampa frente y dorso.",
@@ -20912,13 +21021,35 @@
         "name": "Goat - Argentina 2026 - Frente y dorso",
         "publicName": "Goat Tour - Argentina 2026",
         "selectionLabel": "Frente Goat - Tour Argentina 2026",
-        "previewLabel": "Frente y dorso Argentina 2026 - Mock nuevo",
+        "previewLabel": "Frente y dorso · Argentina 2026",
         "designId": "cd-slayer-goat-tour--p7122",
         "role": "front",
         "garmentCategory": "Slayer",
         "defaultPrintMode": "double",
         "autoSelectBack": "Dorso Goat - Argentina 14.12.26",
         "isNew": true
+      },
+      {
+        "img": "images/slayer/dobles/slayer goat argentina doble.jpg",
+        "name": "Goat · Argentina 2026 · Frente y dorso",
+        "publicName": "Goat · Argentina 2026",
+        "designId": "slayer-goat-argentina-2026",
+        "role": "front",
+        "garmentCategory": "Slayer",
+        "color": "negro",
+        "selectionLabel": "Frente Goat · Argentina 2026",
+        "previewLabel": "Frente y dorso",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Goat · Argentina 14.12.26"
+      },
+      {
+        "img": "images/slayer/dorso/dorso_slayer_reign_argentina_goat.jpg",
+        "name": "Dorso Goat · Reign Argentina 2026",
+        "selectionLabel": "Dorso Goat · Reign Argentina 2026",
+        "role": "back",
+        "garmentCategory": "Slayer",
+        "backTargetDesignId": "slayer-goat-argentina-2026",
+        "carouselPreview": true
       }
     ],
     "desc": "Slayer Goat Tour Argentina 2026 doble estampa. Disponible en remera, hoodie y buzo cuello redondo.",
@@ -28930,7 +29061,7 @@
         "name": "Reign in Blood - 3D FMD - Argentina 2026",
         "publicName": "Reign in Blood - 3D FMD",
         "selectionLabel": "Frente Reign in Blood - 3D FMD",
-        "previewLabel": "Frente y dorso Argentina 2026 - Mock nuevo",
+        "previewLabel": "Frente y dorso · Argentina 2026",
         "designId": "slayer-3d-fmd-reign-in-blood",
         "role": "front",
         "defaultPrintMode": "double",
@@ -30763,14 +30894,40 @@
     "category": "Bandas Sugeridas",
     "name": "Don't Go in the Forest · Argentina 2027",
     "designId": "avatar-dont-go-in-the-forest-argentina-2027",
-    "tipoPrecio": "doble",
-    "defaultPrintMode": "double",
-    "usesShownComposition": true,
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
     "isNew": true,
     "visibilityTier": "catalog",
-    "garments": ["remera"],
-    "img": "images/banda_sugeridas/avatar/avatar_hail_argentina.jpg",
-    "desc": "Avatar en Buenos Aires: 13 de enero de 2027, Teatro Flores. Frente Don't Go in the Forest y dorso rojo conmemorativo Argentina 2027, tal como se muestra en el mock."
+    "garments": [
+      "remera"
+    ],
+    "img": "images/banda_sugeridas/avatar/avatar_hail_argentina frente.jpg",
+    "desc": "Avatar: arte de Don't Go in the Forest · Argentina 2027 al frente. Estampa simple o combinación con los dorsos disponibles, con los modelos y talles del catálogo.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/avatar/avatar_hail_argentina frente.jpg",
+        "name": "Don't Go in the Forest · Argentina 2027 · Solo frente",
+        "publicName": "Don't Go in the Forest · Argentina 2027",
+        "designId": "avatar-dont-go-in-the-forest-argentina-2027",
+        "role": "front",
+        "color": "negro",
+        "garmentCategory": "Bandas Sugeridas",
+        "selectionLabel": "Frente Don't Go in the Forest · Argentina 2027",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "orderCode": "DGITFA-7370"
+      },
+      {
+        "img": "images/banda_sugeridas/avatar/avatar_hail_argentina.jpg",
+        "name": "Dorso Avatar · Argentina 2027",
+        "role": "back",
+        "selectionLabel": "Dorso Avatar · Argentina 2027",
+        "garmentCategory": "Bandas Sugeridas",
+        "backTargetDesignId": "avatar-dont-go-in-the-forest-argentina-2027",
+        "carouselPreview": true
+      }
+    ]
   },
   {
     "id": 7371,
@@ -30778,14 +30935,64 @@
     "category": "Bandas Sugeridas",
     "name": "Hail the Apocalypse",
     "designId": "avatar-hail-the-apocalypse",
-    "tipoPrecio": "doble",
-    "defaultPrintMode": "double",
-    "usesShownComposition": true,
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
     "isNew": true,
     "visibilityTier": "catalog",
-    "garments": ["remera"],
-    "img": "images/banda_sugeridas/avatar/avatar_hail_v2.jpg",
-    "desc": "Avatar: frente Hail the Apocalypse y dorso con logo y símbolo rojo, tal como se muestra en el mock. Disponible con los cortes y talles del catálogo."
+    "garments": [
+      "remera"
+    ],
+    "img": "images/banda_sugeridas/avatar/avatar_hail_frente.jpg",
+    "desc": "Avatar: arte de Hail the Apocalypse al frente. Estampa simple o combinación con los dorsos disponibles, con los modelos y talles del catálogo.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/avatar/avatar_hail_frente.jpg",
+        "name": "Hail the Apocalypse · Solo frente",
+        "publicName": "Hail the Apocalypse",
+        "designId": "avatar-hail-the-apocalypse",
+        "role": "front",
+        "color": "negro",
+        "garmentCategory": "Bandas Sugeridas",
+        "selectionLabel": "Frente Hail the Apocalypse",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "orderCode": "HTA-7371"
+      },
+      {
+        "img": "images/banda_sugeridas/avatar/avatar_hail_blanca_frente.jpg",
+        "name": "Hail the Apocalypse · Blanca · Solo frente",
+        "publicName": "Hail the Apocalypse",
+        "designId": "avatar-hail-the-apocalypse",
+        "role": "front",
+        "color": "blanco",
+        "garmentCategory": "Bandas Sugeridas",
+        "selectionLabel": "Frente Hail the Apocalypse",
+        "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/avatar/avatar_hail_v2.jpg",
+        "name": "Dorso Avatar · Logo y símbolo rojo",
+        "role": "back",
+        "selectionLabel": "Dorso Avatar · Logo y símbolo rojo",
+        "garmentCategory": "Bandas Sugeridas",
+        "backTargetDesignId": "avatar-hail-the-apocalypse",
+        "carouselPreview": true
+      },
+      {
+        "img": "images/banda_sugeridas/avatar/avatar_hail_v2.jpg",
+        "name": "Hail the Apocalypse · Frente y dorso",
+        "publicName": "Hail the Apocalypse",
+        "designId": "avatar-hail-the-apocalypse",
+        "role": "front",
+        "color": "negro",
+        "garmentCategory": "Bandas Sugeridas",
+        "selectionLabel": "Frente Hail the Apocalypse",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Avatar · Logo y símbolo rojo",
+        "orderVariantIndex": 0
+      }
+    ]
   },
   {
     "id": 7372,
@@ -31099,7 +31306,7 @@
         "autoSelectBack": "Dorso Ácido Argentino · Banda y canciones"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/acido argentino doble con lista de temas.jpg",
+        "img": "images/banda_sugeridas/hermetica/dorso acido argentino.jpg",
         "name": "Dorso Ácido Argentino · Banda y canciones",
         "selectionLabel": "Dorso Ácido Argentino · Banda y canciones",
         "role": "back",
@@ -31186,7 +31393,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente doble con tracklist.jpg",
+        "img": "images/banda_sugeridas/hermetica/victimas logo blanco doble estampa.jpg",
         "name": "Víctimas del Vaciamiento · Logo blanco · Frente y dorso / Tracklist",
         "publicName": "Víctimas del Vaciamiento · Logo blanco",
         "designId": "hermetica-victimas-logo-blanco",
@@ -31196,7 +31403,7 @@
         "autoSelectBack": "Dorso Víctimas · Logo blanco y tracklist"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente doble con tracklist.jpg",
+        "img": "images/banda_sugeridas/hermetica/dorso victimas logo blanco tracklist.jpg",
         "name": "Dorso Víctimas · Logo blanco y tracklist",
         "selectionLabel": "Dorso Víctimas · Logo blanco y tracklist",
         "role": "back",

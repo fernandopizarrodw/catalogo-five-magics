@@ -535,7 +535,8 @@
                             "cd-slayer-fmd-originals--reign-in-blood-graphic",
                             "slayer-3d-fmd-reign-in-blood",
                             "slayer-3d-fmd-reign-in-blood-v2",
-                            "cd-slayer-fmd-originals--reign-in-blood-3d"
+                            "cd-slayer-fmd-originals--reign-in-blood-3d",
+                            "slayer-reign-in-blood-40th-anniversary-tour"
                         ]
                     }
                 },
@@ -608,7 +609,8 @@
                             "cd-slayer-reign-in-blood-argentina-2026--p7101",
                             "cd-slayer-goat-tour--p7122",
                             "slayer-aguila",
-                            "slayer-3d-fmd-reign-in-blood"
+                            "slayer-3d-fmd-reign-in-blood",
+                            "slayer-goat-argentina-2026"
                         ]
                     }
                 },
@@ -716,7 +718,9 @@
                 "cd-slayer-reign-in-blood-argentina-2026--p7101",
                 "slayer-3d-fmd-aguila",
                 "cd-slayer-goat-tour--p7122",
+                "slayer-goat-argentina-2026",
                 "cd-slayer-reign-in-blood-40th-anniversary--p7113",
+                "slayer-reign-in-blood-40th-anniversary-tour",
                 "cd-slayer-south-of-heaven--p7103",
                 "slayer-hell-awaits",
                 "cd-slayer-seasons-in-the-abyss--p7104",
@@ -809,7 +813,12 @@
                 }
             ],
             "editorialSelections": {
-                "specials": ["cd-slayer-fmd-originals--skull", "cd-slayer-fmd-originals--soldiers", "slayer-3d-fmd-goat-flame", "slayer-3d-fmd-throne"]
+                "specials": [
+                    "cd-slayer-fmd-originals--skull",
+                    "cd-slayer-fmd-originals--soldiers",
+                    "slayer-3d-fmd-goat-flame",
+                    "slayer-3d-fmd-throne"
+                ]
             }
         },
 

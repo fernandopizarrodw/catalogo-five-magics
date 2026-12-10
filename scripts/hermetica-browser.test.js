@@ -124,7 +124,8 @@ async function main() {
                 assert(await evaluate('selectedPrintMode==="double" && !!selectedCatalogBackRef'));
                 const expectedImage=await evaluate('document.querySelector('+JSON.stringify('[data-trilogy-design="'+id+'"]')+').dataset.trilogyImage');
                 assert.equal(await evaluate('selectedCatalogFrontRef.image'),expectedImage);
-                assert.equal(await evaluate('selectedCatalogBackRef.image'),expectedImage);
+                const expectedBack=id==='hermetica-acido-argentino-original-logo-blanco'?'/images/banda_sugeridas/hermetica/dorso acido argentino.jpg':id==='hermetica-victimas-del-vaciamiento'?'/images/banda_sugeridas/hermetica/dorso victimas del vaciamiento.jpg':expectedImage;
+                assert.equal(await evaluate('selectedCatalogBackRef.image'),expectedBack);
                 await evaluate('selectColor("negro");selectSize("M")');
                 assert(await evaluate('addToCartFromModal()'));
                 assert.equal(await evaluate('calculateCartSubtotal(cart.getCart())'),47000);
@@ -195,7 +196,7 @@ async function main() {
             assert.deepEqual(items.map(i=>i.size),['M','L','2XL']);
             assert.deepEqual(items.map(i=>i.frontCode),['H1-7373.V5','CAOLB-7377.V2','HVDV-7045.V9']);
             assert.deepEqual(items.map(i=>i.backCode),['H1-7373.V6','CAOLB-7377.V3','HVDV-7045.V10']);
-            assert(items.every(i=>i.isDouble && i.color==='negro' && i.cut==='clasica' && i.backImage===i.frontImage));
+            assert(items.every(i=>i.isDouble && i.color==='negro' && i.cut==='clasica' && !!i.backImage && !!i.frontImage));
             assert.equal(await evaluate('calculateCartTotal().total'),126900);assert.equal(await evaluate('calculateCartTotal().descuento'),14100);
             assert.equal(await evaluate('calculateCartTotal().envio'),0);
             assert(await evaluate('cart.generateSummary().includes("10% OFF: -$14.100") && cart.generateSummary().includes("GRATIS")'));

@@ -3262,14 +3262,14 @@ function getSelectedOrderVisuals() {
     const frontRef = selectedCatalogFrontRef || currentCatalogDesign?.front || null;
     const backVariant = selectedBackIndex >= 0 ? currentProduct.variants?.[selectedBackIndex] : null;
     const backRef = selectedCatalogBackRef || backVariant || null;
-    const cleanStyleFront = frontRef?.garmentStyle
+    const orderFrontIndex = frontRef?.orderVariantIndex ?? frontRef?.variantIndex;
+    const cleanFront = frontRef?.autoSelectBack
         ? getCatalogDesignFrontRefs(currentCatalogDesign).find(ref => (
-            ref.garmentStyle === frontRef.garmentStyle && ref.variantIndex === currentCatalogDesign.front.variantIndex
+            ref.productId === frontRef.productId && ref.variantIndex === orderFrontIndex
+            && (ref.garmentStyle || '') === (frontRef.garmentStyle || '') && !ref.autoSelectBack
         ))
         : null;
-    const frontImage = (frontRef?.autoSelectBack
-        ? cleanStyleFront?.image || (frontRef.garmentStyle ? frontRef.image : currentCatalogDesign?.front?.image)
-        : frontRef?.image)
+    const frontImage = cleanFront?.image || frontRef?.image
         || activeImage?.img
         || currentProduct.img
         || '';
@@ -6521,7 +6521,7 @@ function openCatalogDesignPreview(designId, initialGarment = '', initialPrintMod
         ));
         if (previewIndex >= 0) {
             goToSlide(previewIndex, false);
-            if (currentProduct?.carouselPreviewOnly) applyCatalogPreviewSelection(currentModalSourceRefs[previewIndex]);
+            if (currentProduct?.carouselPreviewOnly || BAND_LANDING_BAND === 'Slayer') applyCatalogPreviewSelection(currentModalSourceRefs[previewIndex]);
         }
     }
 
