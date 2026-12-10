@@ -124,7 +124,6 @@
             image.alt=label+' · '+(view==='front'?'Remera negra con estampa frontal':combined?'Frente y dorso con tracklist':'Dorso con tracklist');
         });
         document.querySelectorAll('[data-trilogy-view]').forEach(control=>control.setAttribute('aria-pressed',String(control===button)));
-        document.getElementById('hermeticaTrilogyViewNote').hidden=view!=='back';
     });
     cards.forEach(card=>card.onclick=()=>{
         const entries=resolveEntries();

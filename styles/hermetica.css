@@ -99,5 +99,3 @@ body[data-band="Hermetica"] #hermeticaTrilogyTerms { color:#aaa; font-size:.78re
 body[data-band="Hermetica"] .hermetica-trilogy-views { display:flex; justify-content:center; gap:6px; margin:0 0 10px; }
 body[data-band="Hermetica"] .hermetica-trilogy-views button { flex:1; max-width:180px; min-height:44px; padding:8px 6px; background:#141414; border:1px solid #555; border-radius:5px; color:#ccc; cursor:pointer; font:600 .8rem/1.3 Oswald,sans-serif; }
 body[data-band="Hermetica"] .hermetica-trilogy-views button[aria-pressed="true"] { border-color:var(--magic-green); color:#fff; background:#152111; }
-body[data-band="Hermetica"] .hermetica-trilogy-view-note { margin:0 0 10px; text-align:center; color:#aaa; font-size:.78rem; }
-body[data-band="Hermetica"] .hermetica-trilogy-view-note[hidden] { display:none; }

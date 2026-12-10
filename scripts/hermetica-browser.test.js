@@ -126,7 +126,7 @@ async function main() {
                 assert(await evaluate('selectedPrintMode==="double" && !!selectedCatalogBackRef'));
                 const expectedImage=await evaluate('document.querySelector('+JSON.stringify('[data-trilogy-design="'+id+'"]')+').dataset.trilogyImage');
                 assert.equal(await evaluate('selectedCatalogFrontRef.image'),expectedImage);
-                const expectedBack=id==='hermetica-acido-argentino-original-logo-blanco'?'/images/banda_sugeridas/hermetica/dorso acido argentino.jpg':id==='hermetica-victimas-del-vaciamiento'?'/images/banda_sugeridas/hermetica/dorso victimas del vaciamiento.jpg':expectedImage;
+                const expectedBack=id==='hermetica-1989'?'/images/banda_sugeridas/hermetica/dorso hermetica 1989.webp':id==='hermetica-acido-argentino-original-logo-blanco'?'/images/banda_sugeridas/hermetica/dorso acido argentino.jpg':id==='hermetica-victimas-del-vaciamiento'?'/images/banda_sugeridas/hermetica/dorso victimas del vaciamiento.jpg':expectedImage;
                 assert.equal(await evaluate('selectedCatalogBackRef.image'),expectedBack);
                 await evaluate('selectColor("negro");selectSize("M")');
                 assert(await evaluate('addToCartFromModal()'));

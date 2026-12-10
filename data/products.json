@@ -19234,7 +19234,7 @@
     "usesShownComposition": false,
     "isNew": true,
     "img": "images/banda_sugeridas/hermetica/hermetica interpretes frente .jpg",
-    "desc": "Hermética · Intérpretes (1990). Remera con estampa frontal.",
+    "desc": "Hermética · Intérpretes (1990). Diseño rojo de Galpón 2, disponible en remera negra, blanca y sin mangas.",
     "band": "Hermetica",
     "album": "Intérpretes",
     "garments": [
@@ -19251,7 +19251,8 @@
       "Hermetica",
       "Argentina Heavy",
       "Interpretes",
-      "remera"
+      "remera",
+      "Galpón 2"
     ],
     "variants": [
       {
@@ -31075,7 +31076,7 @@
         "publicName": "Hermética · 1989"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_interpretes.jpg",
+        "img": "images/banda_sugeridas/hermetica/dorso hermetica 1989 logo.webp",
         "name": "Dorso Hermética 1989 · Logo blanco",
         "selectionLabel": "Dorso Hermética 1989 · Logo blanco",
         "role": "back",
@@ -31103,7 +31104,7 @@
         "modalOrder": -24
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas.jpg",
+        "img": "images/banda_sugeridas/hermetica/dorso hermetica 1989.webp",
         "name": "Dorso Hermética 1989 · Tracklist",
         "selectionLabel": "Dorso Hermética 1989 · Tracklist",
         "role": "back",
