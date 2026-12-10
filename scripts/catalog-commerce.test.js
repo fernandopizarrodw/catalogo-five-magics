@@ -30,8 +30,13 @@ const renamedIds=new Set(api.buildCatalogDesigns(api.repairCatalogEncoding(renam
 assert(designs.every(design=>renamedIds.has(design.designId)));
 
 assert.equal(api.getCommercialPrices({garment:'oversize',color:'blanco'}).simple,39000);
-assert.equal(api.getCommercialPrices({garment:'sin_mangas',color:'negro'}).doble,46000);
+assert.equal(api.getCommercialPrices({garment:'sin_mangas',color:'negro'}).doble,47000);
 assert.equal(api.getCommercialPrices({garment:'hoodie',color:'blanco'}).doble,59000);
 assert.equal(api.getCommercialPrices({garment:'buzo_cuello_redondo',color:'negro'}).simple,54000);
+for(const color of ['negro','blanco']) {
+    const classic=api.getCommercialPrices({garment:'remera_clasica',color});
+    assert.deepEqual(api.getCommercialPrices({garment:'sin_mangas',color}),classic);
+    assert.deepEqual(api.getCommercialPrices({cut:'sin_mangas',color}),classic);
+}
 assert.equal(api.getPersonalizationExtra(true,true,2),7000);
 console.log(JSON.stringify({status:'PASS',designs:designs.length,permanentIdentities:true,renamingPreservesLinks:true,uniqueUrls:true,prices:true}));

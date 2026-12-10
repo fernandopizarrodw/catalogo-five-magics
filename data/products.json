@@ -31482,5 +31482,136 @@
         "preferredPreview": true
       }
     ]
+  },
+  {
+    "id": 7382,
+    "band": "Death",
+    "category": "Bandas Sugeridas",
+    "name": "Death · Scream Bloody Gore",
+    "designId": "death-scream-bloody-gore",
+    "designSlug": "death-scream-bloody-gore",
+    "year": "1987",
+    "album": "Scream Bloody Gore",
+    "publishedAt": "2026-12-10",
+    "img": "images/banda_sugeridas/death/death.webp",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "visibilityTier": "catalog",
+    "commercialPriority": 85,
+    "isNew": true,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Death Archive"
+    ],
+    "tags": [
+      "Death",
+      "Scream Bloody Gore",
+      "remera"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/death/death.webp",
+        "name": "Scream Bloody Gore · Solo frente",
+        "publicName": "Scream Bloody Gore",
+        "designId": "death-scream-bloody-gore",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      }
+    ]
+  },
+  {
+    "id": 7383,
+    "band": "Death",
+    "category": "Bandas Sugeridas",
+    "name": "Death · Logo rojo",
+    "designId": "death-logo-rojo",
+    "designSlug": "death-logo-rojo",
+    "year": null,
+    "album": null,
+    "publishedAt": "2026-12-10",
+    "img": "images/banda_sugeridas/death/death_v2.webp",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "visibilityTier": "catalog",
+    "commercialPriority": 85,
+    "isNew": true,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Death Archive"
+    ],
+    "tags": [
+      "Death",
+      "Logo rojo",
+      "remera"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/death/death_v2.webp",
+        "name": "Logo rojo · Solo frente",
+        "publicName": "Logo rojo",
+        "designId": "death-logo-rojo",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      }
+    ]
+  },
+  {
+    "id": 7384,
+    "band": "Hermetica",
+    "category": "Bandas Sugeridas",
+    "name": "Hermética · Logo Argentina",
+    "designId": "hermetica-logo-argentina",
+    "designSlug": "hermetica-logo-argentina",
+    "year": null,
+    "album": null,
+    "publishedAt": "2026-12-10",
+    "img": "images/banda_sugeridas/hermetica/hermetica logo argentina.webp",
+    "tipoPrecio": "doble",
+    "defaultPrintMode": "double",
+    "usesShownComposition": false,
+    "visibilityTier": "catalog",
+    "commercialPriority": 85,
+    "isNew": true,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Hermetica Archive"
+    ],
+    "tags": [
+      "Hermetica",
+      "Logo Argentina",
+      "remera"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica logo argentina.webp",
+        "name": "Logo Argentina · Frente y dorso",
+        "publicName": "Logo Argentina",
+        "designId": "hermetica-logo-argentina",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "preferredPreview": true,
+        "autoSelectBack": "Dorso Logo Argentina"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica logo argentina.webp",
+        "name": "Dorso Logo Argentina",
+        "selectionLabel": "Dorso Logo Argentina",
+        "role": "back",
+        "backTargetDesignId": "hermetica-logo-argentina"
+      }
+    ]
   }
 ]

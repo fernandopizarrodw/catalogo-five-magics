@@ -82,7 +82,7 @@ async function main() {
         const featured=['hermetica-1989','hermetica-acido-argentino-original-logo-blanco','hermetica-victimas-del-vaciamiento'];
         const click=async selector=>{
             await evaluate('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({block:"center",behavior:"instant"})');
-            await pause(30);
+            await pause(150);
             const point=await evaluate('(()=>{const b=document.querySelector('+JSON.stringify(selector)+');b.scrollIntoView({block:"center",behavior:"instant"});const r=b.getBoundingClientRect();if(!b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))throw Error("Obstructed control by "+document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,350));return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
             await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point});
             await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point});
@@ -97,7 +97,7 @@ async function main() {
         for(const width of [360,390,430,1440]){
             await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<769});
             await navigate('/hermetica/?fmd_preview_at=2026-12-09T12:00:00-03:00');
-            await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length===7 && document.getElementById("hermeticaTrilogyPrice").textContent.includes("126.900")');
+            await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length===8 && document.getElementById("hermeticaTrilogyPrice").textContent.includes("126.900")');
             assert.equal(await evaluate('cart.generateCode(7377,0)'),"CAOLB-7377.V1");
             assert.equal(await evaluate('document.getElementById("hermeticaTrilogyPrice").textContent'),'$126.900');
             assert.equal(await evaluate('document.getElementById("hermeticaTrilogyOriginalPrice").textContent'),'$141.000');
@@ -139,7 +139,7 @@ async function main() {
                 assert.equal(await evaluate('selectedCatalogFrontRef.image'),preview.image);
                 assert(await evaluate('selectedPrintMode!=="double" || usesBandLandingShownComposition() || !!selectedCatalogBackRef'),preview.image);
                 assert(await evaluate('addToCartFromModal()'),preview.image);
-                const expected=preview.garment==='sin_mangas'?[38000,46000]:preview.garment==='hoodie'?[56000,62000]:preview.garment==='buzo_cuello_redondo'?[54000,60000]:await evaluate('selectedColor==="blanco"')?[36000,44000]:[39000,47000];
+                const expected=preview.garment==='sin_mangas'?(await evaluate('selectedColor==="blanco"')?[36000,44000]:[39000,47000]):preview.garment==='hoodie'?[56000,62000]:preview.garment==='buzo_cuello_redondo'?[54000,60000]:await evaluate('selectedColor==="blanco"')?[36000,44000]:[39000,47000];
                 assert.equal(await evaluate('calculateCartSubtotal(cart.getCart())'),expected[preview.mode==='double'?1:0]);
                 assert(await evaluate('cart.generateConsultationSummary().includes("* Código: "+cart.getCart()[0].frontCode)'));
                 await evaluate('closeModal(false,false);cart.clearCart()');
@@ -157,7 +157,7 @@ async function main() {
             assert.equal(await evaluate('currentCatalogDesign.designId'),'hermetica-acido-argentino');
             assert.equal(await evaluate('selectedModalGarment'),'oversize');assert.equal(await evaluate('selectedColor'),'negro');assert.equal(await evaluate('selectedSize'),'3XL');
             await evaluate('closeModal(false,false)');
-            for(const [mode,count] of [['black',10],['sleeveless',9],['white',7],['double',5],['all',10],['hoodie',3],['buzo',3]]){
+            for(const [mode,count] of [['black',11],['sleeveless',9],['white',7],['double',6],['all',11],['hoodie',3],['buzo',3]]){
                 await click('[data-hermetica-filter="'+mode+'"]');
                 await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length==='+count);
                 assert.equal(await evaluate('new Set([...document.querySelectorAll("#productsGrid [data-hermetica-family]")].map(c=>c.dataset.hermeticaFamily)).size'),count);
@@ -243,7 +243,7 @@ async function main() {
             await waitFor('modal.classList.contains("active")');assert.equal(await evaluate('currentCatalogDesign.designId'),'hermetica-acido-argentino-original-logo-blanco');
             await evaluate('closeModal(false,false);cart.addToCart(7043,0,false,{age:"adulto",size:"M",cut:"clasica",color:"negro",category:"Bandas Sugeridas"})');
             await navigate('/ricardo-iorio/');assert.equal(await evaluate('cart.getCart().length'),1);assert.equal(await evaluate('document.querySelector("#hermeticaTrilogy")'),null);await evaluate('cart.clearCart()');
-            results.push({width,designs:14,defaultOtherCards:7,groupedFamilies:10,modalVariants:previews.length,trilogySizes:true,codes:true,normalTotal:126900,campaignTotal:141000,gift:true,shipping:true,promotionBoundaries:true,whatsapp:true,cartPreserved:true});
+            results.push({width,designs:15,defaultOtherCards:8,groupedFamilies:11,modalVariants:previews.length,trilogySizes:true,codes:true,normalTotal:126900,campaignTotal:141000,gift:true,shipping:true,promotionBoundaries:true,whatsapp:true,cartPreserved:true});
         }
         assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
         fs.writeFileSync(path.join(reportDir,'results.json'),JSON.stringify({results,errors,failedAssets},null,2));

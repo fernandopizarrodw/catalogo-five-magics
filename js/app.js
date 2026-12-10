@@ -4366,7 +4366,7 @@ function renderBandDesignShowcase() {
 // Cargar productos desde JSON
 async function loadProducts() {
     try {
-        const productsUrl = `${isBandLandingMode() ? '/data/products.json' : 'data/products.json'}?v=withdrawal-20261204`;
+        const productsUrl = `${isBandLandingMode() ? '/data/products.json' : 'data/products.json'}?v=designs-20261210`;
         const response = await fetch(productsUrl, { cache: 'no-cache' });
         if (!response.ok) throw new Error('Error cargando productos');
         db = normalizeBandLandingProductAssets(repairCatalogEncoding(await response.json())).filter(product => !isWithdrawnCatalogItem(product));

@@ -134,8 +134,8 @@ const PRECIOS = {
     doble_personalizado: 54000
 };
 const PRECIOS_CLASICA_BLANCA = { simple: 36000, doble: 44000 };
-const PRECIOS_SIN_MANGAS_NEGRA = { simple: 38000, doble: 46000 };
-const PRECIOS_SIN_MANGAS_BLANCA = { simple: 35000, doble: 42000 };
+const PRECIOS_SIN_MANGAS_NEGRA = PRECIOS;
+const PRECIOS_SIN_MANGAS_BLANCA = PRECIOS_CLASICA_BLANCA;
 const PRECIOS_OVERSIZE = {
     simple: 42000,
     doble: 50000,

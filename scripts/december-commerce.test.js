@@ -73,7 +73,7 @@ async function main() {
         await send('Runtime.enable');await send('Network.enable');
         for(const page of ['index.html',...configs.map(config=>config.output)]){
             const html=fs.readFileSync(path.join(root,page),'utf8');
-            assert(html.includes('10% OFF + ENVÍO GRATIS A PUNTO ANDREANI'),page+' promotion');
+            assert(page==='hermetica/index.html' ? html.includes('hermeticaTrilogyBenefit') : html.includes('10% OFF + ENVÍO GRATIS A PUNTO ANDREANI'),page+' promotion');
             assert(!html.includes('domicilio desde $11.000')&&!html.includes('Domicilio desde $11.000'),page+' shipping');
             assert(html.includes('<option value="domicilio">Domicilio · desde $10.000</option>'),page+' custom delivery');
             assert(!html.includes('desde value='),page+' valid markup');
@@ -81,7 +81,7 @@ async function main() {
         const matrix=[
             ['remera_clasica','negro',39000,47000],['remera_clasica','blanco',36000,44000],
             ['oversize','negro',42000,50000],['oversize','blanco',39000,46000],
-            ['sin_mangas','negro',38000,46000],['sin_mangas','blanco',35000,42000],
+            ['sin_mangas','negro',39000,47000],['sin_mangas','blanco',36000,44000],
             ['chico','negro',33000,36000],['buzo','negro',54000,60000],['buzo','blanco',51000,57000],
             ['hoodie','negro',56000,62000],['hoodie','blanco',53000,59000]
         ];
