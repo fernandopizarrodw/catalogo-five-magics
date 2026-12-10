@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/styles/main.css?v=audit-20261202">
     <link rel="stylesheet" href="/styles/band-landing.css">
-    <link rel="stylesheet" href="/styles/hermetica.css?v=20261209-design-assets">
+    <link rel="stylesheet" href="/styles/hermetica.css?v=20261210-trilogy-offer">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-1H3XPM82ED"></script>
     <script>
@@ -78,7 +78,7 @@
                 <h1 id="bandLandingTitle">HERMÉTICA</h1>
                 <h2>LOS TRES DISCOS DE ESTUDIO</h2>
                 <p class="hermetica-trilogy-years">1989 · 1991 · 1994</p>
-                <p>Las tres portadas remasterizadas. Cada remera con el arte original al frente y el tracklist completo del álbum en el dorso.</p>
+                <p>Las tres portadas remasterizadas, con el arte original al frente. También disponibles con el tracklist completo del álbum en el dorso.</p>
             </div>
         </section>
         <section id="hermeticaTrilogy" class="hermetica-trilogy" aria-labelledby="hermeticaTrilogyTitle">
@@ -104,16 +104,21 @@
             </div>
             <div class="hermetica-trilogy-offer">
                 <h2 id="hermeticaTrilogyTitle">LLEVATE LA TRILOGÍA COMPLETA</h2>
-                <p>Tres remeras clásicas negras, con doble estampa. Elegí el talle de cada una.</p>
+                <p id="hermeticaTrilogyDescription">Tres remeras clásicas negras, con frente y dorso. Elegí el talle de cada una.</p>
+                <div class="hermetica-trilogy-formats" role="group" aria-label="Elegí la estampa de tu trilogía">
+                    <button type="button" data-trilogy-print="simple" aria-pressed="false">Solo frente</button>
+                    <button type="button" data-trilogy-print="double" aria-pressed="true">Frente y dorso</button>
+                </div>
                 <strong id="hermeticaTrilogyPrice" aria-live="polite">Consultando promoción vigente…</strong>
                 <p id="hermeticaTrilogySaving" hidden><s id="hermeticaTrilogyOriginalPrice"></s><span id="hermeticaTrilogySavingText"></span></p>
                 <p id="hermeticaTrilogyBenefit"></p>
+                <p id="hermeticaTrilogyTerms" hidden></p>
                 <button type="button" class="band-landing-primary-cta" data-trilogy-open disabled>ARMÁ TU TRILOGÍA</button>
                 <a href="#catalogoPrincipal" data-hermetica-explore>También podés elegir los discos por separado.</a>
             </div>
             <form id="hermeticaTrilogyForm" class="hermetica-trilogy-form" hidden>
                 <h3>ELEGÍ EL TALLE DE CADA REMERA</h3>
-                <p>Clásicas de hombre, negras, con frente y dorso. Para otros modelos y colores, abrí las opciones de cada diseño.</p>
+                <p id="hermeticaTrilogyFormDescription">Clásicas de hombre, negras, con frente y dorso. Para otros modelos y colores, abrí las opciones de cada diseño.</p>
                 <button type="button" class="hermetica-size-guide">VER TABLA DE TALLES</button>
                 <div class="hermetica-trilogy-sizes">
                     <label>Hermética · 1989<select name="size1989" required aria-label="Talle de Hermética 1989"><option value="">Elegí talle</option></select></label>
@@ -123,7 +128,7 @@
                 <p id="hermeticaTrilogyFormQuote" aria-live="polite"></p>
                 <p id="hermeticaTrilogyError" role="status"></p>
                 <button type="submit">AGREGAR LAS TRES A MI PEDIDO</button>
-                <p>Podés seguir sumando diseños a tu pedido.</p>
+                <p>Podés seguir sumando diseños. El carrito aplica el beneficio más conveniente para tu pedido y el envío.</p>
             </form>
             <button type="button" id="hermeticaTrilogyConsult" class="hermetica-trilogy-consult">¿Tenés una consulta? Escribinos por WhatsApp</button>
         </section>
@@ -519,10 +524,11 @@
     <script src="/js/catalog-design.js" defer></script>
     <script src="/js/year-end-campaign.js?v=20261205" defer></script>
     <script src="/js/catalog-commerce.js?v=20261209" defer></script>
-    <script src="/js/app.js?v=design-assets-20261209" defer></script>
+    <script src="/js/bundle-campaigns.js?v=20261210" defer></script>
+    <script src="/js/app.js?v=trilogy-offer-20261210" defer></script>
     <script src="/js/year-end-ui.js?v=20261205" defer></script>
     <link rel="stylesheet" href="/styles/year-end-campaign.css?v=20261205">
-    <script src="/js/hermetica.js?v=20261209-design-assets" defer></script>
-    <script src="/js/hermetica-trilogy.js?v=20261209-design-assets" defer></script>
+    <script src="/js/hermetica.js?v=20261210-trilogy-offer" defer></script>
+    <script src="/js/hermetica-trilogy.js?v=20261210-trilogy-offer" defer></script>
 </body>
 </html>

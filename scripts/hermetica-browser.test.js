@@ -81,6 +81,8 @@ async function main() {
         const config=configs.find(c=>c.slug==='hermetica');
         const featured=['hermetica-1989','hermetica-acido-argentino-original-logo-blanco','hermetica-victimas-del-vaciamiento'];
         const click=async selector=>{
+            await evaluate('document.querySelector('+JSON.stringify(selector)+').scrollIntoView({block:"center",behavior:"instant"})');
+            await pause(30);
             const point=await evaluate('(()=>{const b=document.querySelector('+JSON.stringify(selector)+');b.scrollIntoView({block:"center",behavior:"instant"});const r=b.getBoundingClientRect();if(!b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))throw Error("Obstructed control by "+document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)?.outerHTML.slice(0,350));return {x:r.x+r.width/2,y:r.y+r.height/2}})()');
             await send('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',clickCount:1,...point});
             await send('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',clickCount:1,...point});

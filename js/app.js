@@ -3124,13 +3124,22 @@ function syncShippingZoneFromCustomerData(data) {
     return true;
 }
 
-function getShippingCost(method, quantity, zoneId) {
+function getStandardShippingCost(method, quantity, zoneId) {
     if (!quantity || method === 'taller') return 0;
     if (!method) return null;
     if (method === 'retiro_andreani' && (yearEndActive() ? cart.getCart().filter(item=>!item.yearEndGift&&FMDYearEnd.eligible(item)).length>=5 : quantity>=2)) return 0;
     const zone = SHIPPING_ZONES[zoneId];
     if (!zone) return null;
     return method === 'retiro_andreani' ? zone.point : zone.home;
+}
+
+function getShippingCost(method, quantity, zoneId) {
+    const items = cart.getCart();
+    if (quantity === items.length && items.some(item => item.bundleOfferId)) {
+        const promotion = calculateVolumePromotion(items, method, zoneId);
+        if (promotion.bundleApplied) return promotion.shippingCost;
+    }
+    return getStandardShippingCost(method, quantity, zoneId);
 }
 
 function renderShippingRateTable() {
@@ -3660,6 +3669,7 @@ class CartSystem {
             garment: options.garment || '',
             customPrintCount: options.customPrintCount || 1,
             yearEndGift: gift,
+            ...(options.bundleOfferId && options.bundleGroupId ? {bundleOfferId:options.bundleOfferId,bundleGroupId:options.bundleGroupId,entrySource:options.entrySource} : {}),
             personalizationExtra: getPersonalizationExtra(Boolean(options.isCustom),forceDouble,options.customPrintCount||1),
             timestamp: Date.now()
         };
@@ -3817,7 +3827,7 @@ ${frontLine}${backLine}${extraLines}
         const total = this.cart.length;
         const totals = calculateCartTotal();
         const discountLine = totals.descuento > 0
-            ? `\n${yearEndActive()?'25% OFF en remeras elegibles':'10% OFF'}: -$${Math.round(totals.descuento).toLocaleString('es-AR')}`
+            ? `\n${totals.promotion.discountLabel || (yearEndActive()?'25% OFF en remeras elegibles':'10% OFF')}: -$${Math.round(totals.descuento).toLocaleString('es-AR')}`
             : '';
         const shippingLabel = selectedDeliveryMethod === 'domicilio'
             ? 'Envío a domicilio'
@@ -3836,7 +3846,7 @@ ${frontLine}${backLine}${extraLines}
             return `${details}\n\nRESUMEN\n1 prenda · Subtotal: $${Math.round(totals.subtotal).toLocaleString('es-AR')}${shippingLine}\n${totalLabel}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
         }
 
-        return `${details}\n\nRESUMEN\n${total} prendas · Subtotal: $${Math.round(totals.subtotal).toLocaleString('es-AR')}${yearEndActive()?'\n'+totals.promotion.label+(totals.promotion.giftAllowed&&!totals.promotion.giftSelected?' · Regalo pendiente de elección':''):''}${discountLine}${shippingLine}\n${totalLabel}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
+        return `${details}\n\nRESUMEN\n${total} prendas · Subtotal: $${Math.round(totals.subtotal).toLocaleString('es-AR')}${yearEndActive()?'\n'+totals.promotion.label+(totals.promotion.giftAllowed&&!totals.promotion.giftSelected?' · Regalo pendiente de elección':''):''}${totals.promotion.bundleApplied?'\n'+totals.promotion.label+' · No acumulable · Hasta el '+totals.promotion.validUntilLabel+' inclusive':''}${totals.promotion.comparisonNote?'\n'+totals.promotion.comparisonNote:''}${discountLine}${shippingLine}\n${totalLabel}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
     }
 
     generateConsultationSummary() {
@@ -9678,7 +9688,7 @@ function calculateCartSubtotal(items) {
     return calculateCartItemPrices(items).reduce((sum, price) => sum + price, 0);
 }
 
-function calculateVolumePromotion(items, deliveryMethod = selectedDeliveryMethod) {
+function calculateStandardVolumePromotion(items, deliveryMethod = selectedDeliveryMethod) {
     if(yearEndActive())return FMDYearEnd.quote(items,items.map(item=>calculateItemBasePrice(item)+(Number(item.lockedUnitPrice)>0?0:yearEndExtra(item))),items.map(yearEndExtra),deliveryMethod);
     const quantity = items.length;
     const rawSubtotal = calculateCartSubtotal(items);
@@ -9738,6 +9748,13 @@ function calculateVolumePromotion(items, deliveryMethod = selectedDeliveryMethod
         envioGratis: false,
         envioGratisPuntoAndreani: false
     };
+}
+
+function calculateVolumePromotion(items, deliveryMethod = selectedDeliveryMethod, zoneId = selectedShippingZone) {
+    const standard = calculateStandardVolumePromotion(items, deliveryMethod);
+    if (!window.FMDBundleCampaigns || !window.FMDYearEnd?.trusted) return standard;
+    return FMDBundleCampaigns.choose({items,prices:calculateCartItemPrices(items),standard,
+        method:deliveryMethod,zoneId,rates:SHIPPING_ZONES,time:FMDYearEnd.now()});
 }
 
 function calculateCartTotal() {
@@ -9932,6 +9949,8 @@ function renderCartPreview() {
         customerHint = 'Villa Martelli, zona Tecnópolis · Lunes a viernes de 10 a 16 h. La dirección se coordina por WhatsApp.';
     }
 
+    if (totals.promotion.bundleApplied) customerHint = totals.promotion.description;
+
     const shippingForm = selectedDeliveryMethod ? `
         <div class="cart-customer-fields ${totals.cantidad >= 2 ? 'compact' : ''}" id="cartCustomerData">
             <p class="cart-customer-title">Datos del pedido</p>
@@ -9966,7 +9985,7 @@ function renderCartPreview() {
             </div>
             ${totals.descuento > 0 ? `
                 <div class="cart-preview-summary-row">
-                    <span>${yearEndActive()?'25% OFF en las 2 remeras':'Descuento 10% (3 prendas o más)'}</span>
+                    <span>${totals.promotion.discountLabel || (yearEndActive()?'25% OFF en las 2 remeras':'Descuento 10% (3 prendas o más)')}</span>
                     <span class="value" style="color: var(--magic-green);">-$${totals.descuento.toLocaleString('es-AR')}</span>
                 </div>
             ` : ''}
@@ -9980,12 +9999,14 @@ function renderCartPreview() {
             </div>
         </div>
         ${BAND_LANDING_BAND === 'Slayer' ? `<p class="slayer-cart-benefit" role="status">${totals.cantidad === 1 ? 'Sumá una más y obtené envío gratis a punto de retiro.' : totals.cantidad === 2 ? 'Sumá una más y obtené 10% OFF + envío gratis a punto de retiro.' : 'Beneficios aplicados, según modalidad de entrega.'} Domicilio y moto se cotizan aparte.</p>` : ''}
+        ${totals.promotion.comparisonNote ? `<p class="cart-customer-hint">${totals.promotion.comparisonNote}</p>` : ''}
         ${deliverySelector}
         ${shippingForm}
         <div class="cart-preview-info" style="margin-top:12px;padding:12px;background:#0a0a0a;border:1px solid #222;border-radius:8px;font-size:0.8rem;color:#888;">
             <div style="margin-bottom:8px;">
-                <span style="color:#39ff14;">📦 ENVÍOS A TODO EL PAÍS:</span> Sucursal o punto de retiro desde $7.000 · Domicilio desde $10.000. 2 prendas: envío gratis a sucursal o punto de retiro; a domicilio abonás la tarifa de tu zona. 3 prendas o más: 10% OFF + envío gratis a punto Andreani; domicilio con tarifa según zona. Retiro coordinado por Villa Martelli sin cargo.
-                <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
+                ${totals.promotion.bundleApplied ? `<strong>${totals.promotion.label}</strong><p>${totals.promotion.description}</p>` : `                <span style="color:#39ff14;">📦 ENVÍOS A TODO EL PAÍS:</span> Sucursal o punto de retiro desde $7.000 · Domicilio desde $10.000. 2 prendas: envío gratis a sucursal o punto de retiro; a domicilio abonás la tarifa de tu zona. 3 prendas o más: 10% OFF + envío gratis a punto Andreani; domicilio con tarifa según zona. Retiro coordinado por Villa Martelli sin cargo.
+                <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>`}
+
             </div>
             <div>
                 <span style="color:#39ff14;">💳 PAGO:</span> Transferencia o MercadoPago. Tarjeta de crédito: recargo fijo de $7.000.
@@ -10061,8 +10082,10 @@ function confirmAndSendWhatsapp() {
     sendViaWhatsapp(selectedDeliveryMethod === 'taller' ? '' : customerData.cp, customerData);
 }
 
-function consultFirstViaWhatsapp() {
-    const summary = cart.generateConsultationSummary();
+async function consultFirstViaWhatsapp() {
+    const hasBundle = cart.getCart().some(item => item.bundleOfferId);
+    if (hasBundle && !await FMDYearEnd.sync()) { showNotification('No pudimos verificar las promociones vigentes. Intentá nuevamente.',4000); return; }
+    const summary = hasBundle ? cart.generateSummary() : cart.generateConsultationSummary();
     const customerData = getShippingCustomerData();
     const hasCustomerData = Object.values(customerData).some(Boolean);
     const partialShippingContext = hasCustomerData ? buildCustomerDataForWhatsapp(customerData) : '';
@@ -11070,3 +11093,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // Escuchar cambios en hash (si usuario navega directamente a #producto-123)
 window.addEventListener('hashchange', loadProductFromHash);
+
+let bundleCampaignTimer, lastBundleCampaignPhase;
+function refreshBundleCampaignClock() {
+    if (!window.FMDBundleCampaigns || !window.FMDYearEnd?.trusted) return;
+    clearTimeout(bundleCampaignTimer);
+    const now=FMDYearEnd.now();
+    const phase=FMDBundleCampaigns.rules.map(rule=>rule.id+':'+FMDBundleCampaigns.active(rule,now)).join('|');
+    if (lastBundleCampaignPhase !== phase) {
+        lastBundleCampaignPhase=phase;
+        if (cart.getCart().some(item=>item.bundleOfferId)) {
+            saveShippingCustomerDataToStorage(getShippingCustomerData());
+            cart.updateCartUI();
+            if(document.getElementById('cartPreviewModal')?.classList.contains('active'))renderCartPreview();
+        }
+        window.dispatchEvent(new Event('fmd:bundle-campaign-change'));
+    }
+    const next=FMDBundleCampaigns.nextBoundary(now);
+    if(next!==null)bundleCampaignTimer=setTimeout(refreshBundleCampaignClock,Math.min(2147483647,Math.max(1,next-now+10)));
+}
+window.addEventListener('fmd:catalog-ready',()=>FMDYearEnd.sync().then(refreshBundleCampaignClock));
+window.addEventListener('focus',()=>FMDYearEnd.sync().then(refreshBundleCampaignClock));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)FMDYearEnd.sync().then(refreshBundleCampaignClock);});
