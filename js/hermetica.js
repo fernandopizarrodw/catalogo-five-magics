@@ -18,6 +18,7 @@
     const garment = ref => ref.garmentStyle === 'sin_mangas' ? 'sin_mangas' : ref.garment;
     const matches = ref => {
         if (ref.role !== 'front') return false;
+        if (mode === 'all' && browsingAll) return true;
         if (mode === 'sleeveless') return garment(ref) === 'sin_mangas';
         if (mode === 'hoodie' || mode === 'buzo') return ref.garment === (mode === 'buzo' ? 'buzo_cuello_redondo' : 'hoodie');
         if (ref.garment !== 'remera') return false;
@@ -49,10 +50,11 @@
             const cards = [...new Map([...grid.querySelectorAll('.catalog-design-card')].map(card => [card.dataset.designId, card])).values()];
             const visibleCards = [];
             const seenFamilies = new Set();
+            const expanded = browsingAll && mode === 'all';
             const focused = browsingAll || mode !== 'all' || currentSearch || bandLandingCollection;
             cards.forEach(template => {
                 const id = template.dataset.designId;
-                const family = familyFor(id);
+                const family = expanded ? null : familyFor(id);
                 const key = family?.key || id;
                 if (seenFamilies.has(key)) return;
                 seenFamilies.add(key);
@@ -64,42 +66,58 @@
                 }).sort((a,b) => Number(b.design.designId === family?.primary) - Number(a.design.designId === family?.primary)
                     || Number(b.preferredPreview)-Number(a.preferredPreview) || (a.modalOrder??1e6)-(b.modalOrder??1e6));
                 let preview = refs[0];
+                let exactMatch = false;
                 if (currentSearch) {
                     for (const member of members) {
                         const design = catalogDesignById.get(member);
                         const exact = getCatalogDesignExactCodeRef(design, currentSearch);
-                        if (exact) { preview = {...exact, design, defaultPrintMode:exact.role==='back'?'double':exact.defaultPrintMode}; break; }
+                        if (exact) { preview = {...exact, design, defaultPrintMode:exact.role==='back'?'double':exact.defaultPrintMode}; exactMatch = true; break; }
                     }
                 }
                 if (!preview) return;
-                const design = preview.design;
-                const card = template.cloneNode(true);
-                card.dataset.hermeticaEnhanced = '1';
-                card.dataset.hermeticaFamily = key;
-                card.dataset.designId = design.designId;
-                card.dataset.preview = preview.image;
-                card.dataset.garment = garment(preview);
-                const image = card.querySelector('.catalog-design-media img');
-                image.src = preview.image;
-                image.removeAttribute('srcset');
-                delete image.dataset.hermeticaThumb;
-                image.alt = preview.alt || design.publicName;
-                card.querySelector('.catalog-design-copy > strong').textContent = (family?.title || design.publicName).replace(/^Herm[ée]tica\s*[·:–-]\s*/iu, '');
-                card.querySelector('.catalog-design-band')?.remove();
-                card.querySelectorAll('.catalog-design-badge.is-new').forEach(badge=>badge.remove());
-                const badges=card.querySelector('.catalog-design-badges');
-                if(badges && !badges.childElementCount)badges.remove();
-                card.querySelector('.catalog-design-price').textContent = getCatalogDesignCardPriceText(design, preview, garment(preview));
-                card.querySelector('.catalog-design-cta').textContent = 'VER OPCIONES Y COMPRAR';
-                card.querySelector('.catalog-design-subtitle')?.remove();
-                const main = card.querySelector('.catalog-design-card-main');
-                main.setAttribute('aria-label', 'Ver opciones de '+(family?.title || design.publicName));
-                main.onclick = () => {
-                    openCatalogDesignPreview(design.designId, getBandLandingModalGarment(garment(preview)), isDouble(preview) ? 'double' : 'simple', preview.image);
-                    if (!selectedColor) selectColor(preview.color || 'negro');
-                };
-                visibleCards.push(card);
+                const seenPreviews = new Set();
+                const previews = expanded && !exactMatch ? refs.filter(ref=>{
+                    const key=JSON.stringify([garment(ref),ref.color||'negro',isDouble(ref),ref.image,ref.autoSelectBack||'']);
+                    if(seenPreviews.has(key))return false;
+                    seenPreviews.add(key);return true;
+                }) : [preview];
+                previews.forEach(preview=>{
+                    const design = preview.design;
+                    const card = template.cloneNode(true);
+                    card.dataset.hermeticaEnhanced = '1';
+                    card.dataset.hermeticaFamily = key;
+                    card.dataset.designId = design.designId;
+                    card.dataset.preview = preview.image;
+                    card.dataset.garment = garment(preview);
+                    const image = card.querySelector('.catalog-design-media img');
+                    image.src = preview.image;
+                    image.removeAttribute('srcset');
+                    delete image.dataset.hermeticaThumb;
+                    image.alt = preview.alt || design.publicName;
+                    card.querySelector('.catalog-design-copy > strong').textContent = (family?.title || design.publicName).replace(/^Herm[ée]tica\s*[·:–-]\s*/iu, '');
+                    card.querySelector('.catalog-design-band')?.remove();
+                    card.querySelectorAll('.catalog-design-badge.is-new').forEach(badge=>badge.remove());
+                    const badges=card.querySelector('.catalog-design-badges');
+                    if(badges && !badges.childElementCount)badges.remove();
+                    card.querySelector('.catalog-design-price').textContent = getCatalogDesignCardPriceText(design, preview, garment(preview));
+                    card.querySelector('.catalog-design-cta').textContent = 'VER OPCIONES Y COMPRAR';
+                    card.querySelector('.catalog-design-subtitle')?.remove();
+                    if(expanded){
+                        const subtitle=document.createElement('span');subtitle.className='catalog-design-subtitle';
+                        const name=({remera:'Remera clásica',sin_mangas:'Sin mangas',hoodie:'Hoodie',buzo_cuello_redondo:'Buzo'})[garment(preview)]||'Remera';
+                        subtitle.textContent=name+' · '+(preview.color==='blanco'?'Blanca':'Negra');
+                        card.querySelector('.catalog-design-copy > strong').after(subtitle);
+                    }
+                    const main = card.querySelector('.catalog-design-card-main');
+                    main.setAttribute('aria-label', 'Ver opciones de '+(family?.title || design.publicName));
+                    main.onclick = () => {
+                        openCatalogDesignPreview(design.designId, getBandLandingModalGarment(garment(preview)), isDouble(preview) ? 'double' : 'simple', preview.image);
+                        if (!selectedColor) selectColor(preview.color || 'negro');
+                    };
+                    visibleCards.push(card);
+                });
             });
+            if(expanded)visibleCards.sort((a,b)=>Number(['hoodie','buzo_cuello_redondo'].includes(a.dataset.garment))-Number(['hoodie','buzo_cuello_redondo'].includes(b.dataset.garment)));
             if (cards.length) {
                 grid.replaceChildren(...visibleCards);
                 if (!grid.childElementCount) {
@@ -110,7 +128,7 @@
                 }
             }
             const count = visibleCards.length;
-            document.getElementById('productsCount').textContent = `${count} DISEÑOS · ${focused ? labels[mode] : "MÁS DISEÑOS DE LA H"}`;
+            document.getElementById('productsCount').textContent = `${count} ${expanded ? 'OPCIONES' : 'DISEÑOS'} · ${focused ? labels[mode] : "MÁS DISEÑOS DE LA H"}`;
             document.querySelectorAll('[data-hermetica-filter]').forEach(button => {
                 const active = button.dataset.hermeticaFilter === mode;
                 button.classList.toggle('active', active);
