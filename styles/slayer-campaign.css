@@ -362,3 +362,5 @@ body[data-band="Slayer"] #modal .slayer-modal-deadline span {
     body[data-band="Slayer"] #modal .slayer-modal-deadline strong { font-size: .85rem; }
     body[data-band="Slayer"] #modal .slayer-modal-deadline span { font-size: .75rem; }
 }
+
+body[data-band="Slayer"] .slayer-show-deadline p + p { margin-top:8px; }
