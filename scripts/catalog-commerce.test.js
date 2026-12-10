@@ -18,6 +18,14 @@ for(const design of designs){
     assert(fs.existsSync(path.join(__dirname,'..',url.pathname,'index.html')));
     assert(!api.isWithdrawnCatalogItem(design));
 }
+const legacyAcido=byId.get(7376);
+const canonicalAcido=designs.find(design=>design.designId===legacyAcido.catalogAliasOf);
+assert(!api.isPublicProduct(legacyAcido));
+assert(!designs.some(design=>design.designId===legacyAcido.designId));
+assert.equal(canonicalAcido.front.productId,7377);
+assert(canonicalAcido.previewsByGarment.remera.some(ref=>ref.stylePreviews?.some(preview=>preview.img.endsWith('ORIGINAL SIN MANGAS.jpg'))));
+assert.equal(canonicalAcido.backOptions.length,1);
+
 assert.equal(new Set(designs.map(design=>api.getDesignUrl(design,configs))).size,designs.length);
 
 // Titles may change; all previously shared identities must still resolve.

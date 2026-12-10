@@ -148,19 +148,19 @@ async function main() {
             for(const id of config.designOrder){
                 await evaluate('openCatalogDesign('+JSON.stringify(id)+',"remera_clasica");selectColor("negro");selectSize("M");selectPrintMode("simple")');
                 assert(await evaluate('addToCartFromModal()'),id);
-                if(id==='hermetica-acido-argentino-original-logo-blanco')assert.equal(await evaluate('document.querySelectorAll("#hermeticaArtChoices button").length'),4);
+                if(id==='hermetica-acido-argentino-original-logo-blanco')assert.equal(await evaluate('document.querySelectorAll("#hermeticaArtChoices button").length'),3);
                 await evaluate('closeModal(false,false);cart.clearCart()');
             }
             await evaluate('openCatalogDesign("hermetica-acido-argentino-original-logo-blanco")');
-            await waitFor('document.querySelectorAll("#hermeticaArtChoices button").length===4');
+            await waitFor('document.querySelectorAll("#hermeticaArtChoices button").length===3');
             await evaluate('selectModalGarment("oversize");selectColor("negro");selectSize("3XL");document.querySelectorAll("#hermeticaArtChoices button")[0].click()');
             assert.equal(await evaluate('currentCatalogDesign.designId'),'hermetica-acido-argentino');
             assert.equal(await evaluate('selectedModalGarment'),'oversize');assert.equal(await evaluate('selectedColor'),'negro');assert.equal(await evaluate('selectedSize'),'3XL');
             await evaluate('closeModal(false,false)');
-            for(const [mode,count] of [['black',11],['sleeveless',9],['white',7],['double',6],['all',52],['hoodie',3],['buzo',3]]){
+            for(const [mode,count] of [['black',11],['sleeveless',9],['white',7],['double',6],['all',51],['hoodie',3],['buzo',3]]){
                 await click('[data-hermetica-filter="'+mode+'"]');
                 await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length==='+count);
-                assert.equal(await evaluate('new Set([...document.querySelectorAll("#productsGrid [data-hermetica-family]")].map(c=>c.dataset.hermeticaFamily)).size'),mode==='all'?15:count);
+                assert.equal(await evaluate('new Set([...document.querySelectorAll("#productsGrid [data-hermetica-family]")].map(c=>c.dataset.hermeticaFamily)).size'),mode==='all'?14:count);
                 const target=await evaluate('document.querySelector("#productsGrid [data-design-id]").dataset.preview');
                 await click('#productsGrid .catalog-design-card-main');
                 assert.equal(await evaluate('selectedCatalogFrontRef.image'),target);
@@ -243,7 +243,7 @@ async function main() {
             await waitFor('modal.classList.contains("active")');assert.equal(await evaluate('currentCatalogDesign.designId'),'hermetica-acido-argentino-original-logo-blanco');
             await evaluate('closeModal(false,false);cart.addToCart(7043,0,false,{age:"adulto",size:"M",cut:"clasica",color:"negro",category:"Bandas Sugeridas"})');
             await navigate('/ricardo-iorio/');assert.equal(await evaluate('cart.getCart().length'),1);assert.equal(await evaluate('document.querySelector("#hermeticaTrilogy")'),null);await evaluate('cart.clearCart()');
-            results.push({width,designs:15,defaultOtherCards:8,groupedFamilies:11,modalVariants:previews.length,trilogySizes:true,codes:true,normalTotal:126900,campaignTotal:141000,gift:true,shipping:true,promotionBoundaries:true,whatsapp:true,cartPreserved:true});
+            results.push({width,designs:14,defaultOtherCards:8,groupedFamilies:11,modalVariants:previews.length,trilogySizes:true,codes:true,normalTotal:126900,campaignTotal:141000,gift:true,shipping:true,promotionBoundaries:true,whatsapp:true,cartPreserved:true});
         }
         assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
         fs.writeFileSync(path.join(reportDir,'results.json'),JSON.stringify({results,errors,failedAssets},null,2));

@@ -2278,6 +2278,13 @@ function getSearchResults(query, sourceProducts = db, useGlobalCodeLookup = fals
 
 function openExactCodeMatch(query, afterOpen) {
     const codeData = parseProductCode(query);
+    const aliasProduct=codeData&&db.find(product=>Number(product.id)===codeData.id&&product.catalogAliasOf);
+    const aliasDesign=aliasProduct&&catalogDesignById.get(aliasProduct.catalogAliasOf);
+    if(aliasDesign&&isCatalogDesignInScope(aliasDesign)){
+        openCatalogDesign(aliasDesign.designId);
+        if(typeof afterOpen==='function')afterOpen();
+        return true;
+    }
     if (ENABLE_CATALOG_DESIGN_RENDER && catalogDesigns.length) {
         const normalizedCode = (codeData?.raw || normalizeText(query)).replace(/\s+/g, '');
         let design = catalogDesigns.find(item => (
@@ -4179,6 +4186,10 @@ function initializeCatalogDesigns() {
 
     catalogDesigns = window.FMDCatalogCommerce.buildCatalogDesigns(db, BAND_ARCHIVE_CONFIGS);
     catalogDesignById = new Map(catalogDesigns.map(design => [design.designId, design]));
+    db.filter(product=>product.catalogAliasOf).forEach(product=>{
+        const canonical=catalogDesignById.get(product.catalogAliasOf);
+        if(canonical)catalogDesignById.set(product.designId,canonical);
+    });
     catalogHistoricalBacks = collectCatalogHistoricalBacks();
 
     if (isBandLandingMode()) {
@@ -6620,6 +6631,11 @@ function openModal(id, variantIndex = undefined, scopedVariantIndexes = undefine
     selectedCatalogFrontRef = currentCatalogDesign?.front || null;
     const canonicalProductId = currentCatalogDesign?.front?.productId ?? id;
     const product = db.find(p => p.id === canonicalProductId);
+    const aliasDesign=product?.catalogAliasOf&&catalogDesignById.get(product.catalogAliasOf);
+    if(aliasDesign&&isCatalogDesignInScope(aliasDesign)){
+        openCatalogDesign(aliasDesign.designId,initialModalGarment);
+        return;
+    }
     if (!product || !isPublicProduct(product)) return;
     currentProduct = product;
     configureCatalogConversionModalLayout(Boolean(product.carouselPreviewOnly));
@@ -8135,7 +8151,9 @@ function getCatalogDesignSearchRef(design, query) {
 
 function getCatalogDesignExactCodeRef(design, query) {
     const codeData = parseProductCode(query);
-    if (!design || !codeData || !Number.isFinite(codeData.variantIndex)) return null;
+    if (!design || !codeData) return null;
+    if(db.some(product=>Number(product.id)===codeData.id&&product.catalogAliasOf===design.designId))return design.front;
+    if (!Number.isFinite(codeData.variantIndex)) return null;
 
     const refs = [
         ...Object.values(design.previewsByGarment || {}).flat(),

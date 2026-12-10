@@ -31226,7 +31226,7 @@
     "designId": "hermetica-acido-argentino-original",
     "designSlug": "hermetica-acido-argentino-original",
     "year": "1991",
-    "visibilityTier": "catalog",
+    "visibilityTier": "legacy",
     "catalogGarments": [
       "remera"
     ],
@@ -31260,7 +31260,8 @@
           }
         ]
       }
-    ]
+    ],
+    "catalogAliasOf": "hermetica-acido-argentino-original-logo-blanco"
   },
   {
     "id": 7377,
@@ -31294,7 +31295,15 @@
         "role": "front",
         "color": "negro",
         "defaultPrintMode": "simple",
-        "preferredPreview": true
+        "preferredPreview": true,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/ORIGINAL SIN MANGAS.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Ácido Argentino · Original · Sin mangas negra",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/hermetica/acido argentino doble con lista de temas.jpg",

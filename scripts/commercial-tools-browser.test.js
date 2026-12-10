@@ -99,7 +99,7 @@ async function main() {
                 await evaluate('document.getElementById("commercialQuery").value='+JSON.stringify(value)+';document.getElementById("commercialSearch").requestSubmit()');
             };
             await search('hermetica acido');
-            const acidoCount=await evaluate('document.querySelectorAll(".design").length');assert(acidoCount>=4);
+            const acidoCount=await evaluate('document.querySelectorAll(".design").length');assert.equal(acidoCount,3);
             await search('CAOLB-7377.V1');assert.equal(await evaluate('document.querySelectorAll(".design").length'),1);
             await evaluate('document.querySelector(".actions button").click()');
             const link=await evaluate('qaCopied.at(-1)');
