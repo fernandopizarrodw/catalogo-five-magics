@@ -1,0 +1,37 @@
+'use strict';
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const api=require('../js/catalog-commerce.js');
+const configs=require('../js/band-archives-config.js');
+const products=require('../data/products.json');
+const designs=api.buildCatalogDesigns(api.repairCatalogEncoding(products),configs);
+const byId=new Map(products.map(product=>[product.id,product]));
+
+assert(designs.length>0);
+for(const design of designs){
+    const source=byId.get(design.front.productId);
+    assert(source.designId || source.variants?.[design.front.variantIndex]?.designId,
+        'Persist the designId before sharing permanent links: '+design.designId);
+    const url=new URL(api.getDesignUrl(design,configs));
+    assert.equal(decodeURIComponent(url.hash.slice('#diseno-'.length)),design.designId);
+    assert(fs.existsSync(path.join(__dirname,'..',url.pathname,'index.html')));
+    assert(!api.isWithdrawnCatalogItem(design));
+}
+assert.equal(new Set(designs.map(design=>api.getDesignUrl(design,configs))).size,designs.length);
+
+// Titles may change; all previously shared identities must still resolve.
+const renamed=structuredClone(products);
+for(const product of renamed){
+    product.name+=' Renombrado';
+    for(const variant of product.variants || [])variant.name+=' Renombrado';
+}
+const renamedIds=new Set(api.buildCatalogDesigns(api.repairCatalogEncoding(renamed),configs).map(design=>design.designId));
+assert(designs.every(design=>renamedIds.has(design.designId)));
+
+assert.equal(api.getCommercialPrices({garment:'oversize',color:'blanco'}).simple,39000);
+assert.equal(api.getCommercialPrices({garment:'sin_mangas',color:'negro'}).doble,46000);
+assert.equal(api.getCommercialPrices({garment:'hoodie',color:'blanco'}).doble,59000);
+assert.equal(api.getCommercialPrices({garment:'buzo_cuello_redondo',color:'negro'}).simple,54000);
+assert.equal(api.getPersonalizationExtra(true,true,2),7000);
+console.log(JSON.stringify({status:'PASS',designs:designs.length,permanentIdentities:true,renamingPreservesLinks:true,uniqueUrls:true,prices:true}));

@@ -10,6 +10,7 @@
     "img": "images/vic_rattlehead/vic_arrested.png",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-arrested--p6030",
         "img": "images/vic_rattlehead/vic_arrested.png",
         "name": "Vic Arrested"
       }
@@ -62,6 +63,7 @@
     "img": "images/vic_rattlehead/vic_doctor.png",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-doctor--p6029",
         "img": "images/vic_rattlehead/vic_doctor.png",
         "name": "Vic Doctor"
       }
@@ -114,32 +116,38 @@
     "img": "images/fmd-edition-3d/vic_tour_2026/vic_silent_fmd_edition.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-megadeth--vic-silent-fmd",
         "img": "images/fmd-edition-3d/vic_tour_2026/vic_silent_fmd_edition.jpg",
         "name": "Vic Silent FMD",
         "fmdBadge": "ORIGINAL FMD",
         "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-alien-fmd",
         "img": "images/fmd-edition-3d/vic_tour_2026/vic_alien_fmd_edition.jpg",
         "name": "Vic Alien FMD",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-forever-fmd",
         "img": "images/fmd-edition-3d/vic_tour_2026/vic_forever_fmd_edition.jpg",
         "name": "Vic Forever FMD",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-megadeth--mary-jane-fmd-edition",
         "img": "images/fmd-edition-3d/vic_tour_2026/mary_jane_fmd_edition.jpg",
         "name": "Mary Jane FMD Edition",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-megadeth--arsenal-fmd-edition",
         "img": "images/fmd-edition-3d/vic_tour_2026/arsenal_fmd_edition.jpg",
         "name": "Arsenal FMD Edition",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-punk-fmd",
         "img": "images/fmd-edition-3d/vic_tour_2026/vic_punk_fmd_edition.jpg",
         "name": "Vic Punk FMD",
         "isNew": true,
@@ -147,16 +155,19 @@
         "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-political",
         "img": "images/fmd-edition-3d/vic_tour_2026/vic_political.jpg",
         "name": "Vic Political",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-victory",
         "img": "images/fmd-edition-3d/vic_tour_2026/vic_victory.jpg",
         "name": "Vic Victory",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-symphony-fmd",
         "img": "images/fmd-edition-3d/vic_tour_2026/vic_symphony_fmd_edition.jpg",
         "name": "Vic Symphony FMD",
         "isNew": true,
@@ -164,11 +175,13 @@
         "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-warheads-fmd",
         "img": "images/fmd-edition-3d/vic_tour_2026/vic_warheads.jpg",
         "name": "Vic Warheads FMD",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-fmd-edition",
         "img": "images/fmd-edition-3d/vic_tour_2026/vic_fmd_edition.jpg",
         "name": "Vic FMD Edition",
         "isNew": true,
@@ -269,6 +282,7 @@
     "img": "images/acdc/money_talks.jpg",
     "variants": [
       {
+        "designId": "cd-ac-dc-money-talks--p302",
         "img": "images/acdc/money_talks.jpg",
         "name": "Money Talks"
       }
@@ -310,6 +324,7 @@
     "img": "images/acdc/angus_pwrd_up.jpg",
     "variants": [
       {
+        "designId": "cd-ac-dc-angus-pwrd-up--p303",
         "img": "images/acdc/angus_pwrd_up.jpg",
         "name": "Angus PWRD UP"
       }
@@ -362,6 +377,7 @@
         "name": "Holy Shit Dorso"
       },
       {
+        "designId": "cd-ac-dc-holy-shit-fmd--p5101",
         "img": "images/acdc/acdc_holy_shit.jpg",
         "name": "Holy Shit FMD"
       },
@@ -415,26 +431,32 @@
     "img": "images/albums/Killing_Is_my_bussines/kimb_1985_original_.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--original-1985",
         "img": "images/albums/Killing_Is_my_bussines/kimb_1985_original_.jpg",
         "name": "Original 1985"
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--edicion-2012",
         "img": "images/albums/Killing_Is_my_bussines/kimb_2012.jpg",
         "name": "EdiciÃ³n 2012"
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--gris-rojo",
         "img": "images/albums/Killing_Is_my_bussines/kimb_gris_rojo.jpg",
         "name": "Gris Rojo"
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--realista-1985",
         "img": "images/albums/Killing_Is_my_bussines/kimb_realistic_1985.jpg",
         "name": "Realista 1985"
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--realista-2012",
         "img": "images/albums/Killing_Is_my_bussines/kimb_realistic_2012.jpg",
         "name": "Realista 2012"
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--retro",
         "img": "images/albums/Killing_Is_my_bussines/kimb_retro.jpg",
         "name": "Retro"
       },
@@ -455,36 +477,42 @@
         "fmdBadgeDescription": "Creación FMD de autor con foco en impacto visual, espíritu thrash y lectura premium en prenda."
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--killing-original",
         "img": "images/albums/Killing_Is_my_bussines/remera_killing_original.jpg",
         "name": "Killing Original - Remera",
         "garmentCategory": "Album",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--killing-original",
         "img": "images/albums/Killing_Is_my_bussines/buzo_killing_original.jpg",
         "name": "Killing Original - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--killing-v1",
         "img": "images/albums/Killing_Is_my_bussines/remera_killing_v1.jpg",
         "name": "Killing V1 - Remera",
         "garmentCategory": "Album",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--killing-fmd",
         "img": "images/albums/Killing_Is_my_bussines/remera_killing_fmd.jpg",
         "name": "Killing FMD - Remera",
         "garmentCategory": "Album",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--killing-fmd",
         "img": "images/albums/Killing_Is_my_bussines/buzo_killing_fmd.jpg",
         "name": "Killing FMD - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-killing-is-my-bussines--killing-retro-fmd",
         "img": "images/albums/Killing_Is_my_bussines/remera_killing_retro_fmd.jpg",
         "name": "Killing Retro FMD - Remera",
         "garmentCategory": "Album",
@@ -1014,10 +1042,12 @@
     "img": "images/albums/SFSGSW/1-sfsgsw_tapa.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-so-far-so-good--tapa",
         "img": "images/albums/SFSGSW/1-sfsgsw_tapa.jpg",
         "name": "Tapa"
       },
       {
+        "designId": "cd-megadeth-so-far-so-good--alternative",
         "img": "images/albums/SFSGSW/2-sfsgsw_alternative_clasica.jpg",
         "name": "Alternative",
         "color": "negro",
@@ -1032,14 +1062,17 @@
         ]
       },
       {
+        "designId": "cd-megadeth-so-far-so-good--mary-jane",
         "img": "images/albums/SFSGSW/3-mary_jane.jpg",
         "name": "Mary Jane"
       },
       {
+        "designId": "cd-megadeth-so-far-so-good--alternative-fmd",
         "img": "images/albums/SFSGSW/mary_jane_remastered.jpg",
         "name": "Alternative FMD"
       },
       {
+        "designId": "cd-megadeth-so-far-so-good--so-far-3d",
         "img": "images/fmd-edition-3d/so_far/so_far_3d_edition.jpg",
         "name": "So Far 3D",
         "isNew": true,
@@ -1354,6 +1387,7 @@
     "img": "images/albums/Countdown_to_extinction/countdown_to_extinction_frente.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-countdown-to-extinction--p5-v1",
         "img": "images/albums/Countdown_to_extinction/countdown_to_extinction_frente.jpg",
         "name": "Frente"
       },
@@ -1362,6 +1396,7 @@
         "name": "Dorso"
       },
       {
+        "designId": "cd-megadeth-countdown-to-extinction--circular",
         "img": "images/albums/Countdown_to_extinction/countdown_circular.jpg",
         "name": "Circular Frente"
       },
@@ -1370,6 +1405,7 @@
         "name": "Circular Dorso"
       },
       {
+        "designId": "cd-megadeth-countdown-to-extinction--countdown-to-extinction-fmd",
         "img": "images/albums/Countdown_to_extinction/countdown_fmd.jpg",
         "name": "FMD Frente"
       },
@@ -1378,6 +1414,7 @@
         "name": "FMD Dorso"
       },
       {
+        "designId": "cd-megadeth-countdown-to-extinction--countdown-3d-edition",
         "img": "images/fmd-edition-3d/countdown/countdown_3d_edition.jpg",
         "name": "Countdown 3D Edition",
         "isNew": true,
@@ -1393,6 +1430,7 @@
         "name": "Vic Frente Dorso"
       },
       {
+        "designId": "cd-megadeth-countdown-to-extinction--vic-cte-fmd-edition",
         "img": "images/fmd-edition-3d/countdown/vic_cte_fmd_edition.jpg",
         "name": "Vic CTE FMD Edition",
         "isNew": true,
@@ -1503,6 +1541,7 @@
     "img": "images/albums/Youthanasia/youthanasia.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-youthanasia--youthanasia",
         "img": "images/albums/Youthanasia/youthanasia.jpg",
         "name": "Frente"
       },
@@ -1511,6 +1550,7 @@
         "name": "Dorso"
       },
       {
+        "designId": "cd-megadeth-youthanasia--photo-band",
         "img": "images/albums/Youthanasia/photo_band.jpg",
         "name": "Photo Band Frente"
       },
@@ -1519,6 +1559,7 @@
         "name": "Photo Band Dorso"
       },
       {
+        "designId": "cd-megadeth-youthanasia--vic-father",
         "img": "images/albums/Youthanasia/vic_father.jpg",
         "name": "Vic Father Frente"
       },
@@ -1527,6 +1568,7 @@
         "name": "Vic Father Dorso"
       },
       {
+        "designId": "cd-megadeth-youthanasia--alternative-art",
         "img": "images/albums/Youthanasia/youth_alternative_art.jpg",
         "name": "Alternative Art Frente"
       },
@@ -1535,6 +1577,7 @@
         "name": "Alternative Art Dorso"
       },
       {
+        "designId": "cd-megadeth-youthanasia--train-of-consequences",
         "img": "images/albums/Youthanasia/train_of_consequences.jpg",
         "name": "Train of Consequences"
       },
@@ -1728,6 +1771,7 @@
     "img": "images/albums/Cryptic_Writings/cryptic_writings_original.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-cryptic-writings--original-negro",
         "img": "images/albums/Cryptic_Writings/cryptic_writings_original.jpg",
         "name": "Original (negro)"
       },
@@ -1736,6 +1780,7 @@
         "name": "Original (negro) - Dorso"
       },
       {
+        "designId": "cd-megadeth-cryptic-writings--original-blanco",
         "img": "images/albums/Cryptic_Writings/cryptic_writings_original_white.jpg",
         "name": "Original (blanco)"
       },
@@ -1744,6 +1789,7 @@
         "name": "Original (blanco) - Dorso"
       },
       {
+        "designId": "cd-megadeth-cryptic-writings--remastered-negro",
         "img": "images/albums/Cryptic_Writings/cryptic_writings_remastered.jpg",
         "name": "Remastered (negro)"
       },
@@ -1752,6 +1798,7 @@
         "name": "Remastered (negro) - Dorso"
       },
       {
+        "designId": "cd-megadeth-cryptic-writings--remastered-blanco",
         "img": "images/albums/Cryptic_Writings/cryptic_writings_remastered_white.jpg",
         "name": "Remastered (blanco)"
       },
@@ -1760,14 +1807,17 @@
         "name": "Remastered (blanco) - Dorso"
       },
       {
+        "designId": "cd-megadeth-cryptic-writings--comic",
         "img": "images/albums/Cryptic_Writings/cryptic_writings_comic.jpg",
         "name": "Comic"
       },
       {
+        "designId": "cd-megadeth-cryptic-writings--cryptic-writings-art",
         "img": "images/albums/Cryptic_Writings/cryptic_writings_art.jpg",
         "name": "Art"
       },
       {
+        "designId": "cd-megadeth-cryptic-writings--cryptic-3d",
         "img": "images/fmd-edition-3d/cryptic/cryptic_3d_edition.jpg",
         "name": "Cryptic 3D",
         "isNew": true,
@@ -1821,10 +1871,12 @@
     "img": "images/albums/Risk/risk_tapa_remastered.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-tapa-remastered--p9",
         "img": "images/albums/Risk/risk_tapa_remastered.jpg",
         "name": "Tapa (Remastered)"
       },
       {
+        "designId": "cd-megadeth-tapa-original--p9",
         "img": "images/albums/Risk/risk_tapa.jpg",
         "name": "Tapa (Original)"
       },
@@ -1891,15 +1943,18 @@
     "img": "images/albums/TWNAH/the_worlds_needs_a_hero.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-the-world-needs-a-hero--p10",
         "img": "images/albums/TWNAH/the_worlds_needs_a_hero.jpg",
         "name": "Original"
       },
       {
+        "designId": "cd-megadeth-twnah-fmd-edition--p10",
         "img": "images/albums/TWNAH/twnah_fmd_edition.png",
         "name": "TWNAH FMD Edition",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-twnah-fmd-edition-v2--p10",
         "img": "images/fmd-edition-3d/world_needs/the_world_needs_a_hero_3d_edition.jpg",
         "name": "TWNAH FMD Edition V2",
         "isNew": true,
@@ -1953,10 +2008,12 @@
     "img": "images/albums/TSHF/the_system_has_failed.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-the-system-has-failed--p11",
         "img": "images/albums/TSHF/the_system_has_failed.jpg",
         "name": "Original"
       },
       {
+        "designId": "cd-megadeth-the-system-fmd-edition--p11",
         "img": "images/fmd-edition-3d/system/the_system_fmd_edition.jpg",
         "name": "The System FMD Edition",
         "isNew": true,
@@ -2010,6 +2067,7 @@
     "img": "images/albums/United_Abominations/united_vic_4horsemen.png",
     "variants": [
       {
+        "designId": "cd-megadeth-united-vic-4horsemen--p12",
         "img": "images/albums/United_Abominations/united_vic_4horsemen.png",
         "name": "United Vic 4Horsemen"
       },
@@ -2018,6 +2076,7 @@
         "name": "United Abominations Back"
       },
       {
+        "designId": "cd-megadeth-united-3d--p12",
         "img": "images/fmd-edition-3d/united/united_3d_edition.jpg",
         "name": "United 3D",
         "isNew": true,
@@ -2025,6 +2084,7 @@
         "fmdBadgeDescription": "Arte exclusivo FMD con impronta de colección, pensado para llevar la era del disco a una prenda con presencia."
       },
       {
+        "designId": "cd-megadeth-united-3d-v2--p12",
         "img": "images/fmd-edition-3d/united/united_3d_edition_v2.jpg",
         "name": "United 3D V2",
         "isNew": true,
@@ -2080,6 +2140,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-endgame--p13",
     "id": 13,
     "category": "Album",
     "year": "2009",
@@ -2132,10 +2193,12 @@
     "img": "images/albums/13/13.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-th1rt3en--p14",
         "img": "images/albums/13/13.jpg",
         "name": "Original"
       },
       {
+        "designId": "cd-megadeth-13-3d-v1--p14",
         "img": "images/fmd-edition-3d/thirteen/13_3d_fmd_edition_v1.jpg",
         "name": "13 3D V1",
         "isNew": true,
@@ -2143,6 +2206,7 @@
         "fmdBadgeDescription": "Diseño exclusivo FMD desarrollado para destacar el concepto visual de esta etapa de Megadeth."
       },
       {
+        "designId": "cd-megadeth-13-3d-v2--p14",
         "img": "images/fmd-edition-3d/thirteen/13_3d_fmd_edition_v2.jpg",
         "name": "13 3D V2",
         "isNew": true,
@@ -2150,6 +2214,7 @@
         "fmdBadgeDescription": "Diseño exclusivo FMD desarrollado para destacar el concepto visual de esta etapa de Megadeth."
       },
       {
+        "designId": "cd-megadeth-13-fmd-edition--p14",
         "img": "images/fmd-edition-3d/thirteen/13_fmd_edition.jpg",
         "name": "13 FMD Edition",
         "isNew": true,
@@ -2203,10 +2268,12 @@
     "img": "images/albums/Super_Collider/super_collider.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-super-collider--p15",
         "img": "images/albums/Super_Collider/super_collider.jpg",
         "name": "Original"
       },
       {
+        "designId": "cd-megadeth-3d--p15",
         "img": "images/fmd-edition-3d/supercollider/supercollider_3d_edition.jpg",
         "name": "FMD 3D",
         "isNew": true,
@@ -2260,14 +2327,17 @@
     "img": "images/albums/Dystopia/dystopia.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-dystopia--dystopia-v1",
         "img": "images/albums/Dystopia/dystopia_v1_3d.jpg",
         "name": "Dystopia v1"
       },
       {
+        "designId": "cd-megadeth-dystopia--dystopia-v2",
         "img": "images/albums/Dystopia/dystopia_v2.jpg",
         "name": "Dystopia v2"
       },
       {
+        "designId": "cd-megadeth-dystopia--v2-fmd-3d",
         "img": "images/fmd-edition-3d/dystopia/dystopia_3d_edition_v2.jpg",
         "name": "Dystopia v2 FMD 3D",
         "isNew": true,
@@ -2283,14 +2353,17 @@
         "fmdBadgeDescription": "Creación FMD de autor con foco en impacto visual, espíritu thrash y lectura premium en prenda."
       },
       {
+        "designId": "cd-megadeth-dystopia--dystopia-v3",
         "img": "images/albums/Dystopia/dystopia_v3.jpg",
         "name": "Dystopia v3"
       },
       {
+        "designId": "cd-megadeth-dystopia--dystopia-v4",
         "img": "images/albums/Dystopia/dystopia_v4.jpg",
         "name": "Dystopia v4"
       },
       {
+        "designId": "cd-megadeth-dystopia--dystopia-v5",
         "img": "images/albums/Dystopia/dystopia_v5.jpg",
         "name": "Dystopia v5"
       }
@@ -2341,10 +2414,12 @@
     "img": "images/albums/The_sick/the_sick_the_dying_and_the_dead.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-the-sick-the-dying-and-the-dead--the-sick-the-dying-and-the-dead",
         "img": "images/albums/The_sick/the_sick_the_dying_and_the_dead.jpg",
         "name": "Original"
       },
       {
+        "designId": "cd-megadeth-the-sick-the-dying-and-the-dead--the-sick-3d",
         "img": "images/fmd-edition-3d/sick/the_sick_fmd_3d.jpg",
         "name": "The Sick 3D",
         "isNew": true,
@@ -2352,6 +2427,7 @@
         "fmdBadgeDescription": "Creación FMD de autor con foco en impacto visual, espíritu thrash y lectura premium en prenda."
       },
       {
+        "designId": "cd-megadeth-the-sick-the-dying-and-the-dead--vic-the-sick-3d",
         "img": "images/fmd-edition-3d/sick/vic_the_sick_fmd_3d.jpg",
         "name": "Vic The Sick 3D",
         "isNew": true,
@@ -2405,22 +2481,27 @@
     "img": "images/albums/Megadeth/vic_llamas_blanca.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-megadeth--vic-llamas-blanca",
         "img": "images/albums/Megadeth/vic_llamas_blanca.jpg",
         "name": "Vic Llamas Blanca"
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-llamas-blanca-v2",
         "img": "images/albums/Megadeth/vic_llamas_blanca_v2.jpg",
         "name": "Vic Llamas Blanca v2"
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-llamas-negro",
         "img": "images/albums/Megadeth/vic_llamas_negro.jpg",
         "name": "Vic Llamas Negro"
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-llamas-negro-v2",
         "img": "images/albums/Megadeth/vic_llamas_negro-v2.jpg",
         "name": "Vic Llamas Negro v2"
       },
       {
+        "designId": "cd-megadeth-megadeth--vic-digital-v2",
         "img": "images/albums/Megadeth/vic_digital_v2.jpg",
         "name": "Vic Digital v2"
       },
@@ -2494,6 +2575,7 @@
     "curationNotes": "Familia relacionada detectada: megadeth-megadeth; no fusionar automáticamente"
   },
   {
+    "designId": "cd-megadeth-vic-nuclear--p235",
     "id": 235,
     "category": "Singles",
     "year": "2025",
@@ -2546,14 +2628,17 @@
     "img": "images/singles/rusted_pieces_darker.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-rusted-pieces--darker",
         "img": "images/singles/rusted_pieces_darker.jpg",
         "name": "Darker"
       },
       {
+        "designId": "cd-megadeth-rusted-pieces--realistic",
         "img": "images/singles/rusted_pieces_realistic.jpg",
         "name": "Realistic"
       },
       {
+        "designId": "cd-megadeth-rusted-pieces--rusted-pieces-fmd",
         "img": "images/singles/rusted_pieces_fmd.png",
         "name": "FMD"
       },
@@ -2610,50 +2695,62 @@
     "img": "images/singles/let_there_be_shred.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-let-there-be-shred--p246",
         "img": "images/singles/let_there_be_shred.jpg",
         "name": "Let There Be Shred"
       },
       {
+        "designId": "cd-megadeth-let-there-be-shred-realista--p246",
         "img": "images/singles/let_there_be_shred-realista.jpg",
         "name": "Let There Be Shred Realista"
       },
       {
+        "designId": "cd-megadeth-edition-shred--p246",
         "img": "images/singles/fmd_edition_shred.jpg",
         "name": "FMD Edition Shred"
       },
       {
+        "designId": "cd-megadeth-vic-pelea-v1--p246",
         "img": "images/singles/vic_pelea_v1.jpg",
         "name": "Vic Pelea V1"
       },
       {
+        "designId": "cd-megadeth-vic-pelea-v2--p246",
         "img": "images/singles/vic_pelea_v2.jpg",
         "name": "Vic Pelea V2"
       },
       {
+        "designId": "cd-megadeth-tipping-point--p246",
         "img": "images/singles/tipping_point.jpg",
         "name": "Tipping Point"
       },
       {
+        "designId": "cd-megadeth-i-don-t-care-original--p246",
         "img": "images/singles/i_dont_care.jpg",
         "name": "I Don't Care Original"
       },
       {
+        "designId": "cd-megadeth-i-don-t-care-v2--p246",
         "img": "images/singles/i_dont_care_v2.jpg",
         "name": "I Don't Care v2"
       },
       {
+        "designId": "cd-megadeth-i-don-t-care-circular-blanca--p246",
         "img": "images/singles/frente-circular-idont-care-blanca.jpg",
         "name": "I Don't Care Circular Blanca"
       },
       {
+        "designId": "cd-megadeth-i-don-t-care-circular-negro--p246",
         "img": "images/singles/frente-circular-idont-care-negro.jpg",
         "name": "I Don't Care Circular Negro"
       },
       {
+        "designId": "cd-megadeth-made-to-kill--p246",
         "img": "images/singles/made_to_kill.jpg",
         "name": "Made to Kill"
       },
       {
+        "designId": "cd-megadeth-i-am-war--p246",
         "img": "images/singles/i_am_war.jpg",
         "name": "I Am War"
       }
@@ -2706,16 +2803,19 @@
     "img": "images/singles/mary_jane.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-remastered--p6015",
         "img": "images/albums/SFSGSW/mary_jane_remastered.jpg",
         "name": "Remastered",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-remastered-v2--p6015",
         "img": "images/albums/SFSGSW/mary_jane_remasteredv2.jpg",
         "name": "Remastered V2",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-mary-jane--p6015",
         "img": "images/singles/mary_jane.jpg",
         "name": "Mary Jane Original",
         "fmdBadge": "ORIGINAL FMD",
@@ -2768,18 +2868,22 @@
     "img": "images/singles/02 - the_condemned-toxic_green.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-02-the-condemned-toxic-green--p1065",
         "img": "images/singles/02 - the_condemned-toxic_green.jpg",
         "name": "02 - The Condemned Toxic Green"
       },
       {
+        "designId": "cd-megadeth-03-vic-the-executor-white--p1065",
         "img": "images/singles/03 - vic_the_executor_white.jpg",
         "name": "03 - Vic The Executor White"
       },
       {
+        "designId": "cd-megadeth-04-vic-the-executor-red--p1065",
         "img": "images/singles/04 - vic_the_executor_red.jpg",
         "name": "04 - Vic The Executor Red"
       },
       {
+        "designId": "cd-megadeth-05-the-switch--p1065",
         "img": "images/singles/05 - the_switch.jpg",
         "name": "05 - The Switch"
       }
@@ -2822,6 +2926,7 @@
     "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
   },
   {
+    "designId": "cd-megadeth-dogs-of-chernobyl--p245",
     "id": 245,
     "category": "Singles",
     "year": "2026",
@@ -2876,21 +2981,25 @@
     "img": "images/musicians/Dave_Mustaine/dave_1992_v1.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-1992-v1--p2801",
         "img": "images/musicians/Dave_Mustaine/dave_1992_v1.jpg",
         "name": "1992 V1",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-92-live--p2801",
         "img": "images/musicians/Dave_Mustaine/dave_92_live.jpg",
         "name": "92 Live",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-92-live-black--p2801",
         "img": "images/musicians/Dave_Mustaine/dave_92_live_black.jpg",
         "name": "92 Live Black",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-double-neck-jackson--p2801",
         "img": "images/musicians/Dave_Mustaine/dave_double_neck_jackson.jpg",
         "name": "Double Neck Jackson",
         "role": "front"
@@ -2963,12 +3072,14 @@
     "img": "images/musicians/Dave_Mustaine/dave_90s_rip_live.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-dave-90s-rip-live--p2802",
         "img": "images/musicians/Dave_Mustaine/dave_90s_rip_live.jpg",
         "name": "Frente",
         "role": "front",
         "stylePreviews": [{ "img": "images/remeras sin mangas/megadeth_sin_mangas/DAVE MUS 90S DOBLE.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Dave Mustaine - Silueta y firma" }]
       },
       {
+        "designId": "cd-megadeth-bn-90s--p2802",
         "img": "images/musicians/Dave_Mustaine/Dave_Mustaine_BN_90s.jpg",
         "name": "BN 90s",
         "role": "front"
@@ -3018,6 +3129,7 @@
     "img": "images/musicians/Dave_Mustaine/frente_dave_fuck_you.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-dave-fuck-you--p2806",
         "img": "images/musicians/Dave_Mustaine/frente_dave_fuck_you.jpg",
         "name": "Frente",
         "role": "front"
@@ -3067,6 +3179,7 @@
     "fmdBadgeDescription": "Pieza exclusiva FMD con actitud Mustaine al frente: frontal fuerte, dorso con caracter y lectura bien metalera."
   },
   {
+    "designId": "cd-megadeth-dave-angel-of-deth--p2811",
     "id": 2811,
     "category": "Dave Mustaine",
     "year": "Leyenda",
@@ -3120,11 +3233,13 @@
     "img": "images/musicians/Dave_Mustaine/dave_so_far_era.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-dave-so-far-era--p2814",
         "img": "images/musicians/Dave_Mustaine/dave_so_far_era.jpg",
         "name": "Frente",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-dave-so-far-era-v2--p2814",
         "img": "images/musicians/Dave_Mustaine/dave_so_far_era_v2.jpg",
         "name": "Frente V2",
         "role": "front",
@@ -3188,21 +3303,25 @@
     "img": "images/musicians/Dave_Mustaine/dave_vic_rip.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-rip--p2815",
         "img": "images/musicians/Dave_Mustaine/dave_vic_rip.jpg",
         "name": "Vic RIP",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-poison-green--p2815",
         "img": "images/musicians/Dave_Mustaine/poison_green.jpg",
         "name": "Poison Green",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-warhead-red--p2815",
         "img": "images/musicians/Dave_Mustaine/warhead_red.jpg",
         "name": "Warhead Red",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-dave-and-vic-live--p2815",
         "img": "images/musicians/Dave_Mustaine/dave_and_vic_live.jpg",
         "name": "Dave and Vic Live",
         "role": "front",
@@ -3277,6 +3396,7 @@
     "img": "images/musicians/Dave_Mustaine/dave_mustaine_argv1.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-argentina-v1--p6014",
         "img": "images/musicians/Dave_Mustaine/dave_mustaine_argv1.jpg",
         "name": "Frente Argentina V1",
         "role": "front"
@@ -3340,6 +3460,7 @@
     "img": "images/musicians/Dave_Mustaine/aguante_megadeth_frente.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-aguante-megadeth--p6020",
         "img": "images/musicians/Dave_Mustaine/aguante_megadeth_frente.jpg",
         "name": "Frente",
         "role": "front"
@@ -3692,20 +3813,24 @@
     "img": "images/musicians/Marty_Friedman/Marty_1990_cte.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-1990-cte--p29",
         "img": "images/musicians/Marty_Friedman/Marty_1990_cte.jpg",
         "name": "1990 CTE"
       },
       {
+        "designId": "cd-megadeth-1990-rip--p29",
         "img": "images/musicians/Marty_Friedman/Marty_1990_RIP.jpg",
         "name": "1990 RIP",
         "collectionIds": ["rust"],
         "stylePreviews": [{ "img": "images/remeras sin mangas/megadeth_sin_mangas/NARTY DOBLE.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso logo Rust in Peace dorado" }]
       },
       {
+        "designId": "cd-megadeth-1992-firma--p29",
         "img": "images/musicians/Marty_Friedman/Marty_1992_FIRMA.jpg",
         "name": "1992 FIRMA"
       },
       {
+        "designId": "cd-megadeth-marty-bn--p29",
         "img": "images/musicians/Marty_Friedman/marty_bn.jpg",
         "name": "Marty BN"
       },
@@ -3956,6 +4081,7 @@
     "img": "images/musicians/Nick_Menza/nick_menza_rip_tour.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-rip-tour--p30",
         "img": "images/musicians/Nick_Menza/nick_menza_rip_tour.jpg",
         "name": "RIP Tour Frente",
         "collectionIds": ["rust"],
@@ -3966,14 +4092,17 @@
         "name": "RIP Tour Dorso"
       },
       {
+        "designId": "cd-megadeth-youth-era--p30",
         "img": "images/musicians/Nick_Menza/nick_menza_youth_era.jpg",
         "name": "Youth Era"
       },
       {
+        "designId": "cd-megadeth-cte-era--p30",
         "img": "images/musicians/Nick_Menza/nick_menza_cte_era.jpg",
         "name": "CTE Era"
       },
       {
+        "designId": "cd-megadeth-rip-era--p30",
         "img": "images/musicians/Nick_Menza/nick_menza_rip_era.jpg",
         "name": "RIP Era"
       },
@@ -4050,14 +4179,17 @@
     "img": "images/musicians/formaciones/peace_sells_era.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-in-my-darkest-hour--p31",
         "img": "images/musicians/formaciones/in_my_darkest_hour.jpg",
         "name": "In My Darkest Hour"
       },
       {
+        "designId": "cd-megadeth-peace-sells-era--p31",
         "img": "images/musicians/formaciones/peace_sells_era.jpg",
         "name": "Peace Sells Era"
       },
       {
+        "designId": "cd-megadeth-rust-in-peace-lineup--p31",
         "img": "images/musicians/formaciones/rust_in_peace_lineup.png",
         "name": "Rust in Peace Lineup",
         "isNew": true
@@ -4107,6 +4239,7 @@
     "img": "images/iron_maiden/maiden_live_after_death.jpg",
     "variants": [
       {
+        "designId": "cd-iron-maiden-live-after-death--p307",
         "img": "images/iron_maiden/maiden_live_after_death.jpg",
         "name": "Original"
       },
@@ -4154,6 +4287,7 @@
         "designId": "iron-maiden-iron-maiden-classic"
       },
       {
+        "designId": "cd-iron-maiden-empire--p308",
         "img": "images/iron_maiden/iron_maiden_empire.jpg",
         "name": "Empire"
       },
@@ -4220,11 +4354,13 @@
     "img": "images/tours/Vic_Gaucho_Argentino/vic_gaucho_original.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-gaucho-argentino--p39-v1",
         "img": "images/tours/Vic_Gaucho_Argentino/vic_gaucho_original.jpg",
         "name": "Original",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-realista--p39",
         "img": "images/tours/Vic_Gaucho_Argentino/vic_gaucho_realista.jpg",
         "name": "Realista",
         "role": "front",
@@ -4232,6 +4368,7 @@
         "fmdBadgeDescription": "Edición exclusiva FMD con espíritu conmemorativo y presencia fuerte de tour."
       },
       {
+        "designId": "cd-megadeth-caballo--p39",
         "img": "images/tours/Vic_Gaucho_Argentino/vic_gaucho_caballo.jpg",
         "name": "Caballo",
         "role": "front",
@@ -4239,6 +4376,7 @@
         "fmdBadgeDescription": "Edición exclusiva FMD con espíritu conmemorativo y presencia fuerte de tour."
       },
       {
+        "designId": "cd-megadeth-vic-gaucho-argentino-fmd--p39",
         "img": "images/vic_rattlehead/vic_gaucho_fmd.jpg",
         "name": "FMD Frente",
         "role": "front",
@@ -4253,6 +4391,7 @@
         "fmdBadgeDescription": "Edición exclusiva FMD con espíritu conmemorativo y presencia fuerte de tour."
       },
       {
+        "designId": "cd-megadeth-vic-gaucho-argentino--p39-v6",
         "img": "images/vic_rattlehead/remera_megadeth_vic_gaucho_argentino.jpg",
         "name": "Vic Gaucho Argentino - Remera",
         "role": "front",
@@ -4260,6 +4399,7 @@
         "fmdBadgeDescription": "Creación exclusiva FMD con Vic gaucho para acompañar los shows de Megadeth en Argentina."
       },
       {
+        "designId": "cd-megadeth-vic-gaucho-argentino--p39",
         "img": "images/vic_rattlehead/hoodie_megadeth_vic_gaucho_argentino.jpg",
         "name": "Vic Gaucho Argentino - Hoodie",
         "role": "front",
@@ -4268,6 +4408,7 @@
         "fmdBadgeDescription": "Creación exclusiva FMD con Vic gaucho para acompañar los shows de Megadeth en Argentina."
       },
       {
+        "designId": "cd-megadeth-vic-gaucho-argentino--p39",
         "img": "images/vic_rattlehead/buzo_megadeth_vic_gaucho_argentino.jpg",
         "name": "Vic Gaucho Argentino - Buzo cuello redondo",
         "role": "front",
@@ -4329,6 +4470,7 @@
     "img": "images/tours/Tour_argentina/vic_bandera_logo_blanco.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-bandera-blanco--p40",
         "img": "images/tours/Tour_argentina/vic_bandera_logo_blanco.jpg",
         "name": "Vic Bandera Blanco",
         "role": "front",
@@ -4336,16 +4478,19 @@
         "fmdBadgeDescription": "Edición exclusiva FMD con espíritu conmemorativo y presencia fuerte de tour."
       },
       {
+        "designId": "cd-megadeth-vic-bandera-dorado--p40",
         "img": "images/tours/Tour_argentina/vic_bandera_logo_dorado.jpg",
         "name": "Vic Bandera Dorado",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-edicion-fmd--p40",
         "img": "images/tours/Tour_argentina/vic_edicion_fmd.jpg",
         "name": "EdiciÃ³n FMD",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-dave-final-show--p40",
         "img": "images/tours/Tour_argentina/dave_final_show_frente.jpg",
         "name": "Dave Final Show Frente",
         "role": "front",
@@ -4362,6 +4507,7 @@
         "fmdBadgeDescription": "Edición exclusiva FMD con espíritu conmemorativo y presencia fuerte de tour."
       },
       {
+        "designId": "cd-megadeth-tour-merch-2026-v1--p40",
         "img": "images/tours/Tour_argentina/tour_merch_2026-v1_frente.jpg",
         "name": "Tour Merch 2026 v1 Frente",
         "role": "front",
@@ -4374,6 +4520,7 @@
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-tour-merch-2026-v2--p40",
         "img": "images/tours/Tour_argentina/tour_merch_2026-v2_frente.png",
         "name": "Tour Merch 2026 v2 Frente",
         "role": "front",
@@ -4386,22 +4533,26 @@
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-tour-merch-2026-v3--p40",
         "img": "images/tours/Tour_argentina/tour_merch_2026-v3_frente.jpg",
         "name": "Tour Merch 2026 v3 Frente",
         "role": "front",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-poster-tour-argentina-v2--p40",
         "img": "images/tours/Tour_argentina/poster_tour_argentina_v2.jpg",
         "name": "Poster Tour Argentina v2",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-poster-tour-argentina-white--p40",
         "img": "images/tours/Tour_argentina/poster_tour_argentina_white.jpg",
         "name": "Poster Tour Argentina White",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-vic-celeste-y-blanco--p40",
         "img": "images/vic_rattlehead/vic_celeste_y_blanco.jpg",
         "name": "Vic Celeste y Blanco",
         "role": "front",
@@ -4416,6 +4567,7 @@
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-formaciones-2026--p40",
         "img": "images/musicians/formaciones/megadeth_2026_frente.jpg",
         "name": "Formaciones 2026 Frente",
         "role": "front",
@@ -4468,6 +4620,7 @@
     "img": "images/tours/Live/marty_dave.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-marty-dave--p300",
         "img": "images/tours/Live/marty_dave.jpg",
         "name": "marty_dave",
         "role": "front"
@@ -4539,6 +4692,7 @@
     "img": "images/tours/Live/peace_sells_live.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-peace-sells-live--p301",
         "img": "images/tours/Live/peace_sells_live.jpg",
         "name": "peace_sells_live",
         "role": "front"
@@ -4577,11 +4731,13 @@
     "img": "images/tours/Tour_2026/vic_tour_2026_v3.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-tour--vic-tour-2026-v3",
         "img": "images/tours/Tour_2026/vic_tour_2026_v3.jpg",
         "name": "v3",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-vic-tour--blanco-fmd",
         "img": "images/tours/Tour_2026/vic_tour_2026_blancoFMD.jpg",
         "name": "Blanco FMD",
         "role": "front"
@@ -4656,11 +4812,13 @@
     "img": "images/vic_rattlehead/vic_rattlehead_my_last_words.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-rattlehead-my-last-words--p304",
         "img": "images/vic_rattlehead/vic_rattlehead_my_last_words.jpg",
         "name": "Original",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-logo-gris-y-dorso-tecnopolis-2026--p304",
         "img": "images/vic_rattlehead/vic_my_last_words_logo_gris_doble.png",
         "name": "Logo Gris - Frente y dorso Tecnópolis 2026",
         "role": "front"
@@ -4697,6 +4855,7 @@
     "img": "images/vic_rattlehead/kimb_40_edition_v1.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-kimb-40-edition-v1--p314",
         "img": "images/vic_rattlehead/kimb_40_edition_v1.jpg",
         "name": "v1",
         "role": "front"
@@ -4750,16 +4909,19 @@
     "img": "images/vic_rattlehead/vic_darker_edition.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-darker-edition--p419",
         "img": "images/vic_rattlehead/vic_darker_edition.jpg",
         "name": "Darker Edition",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-original-patch--p419",
         "img": "images/vic_rattlehead/vic_original_patch.jpg",
         "name": "Original Patch",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-realistic-edition--p419",
         "img": "images/vic_rattlehead/vic_realistic_edition.jpg",
         "name": "Realistic Edition",
         "role": "front"
@@ -4803,6 +4965,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-militar-rattlehead--p420",
     "id": 420,
     "category": "VicRattlehead",
     "year": "2025",
@@ -4847,6 +5010,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-nuclear-vic-bomb--p423",
     "id": 423,
     "category": "VicRattlehead",
     "year": "2025",
@@ -4891,6 +5055,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-vic-the-arsenal-of-megadeth--p424",
     "id": 424,
     "category": "VicRattlehead",
     "year": "2026",
@@ -4937,6 +5102,7 @@
     "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
   },
   {
+    "designId": "cd-megadeth-vic-explosion--p425",
     "id": 425,
     "category": "VicRattlehead",
     "year": "2026",
@@ -4981,6 +5147,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-vic-face-black--p426",
     "id": 426,
     "category": "VicRattlehead",
     "year": "2026",
@@ -5025,6 +5192,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-vic-punk--p427",
     "id": 427,
     "category": "VicRattlehead",
     "year": "2026",
@@ -5071,6 +5239,7 @@
     "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
   },
   {
+    "designId": "cd-megadeth-vic-radioactivo--p428",
     "id": 428,
     "category": "VicRattlehead",
     "year": "2026",
@@ -5115,6 +5284,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-vic-symphony-music--p429",
     "id": 429,
     "category": "VicRattlehead",
     "year": "2026",
@@ -5161,6 +5331,7 @@
     "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
   },
   {
+    "designId": "cd-megadeth-vic-militar--vic-militar",
     "id": 430,
     "category": "VicRattlehead",
     "year": "2026",
@@ -5831,10 +6002,12 @@
     "img": "images/acdc/ac_dc_europe_84.jpg",
     "variants": [
       {
+        "designId": "cd-ac-dc-europe-84-original--p60",
         "img": "images/acdc/ac_dc_europe_84.jpg",
         "name": "Europe 84 Original"
       },
       {
+        "designId": "cd-ac-dc-europe-84-remaster--p60",
         "img": "images/acdc/ac_dc_europe_84_remaster.jpg",
         "name": "Europe 84 Remaster"
       }
@@ -5869,6 +6042,7 @@
     ]
   },
   {
+    "designId": "cd-almafuerte-en-vida--p5118",
     "id": 5118,
     "category": "Personalizados",
     "year": "2025",
@@ -5901,6 +6075,7 @@
     ]
   },
   {
+    "designId": "cd-amon-amarth-amon-amarth--p310",
     "id": 310,
     "category": "Personalizados",
     "year": "2025",
@@ -5933,6 +6108,7 @@
     ]
   },
   {
+    "designId": "cd-aphex-twin-aphex-twin--p5122",
     "id": 5122,
     "category": "Personalizados",
     "year": "2025",
@@ -5963,6 +6139,7 @@
     ]
   },
   {
+    "designId": "cd-personalizados-bifrost-argentina--p49",
     "id": 49,
     "category": "Personalizados",
     "year": "2025",
@@ -5994,6 +6171,7 @@
     "reviewStatus": "manual-review"
   },
   {
+    "designId": "cd-personalizados-calavera-guitar--p56",
     "id": 56,
     "category": "Personalizados",
     "year": "2025",
@@ -6025,6 +6203,7 @@
     "reviewStatus": "manual-review"
   },
   {
+    "designId": "cd-personalizados-diego-maradona--p5121",
     "id": 5121,
     "category": "Personalizados",
     "year": "2025",
@@ -6064,6 +6243,7 @@
     "img": "images/banda_sugeridas/down/down_frente.jpg",
     "variants": [
       {
+        "designId": "cd-down-down--p432",
         "img": "images/banda_sugeridas/down/down_frente.jpg",
         "name": "Frente"
       },
@@ -6098,6 +6278,7 @@
     ]
   },
   {
+    "designId": "cd-flema-flema--p51",
     "id": 51,
     "category": "Personalizados",
     "year": "2025",
@@ -6128,6 +6309,7 @@
     ]
   },
   {
+    "designId": "cd-personalizados-guitarrista-blues--p311",
     "id": 311,
     "category": "Personalizados",
     "year": "2025",
@@ -6167,10 +6349,12 @@
     "img": "images/personalizado/jason_becker.jpg",
     "variants": [
       {
+        "designId": "cd-jason-becker-jason-becker--p312",
         "img": "images/personalizado/jason_becker.jpg",
         "name": "Jason Becker"
       },
       {
+        "designId": "cd-jason-becker-jason-becker-th--p312",
         "img": "images/personalizado/jason_becker_th.jpg",
         "name": "Jason Becker TH"
       }
@@ -6209,6 +6393,7 @@
     "img": "images/personalizado/john_petrucci.jpg",
     "variants": [
       {
+        "designId": "cd-dream-theater-john-petrucci--p305",
         "img": "images/personalizado/john_petrucci.jpg",
         "name": "John Petrucci"
       },
@@ -6243,6 +6428,7 @@
     ]
   },
   {
+    "designId": "cd-judas-priest-judas-priest--p5120",
     "id": 5120,
     "category": "Personalizados",
     "year": "2025",
@@ -6275,6 +6461,7 @@
     ]
   },
   {
+    "designId": "cd-nirvana-kurt-nirvana--p41",
     "id": 41,
     "category": "Personalizados",
     "year": "2025",
@@ -6307,6 +6494,7 @@
     ]
   },
   {
+    "designId": "cd-motorhead-lemmy-stone-deaf-forever--p62",
     "id": 62,
     "category": "Personalizados",
     "year": "2026",
@@ -6349,6 +6537,7 @@
     "img": "images/personalizado/m'era_luna_logo.jpg",
     "variants": [
       {
+        "designId": "cd-personalizados-m-era-luna--p422",
         "img": "images/personalizado/m'era_luna_logo.jpg",
         "name": "Frente"
       },
@@ -6382,6 +6571,7 @@
     "reviewStatus": "manual-review"
   },
   {
+    "designId": "cd-motorhead-motorhead--p63",
     "id": 63,
     "category": "Personalizados",
     "year": "2026",
@@ -6416,6 +6606,7 @@
     ]
   },
   {
+    "designId": "cd-primal-fear-primal-fear--p59",
     "id": 59,
     "category": "Personalizados",
     "year": "2025",
@@ -6448,6 +6639,7 @@
     ]
   },
   {
+    "designId": "cd-saltatio-mortis-saltatio-mortis--p54",
     "id": 54,
     "category": "Personalizados",
     "year": "2025",
@@ -6480,6 +6672,7 @@
     ]
   },
   {
+    "designId": "cd-personalizados-slinka-mascota--p50",
     "id": 50,
     "category": "Personalizados",
     "year": "2025",
@@ -6511,6 +6704,7 @@
     "reviewStatus": "manual-review"
   },
   {
+    "designId": "cd-personalizados-stranger-things-original--p421",
     "id": 421,
     "category": "Personalizados",
     "year": "2025",
@@ -6604,6 +6798,7 @@
     ]
   },
   {
+    "designId": "cd-ramones-the-ramones--p57",
     "id": 57,
     "category": "Personalizados",
     "year": "2025",
@@ -6644,6 +6839,7 @@
     "img": "images/personalizado/wasp.jpg",
     "variants": [
       {
+        "designId": "cd-wasp-wasp--p58",
         "img": "images/personalizado/wasp.jpg",
         "name": "WASP"
       },
@@ -6686,6 +6882,7 @@
     "img": "images/personalizado/wasp_v2.jpg",
     "variants": [
       {
+        "designId": "cd-wasp-wasp-v2--p322",
         "img": "images/personalizado/wasp_v2.jpg",
         "name": "WASP v2"
       },
@@ -6720,6 +6917,7 @@
     ]
   },
   {
+    "designId": "cd-wintersun-wintersun--p53",
     "id": 53,
     "category": "Personalizados",
     "year": "2025",
@@ -6752,6 +6950,7 @@
     ]
   },
   {
+    "designId": "cd-kanonenfieber-argentina--p5130",
     "id": 5130,
     "category": "Personalizados",
     "year": "2026",
@@ -6795,6 +6994,7 @@
     "img": "images/metallica/metallica_kill_em_all_frente.jpg",
     "variants": [
       {
+        "designId": "cd-metallica-kill--p1059",
         "img": "images/metallica/metallica_kill_em_all_frente.jpg",
         "name": "Kill Frente"
       },
@@ -6803,6 +7003,7 @@
         "name": "Dorso"
       },
       {
+        "designId": "cd-metallica-kill-em-all--p1059",
         "img": "images/metallica/hoodie_metallica_kill_em_all.jpg",
         "name": "Kill 'Em All - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -6850,6 +7051,7 @@
     "img": "images/metallica/metallica_ride_the_classic.jpg",
     "variants": [
       {
+        "designId": "cd-metallica-ride-clasico--p1060",
         "img": "images/metallica/metallica_ride_the_classic.jpg",
         "name": "Ride ClÃ¡sico"
       },
@@ -6858,6 +7060,7 @@
         "name": "Dorso"
       },
       {
+        "designId": "cd-metallica-ride-mas-oscuro--p1060",
         "img": "images/metallica/metallica_ride_the_darker_light.jpg",
         "name": "Ride MÃ¡s Oscuro"
       },
@@ -6866,33 +7069,40 @@
         "name": "Dorso Oscuro"
       },
       {
+        "designId": "cd-metallica-ride-the-lightning--p1060",
         "img": "images/metallica/remera_metallica_ride_the_lightning.jpg",
         "name": "Ride the Lightning - Remera"
       },
       {
+        "designId": "cd-metallica-ride-the-lightning-v2--p1060",
         "img": "images/metallica/remera_metallica_ride_v2.jpg",
         "name": "Ride the Lightning V2 - Remera"
       },
       {
+        "designId": "cd-metallica-ride-the-lightning-v3--p1060",
         "img": "images/metallica/remera_metallica_ride_v3.jpg",
         "name": "Ride the Lightning V3 - Remera"
       },
       {
+        "designId": "cd-metallica-ride-the-lightning--p1060",
         "img": "images/metallica/hoodie_metallica_ride_the_lightning.jpg",
         "name": "Ride the Lightning - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-metallica-ride-the-lightning-v2--p1060",
         "img": "images/metallica/hoodie_metallica_ride_v2.jpg",
         "name": "Ride the Lightning V2 - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-metallica-band-1984--p1060",
         "img": "images/metallica/hoodie_metallica_ride_band_1984.jpg",
         "name": "Ride the Lightning Band 1984 - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-metallica-ride-the-lightning--p1060",
         "img": "images/metallica/buzo_metallica_ride_the_lightning.jpg",
         "name": "Ride the Lightning - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo"
@@ -6942,6 +7152,7 @@
     "img": "images/metallica/metallica_master_of_puppets_classic.jpg",
     "variants": [
       {
+        "designId": "cd-metallica-master-classic--p1061",
         "img": "images/metallica/metallica_master_of_puppets_classic.jpg",
         "name": "Master Classic"
       },
@@ -6950,6 +7161,7 @@
         "name": "Dorso"
       },
       {
+        "designId": "cd-metallica-master-realista--p1061",
         "img": "images/metallica/metallica_master_of_puppets_realistic.jpg",
         "name": "Master Realista",
         "stylePreviews": [
@@ -6967,6 +7179,7 @@
         "name": "Dorso Realista"
       },
       {
+        "designId": "cd-metallica-master-of-puppets--p1061",
         "img": "images/metallica/hoodie_metallica_master_of_puppets.jpg",
         "name": "Master of Puppets - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -7016,6 +7229,7 @@
     "img": "images/metallica/metallica_and_justice-classic.jpg",
     "variants": [
       {
+        "designId": "cd-metallica-justice-classic--p1062",
         "img": "images/metallica/metallica_and_justice-classic.jpg",
         "name": "Justice Classic"
       },
@@ -7024,10 +7238,12 @@
         "name": "Dorso"
       },
       {
+        "designId": "cd-metallica-efecto-cinematico--p1062",
         "img": "images/metallica/metallica_and_justice-cinematic_glow.jpg",
         "name": "Efecto CinemÃ¡tico"
       },
       {
+        "designId": "cd-metallica-sombras-oscuras--p1062",
         "img": "images/metallica/metallica_and_justice-heavy_shadows.jpg",
         "name": "Sombras Oscuras"
       },
@@ -7036,11 +7252,13 @@
         "name": "Dorso SombrÃ­o"
       },
       {
+        "designId": "cd-metallica-and-justice-for-all--p1062",
         "img": "images/metallica/hoodie_metallica_and_justice_for_all.jpg",
         "name": "...And Justice for All - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-metallica-and-justice-for-all-red--p1062",
         "img": "images/metallica/hoodie_metallica_ajfa_red.jpg",
         "name": "...And Justice for All Red - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -7129,16 +7347,19 @@
         "isNew": true
       },
       {
+        "designId": "cd-metallica-black-album--p1067",
         "img": "images/metallica/hoodie_metallica_black_album.jpg",
         "name": "Black Album - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-metallica-black-album-art--p1067",
         "img": "images/metallica/hoodie_metallica_black_album_art.jpg",
         "name": "Black Album Art - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-metallica-black-album-1992--p1067",
         "img": "images/metallica/hoodie_metallica_1992.jpg",
         "name": "Metallica 1992 - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -7220,6 +7441,7 @@
     ],
     "variants": [
       {
+        "designId": "cd-metallica-james-hetfield--p1063",
         "img": "images/metallica/hoodie_metallica_james_hetfield.jpg",
         "name": "James Hetfield - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -7235,6 +7457,7 @@
     "img": "images/vic_rattlehead/anatomy_of_vic_v1.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-anatomy-of-vic-v1--p1064",
         "img": "images/vic_rattlehead/anatomy_of_vic_v1.jpg",
         "name": "v1",
         "role": "front"
@@ -7306,11 +7529,13 @@
     "img": "images/vic_rattlehead/countdown_vic_v1.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-countdown-vic-v1--p5124",
         "img": "images/vic_rattlehead/countdown_vic_v1.jpg",
         "name": "v1",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-countdown-vic-v2--p5124",
         "img": "images/vic_rattlehead/countdown_vic_v2.jpg",
         "name": "v2",
         "role": "front"
@@ -7339,6 +7564,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-vic-kimb-vintage-real--p1066",
     "id": 1066,
     "category": "VicRattlehead",
     "year": "2026",
@@ -7394,6 +7620,7 @@
     "img": "images/vic_rattlehead/vic_terminator_frente.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-terminator--p5023",
         "img": "images/vic_rattlehead/vic_terminator_frente.jpg",
         "name": "Frente",
         "role": "front"
@@ -7451,10 +7678,12 @@
     "img": "images/avenged_sevenfold/ax7-v1.jpg",
     "variants": [
       {
+        "designId": "cd-avenged-sevenfold-collection-v1--p2001",
         "img": "images/avenged_sevenfold/ax7-v1.jpg",
         "name": "v1"
       },
       {
+        "designId": "cd-avenged-sevenfold-collection-v2--p2001",
         "img": "images/avenged_sevenfold/ax7-v2.jpg",
         "name": "v2"
       },
@@ -7469,26 +7698,32 @@
         "designId": "cd-avenged-sevenfold-collection-v4--p2001"
       },
       {
+        "designId": "cd-avenged-sevenfold-collection-v5--p2001",
         "img": "images/avenged_sevenfold/ax7-v5.jpg",
         "name": "v5"
       },
       {
+        "designId": "cd-avenged-sevenfold-collection-v6--p2001",
         "img": "images/avenged_sevenfold/ax7-v6.jpg",
         "name": "v6"
       },
       {
+        "designId": "cd-avenged-sevenfold-collection-v7--p2001",
         "img": "images/avenged_sevenfold/ax7-v7.jpg",
         "name": "v7"
       },
       {
+        "designId": "cd-avenged-sevenfold-collection-v8--p2001",
         "img": "images/avenged_sevenfold/ax7-v8.jpg",
         "name": "v8"
       },
       {
+        "designId": "cd-avenged-sevenfold-collection-v9--p2001",
         "img": "images/avenged_sevenfold/ax7-v9.jpg",
         "name": "v9"
       },
       {
+        "designId": "cd-avenged-sevenfold-collection-v10--p2001",
         "img": "images/avenged_sevenfold/ax7-v10.jpg",
         "name": "v10"
       },
@@ -7585,6 +7820,7 @@
     ]
   },
   {
+    "designId": "cd-alice-in-chains-alice-in-chains--p5001",
     "id": 5001,
     "category": "Bandas Sugeridas",
     "year": "2026",
@@ -7625,56 +7861,67 @@
     "img": "images/banda_sugeridas/angra/remera_angra_holy_land.jpg",
     "variants": [
       {
+        "designId": "cd-angra-temple-of-shadows-classic--p5002",
         "img": "images/banda_sugeridas/angra/angra_temple_of_shadows_.jpg",
         "name": "Angra Temple Of Shadows Classic - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-angra-rebirth-classic--p5002",
         "img": "images/banda_sugeridas/angra/angra_rebirth.jpg",
         "name": "Angra Rebirth Classic - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-angra-angels-cry-classic--p5002",
         "img": "images/banda_sugeridas/angra/angra_angels_cry.jpg",
         "name": "Angra Angels Cry Classic - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-angra-angels-cry--p5002",
         "img": "images/banda_sugeridas/angra/remera_angra_angels_cry.jpg",
         "name": "Angra Angels Cry - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-angra-holy-land--p5002",
         "img": "images/banda_sugeridas/angra/remera_angra_holy_land.jpg",
         "name": "Angra Holy Land - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-angra-holy-land-band--p5002",
         "img": "images/banda_sugeridas/angra/remera_angra_holy_land_band.jpg",
         "name": "Angra Holy Land Band - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-angra-holy-land-white--p5002",
         "img": "images/banda_sugeridas/angra/remera_angra_holy_land_white.jpg",
         "name": "Angra Holy Land White - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-angra-logo--p5002",
         "img": "images/banda_sugeridas/angra/remera_angra_logo.jpg",
         "name": "Angra Logo - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-angra-rebirth--p5002",
         "img": "images/banda_sugeridas/angra/remera_angra_rebirth.jpg",
         "name": "Angra Rebirth - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-angra-temple--p5002",
         "img": "images/banda_sugeridas/angra/remera_angra_temple.jpg",
         "name": "Angra Temple - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-angra-temple-tour--p5002",
         "img": "images/banda_sugeridas/angra/remera_angra_temple_tour.jpg",
         "name": "Angra Temple Tour - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -7716,14 +7963,17 @@
     "img": "images/banda_sugeridas/black_sabbath/black_sabbath.jpg",
     "variants": [
       {
+        "designId": "cd-black-sabbath-self-titled--p5003",
         "img": "images/banda_sugeridas/black_sabbath/black_sabbath.jpg",
         "name": "Self Titled"
       },
       {
+        "designId": "cd-black-sabbath-black-sabbath-v2--p5003",
         "img": "images/banda_sugeridas/black_sabbath/black_sabbath_v2.jpg",
         "name": "v2"
       },
       {
+        "designId": "cd-black-sabbath-tour--p5003",
         "img": "images/banda_sugeridas/black_sabbath/black_sabbath_tour.jpg",
         "name": "Tour Frente"
       },
@@ -7766,62 +8016,77 @@
     "img": "images/banda_sugeridas/def_leppard/def 8.jpg",
     "variants": [
       {
+        "designId": "cd-def-leppard-tour-2026--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 8.jpg",
         "name": "Def Leppard · Tour 2026"
       },
       {
+        "designId": "cd-def-leppard-hysteria--p5004",
         "img": "images/banda_sugeridas/def_leppard/def_leppard_hysteria.jpg",
         "name": "Hysteria"
       },
       {
+        "designId": "cd-def-leppard-pyromania--p5004",
         "img": "images/banda_sugeridas/def_leppard/def_leppard_pyromania.jpg",
         "name": "Pyromania"
       },
       {
+        "designId": "cd-def-leppard-hysteria-white--p5004",
         "img": "images/banda_sugeridas/def_leppard/def_leppard_hysteria_w.jpg",
         "name": "Hysteria White"
       },
       {
+        "designId": "cd-def-leppard-pyromania-white--p5004",
         "img": "images/banda_sugeridas/def_leppard/def_leppard_pyromania_w.jpg",
         "name": "Pyromania White"
       },
       {
+        "designId": "cd-def-leppard-shattered-logo--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 1.jpg",
         "name": "Def Leppard · Shattered Logo"
       },
       {
+        "designId": "cd-def-leppard-rock-till-you-drop-1983--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 2.jpg",
         "name": "Rock Till You Drop · 1983"
       },
       {
+        "designId": "cd-def-leppard-hysteria-1988-tour--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 3.jpg",
         "name": "Hysteria · 1988 Tour"
       },
       {
+        "designId": "cd-def-leppard-logo-clasico--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 4.jpg",
         "name": "Def Leppard · Logo clásico"
       },
       {
+        "designId": "cd-def-leppard-hysteria-leopardo-electrico--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 5.jpg",
         "name": "Hysteria · Leopardo eléctrico"
       },
       {
+        "designId": "cd-def-leppard-est-1977--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 6.jpg",
         "name": "Def Leppard · Est. 1977"
       },
       {
+        "designId": "cd-def-leppard-rock-brigade--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 7.jpg",
         "name": "Rock Brigade"
       },
       {
+        "designId": "cd-def-leppard-pyromania-leopardo--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 9.jpg",
         "name": "Pyromania · Leopardo"
       },
       {
+        "designId": "cd-def-leppard-hysteria-rock-brigade--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 10.jpg",
         "name": "Hysteria · Rock Brigade"
       },
       {
+        "designId": "cd-def-leppard-love-bites--p5004",
         "img": "images/banda_sugeridas/def_leppard/def 11.jpg",
         "name": "Love Bites"
       }
@@ -8235,18 +8500,22 @@
     "img": "images/banda_sugeridas/gojira/gojira_the_way.jpg",
     "variants": [
       {
+        "designId": "cd-gojira-the-way--p5006",
         "img": "images/banda_sugeridas/gojira/gojira_the_way.jpg",
         "name": "The Way"
       },
       {
+        "designId": "cd-gojira-from-mars-original--p5006",
         "img": "images/banda_sugeridas/gojira/gojira_from_mars_to_sirus_original.jpg",
         "name": "From Mars Original"
       },
       {
+        "designId": "cd-gojira-from-mars-to-sirius--p5006",
         "img": "images/banda_sugeridas/gojira/gojira_from_mars_to_sirus.jpg",
         "name": "From Mars to Sirius"
       },
       {
+        "designId": "cd-gojira-gojira-art--p5006",
         "img": "images/banda_sugeridas/gojira/gojira_art.jpg",
         "name": "Art"
       }
@@ -8283,14 +8552,17 @@
     "img": "images/banda_sugeridas/guns_and_roses/guns_use_your_illusion.jpg",
     "variants": [
       {
+        "designId": "cd-guns-n-roses-use-your-illusion--p5007",
         "img": "images/banda_sugeridas/guns_and_roses/guns_use_your_illusion.jpg",
         "name": "Use Your Illusion"
       },
       {
+        "designId": "cd-guns-n-roses-appetite-for-destruction--p5007",
         "img": "images/banda_sugeridas/guns_and_roses/guns_appetite_for_destruction.jpg",
         "name": "Appetite for Destruction"
       },
       {
+        "designId": "cd-guns-n-roses-clasico--p5007",
         "img": "images/banda_sugeridas/guns_and_roses/guns_and_roses.jpg",
         "name": "ClÃ¡sico"
       }
@@ -8319,6 +8591,7 @@
     ]
   },
   {
+    "designId": "cd-hawthorne-hawthorne--p5008",
     "id": 5008,
     "category": "Bandas Sugeridas",
     "year": "2026",
@@ -8357,6 +8630,7 @@
     "img": "images/banda_sugeridas/helloween/helloween_40_tour.jpg",
     "variants": [
       {
+        "designId": "cd-helloween-buenos-aires-2026--p5009-v1",
         "img": "images/banda_sugeridas/helloween/remera_helloween_bs_as.jpg",
         "name": "Helloween Buenos Aires 2026 - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -8389,11 +8663,13 @@
         "isNew": true
       },
       {
+        "designId": "cd-helloween-walls-of-jericho--p5009-v5",
         "img": "images/banda_sugeridas/helloween/remera_helloween_walls_of_jericho.jpg",
         "name": "Helloween Walls Of Jericho - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-helloween-keepers--p5009",
         "img": "images/banda_sugeridas/helloween/remera_helloween_keepers.jpg",
         "name": "Helloween Keepers - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -8407,16 +8683,19 @@
         "defaultPrintMode": "double"
       },
       {
+        "designId": "cd-helloween-helloween-2021--p5009",
         "img": "images/banda_sugeridas/helloween/remera_helloween_2021.jpg",
         "name": "Helloween 2021 - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-helloween-master--p5009",
         "img": "images/banda_sugeridas/helloween/remera_helloween_master.jpg",
         "name": "Helloween Master - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-helloween-the-time--p5009",
         "img": "images/banda_sugeridas/helloween/remera_helloween_the_time.jpg",
         "name": "Helloween The Time - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -10063,6 +10342,7 @@
     ]
   },
   {
+    "designId": "cd-lethal-lethal--p5011",
     "id": 5011,
     "category": "Bandas Sugeridas",
     "year": "2026",
@@ -10791,71 +11071,85 @@
     "img": "images/banda_sugeridas/tarja/remera_tarja_logo_2026.jpg",
     "variants": [
       {
+        "designId": "cd-tarja-turunen-tarja-logo-2026--p5039",
         "img": "images/banda_sugeridas/tarja/remera_tarja_logo_2026.jpg",
         "name": "Tarja Logo 2026 - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-filth-idc--p5039",
         "img": "images/banda_sugeridas/tarja/remera_tarja_filth_idc.jpg",
         "name": "Tarja Filth IDC - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-frission-noir--p5039",
         "img": "images/banda_sugeridas/tarja/remera_tarja_frission_noir.jpg",
         "name": "Tarja Frission Noir - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-spirits--p5039",
         "img": "images/banda_sugeridas/tarja/remera_tarja_spirits.jpg",
         "name": "Tarja Spirits - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-frission--p5039",
         "img": "images/banda_sugeridas/tarja/remera_tarja_frission.jpg",
         "name": "Tarja Frission - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-frission-v2--p5039",
         "img": "images/banda_sugeridas/tarja/remera_tarja_frission_v2.jpg",
         "name": "Tarja Frission V2 - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-live--p5039",
         "img": "images/banda_sugeridas/tarja/remera_tarja_live.jpg",
         "name": "Tarja Live - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-my-winter-storm--p5039",
         "img": "images/banda_sugeridas/tarja/remera_tarja_my_winter_storm.jpg",
         "name": "Tarja My Winter Storm - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-die-alive--p5039",
         "img": "images/banda_sugeridas/tarja/hoodie_tarja_die_alive.jpg",
         "name": "Tarja Die Alive - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-frission--p5039",
         "img": "images/banda_sugeridas/tarja/hoodie_tarja_frission.jpg",
         "name": "Tarja Frission - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-frission-v2--p5039",
         "img": "images/banda_sugeridas/tarja/hoodie_tarja_frission_v2.jpg",
         "name": "Tarja Frission V2 - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-my-winter-storm--p5039",
         "img": "images/banda_sugeridas/tarja/hoodie_tarja_my_winter_storm.jpg",
         "name": "Tarja My Winter Storm - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-frission--p5039",
         "img": "images/banda_sugeridas/tarja/buzo_tarja_frission.jpg",
         "name": "Tarja Frission - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo"
       },
       {
+        "designId": "cd-tarja-turunen-tarja-my-winter-storm--p5039",
         "img": "images/banda_sugeridas/tarja/buzo_tarja_my_winter_storm.jpg",
         "name": "Tarja My Winter Storm - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo"
@@ -10906,6 +11200,7 @@
     "img": "images/banda_sugeridas/epica/remera_epica_aspiral.jpg",
     "variants": [
       {
+        "designId": "cd-epica-aspiral--p5016",
         "img": "images/banda_sugeridas/epica/remera_epica_aspiral.jpg",
         "name": "Epica Aspiral - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -10935,6 +11230,7 @@
         "designId": "cd-epica-omega--p5016"
       },
       {
+        "designId": "cd-epica-omega-alive-dvd--p5016",
         "img": "images/banda_sugeridas/epica/remera_epica_omega_alive_dvd.jpg",
         "name": "Epica Omega Alive DVD - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -10969,26 +11265,31 @@
         "designId": "cd-epica-the-phantom-agony--p5016"
       },
       {
+        "designId": "cd-epica-omega--p5016",
         "img": "images/banda_sugeridas/epica/hoodie_epica_omega.jpg",
         "name": "Epica Omega - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-epica-the-holographic-principle--p5016",
         "img": "images/banda_sugeridas/epica/hoodie_epica_the_holographic_principle.jpg",
         "name": "Epica The Holographic Principle - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-epica-the-phantom-agony--p5016",
         "img": "images/banda_sugeridas/epica/hoodie_epica_the_phantom_agony.jpg",
         "name": "Epica The Phantom Agony - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-epica-20th-anniversary--p5016",
         "img": "images/banda_sugeridas/epica/buzo_epica_20th_anniversary.jpg",
         "name": "Epica 20th Anniversary - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo"
       },
       {
+        "designId": "cd-epica-the-quantum-enigma--p5016",
         "img": "images/banda_sugeridas/epica/buzo_epica_quantum_enigma.jpg",
         "name": "Epica The Quantum Enigma - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo"
@@ -11196,6 +11497,7 @@
         "designId": "cd-rhapsody-dawn-of-victory--p5083"
       },
       {
+        "designId": "cd-rhapsody-legendary-tales--p5083",
         "img": "images/banda_sugeridas/rhapsody/remera_rhapsody_legendary_tales.jpg",
         "name": "Rhapsody Legendary Tales - Remera",
         "garmentCategory": "Bandas Sugeridas",
@@ -11210,16 +11512,19 @@
         ]
       },
       {
+        "designId": "cd-rhapsody-legendary-years--p5083",
         "img": "images/banda_sugeridas/rhapsody/remera_rhapsody_legendary_years.jpg",
         "name": "Rhapsody Legendary Years - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-rhapsody-power-of-the-dragon-flame--p5083",
         "img": "images/banda_sugeridas/rhapsody/remera_rhapsody_power_of_the_dragon_flame.jpg",
         "name": "Rhapsody Power Of The Dragon Flame - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-rhapsody-rain-of-a-thousand-flames--p5083",
         "img": "images/banda_sugeridas/rhapsody/remera_rhapsody_raind_of_a_thounsand_flames.jpg",
         "name": "Rhapsody Rain Of A Thousand Flames - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -11231,11 +11536,13 @@
         "designId": "cd-rhapsody-symphony-of-enchanted-lands--p5083"
       },
       {
+        "designId": "cd-rhapsody-symphony-of-enchanted-lands-ii--p5083",
         "img": "images/banda_sugeridas/rhapsody/remera_rhapsody_symphony_of_enchanted_lands_II.jpg",
         "name": "Rhapsody Symphony Of Enchanted Lands II - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-rhapsody-tales-from-the-emerald-sword-saga--p5083",
         "img": "images/banda_sugeridas/rhapsody/remera_rhapsody_tales_from_the_emerald_sword_saga.jpg",
         "name": "Rhapsody Tales From The Emerald Sword Saga - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -11247,36 +11554,43 @@
         "designId": "cd-rhapsody-triumph-or-agony--p5083"
       },
       {
+        "designId": "cd-rhapsody-holy-thunderforce--p5083",
         "img": "images/banda_sugeridas/rhapsody/remera_rhapsody_holy_thunderforce.jpg",
         "name": "Rhapsody Holy Thunderforce - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-rhapsody-dawn-of-victory--p5083",
         "img": "images/banda_sugeridas/rhapsody/hoodie_rhapsody_dawn_of_victory.jpg",
         "name": "Rhapsody Dawn Of Victory - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-rhapsody-power-of-the-dragon-flame--p5083",
         "img": "images/banda_sugeridas/rhapsody/hoodie_rhapsody_power_of_the_dragon_flame.jpg",
         "name": "Rhapsody Power Of The Dragon Flame - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-rhapsody-rain-of-a-thousand-flames--p5083",
         "img": "images/banda_sugeridas/rhapsody/hoodie_rhapsody_raind_of_a_thounsand_flames.jpg",
         "name": "Rhapsody Rain Of A Thousand Flames - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-rhapsody-legendary-years--p5083",
         "img": "images/banda_sugeridas/rhapsody/buzo_rhapsody_legendary_years.jpg",
         "name": "Rhapsody Legendary Years - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo"
       },
       {
+        "designId": "cd-rhapsody-symphony-of-enchanted-lands-ii--p5083",
         "img": "images/banda_sugeridas/rhapsody/buzo_rhapsody_symphony_of_enchanted_lands_II.jpg",
         "name": "Rhapsody Symphony Of Enchanted Lands II - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo"
       },
       {
+        "designId": "cd-rhapsody-triumph-or-agony--p5083",
         "img": "images/banda_sugeridas/rhapsody/buzo_rhapsody_triumph_or_agony.jpg",
         "name": "Rhapsody Triumph Or Agony - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo"
@@ -11394,26 +11708,31 @@
     "img": "images/banda_sugeridas/devin_townsend/remera_devin_townsend_empath.jpg",
     "variants": [
       {
+        "designId": "cd-devin-townsend-empath--p5000",
         "img": "images/banda_sugeridas/devin_townsend/remera_devin_townsend_empath.jpg",
         "name": "Devin Townsend Empath - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-devin-townsend-deconstruction--p5000",
         "img": "images/banda_sugeridas/devin_townsend/remera_devin_townsend_deconstruction.jpg",
         "name": "Devin Townsend Deconstruction - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-devin-townsend-epicloud--p5000",
         "img": "images/banda_sugeridas/devin_townsend/remera_devin_townsend_epicloud.jpg",
         "name": "Devin Townsend Epicloud - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-devin-townsend-transcendence--p5000",
         "img": "images/banda_sugeridas/devin_townsend/remera_devin_townsend_transcendence.jpg",
         "name": "Devin Townsend Transcendence - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-devin-townsend-ziltoid--p5000",
         "img": "images/banda_sugeridas/devin_townsend/remera_devin_townsend_ziltoid.jpg",
         "name": "Devin Townsend Ziltoid - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -11495,26 +11814,31 @@
         "designId": "cd-ozzy-osbourne-the-ultimate-sin--p5013"
       },
       {
+        "designId": "cd-ozzy-osbourne-ozzy--p5013",
         "img": "images/banda_sugeridas/ozzy/hoodie_ozzy.jpg",
         "name": "Ozzy - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-ozzy-osbourne-blizzard-of-ozz--p5013",
         "img": "images/banda_sugeridas/ozzy/hoodie_ozzy_blizzard.jpg",
         "name": "Blizzard of Ozz - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-ozzy-osbourne-diary-of-a-madman--p5013",
         "img": "images/banda_sugeridas/ozzy/hoodie_ozzy_diary_of_a_madman.jpg",
         "name": "Diary of a Madman - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-ozzy-osbourne-ozzy--p5013",
         "img": "images/banda_sugeridas/ozzy/buzo_ozzy.jpg",
         "name": "Ozzy - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo"
       },
       {
+        "designId": "cd-ozzy-osbourne-bark-at-the-moon--p5013",
         "img": "images/banda_sugeridas/ozzy/buzo_bark_at_the_moon.jpg",
         "name": "Bark at the Moon - Buzo cuello redondo",
         "garmentCategory": "Buzo Cuello Redondo"
@@ -11532,6 +11856,7 @@
         "modalOrder": -20
       },
       {
+        "designId": "cd-ozzy-osbourne-blizzard-of-ozz-luna-azul--p5013",
         "img": "images/banda_sugeridas/ozzy/Blizzard-Mock-FRENTE.jpg",
         "name": "Blizzard of Ozz - Luna azul",
         "publicName": "Blizzard of Ozz - Luna azul",
@@ -11594,6 +11919,7 @@
         "modalOrder": -20
       },
       {
+        "designId": "cd-ozzy-osbourne-logo-ozzy-osbourne--p5013",
         "img": "images/banda_sugeridas/ozzy/ozzy-logo-Mock-FRENTE.jpg",
         "name": "Logo Ozzy Osbourne - Remera",
         "publicName": "Logo Ozzy Osbourne",
@@ -11602,6 +11928,7 @@
         "defaultPrintMode": "simple"
       },
       {
+        "designId": "cd-ozzy-osbourne-calavera-alada--p5013",
         "img": "images/banda_sugeridas/ozzy/skull-Mock-FRENTE.jpg",
         "name": "Calavera alada - Remera",
         "publicName": "Calavera alada",
@@ -11662,6 +11989,7 @@
     ]
   },
   {
+    "designId": "cd-rammstein-red-bars--p5014",
     "id": 5014,
     "category": "Bandas Sugeridas",
     "year": "2026",
@@ -11734,40 +12062,48 @@
     ],
     "variants": [
       {
+        "designId": "cd-sepultura-roots--p5015",
         "img": "images/banda_sugeridas/sepultura/sepultura_roots.jpg",
         "name": "Sepultura Roots - Remera"
       },
       {
+        "designId": "cd-sepultura-logo--p5015",
         "img": "images/banda_sugeridas/sepultura/hoodie_sepultura_logo.jpg",
         "name": "Sepultura Logo - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-sepultura-morbid-visions--p5015",
         "img": "images/banda_sugeridas/sepultura/hoodie_sepultura_morbid_visions.jpg",
         "name": "Sepultura Morbid Visions - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-sepultura-schizophrenia--p5015",
         "img": "images/banda_sugeridas/sepultura/hoodie_sepultura_schizophrenia.jpg",
         "name": "Sepultura Schizophrenia - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-sepultura-beneath-the-remains--p5015",
         "img": "images/banda_sugeridas/sepultura/hoodie_sepultura_beneath_the_remains.jpg",
         "name": "Sepultura Beneath the Remains - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-sepultura-arise--p5015",
         "img": "images/banda_sugeridas/sepultura/hoodie_sepultura_arise.jpg",
         "name": "Sepultura Arise - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-sepultura-chaos-a-d--p5015",
         "img": "images/banda_sugeridas/sepultura/hoodie_sepultura_chaos_a_d.jpg",
         "name": "Sepultura Chaos A.D. - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-sepultura-roots--p5015",
         "img": "images/banda_sugeridas/sepultura/hoodie_sepultura_roots.jpg",
         "name": "Sepultura Roots - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -13424,6 +13760,7 @@
     "img": "images/banda_sugeridas/sodom/sodom_agent_orange.jpg",
     "variants": [
       {
+        "designId": "cd-sodom-agent-orange--p5017",
         "img": "images/banda_sugeridas/sodom/sodom_agent_orange.jpg",
         "name": "Frente"
       },
@@ -13470,6 +13807,7 @@
     "img": "images/banda_sugeridas/sodom/sodom_frente.jpg",
     "variants": [
       {
+        "designId": "cd-sodom-logo--p5117",
         "img": "images/banda_sugeridas/sodom/sodom_frente.jpg",
         "name": "Frente"
       },
@@ -13502,6 +13840,7 @@
     ]
   },
   {
+    "designId": "cd-sundenrausch-sundenrausch--p5018",
     "id": 5018,
     "category": "Bandas Sugeridas",
     "year": "2026",
@@ -13540,20 +13879,24 @@
     "img": "images/banda_sugeridas/testament/testament_souls_black.jpg",
     "variants": [
       {
+        "designId": "cd-testament-souls-of-black--p5123",
         "img": "images/banda_sugeridas/testament/testament_souls_black.jpg",
         "name": "Souls of Black",
         "color": "negro",
         "defaultPrintMode": "simple"
       },
       {
+        "designId": "cd-testament-the-new-order--p5123",
         "img": "images/banda_sugeridas/testament/testament_the_new_order.jpg",
         "name": "The New Order"
       },
       {
+        "designId": "cd-testament-the-legacy--p5123",
         "img": "images/banda_sugeridas/testament/testament_the_legacy.jpg",
         "name": "The Legacy"
       },
       {
+        "designId": "cd-testament-brotherhood-of-the-snake--p5123",
         "img": "images/banda_sugeridas/testament/testament_brootherhood_of_the_snake.jpg",
         "name": "Brotherhood of the Snake"
       },
@@ -13640,10 +13983,12 @@
     "img": "images/banda_sugeridas/cacophony/cacophony_sms.jpg",
     "variants": [
       {
+        "designId": "cd-cacophony-cacophony-sms--p5200",
         "img": "images/banda_sugeridas/cacophony/cacophony_sms.jpg",
         "name": "SMS"
       },
       {
+        "designId": "cd-cacophony-sms-circular--p5200",
         "img": "images/banda_sugeridas/cacophony/cacophony_sms_circular.jpg",
         "name": "SMS Circular"
       }
@@ -13680,18 +14025,22 @@
     "img": "images/singles/killing_time.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-the-sick-the-dying-and-the-dead--killing-time",
         "img": "images/singles/killing_time.jpg",
         "name": "Killing Time"
       },
       {
+        "designId": "cd-megadeth-the-sick-the-dying-and-the-dead--life-in-hell",
         "img": "images/singles/life_in_hell.jpg",
         "name": "Life in Hell"
       },
       {
+        "designId": "cd-megadeth-the-sick-the-dying-and-the-dead--night-stalkers",
         "img": "images/singles/night_stalkers.jpg",
         "name": "Night Stalkers"
       },
       {
+        "designId": "cd-megadeth-the-sick-the-dying-and-the-dead--the-sick-the-dying-and-the-dead",
         "img": "images/singles/the_sick_the_dying_and_the_dead.jpg",
         "name": "The Sick, The Dying and The Dead"
       },
@@ -13748,11 +14097,13 @@
     "img": "images/vic_rattlehead/ts_v1.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-the-sick-trono-v1--p5024",
         "img": "images/vic_rattlehead/ts_v1.jpg",
         "name": "v1",
         "role": "front"
       },
       {
+        "designId": "cd-megadeth-vic-the-sick-trono-v2--p5024",
         "img": "images/vic_rattlehead/ts_v2.jpg",
         "name": "v2",
         "role": "front"
@@ -13809,6 +14160,7 @@
     "img": "images/vic_rattlehead/vic_rust_muro.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-rust-muro--p5025",
         "img": "images/vic_rattlehead/vic_rust_muro.jpg",
         "name": "Frente",
         "role": "front"
@@ -13860,6 +14212,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-vic-helicopter--p5026",
     "id": 5026,
     "category": "VicRattlehead",
     "year": "2026",
@@ -13906,6 +14259,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-vic-bad-omen--p5027",
     "id": 5027,
     "category": "VicRattlehead",
     "year": "2026",
@@ -13956,6 +14310,7 @@
     "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
   },
   {
+    "designId": "cd-megadeth-vic-set-the-world-afire--p5028",
     "id": 5028,
     "category": "VicRattlehead",
     "year": "2026",
@@ -14014,6 +14369,7 @@
     "img": "images/vic_rattlehead/vic_sells.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-sells-v1--p5029",
         "img": "images/vic_rattlehead/vic_sells.jpg",
         "name": "v1",
         "role": "front"
@@ -14071,6 +14427,7 @@
     "img": "images/banda_sugeridas/black_label/Frente_black_label.jpg",
     "variants": [
       {
+        "designId": "cd-black-label-society-black-label--p5031",
         "img": "images/banda_sugeridas/black_label/Frente_black_label.jpg",
         "name": "Frente"
       },
@@ -14209,6 +14566,7 @@
     "img": "images/iron_maiden/iron_maiden_the_book.jpg",
     "variants": [
       {
+        "designId": "cd-iron-maiden-the-book-of-souls-v2--p5034",
         "img": "images/iron_maiden/iron_maiden_the_book.jpg",
         "name": "The Book of Souls V2"
       }
@@ -14247,6 +14605,7 @@
     "img": "images/iron_maiden/iron_maiden_brave.jpg",
     "variants": [
       {
+        "designId": "cd-iron-maiden-brave-new-world--p5035",
         "img": "images/iron_maiden/iron_maiden_brave.jpg",
         "name": "Brave New World"
       }
@@ -14285,6 +14644,7 @@
     "img": "images/iron_maiden/iron_maiden_killers_frente.jpg",
     "variants": [
       {
+        "designId": "cd-iron-maiden-killers--p5036",
         "img": "images/iron_maiden/iron_maiden_killers_frente.jpg",
         "name": "Frente"
       },
@@ -14428,6 +14788,7 @@
     "img": "images/vic_rattlehead/vic_peace_25_black.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-vic-peace-25-black--p5051",
         "img": "images/vic_rattlehead/vic_peace_25_black.jpg",
         "name": "Black",
         "role": "front",
@@ -14435,6 +14796,7 @@
         "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
       },
       {
+        "designId": "cd-megadeth-vic-peace-25-white--p5051",
         "img": "images/vic_rattlehead/vic_peace_25_white.jpg",
         "name": "White",
         "role": "front"
@@ -14481,6 +14843,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-ac-dc-angus-young-v1--p5040",
     "id": 5040,
     "category": "AC/DC",
     "year": "2026",
@@ -14515,6 +14878,7 @@
     ]
   },
   {
+    "designId": "cd-ac-dc-black-ice--p5041",
     "id": 5041,
     "category": "AC/DC",
     "year": "2026",
@@ -14549,6 +14913,7 @@
     ]
   },
   {
+    "designId": "cd-ac-dc-fly-on-the-wall--p5042",
     "id": 5042,
     "category": "AC/DC",
     "year": "2026",
@@ -14624,10 +14989,12 @@
     ],
     "variants": [
       {
+        "designId": "cd-ac-dc-for-those-remastered--p5043",
         "img": "images/acdc/for_those_remastered.jpg",
         "name": "For Those Remastered"
       },
       {
+        "designId": "cd-ac-dc-for-those-about-to-rock--p5043",
         "img": "images/acdc/hoodie_acdc_for_those_about_to_rock.jpg",
         "name": "For Those About to Rock - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -14643,6 +15010,7 @@
     "img": "images/acdc/let_there_black.jpg",
     "variants": [
       {
+        "designId": "cd-ac-dc-let-there-be-rock-black--p5044",
         "img": "images/acdc/let_there_black.jpg",
         "name": "Frente"
       },
@@ -14687,6 +15055,7 @@
     "img": "images/acdc/let_there_white.jpg",
     "variants": [
       {
+        "designId": "cd-ac-dc-let-there-be-rock-white--p5045",
         "img": "images/acdc/let_there_white.jpg",
         "name": "Frente"
       },
@@ -14764,10 +15133,12 @@
     ],
     "variants": [
       {
+        "designId": "cd-ac-dc-highway-to-hell-v1--p5046",
         "img": "images/acdc/highway_v1.jpg",
         "name": "Highway to Hell V1"
       },
       {
+        "designId": "cd-ac-dc-highway-to-hell--p5046",
         "img": "images/acdc/hoodie_acdc_highway_to_hell.jpg",
         "name": "Highway to Hell - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -14783,6 +15154,7 @@
     "img": "images/acdc/acdc_argentina.jpg",
     "variants": [
       {
+        "designId": "cd-ac-dc-argentina--p5047",
         "img": "images/acdc/acdc_argentina.jpg",
         "name": "Frente"
       },
@@ -14822,6 +15194,7 @@
     ]
   },
   {
+    "designId": "cd-ac-dc-for-those-angus--p5048",
     "id": 5048,
     "category": "AC/DC",
     "year": "2026",
@@ -14899,10 +15272,12 @@
     ],
     "variants": [
       {
+        "designId": "cd-ac-dc-high-voltage--p5049",
         "img": "images/acdc/acdc_high_voltage.jpg",
         "name": "High Voltage"
       },
       {
+        "designId": "cd-ac-dc-high-voltage--p5049",
         "img": "images/acdc/hoodie_acdc_high_voltaje.jpg",
         "name": "High Voltage - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -14910,6 +15285,7 @@
     ]
   },
   {
+    "designId": "cd-ac-dc-power-up--p5127",
     "id": 5127,
     "category": "AC/DC",
     "year": "2026",
@@ -14944,6 +15320,7 @@
     ]
   },
   {
+    "designId": "cd-ac-dc-angus-black-white--p5128",
     "id": 5128,
     "category": "AC/DC",
     "year": "2026",
@@ -14978,6 +15355,7 @@
     ]
   },
   {
+    "designId": "cd-ac-dc-highway-circular--p5052",
     "id": 5052,
     "category": "AC/DC",
     "year": "2026",
@@ -15021,6 +15399,7 @@
     "img": "images/acdc/are_you_ready.jpg",
     "variants": [
       {
+        "designId": "cd-ac-dc-are-you-ready--p5102",
         "img": "images/acdc/are_you_ready.jpg",
         "name": "Frente"
       },
@@ -15029,6 +15408,7 @@
         "name": "Dorso"
       },
       {
+        "designId": "cd-ac-dc-are-you-ready--p5102",
         "img": "images/acdc/hoodie_acdc_are_you_ready.jpg",
         "name": "Are You Ready - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -15078,6 +15458,7 @@
     "img": "images/acdc/acdc_pwrup.jpg",
     "variants": [
       {
+        "designId": "cd-ac-dc-pwr-up--p5103",
         "img": "images/acdc/acdc_pwrup.jpg",
         "name": "Frente"
       },
@@ -15192,6 +15573,7 @@
     "img": "images/acdc/angus_young_electric.jpg",
     "variants": [
       {
+        "designId": "cd-ac-dc-angus-electric--p6011",
         "img": "images/acdc/angus_young_electric.jpg",
         "name": "Angus Electric"
       }
@@ -15232,6 +15614,7 @@
     "img": "images/singles/hangar_18_single_frente.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-hangar-18--p5053",
         "img": "images/singles/hangar_18_single_frente.jpg",
         "name": "Frente",
         "stylePreviews": [{ "img": "images/remeras sin mangas/megadeth_sin_mangas/HANGAR SINGLE.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Rust in Peace circular" }]
@@ -15241,6 +15624,7 @@
         "name": "Dorso"
       },
       {
+        "designId": "cd-megadeth-hangar-18-fmd--p5053",
         "img": "images/singles/hangar_18.png",
         "name": "FMD"
       },
@@ -15302,6 +15686,7 @@
     "img": "images/singles/lucretia.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-lucretia--p6031",
         "img": "images/singles/lucretia.jpg",
         "name": "Lucretia"
       }
@@ -15346,6 +15731,7 @@
     "fmdBadgeDescription": "Creación exclusiva FMD con identidad propia y presencia fuerte en prenda."
   },
   {
+    "designId": "cd-megadeth-vic-black-friday--p5054",
     "id": 5054,
     "category": "VicRattlehead",
     "year": "2026",
@@ -15410,6 +15796,7 @@
         "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
       },
       {
+        "designId": "cd-megadeth-vic-friends-fmd-edition--p6023",
         "img": "images/vic_rattlehead/vic_and_friends_original.jpg",
         "name": "Original",
         "role": "front"
@@ -15466,6 +15853,7 @@
     "img": "images/vic_rattlehead/vic_demons.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-demons--p6024",
         "img": "images/vic_rattlehead/vic_demons.jpg",
         "name": "Demons",
         "role": "front"
@@ -15518,10 +15906,12 @@
     "img": "images/orígenes/frente_blanca_v1.png",
     "variants": [
       {
+        "designId": "cd-megadeth-blanca-v1--p6022",
         "img": "images/orígenes/frente_blanca_v1.png",
         "name": "Blanca â€” Frente V1"
       },
       {
+        "designId": "cd-megadeth-blanca-v2--p6022",
         "img": "images/orígenes/frente_blanca_v2.png",
         "name": "Blanca â€” Frente V2"
       },
@@ -15530,10 +15920,12 @@
         "name": "Blanca â€” Dorso Flyer 1984"
       },
       {
+        "designId": "cd-megadeth-negra-v1--p6022",
         "img": "images/orígenes/frente_negra_v1.png",
         "name": "Negra â€” Frente V1"
       },
       {
+        "designId": "cd-megadeth-negra-fmd-edition--p6022",
         "img": "images/orígenes/frente_negra_fmd_edition.png",
         "name": "Negra â€” FMD Edition"
       },
@@ -15584,29 +15976,35 @@
     "img": "images/hoddies_fmd/killing_original.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-killing-original--p5057-v1",
         "img": "images/hoddies_fmd/killing_original.jpg",
         "name": "Hoodie Killing Original"
       },
       {
+        "designId": "cd-megadeth-killing-remaster--p5057",
         "img": "images/hoddies_fmd/killing_remaster.jpg",
         "name": "Hoodie Killing Remaster"
       },
       {
+        "designId": "cd-megadeth-killing-original--p5057-v3",
         "img": "images/albums/Killing_Is_my_bussines/hoodie_killing_original.jpg",
         "name": "Killing Original - Hoodie",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-killing-v1--p5057",
         "img": "images/albums/Killing_Is_my_bussines/hoodie_killing_v1.jpg",
         "name": "Killing V1 - Hoodie",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-killing-fmd--p5057",
         "img": "images/albums/Killing_Is_my_bussines/hoodie_killing_fmd.jpg",
         "name": "Killing FMD - Hoodie",
         "isNew": true
       },
       {
+        "designId": "cd-megadeth-killing-retro-fmd--p5057",
         "img": "images/albums/Killing_Is_my_bussines/hoodie_killing_retro_fmd.jpg",
         "name": "Killing Retro FMD - Hoodie",
         "isNew": true
@@ -15647,6 +16045,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-peace-sells--peace-sells",
     "id": 5061,
     "category": "Hoodies FMD",
     "year": "1986",
@@ -15688,6 +16087,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-dave-sfsgsw-era--p5056",
     "id": 5056,
     "category": "Hoodies FMD",
     "year": "1988",
@@ -15729,6 +16129,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-rust-in-peace--rust-in-peace",
     "id": 5062,
     "category": "Hoodies FMD",
     "year": "1990",
@@ -15770,6 +16171,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-rust-in-peace--rust-in-peace-1990",
     "id": 5071,
     "category": "Hoodies FMD",
     "year": "1990",
@@ -15820,10 +16222,12 @@
     "img": "images/hoddies_fmd/countdown.jpg",
     "variants": [
       {
+        "designId": "cd-megadeth-countdown--p5055",
         "img": "images/hoddies_fmd/countdown.jpg",
         "name": "Countdown"
       },
       {
+        "designId": "cd-megadeth-countdown-v2--p5055",
         "img": "images/hoddies_fmd/countdown_v2.jpg",
         "name": "Countdown v2"
       }
@@ -15863,6 +16267,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-youthanasia--youthanasia",
     "id": 5064,
     "category": "Hoodies FMD",
     "year": "1994",
@@ -15904,6 +16309,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-cryptic-writings--cryptic-writings",
     "id": 5065,
     "category": "Hoodies FMD",
     "year": "1997",
@@ -15945,6 +16351,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-dystopia--dystopia",
     "id": 5066,
     "category": "Hoodies FMD",
     "year": "2016",
@@ -15986,6 +16393,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-final--p5059",
     "id": 5059,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16025,6 +16433,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-megadeth-blanco--blanco",
     "id": 5060,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16064,6 +16473,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-vic-father--p5063",
     "id": 5063,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16103,6 +16513,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-made-to-kill--p5067",
     "id": 5067,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16143,6 +16554,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-i-don-t-care--p5068",
     "id": 5068,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16183,6 +16595,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-let-there-be-shred--p5069",
     "id": 5069,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16223,6 +16636,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-tipping-point--p5070",
     "id": 5070,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16263,6 +16677,7 @@
     "curationNotes": "Clasificación basada en metadata y revisión existente"
   },
   {
+    "designId": "cd-megadeth-vic-promo-tour-2026--p5072",
     "id": 5072,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16307,6 +16722,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-vic-digital-dlb--p5073",
     "id": 5073,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16347,6 +16763,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-merch-tour-v1--p5074",
     "id": 5074,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16391,6 +16808,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-vic-militar--vic-militar",
     "id": 5075,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16433,6 +16851,7 @@
     "fmdBadgeDescription": "Creación exclusiva FMD con Vic como protagonista, pensada para una presencia fuerte y de colección."
   },
   {
+    "designId": "cd-megadeth-guitarra-argentina--guitarra-argentina",
     "id": 5076,
     "category": "Hoodies FMD",
     "year": "2026",
@@ -16479,6 +16898,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-black-label-society-black-label--p6001",
     "id": 6001,
     "category": "Hoodies Otras Bandas",
     "year": "2026",
@@ -16511,6 +16931,7 @@
     ]
   },
   {
+    "designId": "cd-exodus-exodus--p6003",
     "id": 6003,
     "category": "Hoodies Otras Bandas",
     "year": "2026",
@@ -16724,6 +17145,7 @@
     ]
   },
   {
+    "designId": "cd-sepultura-sepultura--p6012",
     "id": 6012,
     "category": "Hoodies Otras Bandas",
     "year": "2026",
@@ -16759,6 +17181,7 @@
     ]
   },
   {
+    "designId": "cd-death-death--p6016",
     "id": 6016,
     "category": "Hoodies Otras Bandas",
     "year": "2026",
@@ -16790,6 +17213,7 @@
     ]
   },
   {
+    "designId": "cd-rhapsody-rhapsody-v1--p6017",
     "id": 6017,
     "category": "Hoodies Otras Bandas",
     "year": "2026",
@@ -16821,6 +17245,7 @@
     ]
   },
   {
+    "designId": "cd-black-sabbath-the-end--p6018",
     "id": 6018,
     "category": "Hoodies Otras Bandas",
     "year": "2026",
@@ -16854,6 +17279,7 @@
     ]
   },
   {
+    "designId": "cd-black-sabbath-tour--p6019",
     "id": 6019,
     "category": "Hoodies Otras Bandas",
     "year": "2026",
@@ -16891,6 +17317,7 @@
     ]
   },
   {
+    "designId": "cd-ac-dc-are-you-ready--p6021",
     "id": 6021,
     "category": "Hoodies Otras Bandas",
     "year": "2026",
@@ -16926,6 +17353,7 @@
     ]
   },
   {
+    "designId": "cd-megadeth-rust-in-peace--rust-in-peace-fmd",
     "id": 7001,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -16974,6 +17402,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-rust-in-peace--rust-in-peace",
     "id": 7002,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -17019,6 +17448,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-rust-formation-fmd--p7003",
     "id": 7003,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -17067,6 +17497,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-countdown-to-extinction--countdown-to-extinction-fmd",
     "id": 7004,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -17115,6 +17546,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-killing-is-my-business-fmd--p7005",
     "id": 7005,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -17163,6 +17595,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-so-far-so-good--so-far-so-good-fmd",
     "id": 7006,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -17211,6 +17644,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-youthanasia--youthanasia-fmd",
     "id": 7007,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -17259,6 +17693,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-dave-mustaine-fmd--p7008",
     "id": 7008,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -17305,6 +17740,7 @@
     "curationNotes": "Revisar sección propuesta: dave_mustaine"
   },
   {
+    "designId": "cd-megadeth-guitarra-argentina--guitarra-argentina-fmd",
     "id": 7009,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -17356,6 +17792,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-megadeth-tour--tour-fmd",
     "id": 7010,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -17522,6 +17959,7 @@
     "legacyCategory": "Buzo Cuello Redondo"
   },
   {
+    "designId": "cd-megadeth-megadeth-blanco--blanco-fmd",
     "id": 7014,
     "category": "Buzo Cuello Redondo",
     "year": "2026",
@@ -17568,6 +18006,7 @@
     "curationNotes": "Corrección curatorial confirmada por Fernando en Sprint 3.3"
   },
   {
+    "designId": "cd-iron-maiden-eddie-argentina-v1-fmd--p7015",
     "id": 7015,
     "category": "Iron Maiden",
     "year": "2026",
@@ -17604,6 +18043,7 @@
     "legacyCategory": "Iron Maiden"
   },
   {
+    "designId": "cd-iron-maiden-eddie-argentina-v2-fmd--p7016",
     "id": 7016,
     "category": "Iron Maiden",
     "year": "2026",
@@ -17642,6 +18082,7 @@
     "legacyCategory": "Iron Maiden"
   },
   {
+    "designId": "cd-iron-maiden-eddie-fmd--p7017",
     "id": 7017,
     "category": "Iron Maiden",
     "year": "2026",
@@ -17678,6 +18119,7 @@
     "legacyCategory": "Iron Maiden"
   },
   {
+    "designId": "cd-iron-maiden-eddie-bass-fmd--p7018",
     "id": 7018,
     "category": "Iron Maiden",
     "year": "2026",
@@ -17769,6 +18211,7 @@
     "legacyCategory": "Iron Maiden"
   },
   {
+    "designId": "cd-iron-maiden-eddie-la-momia-fmd--p7020",
     "id": 7020,
     "category": "Iron Maiden",
     "year": "2026",
@@ -17815,6 +18258,7 @@
     "img": "images/iron_maiden/eddie_run_for_your_lives_tour/fmd_eddie_run_for_frente.jpg",
     "variants": [
       {
+        "designId": "cd-iron-maiden-eddie-run-for-fmd--p7021",
         "img": "images/iron_maiden/eddie_run_for_your_lives_tour/fmd_eddie_run_for_frente.jpg",
         "name": "Frente",
         "role": "front"
@@ -17825,6 +18269,7 @@
         "role": "back"
       },
       {
+        "designId": "cd-iron-maiden-y-dorso--p7021",
         "img": "images/iron_maiden/iron_maiden_doble_argentina.jpg",
         "name": "Frente y dorso",
         "role": "front",
@@ -17899,6 +18344,7 @@
     "legacyCategory": "Iron Maiden",
     "variants": [
       {
+        "designId": "cd-iron-maiden-fear-of-the-dark-edicion-fmd--p7022",
         "img": "images/iron_maiden/fmd_fear_of_the_dark.jpg",
         "name": "Fear of the Dark · Edición FMD",
         "role": "front"
@@ -17947,6 +18393,7 @@
     "legacyCategory": "Iron Maiden",
     "variants": [
       {
+        "designId": "cd-iron-maiden-killers-edicion-fmd--p7023",
         "img": "images/iron_maiden/fmd_killers.jpg",
         "name": "Killers · Edición FMD",
         "role": "front"
@@ -17996,6 +18443,7 @@
     "legacyCategory": "Iron Maiden",
     "variants": [
       {
+        "designId": "cd-iron-maiden-killers-v2-edicion-fmd--p7024",
         "img": "images/iron_maiden/fmd_killers_v2.jpg",
         "name": "Killers V2 · Edición FMD",
         "role": "front"
@@ -18118,6 +18566,7 @@
     "legacyCategory": "Iron Maiden"
   },
   {
+    "designId": "cd-iron-maiden-somewhere-in-time-fmd--p7027",
     "id": 7027,
     "category": "Iron Maiden",
     "year": "2026",
@@ -18154,6 +18603,7 @@
     "legacyCategory": "Iron Maiden"
   },
   {
+    "designId": "cd-iron-maiden-the-book-fmd--p7028",
     "id": 7028,
     "category": "Iron Maiden",
     "year": "2026",
@@ -18200,6 +18650,7 @@
     "img": "images/iron_maiden/tour_3d_2026_frente.jpg",
     "variants": [
       {
+        "designId": "cd-iron-maiden-tour-3d-2026-fmd--p7029",
         "img": "images/iron_maiden/tour_3d_2026_frente.jpg",
         "name": "Frente",
         "role": "front"
@@ -18250,6 +18701,7 @@
     "img": "images/iron_maiden/9 discos 1 tour/tour_merch_powerslave_frente.jpg",
     "variants": [
       {
+        "designId": "cd-iron-maiden-tour-merch-powerslave-fmd--p7030",
         "img": "images/iron_maiden/9 discos 1 tour/tour_merch_powerslave_frente.jpg",
         "name": "Frente",
         "role": "front"
@@ -18260,6 +18712,7 @@
         "role": "back"
       },
       {
+        "designId": "cd-iron-maiden-y-dorso--p7030",
         "img": "images/iron_maiden/9 discos 1 tour/tour_merch_powerslave_doble.jpg",
         "name": "Frente y dorso",
         "role": "front",
@@ -20509,6 +20962,7 @@
     "img": "images/banda_sugeridas/king_diamond/remera_king_diamond_abigail.jpg",
     "variants": [
       {
+        "designId": "cd-king-diamond-abigail--p5058",
         "img": "images/banda_sugeridas/king_diamond/remera_king_diamond_abigail.jpg",
         "name": "King Diamond Abigail - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -20632,11 +21086,13 @@
     "img": "images/banda_sugeridas/death/remera_death.jpg",
     "variants": [
       {
+        "designId": "cd-death-death--p5079",
         "img": "images/banda_sugeridas/death/remera_death.jpg",
         "name": "Death - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-death-death--p5079",
         "img": "images/banda_sugeridas/death/hoodie_death.jpg",
         "name": "Death - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -20680,31 +21136,37 @@
     "img": "images/banda_sugeridas/tourniquet/remera_tourniquet_pathogenic.jpg",
     "variants": [
       {
+        "designId": "cd-tourniquet-pathogenic--p5080",
         "img": "images/banda_sugeridas/tourniquet/remera_tourniquet_pathogenic.jpg",
         "name": "Tourniquet Pathogenic - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tourniquet-psycho-surgery--p5080",
         "img": "images/banda_sugeridas/tourniquet/remera_tourniquet_psycho_surgery.jpg",
         "name": "Tourniquet Psycho Surgery - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tourniquet-stop-the-bleeding--p5080",
         "img": "images/banda_sugeridas/tourniquet/remera_tourniquet_stop_the_bleeding.jpg",
         "name": "Tourniquet Stop The Bleeding - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-tourniquet-pathogenic--p5080",
         "img": "images/banda_sugeridas/tourniquet/hoodie_tourniquet_pathogenic.jpg",
         "name": "Tourniquet Pathogenic - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-tourniquet-psycho-surgery--p5080",
         "img": "images/banda_sugeridas/tourniquet/hoodie_tourniquet_psycho_surgery.jpg",
         "name": "Tourniquet Psycho Surgery - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-tourniquet-stop-the-bleeding--p5080",
         "img": "images/banda_sugeridas/tourniquet/hoodie_tourniquet_stop_the_bleeding.jpg",
         "name": "Tourniquet Stop The Bleeding - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -20748,26 +21210,31 @@
     "img": "images/banda_sugeridas/stratovarius/remera_stratovarius_destiny.jpg",
     "variants": [
       {
+        "designId": "cd-stratovarius-destiny--p5081",
         "img": "images/banda_sugeridas/stratovarius/remera_stratovarius_destiny.jpg",
         "name": "Stratovarius Destiny - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-stratovarius-episode-fmd--p5081",
         "img": "images/banda_sugeridas/stratovarius/remera_stratovarius_episode_fmd.jpg",
         "name": "Stratovarius Episode FMD - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-stratovarius-infinite--p5081",
         "img": "images/banda_sugeridas/stratovarius/remera_stratovarius_infinite.jpg",
         "name": "Stratovarius Infinite - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-stratovarius-infinite-fmd--p5081",
         "img": "images/banda_sugeridas/stratovarius/remera_stratovarius_infinite_fmd.jpg",
         "name": "Stratovarius Infinite FMD - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-stratovarius-visions-fmd--p5081",
         "img": "images/banda_sugeridas/stratovarius/remera_stratovarius_visions_fmd.jpg",
         "name": "Stratovarius Visions FMD - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -20809,26 +21276,31 @@
     "img": "images/banda_sugeridas/deep_purple/remera_deep_purple_burn.jpg",
     "variants": [
       {
+        "designId": "cd-deep-purple-burn--p5082",
         "img": "images/banda_sugeridas/deep_purple/remera_deep_purple_burn.jpg",
         "name": "Deep Purple Burn - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-deep-purple-highway-star--p5082",
         "img": "images/banda_sugeridas/deep_purple/remera_deep_purple_highway.jpg",
         "name": "Deep Purple Highway Star - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-deep-purple-logo--p5082",
         "img": "images/banda_sugeridas/deep_purple/remera_deep_purple_logo.jpg",
         "name": "Deep Purple Logo - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-deep-purple-logo-v2--p5082",
         "img": "images/banda_sugeridas/deep_purple/remera_deep_purple_logo_v2.jpg",
         "name": "Deep Purple Logo V2 - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-deep-purple-smoke--p5082",
         "img": "images/banda_sugeridas/deep_purple/remera_deep_purple_smoke.jpg",
         "name": "Deep Purple Smoke - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -20871,41 +21343,49 @@
     "img": "images/banda_sugeridas/evanescence/remera_evanescence_fallen.jpg",
     "variants": [
       {
+        "designId": "cd-evanescence-fallen--p5084",
         "img": "images/banda_sugeridas/evanescence/remera_evanescence_fallen.jpg",
         "name": "Evanescence Fallen - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-evanescence-anywhere--p5084",
         "img": "images/banda_sugeridas/evanescence/remera_evanescence_anywhere.jpg",
         "name": "Evanescence Anywhere - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-evanescence-evanescence--p5084",
         "img": "images/banda_sugeridas/evanescence/remera_evanescence_evanescence.jpg",
         "name": "Evanescence - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-evanescence-lost-whispers--p5084",
         "img": "images/banda_sugeridas/evanescence/remera_evanescence_lost_whispers.jpg",
         "name": "Evanescence Lost Whispers - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-evanescence-sanctuary--p5084",
         "img": "images/banda_sugeridas/evanescence/remera_evanescence_sanctuary.jpg",
         "name": "Evanescence Sanctuary - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-evanescence-synthesis--p5084",
         "img": "images/banda_sugeridas/evanescence/remera_evanescence_synthesis.jpg",
         "name": "Evanescence Synthesis - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-evanescence-the-open-door--p5084",
         "img": "images/banda_sugeridas/evanescence/remera_evanescence_the_open_door.jpg",
         "name": "Evanescence The Open Door - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-evanescence-the-open-door-v2--p5084",
         "img": "images/banda_sugeridas/evanescence/remera_evanescence_the_open_door_v2.jpg",
         "name": "Evanescence The Open Door V2 - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -20948,31 +21428,37 @@
     "img": "images/banda_sugeridas/anthrax/remera_anthrax_among_the_living.jpg",
     "variants": [
       {
+        "designId": "cd-anthrax-among-the-living--p5085",
         "img": "images/banda_sugeridas/anthrax/remera_anthrax_among_the_living.jpg",
         "name": "Anthrax Among The Living - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-anthrax-anthrax--p5085",
         "img": "images/banda_sugeridas/anthrax/remera_anthrax.jpg",
         "name": "Anthrax - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-anthrax-persistence-of-time--p5085",
         "img": "images/banda_sugeridas/anthrax/remera_anthrax_persistence_of_time.jpg",
         "name": "Anthrax Persistence Of Time - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-anthrax-sound-of-white-noise--p5085",
         "img": "images/banda_sugeridas/anthrax/remera_anthrax_sound_of_white_noise.jpg",
         "name": "Anthrax Sound Of White Noise - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-anthrax-spreading-the-disease--p5085",
         "img": "images/banda_sugeridas/anthrax/remera_anthrax_spreanding_the_disease.jpg",
         "name": "Anthrax Spreading The Disease - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-anthrax-worship-music--p5085",
         "img": "images/banda_sugeridas/anthrax/remera_anthrax_worship_music.jpg",
         "name": "Anthrax Worship Music - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -21013,6 +21499,7 @@
     "img": "images/banda_sugeridas/angra/remera_andre_matos_time_to_be_free.jpg",
     "variants": [
       {
+        "designId": "cd-andre-matos-time-to-be-free--p5086",
         "img": "images/banda_sugeridas/angra/remera_andre_matos_time_to_be_free.jpg",
         "name": "Andre Matos Time To Be Free - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -21056,46 +21543,55 @@
     "img": "images/banda_sugeridas/blind_guardian/remera_blind_guardian_nightfall.jpg",
     "variants": [
       {
+        "designId": "cd-blind-guardian-nightfall--p5087",
         "img": "images/banda_sugeridas/blind_guardian/remera_blind_guardian_nightfall.jpg",
         "name": "Blind Guardian Nightfall - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-blind-guardian-a-night-at-the-opera--p5087",
         "img": "images/banda_sugeridas/blind_guardian/remera_blind_guardian_a_night_.jpg",
         "name": "Blind Guardian A Night At The Opera - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-blind-guardian-follow-the-blind--p5087",
         "img": "images/banda_sugeridas/blind_guardian/remera_blind_guardian_follow.jpg",
         "name": "Blind Guardian Follow The Blind - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-blind-guardian-imaginations--p5087",
         "img": "images/banda_sugeridas/blind_guardian/remera_blind_guardian_imaginations_.jpg",
         "name": "Blind Guardian Imaginations - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-blind-guardian-logo--p5087",
         "img": "images/banda_sugeridas/blind_guardian/remera_blind_guardian_logo.jpg",
         "name": "Blind Guardian Logo - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-blind-guardian-sacrament--p5087",
         "img": "images/banda_sugeridas/blind_guardian/remera_blind_guardian_sacrament.jpg",
         "name": "Blind Guardian Sacrament - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-blind-guardian-somewhere-far-beyond--p5087",
         "img": "images/banda_sugeridas/blind_guardian/remera_blind_guardian_somewhere.jpg",
         "name": "Blind Guardian Somewhere Far Beyond - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-blind-guardian-wizard--p5087",
         "img": "images/banda_sugeridas/blind_guardian/remera_blind_guardian_swizard.jpg",
         "name": "Blind Guardian Wizard - Remera",
         "garmentCategory": "Bandas Sugeridas"
       },
       {
+        "designId": "cd-blind-guardian-the-god-machine--p5087",
         "img": "images/banda_sugeridas/blind_guardian/remera_blind_guardian_the_god_machine_.jpg",
         "name": "Blind Guardian The God Machine - Remera",
         "garmentCategory": "Bandas Sugeridas"
@@ -21138,6 +21634,7 @@
     "img": "images/banda_sugeridas/dio/remera_dio_bn.jpg",
     "variants": [
       {
+        "designId": "cd-dio-dise-os-sugeridos-bn--p5088",
         "img": "images/banda_sugeridas/dio/remera_dio_bn.jpg",
         "name": "Dio BN - Remera"
       },
@@ -21147,14 +21644,17 @@
         "designId": "cd-dio-holy-diver--p5088"
       },
       {
+        "designId": "cd-dio-magica--p5088",
         "img": "images/banda_sugeridas/dio/remera_dio_magica.jpg",
         "name": "Dio Magica - Remera"
       },
       {
+        "designId": "cd-dio-dise-os-sugeridos-red--p5088",
         "img": "images/banda_sugeridas/dio/remera_dio_red.jpg",
         "name": "Dio Red - Remera"
       },
       {
+        "designId": "cd-dio-the-last-in-line--p5088",
         "img": "images/banda_sugeridas/dio/remera_dio_the_last_in_line.jpg",
         "name": "Dio The Last In Line - Remera"
       },
@@ -21240,26 +21740,31 @@
     "img": "images/banda_sugeridas/hammerfall/hoodie_hammerfall_crimson.jpg",
     "variants": [
       {
+        "designId": "cd-hammerfall-crimson--p5089",
         "img": "images/banda_sugeridas/hammerfall/hoodie_hammerfall_crimson.jpg",
         "name": "HammerFall Crimson - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-hammerfall-glory-to-the-grave--p5089",
         "img": "images/banda_sugeridas/hammerfall/hoodie_hammerfall_glory_to_the_grave.jpg",
         "name": "HammerFall Glory to the Grave - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-hammerfall-legacy--p5089",
         "img": "images/banda_sugeridas/hammerfall/hoodie_hammerfall_legacy.jpg",
         "name": "HammerFall Legacy - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-hammerfall-renegade--p5089",
         "img": "images/banda_sugeridas/hammerfall/hoodie_hammerfall_renegade.jpg",
         "name": "HammerFall Renegade - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-hammerfall-steel--p5089",
         "img": "images/banda_sugeridas/hammerfall/hoodie_hammerfall_steel.jpg",
         "name": "HammerFall Steel - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -21313,18 +21818,21 @@
         "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/gods sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
       },
       {
+        "designId": "cd-kreator-hate--p5091",
         "img": "images/banda_sugeridas/kreator/remera_kreator_hate.jpg",
         "name": "Kreator Hate - Remera",
         "garmentCategory": "Bandas Sugeridas",
         "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/hate sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
       },
       {
+        "designId": "cd-kreator-krushers--p5091",
         "img": "images/banda_sugeridas/kreator/remera_kreator_krushers.jpg",
         "name": "Kreator Krushers - Remera",
         "garmentCategory": "Bandas Sugeridas",
         "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/krushers sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
       },
       {
+        "designId": "cd-kreator-krushers-v2--p5091",
         "img": "images/banda_sugeridas/kreator/remera_kreator_krushers_v2.jpg",
         "name": "Kreator Krushers V2 - Remera",
         "garmentCategory": "Bandas Sugeridas",
@@ -23198,16 +23706,19 @@
     "img": "images/banda_sugeridas/manowar/hoodie_manowar_fighting.jpg",
     "variants": [
       {
+        "designId": "cd-manowar-fighting--p5090",
         "img": "images/banda_sugeridas/manowar/hoodie_manowar_fighting.jpg",
         "name": "Manowar Fighting - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-manowar-god-of-war--p5090",
         "img": "images/banda_sugeridas/manowar/hoodie_manowar_god_of_war.jpg",
         "name": "Manowar God of War - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
+        "designId": "cd-manowar-kings-of-metal--p5090",
         "img": "images/banda_sugeridas/manowar/hoodie_manowar_kings_of_metal.jpg",
         "name": "Manowar Kings of Metal - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
@@ -27811,6 +28322,7 @@
     "tags": ["Iron Maiden", "Eddie", "Eddie en Llamas", "Original FMD", "remera"]
   },
   {
+    "designId": "cd-rammstein-mutter--p7309",
     "id": 7309,
     "category": "Bandas Sugeridas",
     "year": "2001",
@@ -27830,6 +28342,7 @@
     "tags": ["Rammstein", "Mutter", "2001", "Industrial Metal", "remera", "Rammstein Archive"]
   },
   {
+    "designId": "cd-rammstein-logo--p7310",
     "id": 7310,
     "category": "Bandas Sugeridas",
     "year": "2026",
@@ -27849,6 +28362,7 @@
     "tags": ["Rammstein", "Logo", "Industrial Metal", "remera", "Rammstein Archive"]
   },
   {
+    "designId": "cd-rammstein-sehnsucht--p7311",
     "id": 7311,
     "category": "Bandas Sugeridas",
     "year": "1997",
