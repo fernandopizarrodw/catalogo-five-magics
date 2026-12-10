@@ -3092,8 +3092,8 @@ const DELIVERY_LABELS = {
 
 const SHIPPING_ZONES = Object.freeze({
     amba: { label: 'AMBA (CABA y GBA)', point: 7000, home: 10000 },
-    centro: { label: 'Interior de Buenos Aires + Región Centro', point: 9000, home: 12000 },
-    resto: { label: 'Resto del país', point: 10000, home: 13000 }
+    centro: { label: 'Interior de Buenos Aires + Región Centro', point: 9000, home: 11000 },
+    resto: { label: 'Resto del país', point: 10000, home: 12000 }
 });
 
 function shippingZoneOptions(value = '') {

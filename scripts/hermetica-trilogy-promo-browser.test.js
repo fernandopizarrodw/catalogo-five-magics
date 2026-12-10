@@ -117,13 +117,13 @@ async function main() {
             assert(await evaluate('calculateCartTotal().shippingPending'));
             assert(await evaluate('getMissingShippingFields({nombre:"Prueba",apellido:"FMD",telefono:"1112345678",direccion:"Calle 123",cp:"1425",localidad:"Prueba",provincia:"Buenos Aires"}).includes("zona")'));
             await evaluate('selectShippingZone("centro")');
-            assert.equal(await evaluate('calculateCartTotal().total'),111000);assert.equal(await evaluate('calculateCartTotal().envio'),12000);
+            assert.equal(await evaluate('calculateCartTotal().total'),110000);assert.equal(await evaluate('calculateCartTotal().envio'),11000);
             assert.equal(await evaluate('calculateCartTotal().descuento'),18000);
             assert(await evaluate('!document.getElementById("cartPreviewFooter").textContent.includes("10%")'));
             await mockWhatsapp();await evaluate('sendViaWhatsapp("2000",{nombre:"Prueba",apellido:"FMD",telefono:"1112345678",direccion:"Calle 123",localidad:"Rosario",provincia:"Santa Fe"})');
             await waitFor('qaMessages.length===1');
             let message=await evaluate('qaMessages[0].message');
-            assert(message.includes('$111.000')&&message.includes('$18.000')&&message.includes('$12.000')&&message.includes('11/12/2026')&&!message.includes('10% OFF'));
+            assert(message.includes('$110.000')&&message.includes('$18.000')&&message.includes('$11.000')&&message.includes('11/12/2026')&&!message.includes('10% OFF'));
             // Three frontals with Andreani: the normal 10% + free shipping wins.
             await evaluate('selectDeliveryMethod("retiro_andreani");selectShippingZone("centro")');
             assert.equal(await evaluate('calculateCartTotal().total'),105300);assert.equal(await evaluate('calculateCartTotal().envio'),0);
@@ -142,10 +142,10 @@ async function main() {
             await mockWhatsapp();await evaluate('sendViaWhatsapp("2000",{nombre:"Prueba",localidad:"Rosario"})');await waitFor('qaMessages.length===1');
             message=await evaluate('qaMessages[0].message');assert(message.includes('$120.000')&&message.includes('$21.000')&&message.includes('No acumulable')&&message.includes('GRATIS')&&!message.includes('10% OFF'));
             await mockWhatsapp();await evaluate('consultFirstViaWhatsapp()');await waitFor('qaMessages.length===1');assert((await evaluate('qaMessages[0].message')).includes('$120.000'));
-            await evaluate('selectDeliveryMethod("domicilio");selectShippingZone("centro")');assert.equal(await evaluate('calculateCartTotal().total'),132000);
+            await evaluate('selectDeliveryMethod("domicilio");selectShippingZone("centro")');assert.equal(await evaluate('calculateCartTotal().total'),131000);
             // Persist in another band, without advertising the offer there.
             await navigate('/slayer/?fmd_preview_at='+date);
-            assert.equal(await evaluate('cart.getCart().length'),3);assert.equal(await evaluate('calculateCartTotal().total'),132000);
+            assert.equal(await evaluate('cart.getCart().length'),3);assert.equal(await evaluate('calculateCartTotal().total'),131000);
             assert(await evaluate('!document.querySelector("main").textContent.includes("Trilogía Hermética")'));
             await navigate('/hermetica/?fmd_preview_at='+date);await waitFor('document.getElementById("hermeticaTrilogyPrice").textContent.includes("120.000")');
             await evaluate('selectDeliveryMethod("retiro_andreani");cart.addToCart(7043,0,false,{age:"adulto",size:"M",cut:"clasica",color:"negro",garment:"remera_clasica",category:"Bandas Sugeridas"})');

@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict');
 const api=require('../js/bundle-campaigns.js');
 const rule=api.rules[0],time=Date.parse('2026-12-10T15:00:00-03:00');
-const rates={amba:{point:7000,home:10000},centro:{point:9000,home:12000},resto:{point:10000,home:13000}};
+const rates={amba:{point:7000,home:10000},centro:{point:9000,home:11000},resto:{point:10000,home:12000}};
 function pack(mode='double',group='a'){
     return rule.albums.map((album,index)=>({id:album.productId,designId:album.designId,isDouble:mode==='double',
         age:'adulto',cut:'clasica',garment:'remera_clasica',color:'negro',size:['M','L','2XL'][index],
@@ -22,7 +22,7 @@ for(const method of ['taller','retiro_andreani','domicilio',''])for(const zone o
     assert.equal(value.shippingCost,api.shippingCost(method,zone,rates,true,3));
 }
 assert.equal(quote(pack('simple'),'taller').value.total,99000);
-assert.equal(quote(pack('simple'),'domicilio','centro').value.shippingCost,12000);
+assert.equal(quote(pack('simple'),'domicilio','centro').value.shippingCost,11000);
 assert.equal(quote(pack('simple'),'domicilio','centro').value.total,99000);
 for(const zone of ['','amba','centro','resto']){
     const {value}=quote(pack('simple'),'retiro_andreani',zone);

@@ -122,7 +122,7 @@ async function main() {
             for(const row of calculations.results){
                 assert.equal(row.subtotal,row.qty*47000);
                 assert.equal(row.discount,row.qty>=3?row.subtotal*.1:0);
-                const home={amba:10000,centro:12000,resto:13000}[row.zone],point={amba:7000,centro:9000,resto:10000}[row.zone];
+                const home={amba:10000,centro:11000,resto:12000}[row.zone],point={amba:7000,centro:9000,resto:10000}[row.zone];
                 assert.equal(row.shipping,row.method==='taller'?0:row.method==='domicilio'?home:row.qty>=2?0:point);
                 if(row.method==='domicilio')assert.equal(row.free,false);
             }
