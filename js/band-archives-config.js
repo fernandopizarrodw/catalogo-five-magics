@@ -1814,8 +1814,8 @@
             "title": "Hermética: remeras, hoodies y buzos | Five Magics Designs",
             "description": "Diseños de Hermética en remeras, hoodies y buzos hechos a pedido. Elegí solo frente o frente y dorso, talle, color y forma de entrega.",
             "canonical": "https://catalogo.fivemagicsdesigns.com/hermetica/",
-            "image": "/images/banda_sugeridas/hermetica/remera_hermetica_acido.png",
-            "imageUrl": "https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/hermetica/remera_hermetica_acido.png",
+            "image": "/images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido.png",
+            "imageUrl": "https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido.png",
             "heroTitle": "REMERAS, HOODIES Y BUZOS",
             "heroCopy": "Explorá diseños de Hermética y homenajes a Ricardo Iorio. Elegí tu favorito y armá tu pedido.",
             "relatedArchive": {
@@ -1834,21 +1834,21 @@
                     "key": "remera",
                     "title": "REMERAS",
                     "price": "Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000",
-                    "image": "/images/banda_sugeridas/hermetica/remera_hermetica_acido.png",
+                    "image": "/images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido.png",
                     "alt": "Remera Hermética Ácido Argentino"
                 },
                 {
                     "key": "hoodie",
                     "title": "HOODIES",
                     "price": "Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000",
-                    "image": "/images/banda_sugeridas/hermetica/hoodie_hermetica_acido.jpg",
+                    "image": "/images/banda_sugeridas/hermetica/hoodies/hoodie_hermetica_acido.jpg",
                     "alt": "Hoodie Hermética Ácido Argentino"
                 },
                 {
                     "key": "buzo_cuello_redondo",
                     "title": "BUZOS",
                     "price": "Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000",
-                    "image": "/images/banda_sugeridas/hermetica/buzo_hermetica_acido.jpg",
+                    "image": "/images/banda_sugeridas/hermetica/buzos/buzo_hermetica_acido.jpg",
                     "alt": "Buzo cuello redondo Hermética Ácido Argentino"
                 }
             ],
@@ -2015,7 +2015,7 @@
             ],
             garments: [
                 { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/banda_sugeridas/ricardo_iorio/hoodie_ioriov4.jpg', alt: 'Hoodie Ricardo Iorio solista' },
-                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/hermetica/buzo_hermetica_acido.jpg', alt: 'Buzo Hermética Ácido Argentino' },
+                { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/hermetica/buzos/buzo_hermetica_acido.jpg', alt: 'Buzo Hermética Ácido Argentino' },
                 { key: 'remera', title: 'REMERAS', price: 'Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000', image: '/images/banda_sugeridas/ricardo_iorio/remera_almafuerte_album.jpg', alt: 'Remera Almafuerte' }
             ]
         },

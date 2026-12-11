@@ -4374,13 +4374,47 @@ function renderBandDesignShowcase() {
     modalObserver.observe(modal, { attributes: true, attributeFilter: ['class'] });
 }
 
+// Keep images in previously saved Hermética carts valid after folder moves.
+function migrateHermeticaCartImagePaths() {
+    const prefix='images/banda_sugeridas/hermetica/';
+    const legacySleeveless='images/remeras sin mangas/remera_hermetica_doble_sin_mangas.jpg';
+    const paths=new Map();
+    const collect=value=>{
+        if(typeof value==='string'){
+            const path=value.replace(/^\/+/, '');
+            if(path.startsWith(prefix)&&path.slice(prefix.length).includes('/'))paths.set(path.split('/').pop(),path);
+        }else if(Array.isArray(value))value.forEach(collect);
+        else if(value&&typeof value==='object')Object.values(value).forEach(collect);
+    };
+    collect(db);
+    let changed=false;
+    cart.getCart().forEach(item=>{
+        for(const key of ['frontImage','backImage']){
+            const value=item[key];
+            if(typeof value!=='string'||(!value.includes(prefix)&&!value.includes('remera_hermetica_doble_sin_mangas.jpg')))continue;
+            try{
+                const url=new URL(value,location.origin+'/');
+                if(url.origin!==location.origin)continue;
+                const path=decodeURIComponent(url.pathname.replace(/^\/+/, ''));
+                if(!path.startsWith(prefix)&&path!==legacySleeveless)continue;
+                const target=paths.get(path.split('/').pop());
+                if(!target)continue;
+                const next=(/^https?:\/\//.test(value)?url.origin:'')+'/'+target+url.search+url.hash;
+                if(next!==value){item[key]=next;changed=true;}
+            }catch(_) { /* Preserve custom images and unrecognized URLs. */ }
+        }
+    });
+    if(changed)cart.saveCart();
+}
+
 // Cargar productos desde JSON
 async function loadProducts() {
     try {
-        const productsUrl = `${isBandLandingMode() ? '/data/products.json' : 'data/products.json'}?v=designs-20261210`;
+        const productsUrl = `${isBandLandingMode() ? '/data/products.json' : 'data/products.json'}?v=hermetica-folders-20261211`;
         const response = await fetch(productsUrl, { cache: 'no-cache' });
         if (!response.ok) throw new Error('Error cargando productos');
         db = normalizeBandLandingProductAssets(repairCatalogEncoding(await response.json())).filter(product => !isWithdrawnCatalogItem(product));
+        migrateHermeticaCartImagePaths();
         initializeCatalogDesigns();
         buildDorsoAutocompletePool();
         updateCountsUI();
@@ -8482,7 +8516,7 @@ const FEATURED_COLLECTION_ART = Object.freeze({
     megadeth: { image: 'images/albums/Rust_in_peace/rust_in_peace_portada.jpg', alt: 'Remera Megadeth Rust in Peace - Frente y dorso' },
     slayer: { image: 'images/slayer/dobles/remera_reign_in_blood_doble.jpg', alt: 'Remera Slayer Reign in Blood - Frente y dorso' },
     'iron maiden': { image: 'images/iron_maiden/iron_maiden_eddie_argentina_doble_estampa.jpg', alt: 'Remera Iron Maiden Eddie Argentina - Frente y dorso' },
-    hermetica: { image: 'images/banda_sugeridas/hermetica/hermetica frente.jpg', alt: 'Remera Hermética 1989 - Estampa frontal' },
+    hermetica: { image: 'images/banda_sugeridas/hermetica/simples/negras/hermetica frente.jpg', alt: 'Remera Hermética 1989 - Estampa frontal' },
     epica: { image: 'images/banda_sugeridas/epica/hoodie_epica_the_phantom_agony.jpg', alt: 'Hoodie EPICA The Phantom Agony' },
     helloween: {
         image: 'images/banda_sugeridas/helloween/helloween_40_tour.jpg',

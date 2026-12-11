@@ -126,7 +126,7 @@ async function main() {
                 assert(await evaluate('selectedPrintMode==="double" && !!selectedCatalogBackRef'));
                 const expectedImage=await evaluate('document.querySelector('+JSON.stringify('[data-trilogy-design="'+id+'"]')+').dataset.trilogyImage');
                 assert.equal(await evaluate('selectedCatalogFrontRef.image'),expectedImage);
-                const expectedBack=id==='hermetica-1989'?'/images/banda_sugeridas/hermetica/dorso hermetica 1989.webp':id==='hermetica-acido-argentino-original-logo-blanco'?'/images/banda_sugeridas/hermetica/dorso acido argentino.jpg':id==='hermetica-victimas-del-vaciamiento'?'/images/banda_sugeridas/hermetica/dorso victimas del vaciamiento.jpg':expectedImage;
+                const expectedBack=id==='hermetica-1989'?'/images/banda_sugeridas/hermetica/dorsos/dorso hermetica 1989.webp':id==='hermetica-acido-argentino-original-logo-blanco'?'/images/banda_sugeridas/hermetica/dorsos/dorso acido argentino.jpg':id==='hermetica-victimas-del-vaciamiento'?'/images/banda_sugeridas/hermetica/dorsos/dorso victimas del vaciamiento.jpg':expectedImage;
                 assert.equal(await evaluate('selectedCatalogBackRef.image'),expectedBack);
                 await evaluate('selectColor("negro");selectSize("M")');
                 assert(await evaluate('addToCartFromModal()'));
@@ -173,7 +173,7 @@ async function main() {
             await waitFor('document.querySelectorAll("#productsGrid [data-design-id]").length===1');
             if(!await evaluate('modal.classList.contains("active")'))await click('#productsGrid .catalog-design-card-main');
             assert.equal(await evaluate('selectedCatalogFrontRef.variantIndex'),0);
-            assert.equal(await evaluate('selectedCatalogFrontRef.image'),'/images/banda_sugeridas/hermetica/hermetica acido argentino original.jpg');
+            assert.equal(await evaluate('selectedCatalogFrontRef.image'),'/images/banda_sugeridas/hermetica/simples/negras/hermetica acido argentino original.jpg');
             await evaluate('closeModal(false,false)');await click('[data-hermetica-filter="all"]');
             await click('[data-trilogy-open]');
             await evaluate('document.getElementById("hermeticaTrilogyForm").requestSubmit()');

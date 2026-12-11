@@ -10240,17 +10240,17 @@
     "tipoPrecio": "doble",
     "defaultPrintMode": "doble",
     "isNew": true,
-    "img": "images/banda_sugeridas/hermetica/remera_hermetica_acido.png",
+    "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido.png",
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_acido.png",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido.png",
         "name": "Ácido Argentino - Remera frente y dorso",
         "designId": "hermetica-acido-argentino",
         "defaultPrintMode": "double",
         "publicName": "Ácido Argentino · 1991"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hoodie_hermetica_acido.jpg",
+        "img": "images/banda_sugeridas/hermetica/hoodies/hoodie_hermetica_acido.jpg",
         "name": "Ácido Argentino - Hoodie",
         "designId": "hermetica-acido-argentino",
         "garmentCategory": "Hoodies Otras Bandas",
@@ -10259,7 +10259,7 @@
         "defaultPrintMode": "double"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/buzo_hermetica_acido.jpg",
+        "img": "images/banda_sugeridas/hermetica/buzos/buzo_hermetica_acido.jpg",
         "name": "Ácido Argentino - Buzo cuello redondo",
         "designId": "hermetica-acido-argentino",
         "garmentCategory": "Buzo Cuello Redondo",
@@ -10268,7 +10268,7 @@
         "defaultPrintMode": "double"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica acido argentino.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica acido argentino.jpg",
         "color": "negro",
         "name": "Ácido Argentino - Remera clásica",
         "designId": "hermetica-acido-argentino",
@@ -10278,7 +10278,7 @@
         "publicName": "Ácido Argentino · 1991",
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/hermetica acido sin mangas.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/hermetica acido sin mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Ácido Argentino · 1991 · Sin mangas negra · Solo frente",
             "defaultPrintMode": "simple"
@@ -10286,7 +10286,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica acido argentino doble.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/hermetica acido argentino doble.jpg",
         "name": "Ácido Argentino · Frente y dorso",
         "designId": "hermetica-acido-argentino",
         "role": "front",
@@ -10297,14 +10297,14 @@
         "modalOrder": -25
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica acido argentino doble.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/hermetica acido argentino doble.jpg",
         "name": "Dorso Ácido Argentino · Logo blanco",
         "selectionLabel": "Dorso Ácido Argentino · Logo blanco",
         "role": "back",
         "backTargetDesignId": "hermetica-acido-argentino"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica blanca acido argentino.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/hermetica blanca acido argentino.jpg",
         "name": "Ácido Argentino · 1991 · Remera blanca · Solo frente",
         "publicName": "Ácido Argentino · 1991",
         "designId": "hermetica-acido-argentino",
@@ -19173,7 +19173,7 @@
     "defaultPrintMode": "doble",
     "usesShownComposition": false,
     "isNew": true,
-    "img": "images/banda_sugeridas/hermetica/remera.jpg",
+    "img": "images/banda_sugeridas/hermetica/dobles/negras/remera.jpg",
     "desc": "Hermética En Concierto. Composición de frente y dorso mostrada.",
     "band": "Hermetica",
     "album": null,
@@ -19195,7 +19195,7 @@
     ],
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/remera.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/remera.jpg",
         "name": "En Concierto · Frente y dorso",
         "publicName": "En Concierto",
         "designId": "hermetica-en-concierto",
@@ -19204,7 +19204,7 @@
         "autoSelectBack": "Dorso En Concierto"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/en concierto H.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/en concierto H.jpg",
         "name": "En Concierto · Solo frente",
         "publicName": "En Concierto",
         "designId": "hermetica-en-concierto",
@@ -19213,7 +19213,7 @@
         "preferredPreview": true
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/remera.jpg",
         "name": "Dorso En Concierto",
         "selectionLabel": "Dorso En Concierto",
         "role": "back",
@@ -19233,7 +19233,7 @@
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
     "isNew": true,
-    "img": "images/banda_sugeridas/hermetica/hermetica interpretes frente .jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica interpretes frente .jpg",
     "desc": "Hermética · Intérpretes (1990). Diseño rojo de Galpón 2, disponible en remera negra, blanca y sin mangas.",
     "band": "Hermetica",
     "album": "Intérpretes",
@@ -19256,7 +19256,7 @@
     ],
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica interpretes frente .jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica interpretes frente .jpg",
         "name": "Intérpretes · Remera",
         "designId": "hermetica-interpretes",
         "role": "front",
@@ -19266,7 +19266,7 @@
         "publicName": "Intérpretes · 1990",
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/hermetica interpretes sin mangas frente .jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/hermetica interpretes sin mangas frente .jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Intérpretes · 1990 · Sin mangas negra · Solo frente",
             "defaultPrintMode": "simple"
@@ -19274,7 +19274,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica interpretes blanca frente .jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/hermetica interpretes blanca frente .jpg",
         "name": "Intérpretes · 1990 · Remera blanca · Solo frente",
         "publicName": "Intérpretes · 1990",
         "designId": "hermetica-interpretes",
@@ -19296,10 +19296,10 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "isNew": true,
-    "img": "images/banda_sugeridas/hermetica/hermetica banda 1991.jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica banda 1991.jpg",
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica banda 1991.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica banda 1991.jpg",
         "name": "Hermética - Formación",
         "alt": "Remera negra Hermética con la formación de la banda y logo blanco",
         "designId": "hermetica-formacion",
@@ -19310,7 +19310,7 @@
         "modalOrder": -30,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/hermetica sin mangas banda 1991.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/hermetica sin mangas banda 1991.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Formación · 1991 · Sin mangas negra · Solo frente",
             "defaultPrintMode": "simple"
@@ -19318,7 +19318,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica blanca banda 1991.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/hermetica blanca banda 1991.jpg",
         "name": "Formación · 1991 · Remera blanca · Solo frente",
         "designId": "hermetica-formacion",
         "role": "front",
@@ -19363,10 +19363,10 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "isNew": true,
-    "img": "images/banda_sugeridas/hermetica/remera_hermetica_logo.jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/remera_hermetica_logo.jpg",
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_logo.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/remera_hermetica_logo.jpg",
         "name": "Hermética - Logo y símbolo",
         "alt": "Remera negra Hermética con logo rojo y símbolo blanco",
         "designId": "hermetica-logo-y-simbolo",
@@ -19374,7 +19374,7 @@
         "preferredPreview": true,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/hermetica sin mangas negra logo.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/hermetica sin mangas negra logo.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Logo y símbolo · Sin mangas negra",
             "defaultPrintMode": "simple"
@@ -19383,7 +19383,7 @@
         "publicName": "Logo y símbolo"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_logo_blanca.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/remera_hermetica_logo_blanca.jpg",
         "name": "Hermética - Logo y símbolo - Remera blanca",
         "alt": "Remera blanca Hermética con logo rojo y símbolo negro",
         "designId": "hermetica-logo-y-simbolo",
@@ -19391,7 +19391,7 @@
         "publicName": "Logo y símbolo"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/logo dorso blanco.webp",
+        "img": "images/banda_sugeridas/hermetica/dorsos/logo dorso blanco.webp",
         "name": "Dorso Hermética · Logo blanco",
         "selectionLabel": "Dorso Hermética · Logo blanco",
         "role": "back",
@@ -19434,10 +19434,10 @@
     "tipoPrecio": "doble",
     "defaultPrintMode": "simple",
     "isNew": true,
-    "img": "images/banda_sugeridas/hermetica/remera_hermetica_banda_victimas.jpg",
+    "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_banda_victimas.jpg",
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_banda_victimas.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_banda_victimas.jpg",
         "name": "Víctimas del Vaciamiento Banda - Remera",
         "designId": "hermetica-victimas-del-vaciamiento-banda",
         "defaultPrintMode": "double",
@@ -19445,7 +19445,7 @@
         "autoSelectBack": "Dorso Víctimas Banda · Logo gris"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hoodie_hermetica_banda_victimas.jpg",
+        "img": "images/banda_sugeridas/hermetica/hoodies/hoodie_hermetica_banda_victimas.jpg",
         "name": "Víctimas del Vaciamiento Banda - Hoodie",
         "designId": "hermetica-victimas-del-vaciamiento-banda",
         "garmentCategory": "Hoodies Otras Bandas",
@@ -19454,7 +19454,7 @@
         "defaultPrintMode": "double"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/buzo_hermetica_banda_victimas.jpg",
+        "img": "images/banda_sugeridas/hermetica/buzos/buzo_hermetica_banda_victimas.jpg",
         "name": "Víctimas del Vaciamiento Banda - Buzo cuello redondo",
         "designId": "hermetica-victimas-del-vaciamiento-banda",
         "garmentCategory": "Buzo Cuello Redondo",
@@ -19463,7 +19463,7 @@
         "defaultPrintMode": "double"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento banda.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica victimas del vaciamento banda.jpg",
         "color": "negro",
         "name": "Víctimas del Vaciamiento Banda - Remera",
         "publicName": "Víctimas del Vaciamiento · Banda · 1994",
@@ -19476,7 +19476,7 @@
         "modalOrder": -20,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/hermetica victimas sin mangas banda.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/hermetica victimas sin mangas banda.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Víctimas del Vaciamiento · Banda · 1994 · Sin mangas negra · Solo frente",
             "defaultPrintMode": "simple"
@@ -19484,7 +19484,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/victimas banda doble.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/victimas banda doble.jpg",
         "name": "Víctimas del Vaciamiento · Banda · Frente y dorso",
         "designId": "hermetica-victimas-del-vaciamiento-banda",
         "role": "front",
@@ -19495,7 +19495,7 @@
         "modalOrder": -25
       },
       {
-        "img": "images/banda_sugeridas/hermetica/victimas banda doble.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/victimas banda doble.jpg",
         "name": "Dorso Víctimas Banda · Logo gris",
         "selectionLabel": "Dorso Víctimas Banda · Logo gris",
         "role": "back",
@@ -19541,15 +19541,15 @@
     "tipoPrecio": "doble",
     "defaultPrintMode": "simple",
     "isNew": true,
-    "img": "images/banda_sugeridas/hermetica/remera_hermetica_victimas.jpg",
+    "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_victimas.jpg",
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_victimas.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_victimas.jpg",
         "name": "Victimas del Vaciamiento - Remera",
         "designId": "hermetica-victimas-del-vaciamiento",
         "stylePreviews": [
           {
-            "img": "images/remeras sin mangas/remera_hermetica_doble_sin_mangas.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/dobles/negras/remera_hermetica_doble_sin_mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Sin mangas - Frente y dorso",
             "defaultPrintMode": "double",
@@ -19561,7 +19561,7 @@
         "autoSelectBack": "Dorso Hermética · Logo rojo"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_victimas_blanca.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/blancas/remera_hermetica_victimas_blanca.jpg",
         "name": "Victimas del Vaciamiento - Remera blanca frente y dorso",
         "designId": "hermetica-victimas-del-vaciamiento",
         "color": "blanco",
@@ -19570,7 +19570,7 @@
         "autoSelectBack": "Dorso Víctimas · Blanca · Logo rojo y tracklist"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hoodie_hermetica_victimas.jpg",
+        "img": "images/banda_sugeridas/hermetica/hoodies/hoodie_hermetica_victimas.jpg",
         "name": "Víctimas del Vaciamiento - Hoodie",
         "designId": "hermetica-victimas-del-vaciamiento",
         "garmentCategory": "Hoodies Otras Bandas",
@@ -19579,7 +19579,7 @@
         "defaultPrintMode": "double"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/buzo_hermetica_victimas.jpg",
+        "img": "images/banda_sugeridas/hermetica/buzos/buzo_hermetica_victimas.jpg",
         "name": "Víctimas del Vaciamiento - Buzo cuello redondo",
         "designId": "hermetica-victimas-del-vaciamiento",
         "garmentCategory": "Buzo Cuello Redondo",
@@ -19588,7 +19588,7 @@
         "defaultPrintMode": "double"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/victimas logo dorso.webp",
+        "img": "images/banda_sugeridas/hermetica/dorsos/victimas logo dorso.webp",
         "name": "Dorso Hermética · Logo rojo",
         "selectionLabel": "Dorso Hermética · Logo rojo",
         "previewLabel": "Referencia sin mangas - Frente y dorso",
@@ -19596,7 +19596,7 @@
         "backTargetDesignId": "hermetica-victimas-del-vaciamiento"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica victimas del vaciamento frente.jpg",
         "name": "Víctimas del Vaciamiento · Negra · Solo frente",
         "designId": "hermetica-victimas-del-vaciamiento",
         "role": "front",
@@ -19606,7 +19606,7 @@
         "modalOrder": -30,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento sin mangas.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/hermetica victimas del vaciamento sin mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Víctimas del Vaciamiento · Sin mangas · Solo frente",
             "defaultPrintMode": "simple"
@@ -19615,7 +19615,7 @@
         "publicName": "Víctimas del Vaciamiento · 1994"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento blanca.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/hermetica victimas del vaciamento blanca.jpg",
         "name": "Víctimas del Vaciamiento · Blanca · Solo frente",
         "designId": "hermetica-victimas-del-vaciamiento",
         "role": "front",
@@ -19625,7 +19625,7 @@
         "publicName": "Víctimas del Vaciamiento · 1994"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_victimas_blanca.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/blancas/remera_hermetica_victimas_blanca.jpg",
         "name": "Dorso Víctimas · Blanca · Logo rojo y tracklist",
         "selectionLabel": "Dorso Víctimas · Blanca · Logo rojo y tracklist",
         "role": "back",
@@ -19633,7 +19633,7 @@
         "color": "blanco"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica victimas con lista de temas.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/hermetica victimas con lista de temas.jpg",
         "name": "Víctimas del Vaciamiento · 1994 · Frente y dorso / Tracklist",
         "publicName": "Víctimas del Vaciamiento · 1994",
         "designId": "hermetica-victimas-del-vaciamiento",
@@ -19644,7 +19644,7 @@
         "modalOrder": -24,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/hermetica victimas con lista de temas sin mangas.webp",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/dobles/negras/hermetica victimas con lista de temas sin mangas.webp",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Víctimas · Logo rojo · Sin mangas negra · Frente y dorso / Tracklist",
             "defaultPrintMode": "double",
@@ -19653,7 +19653,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/dorso victimas del vaciamiento.jpg",
+        "img": "images/banda_sugeridas/hermetica/dorsos/dorso victimas del vaciamiento.jpg",
         "name": "Dorso Víctimas · Logo rojo y tracklist",
         "selectionLabel": "Dorso Víctimas · Logo rojo y tracklist",
         "role": "back",
@@ -31050,7 +31050,7 @@
     "name": "Hermética · 1989",
     "designId": "hermetica-1989",
     "designSlug": "hermetica-1989",
-    "img": "images/banda_sugeridas/hermetica/hermetica frente.jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica frente.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
@@ -31067,7 +31067,7 @@
     ],
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica frente.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica frente.jpg",
         "name": "Hermética · 1989 · Solo frente",
         "designId": "hermetica-1989",
         "role": "front",
@@ -31077,7 +31077,7 @@
         "publicName": "Hermética · 1989",
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/hermetica sin mangas.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/hermetica sin mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Hermética · 1989 · Sin mangas negra · Solo frente",
             "defaultPrintMode": "simple"
@@ -31085,7 +31085,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_interpretes.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_interpretes.jpg",
         "name": "Hermética · 1989 · Frente y dorso",
         "designId": "hermetica-1989",
         "role": "front",
@@ -31095,14 +31095,14 @@
         "publicName": "Hermética · 1989"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/dorso hermetica 1989 logo.webp",
+        "img": "images/banda_sugeridas/hermetica/dorsos/dorso hermetica 1989 logo.webp",
         "name": "Dorso Hermética 1989 · Logo blanco",
         "selectionLabel": "Dorso Hermética 1989 · Logo blanco",
         "role": "back",
         "backTargetDesignId": "hermetica-1989"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica frente blanca.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/hermetica frente blanca.jpg",
         "name": "Hermética · 1989 · Remera blanca · Solo frente",
         "publicName": "Hermética · 1989",
         "designId": "hermetica-1989",
@@ -31112,7 +31112,7 @@
         "modalOrder": -29
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_1989_con lista de temas.jpg",
         "name": "Hermética · 1989 · Frente y dorso / Tracklist",
         "publicName": "Hermética · 1989",
         "designId": "hermetica-1989",
@@ -31123,7 +31123,7 @@
         "modalOrder": -24,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas sin mangas.webp",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/dobles/negras/remera_hermetica_1989_con lista de temas sin mangas.webp",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Hermética · 1989 · Sin mangas negra · Frente y dorso / Tracklist",
             "defaultPrintMode": "double",
@@ -31132,14 +31132,14 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/dorso hermetica 1989.webp",
+        "img": "images/banda_sugeridas/hermetica/dorsos/dorso hermetica 1989.webp",
         "name": "Dorso Hermética 1989 · Tracklist",
         "selectionLabel": "Dorso Hermética 1989 · Tracklist",
         "role": "back",
         "backTargetDesignId": "hermetica-1989"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas blanca.webp",
+        "img": "images/banda_sugeridas/hermetica/dobles/blancas/remera_hermetica_1989_con lista de temas blanca.webp",
         "name": "Hermética · 1989 · Blanca · Frente y dorso / Tracklist",
         "publicName": "Hermética · 1989",
         "designId": "hermetica-1989",
@@ -31149,7 +31149,7 @@
         "autoSelectBack": "Dorso Hermética 1989 · Blanca · Tracklist"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas blanca.webp",
+        "img": "images/banda_sugeridas/hermetica/dobles/blancas/remera_hermetica_1989_con lista de temas blanca.webp",
         "name": "Dorso Hermética 1989 · Blanca · Tracklist",
         "selectionLabel": "Dorso Hermética 1989 · Blanca · Tracklist",
         "role": "back",
@@ -31174,7 +31174,7 @@
     "designSlug": "hermetica-en-vivo-1993",
     "year": "1993",
     "album": "En vivo 1993 Argentina",
-    "img": "images/banda_sugeridas/hermetica/hermetica en vivo 1993.jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica en vivo 1993.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
@@ -31189,7 +31189,7 @@
     ],
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica en vivo 1993.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica en vivo 1993.jpg",
         "name": "Hermética · En vivo 1993 · Remera negra",
         "publicName": "Hermética · En vivo 1993",
         "designId": "hermetica-en-vivo-1993",
@@ -31199,7 +31199,7 @@
         "preferredPreview": true,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/SIN MANGAS 1993.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/SIN MANGAS 1993.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "En vivo 1993 · Sin mangas negra",
             "defaultPrintMode": "simple"
@@ -31220,7 +31220,7 @@
     "designSlug": "hermetica-v8-el-metal-nunca-muere",
     "year": null,
     "album": null,
-    "img": "images/banda_sugeridas/hermetica/v8 hermetica el metal nunca muere.jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/v8 hermetica el metal nunca muere.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
@@ -31235,7 +31235,7 @@
     ],
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/v8 hermetica el metal nunca muere.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/v8 hermetica el metal nunca muere.jpg",
         "name": "V8 / Hermética · El metal nunca muere · Remera negra",
         "publicName": "V8 / Hermética · El metal nunca muere",
         "designId": "hermetica-v8-el-metal-nunca-muere",
@@ -31245,7 +31245,7 @@
         "preferredPreview": true,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/v8 hermetica el metal nunca muere sin mangas.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/v8 hermetica el metal nunca muere sin mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "El metal nunca muere · Sin mangas negra",
             "defaultPrintMode": "simple"
@@ -31253,7 +31253,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/v8 hermetica el metal nunca muere blanca.jfif",
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/v8 hermetica el metal nunca muere blanca.jfif",
         "name": "V8 / Hermética · El metal nunca muere · Remera blanca",
         "publicName": "V8 / Hermética · El metal nunca muere",
         "designId": "hermetica-v8-el-metal-nunca-muere",
@@ -31282,14 +31282,14 @@
     "garments": [
       "remera"
     ],
-    "img": "images/banda_sugeridas/hermetica/hermetica acido argentino original.jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica acido argentino original.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
     "isNew": true,
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica acido argentino original.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica acido argentino original.jpg",
         "name": "Ácido Argentino · Arte original",
         "publicName": "Ácido Argentino · Arte original",
         "designId": "hermetica-acido-argentino-original",
@@ -31299,7 +31299,7 @@
         "preferredPreview": true,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/ORIGINAL SIN MANGAS.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/ORIGINAL SIN MANGAS.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Ácido Argentino · Original · Sin mangas negra",
             "defaultPrintMode": "simple"
@@ -31327,14 +31327,14 @@
     "garments": [
       "remera"
     ],
-    "img": "images/banda_sugeridas/hermetica/hermetica acido argentino original.jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica acido argentino original.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
     "isNew": true,
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica acido argentino original.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica acido argentino original.jpg",
         "name": "Ácido Argentino · Original / Logo blanco",
         "publicName": "Ácido Argentino · Original / Logo blanco",
         "designId": "hermetica-acido-argentino-original-logo-blanco",
@@ -31344,7 +31344,7 @@
         "preferredPreview": true,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/ORIGINAL SIN MANGAS.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/ORIGINAL SIN MANGAS.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Ácido Argentino · Original · Sin mangas negra",
             "defaultPrintMode": "simple"
@@ -31352,7 +31352,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/acido argentino doble con lista de temas.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/acido argentino doble con lista de temas.jpg",
         "name": "Ácido Argentino · Original · Frente y dorso",
         "publicName": "Ácido Argentino · Original / Logo blanco",
         "designId": "hermetica-acido-argentino-original-logo-blanco",
@@ -31362,7 +31362,7 @@
         "autoSelectBack": "Dorso Ácido Argentino · Banda y canciones",
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/acido argentino doble con lista de temas sin mangas.webp",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/dobles/negras/acido argentino doble con lista de temas sin mangas.webp",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Ácido Argentino · Original · Sin mangas negra · Frente y dorso / Tracklist",
             "defaultPrintMode": "double",
@@ -31371,14 +31371,14 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/dorso acido argentino.jpg",
+        "img": "images/banda_sugeridas/hermetica/dorsos/dorso acido argentino.jpg",
         "name": "Dorso Ácido Argentino · Banda y canciones",
         "selectionLabel": "Dorso Ácido Argentino · Banda y canciones",
         "role": "back",
         "backTargetDesignId": "hermetica-acido-argentino-original-logo-blanco"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica acido argentino original blanca.webp",
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/hermetica acido argentino original blanca.webp",
         "name": "Ácido Argentino · Original / Logo blanco · Blanca · Solo frente",
         "publicName": "Ácido Argentino · Original / Logo blanco",
         "designId": "hermetica-acido-argentino-original-logo-blanco",
@@ -31387,7 +31387,7 @@
         "defaultPrintMode": "simple"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/acido argentino doble con lista de temas blancas.webp",
+        "img": "images/banda_sugeridas/hermetica/dobles/blancas/acido argentino doble con lista de temas blancas.webp",
         "name": "Ácido Argentino · Original · Blanca · Frente y dorso / Tracklist",
         "publicName": "Ácido Argentino · Original / Logo blanco",
         "designId": "hermetica-acido-argentino-original-logo-blanco",
@@ -31397,7 +31397,7 @@
         "autoSelectBack": "Dorso Ácido Argentino · Blanca · Banda y canciones"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/acido argentino doble con lista de temas blancas.webp",
+        "img": "images/banda_sugeridas/hermetica/dobles/blancas/acido argentino doble con lista de temas blancas.webp",
         "name": "Dorso Ácido Argentino · Blanca · Banda y canciones",
         "selectionLabel": "Dorso Ácido Argentino · Blanca · Banda y canciones",
         "role": "back",
@@ -31424,14 +31424,14 @@
     "garments": [
       "remera"
     ],
-    "img": "images/banda_sugeridas/hermetica/LOGO ARGENTINO VERSIONADO.jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/LOGO ARGENTINO VERSIONADO.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
     "isNew": true,
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/LOGO ARGENTINO VERSIONADO.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/LOGO ARGENTINO VERSIONADO.jpg",
         "name": "Ácido Argentino · Logo argentino",
         "publicName": "Ácido Argentino · Logo argentino",
         "designId": "hermetica-acido-argentino-logo-argentino",
@@ -31441,7 +31441,7 @@
         "preferredPreview": true
       },
       {
-        "img": "images/banda_sugeridas/hermetica/remera_hermetica_acido_logo_arg.webp",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido_logo_arg.webp",
         "name": "Ácido Argentino · Logo argentino · Frente y dorso",
         "publicName": "Ácido Argentino · Logo argentino",
         "designId": "hermetica-acido-argentino-logo-argentino",
@@ -31451,7 +31451,7 @@
         "autoSelectBack": "Dorso Ácido Argentino · Logo argentino"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/acido logo dorso.webp",
+        "img": "images/banda_sugeridas/hermetica/dorsos/acido logo dorso.webp",
         "name": "Dorso Ácido Argentino · Logo argentino",
         "selectionLabel": "Dorso Ácido Argentino · Logo argentino",
         "role": "back",
@@ -31478,14 +31478,14 @@
     "garments": [
       "remera"
     ],
-    "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente V1.jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica victimas del vaciamento frente V1.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
     "isNew": true,
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente V1.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/hermetica victimas del vaciamento frente V1.jpg",
         "name": "Víctimas del Vaciamiento · Logo blanco",
         "publicName": "Víctimas del Vaciamiento · Logo blanco",
         "designId": "hermetica-victimas-logo-blanco",
@@ -31495,7 +31495,7 @@
         "preferredPreview": true,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/hermetica victimas del vaciamento frente V1 sin mangas.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/hermetica victimas del vaciamento frente V1 sin mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Víctimas · Logo blanco · Sin mangas negra",
             "defaultPrintMode": "simple"
@@ -31503,7 +31503,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/victimas logo blanco doble estampa.jpg",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/victimas logo blanco doble estampa.jpg",
         "name": "Víctimas del Vaciamiento · Logo blanco · Frente y dorso / Tracklist",
         "publicName": "Víctimas del Vaciamiento · Logo blanco",
         "designId": "hermetica-victimas-logo-blanco",
@@ -31513,7 +31513,7 @@
         "autoSelectBack": "Dorso Víctimas · Logo blanco y tracklist"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/dorso victimas logo blanco tracklist.jpg",
+        "img": "images/banda_sugeridas/hermetica/dorsos/dorso victimas logo blanco tracklist.jpg",
         "name": "Dorso Víctimas · Logo blanco y tracklist",
         "selectionLabel": "Dorso Víctimas · Logo blanco y tracklist",
         "role": "back",
@@ -31685,7 +31685,7 @@
     "year": null,
     "album": null,
     "publishedAt": "2026-12-10",
-    "img": "images/banda_sugeridas/hermetica/hermetica logo argentina.webp",
+    "img": "images/banda_sugeridas/hermetica/dobles/negras/hermetica logo argentina.webp",
     "tipoPrecio": "doble",
     "defaultPrintMode": "double",
     "usesShownComposition": false,
@@ -31705,7 +31705,7 @@
     ],
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica logo argentina.webp",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/hermetica logo argentina.webp",
         "name": "Logo Argentina · Frente y dorso",
         "publicName": "Logo Argentina",
         "designId": "hermetica-logo-argentina",
@@ -31716,7 +31716,7 @@
         "autoSelectBack": "Dorso Logo Argentina"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/hermetica logo argentina.webp",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/hermetica logo argentina.webp",
         "name": "Dorso Logo Argentina",
         "selectionLabel": "Dorso Logo Argentina",
         "role": "back",

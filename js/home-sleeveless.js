@@ -9,7 +9,7 @@
         { product: 1061, variant: 2, file: 'remera_master_doble_sin_mangas.jpg', band: 'Metallica', name: 'Master of Puppets · Realista', backProduct: 1061, backVariant: 3 },
         { product: 5009, variant: 21, file: 'remera_helloween_doble_sin_mangas.jpg', band: 'Helloween', name: 'Keeper of the Seven Keys Part I', backProduct: 5009, backVariant: 22 },
         { product: 5016, variant: 8, file: 'remera_epica_doble_sin_mangas.jpg', band: 'Epica', name: 'The Phantom Agony', backName: 'Dorso The Phantom Agony · Logo Epica' },
-        { product: 7045, variant: 0, file: 'remera_hermetica_doble_sin_mangas.jpg', band: 'Hermética', name: 'Víctimas del Vaciamiento', backName: 'Dorso Hermética · Logo rojo' },
+        { product: 7045, variant: 0, file: 'remera_hermetica_doble_sin_mangas.jpg', image: 'images/banda_sugeridas/hermetica/sin mangas/dobles/negras/remera_hermetica_doble_sin_mangas.jpg', band: 'Hermética', name: 'Víctimas del Vaciamiento', backName: 'Dorso Hermética · Logo rojo' },
         { product: 7046, variant: 0, file: 'remera_iorio_doble_sin_mangas.jpg', band: 'Ricardo Iorio', name: 'V8 · Hermética · Almafuerte · Iorio', backName: 'Dorso Ricardo Iorio · Homenaje' },
         { product: 5012, variant: 0, file: 'remera_once_doble_sin_mangas.jpg', band: 'Nightwish', name: 'Once', backName: 'Dorso Once · Canciones' },
         { product: 5083, variant: 1, file: 'remera_rhapsody_doble_sin_mangas.jpg', band: 'Rhapsody', name: 'Legendary Tales', backName: 'Dorso Legendary Tales · Dragón' }
@@ -29,7 +29,7 @@
         const design = getDesign(card);
         if (!design) return;
         openCatalogDesign(design.designId, 'sin_mangas');
-        const image = `images/remeras sin mangas/${card.file}`;
+        const image = card.image || `images/remeras sin mangas/${card.file}`;
         const index = currentModalSourceRefs.findIndex(ref => isSameAssetPath(ref.image, image));
         if (index >= 0) goToSlide(index, false);
         selectColor('negro');
@@ -54,7 +54,7 @@
             link.hidden = index >= 4;
             link.dataset.sleevelessIndex = index;
             const image = document.createElement('img');
-            image.src = `images/remeras sin mangas/${card.file}`;
+            image.src = card.image || `images/remeras sin mangas/${card.file}`;
             image.alt = `${card.band} · ${card.name} · Sin mangas, frente y dorso`;
             image.width = 1080; image.height = 1350;
             image.loading = 'lazy'; image.decoding = 'async';

@@ -20,7 +20,7 @@ async function main() {
     assert(designs.length >= oldDesigns.length,'No se deben perder diseños respecto de HEAD');
     const changedIds=new Set(cards.map(c=>c.product));
     assert.deepEqual(products.filter(p=>!changedIds.has(p.id)),previous.filter(p=>!changedIds.has(p.id)));
-    for(const card of cards)assert(fs.existsSync(path.join(root,'images/remeras sin mangas',card.file)));
+    for(const card of cards)assert(fs.existsSync(path.join(root,card.image || 'images/remeras sin mangas/'+card.file)));
     const mime = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
     const server = http.createServer((req, res) => {
         try {
