@@ -16,6 +16,11 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+      - name: Install build-only image encoder
+        run: python -m pip install Pillow==12.1.0
       - name: Validate anniversary rules and catalog identities
         run: |
           node scripts/anniversary-rules.test.js

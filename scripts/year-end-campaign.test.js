@@ -8,6 +8,7 @@ const path = require('node:path');
 const { spawn, execFileSync } = require('node:child_process');
 const configs = require('../js/band-archives-config.js');
 const root = process.cwd();
+const publicRoot = process.env.FMD_PUBLIC_BUILD === '1' ? path.join(root, 'dist') : root;
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 
 async function main() {
@@ -15,8 +16,8 @@ async function main() {
     const stagedFiles = new Map();
     const server = http.createServer((req, res) => {
         try {
-            let file = path.resolve(root, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
-            if (!file.startsWith(root + path.sep) && file !== root) { res.writeHead(403).end(); return; }
+            let file = path.resolve(publicRoot, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname));
+            if (!file.startsWith(publicRoot + path.sep) && file !== publicRoot) { res.writeHead(403).end(); return; }
             if (fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
             res.writeHead(200, { 'Content-Type': mime[path.extname(file)] || 'application/octet-stream' });
             const relative=path.relative(root,file).replace(/\\/g,'/');

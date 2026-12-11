@@ -5294,7 +5294,7 @@ function renderBackExamples(){
     row.innerHTML = list.slice(0,6).map((p, i)=>{
         const src = p.img || p;
         let name = p.name || src.split('/').pop();
-        name = name.replace(/[-_]/g,' ').replace(/\.jpg|\.png/i,'');
+        name = name.replace(/[-_]/g,' ').replace(/\.(?:jpe?g|png|jfif)(?:\.webp)?$|\.webp$/i,'');
         return `<img src="${src}" class="thumb-dorso" data-name="${name}" data-src="${src}" alt="dorso-${i}">`;
     }).join('');
     row.querySelectorAll('.thumb-dorso').forEach(el=>{
@@ -5456,7 +5456,7 @@ function renderDorsoSelector() {
         const historical = choices
             .filter(ref => ref.backType === 'Archivo' || (compactSuggestions && ref.backType === 'Conmemorativo'))
             .sort((a, b) => {
-                const genericScore = ref => /(?:dorso_logo_rojo|iron_maiden_dorso\.jpg)$/i.test(ref.image || '') ? 0 : 1;
+                const genericScore = ref => /(?:dorso_logo_rojo|iron_maiden_dorso\.jpg)(?:\.webp)?$/i.test(ref.image || '') ? 0 : 1;
                 return genericScore(a) - genericScore(b);
             });
         const renderChoice = ref => {

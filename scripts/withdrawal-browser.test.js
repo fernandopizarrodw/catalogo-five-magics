@@ -77,10 +77,15 @@ async function main() {
         const privateRoot=process.env.FMD_WITHDRAWAL_BACKUP;
         assert(privateRoot,'Set FMD_WITHDRAWAL_BACKUP to the verified private backup');
         const inventory=JSON.parse(fs.readFileSync(path.join(privateRoot,'withdrawn-inventory.json'),'utf8'));
-        const original=JSON.parse(fs.readFileSync(path.join(privateRoot,'workspace-before/data/products.json'),'utf8'));
+        const original=JSON.parse(fs.readFileSync(path.join(root,'data/products.json'),'utf8'));
         const active=JSON.parse(fs.readFileSync(path.join(publicRoot,'data/products.json'),'utf8'));
         const blocked=new Set(inventory.ids);
-        assert.deepEqual(active,original.filter(p=>!blocked.has(p.id)));
+        const imageManifest=JSON.parse(fs.readFileSync(path.join(publicRoot,'data/public-images.json'),'utf8'));
+        const sourcePaths=new Map(imageManifest.images.map(item=>[item.target,item.source]));
+        const restore=value=>Array.isArray(value)?value.map(restore):value&&typeof value==='object'
+            ?Object.fromEntries(Object.entries(value).map(([key,item])=>[key,restore(item)]))
+            :typeof value==='string'?(sourcePaths.get(value)||value):value;
+        assert.deepEqual(restore(active),original.filter(p=>!blocked.has(p.id)));
         const unavailable=['/pantera/','/pantera/index.html','/js/pantera-landing.js','/styles/pantera-landing.css','/data/products.json.bak','/reports/','/backups/','/.git/config','/CATALOGO_COMPACTO_GPT.json',...inventory.assets.map(p=>'/'+p)];
         for(const url of unavailable){
             const response=await fetch(origin+encodeURI(url));assert.equal(response.status,404,url);
