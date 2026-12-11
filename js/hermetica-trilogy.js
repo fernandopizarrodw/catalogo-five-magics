@@ -64,7 +64,7 @@
         form.querySelector('[type=submit]').disabled=pending;
         setText(priceNode,money(value.total));
         const rule=FMDBundleCampaigns.forSource(source,FMDYearEnd.now());
-        const campaignActive=rule&&FMDBundleCampaigns.active(rule,FMDYearEnd.now());
+        const campaignActive=!FMDYearEnd.active()&&rule&&FMDBundleCampaigns.active(rule,FMDYearEnd.now());
         document.querySelectorAll('[data-trilogy-print]').forEach(button=>{
             const mode=button.dataset.trilogyPrint,offer=rule?.offers[mode];
             const label=mode==='simple'?'Solo frente':'Frente y dorso';
@@ -75,15 +75,13 @@
         setText(document.getElementById('hermeticaTrilogyFormDescription'),'Clásicas de hombre, negras, '+(printMode==='simple'?'con estampa frontal.':'con frente y dorso.')+' Para otros modelos y colores, abrí las opciones de cada diseño.');
         const terms=document.getElementById('hermeticaTrilogyTerms');terms.hidden=!campaignActive;
         if(campaignActive)setText(terms,'Hasta el '+new Intl.DateTimeFormat('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'2-digit',month:'2-digit',year:'numeric'}).format(Date.parse(rule.endsAt)-1)+' inclusive · Talles combinables · No acumulable.');
-        const gift = value.giftAllowed;
-        setText(benefitNode, value.bundleApplied ? value.description : (value.comparisonNote ? '10% OFF + envío gratis a punto Andreani. '+value.comparisonNote : gift
-            ? 'Llevate una cuarta remera de estampa simple de regalo. Envío según destino; retiro en Villa Martelli sin cargo.'
-            : '10% OFF + envío gratis a punto Andreani.'));
+        const anniversary = FMDYearEnd.active();
+        setText(benefitNode, anniversary ? '15% OFF + '+FMDYearEnd.campaign.shippingText+'. No acumulable.' : value.bundleApplied ? value.description : (value.comparisonNote ? '10% OFF + envío gratis a punto Andreani. '+value.comparisonNote : '10% OFF + envío gratis a punto Andreani.'));
         savingNode.hidden = value.descuento <= 0;
         setText(document.getElementById('hermeticaTrilogyOriginalPrice'), value.descuento>0 ? money(value.subtotal) : '');
         setText(document.getElementById('hermeticaTrilogySavingText'), value.descuento>0 ? ' · Ahorrás '+money(value.descuento) : '');
         const shippingText=value.shippingCost===null?'Envío a confirmar según destino y modalidad.':value.method==='taller'?'Retiro en Villa Martelli sin cargo.':value.shippingCost===0?'Envío gratis a punto Andreani.':'Envío: '+money(value.shippingCost)+'.';
-        setText(document.getElementById('hermeticaTrilogyFormQuote'),'Las tres remeras: '+money(value.total)+'. '+(gift?'Una remera simple de regalo a elección. ':'')+shippingText+(value.comparisonNote?' '+value.comparisonNote:''));
+        setText(document.getElementById('hermeticaTrilogyFormQuote'),'Las tres remeras: '+money(value.total)+'. '+(anniversary?'15% OFF de aniversario. ':'')+shippingText+(value.comparisonNote?' '+value.comparisonNote:''));
         clearTimeout(clockTimer);
         const now=FMDYearEnd.now();
         const boundary=now<FMDYearEnd.start?FMDYearEnd.start:now<FMDYearEnd.end?FMDYearEnd.end:null;
@@ -182,7 +180,7 @@
             'Total de prendas: '+money(value.total),value.shippingCost===null?'Envío a confirmar según destino y modalidad.':value.method==='taller'?'Retiro en Villa Martelli sin cargo.':value.shippingCost===0?'Envío gratis a punto Andreani.':'Envío: '+money(value.shippingCost),
             value.shippingCost!==null?'Total con entrega: '+money(value.total+value.shippingCost):'',
             value.bundleApplied?'Promoción '+value.label+' · No acumulable · Hasta el '+value.validUntilLabel+' inclusive.':'',value.comparisonNote||'',
-            value.giftAllowed?'Quiero elegir mi remera simple de regalo.':'',
+            FMDYearEnd.active()?'Promoción aniversario · No acumulable · Hasta el 19/12/2026 inclusive.':'',
             '¿Me confirmás cómo seguimos?'].filter(Boolean).join('\n\n');
         openWhatsapp(message,'hermetica_trilogy_consulta');
     };
@@ -190,6 +188,7 @@
         if(pending)return;printMode=button.dataset.trilogyPrint;setText(errorNode,'');refreshQuote();
     });
     window.addEventListener('fmd:bundle-campaign-change',refreshQuote);
+    window.addEventListener('fmd:campaign-change',refreshQuote);
     document.addEventListener('click',event=>{if(event.target.closest('[data-order-delivery]'))refreshQuote();});
     document.addEventListener('change',event=>{if(event.target.id==='shippingZone')refreshQuote();});
     const measures=document.createElement('div');measures.hidden=true;measures.className='hermetica-trilogy-measures';

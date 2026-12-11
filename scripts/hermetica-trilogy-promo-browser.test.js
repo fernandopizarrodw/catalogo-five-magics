@@ -163,13 +163,13 @@ async function main() {
             // A stale cart may not send its expired fixed price after midnight.
             await reset();await stage('2026-12-11T23:58:00-03:00');await add('double');await evaluate('selectShippingZone("centro")');await mockWhatsapp();
             await evaluate('FMDYearEnd.setPreview("2026-12-12T00:00:00-03:00");sendViaWhatsapp("2000",{nombre:"Prueba",localidad:"Rosario"})');await pause(100);
-            assert.equal(await evaluate('qaMessages.length'),0);assert.equal(await evaluate('calculateCartTotal().promotion.id'),'year_end_gift');assert.equal(await evaluate('calculateCartTotal().total'),150000);
+            assert.equal(await evaluate('qaMessages.length'),0);assert.equal(await evaluate('calculateCartTotal().promotion.id'),'anniversary_3_plus');assert.equal(await evaluate('calculateCartTotal().total'),119850);
             // Actual timer transition, no reload or focus required, and no lost customer fields.
             await reset();await navigate('/hermetica/?fmd_preview_at=2026-12-11T23:59:57-03:00');
             await waitFor('document.getElementById("hermeticaTrilogyPrice").textContent.includes("120.000")');await add('double');
             await evaluate('selectShippingZone("centro");document.getElementById("inputNombre").value="Conservar nombre";document.getElementById("inputNombre").dispatchEvent(new Event("input",{bubbles:true}))');
-            await waitFor('FMDYearEnd.active() && document.getElementById("hermeticaTrilogyPrice").textContent.includes("141.000")');
-            assert.equal(await evaluate('calculateCartTotal().promotion.id'),'year_end_gift');assert.equal(await evaluate('document.getElementById("inputNombre").value'),'Conservar nombre');
+            await waitFor('FMDYearEnd.active() && document.getElementById("hermeticaTrilogyPrice").textContent.includes("119.850")');
+            assert.equal(await evaluate('calculateCartTotal().promotion.id'),'anniversary_3_plus');assert.equal(await evaluate('document.getElementById("inputNombre").value'),'Conservar nombre');
             assert(await evaluate('document.getElementById("hermeticaTrilogyTerms").hidden'));
             assert(await evaluate('![...document.querySelectorAll("[data-trilogy-print]")].some(b=>/99.000|120.000/.test(b.textContent))'));
             await reset();

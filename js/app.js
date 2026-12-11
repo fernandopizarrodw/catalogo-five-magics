@@ -21,12 +21,9 @@ function yearEndExtra(item) {
 }
 function normalizeYearEndGifts(items) {
     if(!window.FMDYearEnd?.trusted)return items;
-    let seen=false;
-    const qualifies=yearEndActive() && items.filter(item=>!item.yearEndGift&&FMDYearEnd.eligible(item)).length>=3;
     const retired=[];
     const result=items.filter(item=>{
         if(!item.yearEndGift)return true;
-        if(qualifies&&!seen&&FMDYearEnd.eligible(item)&&!item.isDouble){seen=true;return true;}
         retired.push(item);return false;
     });
     if(retired.length){
@@ -34,14 +31,7 @@ function normalizeYearEndGifts(items) {
     }
     return result;
 }
-function beginYearEndGift(){
-    if(!yearEndActive()||!calculateCartTotal().promotion.giftAllowed)return;
-    sessionStorage.setItem('fmd_select_year_end_gift','1');closeCartPreview();
-    window.FMDYearEndUI?.refresh();
-    document.getElementById('catalogoPrincipal')?.scrollIntoView({block:'start'});
-    showNotification('Elegí el diseño de tu regalo y configurá modelo, color y talle. Sólo estampa simple.',4500);
-}
-function selectingYearEndGift(){return yearEndActive()&&sessionStorage.getItem('fmd_select_year_end_gift')==='1';}
+function selectingYearEndGift(){return false;}
 // === CONFIGURACIÓN DE PRECIOS ===
 const {PRECIOS, PRECIOS_CLASICA_BLANCA, PRECIOS_SIN_MANGAS_NEGRA, PRECIOS_SIN_MANGAS_BLANCA, PRECIOS_OVERSIZE, PRECIOS_OVERSIZE_BLANCA, PRECIOS_CHICOS, PRECIOS_HOODIES, PRECIOS_HOODIE_BLANCO, PRECIOS_BUZO_REDONDO, PRECIOS_BUZO_BLANCO, PERSONALIZADO_EXTRA, PERSONALIZADO_AMBAS, FECHA_VIGENCIA} = window.FMDCatalogCommerce;
 
@@ -3131,10 +3121,10 @@ function syncShippingZoneFromCustomerData(data) {
     return true;
 }
 
-function getStandardShippingCost(method, quantity, zoneId) {
+function getStandardShippingCost(method, quantity, zoneId, campaignItems = cart.getCart()) {
     if (!quantity || method === 'taller') return 0;
     if (!method) return null;
-    if (method === 'retiro_andreani' && (yearEndActive() ? cart.getCart().filter(item=>!item.yearEndGift&&FMDYearEnd.eligible(item)).length>=5 : quantity>=2)) return 0;
+    if (method === 'retiro_andreani' && (yearEndActive() ? campaignItems.some(item=>FMDYearEnd.eligible(item)) : quantity>=2)) return 0;
     const zone = SHIPPING_ZONES[zoneId];
     if (!zone) return null;
     return method === 'retiro_andreani' ? zone.point : zone.home;
@@ -3150,7 +3140,8 @@ function getShippingCost(method, quantity, zoneId) {
 }
 
 function renderShippingRateTable() {
-    return `<details class="shipping-rate-details"><summary>Ver tarifas por zona</summary>
+    return `<details class="shipping-rate-details"><summary>${yearEndActive()?'Ver tarifas habituales sin beneficio':'Ver tarifas por zona'}</summary>
+        ${yearEndActive()?'<p class="shipping-service-note">'+FMDYearEnd.campaign.shippingText+' desde 1 remera participante. Domicilio y moto conservan sus tarifas habituales.</p>':''}
         <div class="shipping-rate-table-wrap"><table class="shipping-rate-table">
         <thead><tr><th>Zona</th><th>Sucursal o punto de retiro</th><th>Domicilio</th></tr></thead>
         <tbody>${Object.values(SHIPPING_ZONES).map(zone => `<tr><th scope="row">${zone.label}</th><td>$${zone.point.toLocaleString('es-AR')}</td><td>$${zone.home.toLocaleString('es-AR')}</td></tr>`).join('')}</tbody></table></div>
@@ -3619,7 +3610,7 @@ class CartSystem {
         if (!product || isWithdrawnCatalogItem(product) || isWithdrawnCatalogItem(options)) return false;
 
         const gift=Boolean(options.yearEndGift);
-        if(gift&&(!yearEndActive()||!FMDYearEnd.eligible({...options,category:options.category||product.category})||isDouble||this.getCart().some(item=>item.yearEndGift)||this.getCart().filter(item=>!item.yearEndGift&&FMDYearEnd.eligible(item)).length<3))return false;
+        if(gift)return false;
         let forceDouble = isDouble;
         const garmentCategory = options.category || getVariantGarmentCategory(product, variantIndex);
 
@@ -3833,8 +3824,9 @@ ${frontLine}${backLine}${extraLines}
 
         const total = this.cart.length;
         const totals = calculateCartTotal();
+        const campaignLine=yearEndActive()?'\n'+totals.promotion.label+' · No acumulable · Hasta el '+totals.promotion.validUntilLabel+' inclusive':'';
         const discountLine = totals.descuento > 0
-            ? `\n${totals.promotion.discountLabel || (yearEndActive()?'25% OFF en remeras elegibles':'10% OFF')}: -$${Math.round(totals.descuento).toLocaleString('es-AR')}`
+            ? `\n${totals.promotion.discountLabel || '10% OFF'}: -$${Math.round(totals.descuento).toLocaleString('es-AR')}`
             : '';
         const shippingLabel = selectedDeliveryMethod === 'domicilio'
             ? 'Envío a domicilio'
@@ -3849,11 +3841,11 @@ ${frontLine}${backLine}${extraLines}
         const totalLabel = totals.shippingPending ? 'Total sin envío' : 'Total';
 
         if (total === 1) {
-            if (!shippingLine) return `${details}\n\nTOTAL: $${Math.round(totals.total).toLocaleString('es-AR')}`;
-            return `${details}\n\nRESUMEN\n1 prenda · Subtotal: $${Math.round(totals.subtotal).toLocaleString('es-AR')}${shippingLine}\n${totalLabel}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
+            if (!shippingLine) return `${details}${campaignLine}\n\n${totals.shippingPending?'TOTAL SIN ENVÍO':'TOTAL'}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
+            return `${details}\n\nRESUMEN\n1 prenda · Subtotal: $${Math.round(totals.subtotal).toLocaleString('es-AR')}${campaignLine}${shippingLine}\n${totalLabel}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
         }
 
-        return `${details}\n\nRESUMEN\n${total} prendas · Subtotal: $${Math.round(totals.subtotal).toLocaleString('es-AR')}${yearEndActive()?'\n'+totals.promotion.label+(totals.promotion.giftAllowed&&!totals.promotion.giftSelected?' · Regalo pendiente de elección':''):''}${totals.promotion.bundleApplied?'\n'+totals.promotion.label+' · No acumulable · Hasta el '+totals.promotion.validUntilLabel+' inclusive':''}${totals.promotion.comparisonNote?'\n'+totals.promotion.comparisonNote:''}${discountLine}${shippingLine}\n${totalLabel}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
+        return `${details}\n\nRESUMEN\n${total} prendas · Subtotal: $${Math.round(totals.subtotal).toLocaleString('es-AR')}${campaignLine}${totals.promotion.bundleApplied?'\n'+totals.promotion.label+' · No acumulable · Hasta el '+totals.promotion.validUntilLabel+' inclusive':''}${totals.promotion.comparisonNote?'\n'+totals.promotion.comparisonNote:''}${discountLine}${shippingLine}\n${totalLabel}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
     }
 
     generateConsultationSummary() {
@@ -5123,7 +5115,7 @@ function getCustomOrderDetails() {
     const productPrice = prices[isDouble ? 'doble' : 'simple'] + extra;
     const zoneId = document.getElementById('customOrderZone')?.value || '';
     const method = delivery === 'domicilio' ? 'domicilio' : delivery === 'retiro' ? 'taller' : 'retiro_andreani';
-    const shipping = getShippingCost(method, 1, zoneId);
+    const shipping = getStandardShippingCost(method, 1, zoneId, [{age:'adulto',garment:isOversize?'oversize':'remera_clasica'}]);
     const printLabel = print === 'double' ? 'Frente + dorso' : print === 'simple-back' ? 'Solo dorso' : 'Solo frente';
     const deliveryLabel = delivery === 'domicilio'
         ? 'Envío a domicilio'
@@ -5137,10 +5129,11 @@ function updateCustomOrderQuote() {
     const quote = document.getElementById('customOrderQuote');
     if (!quote) return;
     const details = getCustomOrderDetails();
+    quote.dataset.quoteKey=JSON.stringify([details.productPrice,details.shipping,details.total]);
     const zone = document.getElementById('customOrderZone');
     const pickup = document.getElementById('customOrderDelivery')?.value === 'retiro';
     if (zone) {
-        zone.required = !pickup;
+        zone.required = !pickup && details.shipping === null;
         zone.disabled = pickup;
         zone.closest('label').style.display = pickup ? 'none' : '';
     }
@@ -5165,9 +5158,13 @@ function closeCustomOrderBuilder() {
     document.body.classList.remove('custom-order-open');
 }
 
-function submitCustomOrder(event) {
+async function submitCustomOrder(event) {
     event.preventDefault();
+    const shownQuote=document.getElementById('customOrderQuote')?.dataset.quoteKey;
+    if(!await FMDYearEnd.sync()){showNotification('No pudimos verificar las promociones vigentes. Intentá nuevamente.',4000);return;}
+    updateCustomOrderQuote();
     const details = getCustomOrderDetails();
+    if(shownQuote&&shownQuote!==JSON.stringify([details.productPrice,details.shipping,details.total])){showNotification('La promoción o el total cambió. Revisá el pedido actualizado antes de enviar.',4500);return;}
     if (details.shipping === null) {
         document.getElementById('customOrderZone')?.reportValidity();
         return;
@@ -9583,7 +9580,6 @@ async function sendViaWhatsapp(postalCode = '', customerData = null) {
     window.FMDYearEndUI?.refresh();
     if(shownQuote&&shownQuote!==updatedKey){renderCartPreview();showNotification('La promoción o el total cambió. Revisá el pedido actualizado antes de enviar.',4500);return;}
     if(beforeGift&&!cart.getCart().some(item=>item.yearEndGift)){renderCartPreview();showNotification('La promoción cambió. Revisá el pedido actualizado antes de enviar.',4500);return;}
-    if(yearEndActive()&&calculateCartTotal().promotion.giftAllowed&&!calculateCartTotal().promotion.giftSelected){renderCartPreview();showNotification('Elegí tu remera de regalo antes de enviar el pedido.',4000);return;}
     const summary = cart.generateSummary();
     const shippingContext = buildShippingContextForWhatsapp(postalCode, customerData);
     const closing = selectedDeliveryMethod === 'taller'
@@ -9733,7 +9729,7 @@ function getCustomExtraAssignments(items) {
 
 function calculateCartItemPrices(items) {
     const customExtras = getCustomExtraAssignments(items);
-    return items.map((item, index) => item.yearEndGift&&yearEndActive() ? yearEndExtra(item) : calculateItemBasePrice(item) + customExtras[index]);
+    return items.map((item, index) => calculateItemBasePrice(item) + customExtras[index]);
 }
 
 function calculateCartSubtotal(items) {
@@ -9804,7 +9800,7 @@ function calculateStandardVolumePromotion(items, deliveryMethod = selectedDelive
 
 function calculateVolumePromotion(items, deliveryMethod = selectedDeliveryMethod, zoneId = selectedShippingZone) {
     const standard = calculateStandardVolumePromotion(items, deliveryMethod);
-    if (!window.FMDBundleCampaigns || !window.FMDYearEnd?.trusted) return standard;
+    if (yearEndActive() || !window.FMDBundleCampaigns || !window.FMDYearEnd?.trusted) return standard;
     return FMDBundleCampaigns.choose({items,prices:calculateCartItemPrices(items),standard,
         method:deliveryMethod,zoneId,rates:SHIPPING_ZONES,time:FMDYearEnd.now()});
 }
@@ -10001,7 +9997,7 @@ function renderCartPreview() {
         customerHint = 'Villa Martelli, zona Tecnópolis · Lunes a viernes de 10 a 16 h. La dirección se coordina por WhatsApp.';
     }
 
-    if (totals.promotion.bundleApplied) customerHint = totals.promotion.description;
+    if (totals.promotion.bundleApplied || (yearEndActive() && selectedDeliveryMethod && selectedDeliveryMethod !== 'taller')) customerHint = totals.promotion.description;
 
     const shippingForm = selectedDeliveryMethod ? `
         <div class="cart-customer-fields ${totals.cantidad >= 2 ? 'compact' : ''}" id="cartCustomerData">
@@ -10037,7 +10033,7 @@ function renderCartPreview() {
             </div>
             ${totals.descuento > 0 ? `
                 <div class="cart-preview-summary-row">
-                    <span>${totals.promotion.discountLabel || (yearEndActive()?'25% OFF en las 2 remeras':'Descuento 10% (3 prendas o más)')}</span>
+                    <span>${totals.promotion.discountLabel || 'Descuento 10% (3 prendas o más)'}</span>
                     <span class="value" style="color: var(--magic-green);">-$${totals.descuento.toLocaleString('es-AR')}</span>
                 </div>
             ` : ''}
@@ -10136,8 +10132,8 @@ function confirmAndSendWhatsapp() {
 
 async function consultFirstViaWhatsapp() {
     const hasBundle = cart.getCart().some(item => item.bundleOfferId);
-    if (hasBundle && !await FMDYearEnd.sync()) { showNotification('No pudimos verificar las promociones vigentes. Intentá nuevamente.',4000); return; }
-    const summary = hasBundle ? cart.generateSummary() : cart.generateConsultationSummary();
+    if (!await FMDYearEnd.sync()) { showNotification('No pudimos verificar las promociones vigentes. Intentá nuevamente.',4000); return; }
+    const summary = hasBundle || yearEndActive() ? cart.generateSummary() : cart.generateConsultationSummary();
     const customerData = getShippingCustomerData();
     const hasCustomerData = Object.values(customerData).some(Boolean);
     const partialShippingContext = hasCustomerData ? buildCustomerDataForWhatsapp(customerData) : '';
