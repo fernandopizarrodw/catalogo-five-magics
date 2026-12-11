@@ -157,7 +157,7 @@ async function main() {
             assert.equal(await evaluate('currentCatalogDesign.designId'),'hermetica-acido-argentino');
             assert.equal(await evaluate('selectedModalGarment'),'oversize');assert.equal(await evaluate('selectedColor'),'negro');assert.equal(await evaluate('selectedSize'),'3XL');
             await evaluate('closeModal(false,false)');
-            for(const [mode,count] of [['black',11],['sleeveless',9],['white',7],['double',6],['all',51],['hoodie',3],['buzo',3]]){
+            for(const [mode,count] of [['black',11],['sleeveless',9],['white',7],['double',6],['all',58],['hoodie',3],['buzo',3]]){
                 await click('[data-hermetica-filter="'+mode+'"]');
                 await waitFor('document.querySelectorAll("#productsGrid [data-hermetica-enhanced]").length==='+count);
                 assert.equal(await evaluate('new Set([...document.querySelectorAll("#productsGrid [data-hermetica-family]")].map(c=>c.dataset.hermeticaFamily)).size'),mode==='all'?14:count);

@@ -24,7 +24,8 @@ assert(!api.isPublicProduct(legacyAcido));
 assert(!designs.some(design=>design.designId===legacyAcido.designId));
 assert.equal(canonicalAcido.front.productId,7377);
 assert(canonicalAcido.previewsByGarment.remera.some(ref=>ref.stylePreviews?.some(preview=>preview.img.endsWith('ORIGINAL SIN MANGAS.jpg'))));
-assert.equal(canonicalAcido.backOptions.length,1);
+assert(canonicalAcido.backOptions.some(ref=>ref.productId===7377&&ref.variantIndex===2));
+assert(canonicalAcido.backOptions.some(ref=>ref.color==='blanco'));
 
 assert.equal(new Set(designs.map(design=>api.getDesignUrl(design,configs))).size,designs.length);
 

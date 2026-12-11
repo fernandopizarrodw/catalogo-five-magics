@@ -19389,6 +19389,14 @@
         "designId": "hermetica-logo-y-simbolo",
         "color": "blanco",
         "publicName": "Logo y símbolo"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/logo dorso blanco.webp",
+        "name": "Dorso Hermética · Logo blanco",
+        "selectionLabel": "Dorso Hermética · Logo blanco",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "hermetica-logo-y-simbolo"
       }
     ],
     "desc": "Logo de Hermética y símbolo de la banda, disponible en remera negra o blanca.",
@@ -19433,7 +19441,8 @@
         "name": "Víctimas del Vaciamiento Banda - Remera",
         "designId": "hermetica-victimas-del-vaciamiento-banda",
         "defaultPrintMode": "double",
-        "publicName": "Víctimas del Vaciamiento · Banda · 1994"
+        "publicName": "Víctimas del Vaciamiento · Banda · 1994",
+        "autoSelectBack": "Dorso Víctimas Banda · Logo gris"
       },
       {
         "img": "images/banda_sugeridas/hermetica/hoodie_hermetica_banda_victimas.jpg",
@@ -19558,7 +19567,7 @@
         "color": "blanco",
         "defaultPrintMode": "double",
         "publicName": "Víctimas del Vaciamiento · 1994",
-        "autoSelectBack": "Dorso Víctimas · Blanca · Logo rojo"
+        "autoSelectBack": "Dorso Víctimas · Blanca · Logo rojo y tracklist"
       },
       {
         "img": "images/banda_sugeridas/hermetica/hoodie_hermetica_victimas.jpg",
@@ -19579,7 +19588,7 @@
         "defaultPrintMode": "double"
       },
       {
-        "img": "images/remeras sin mangas/remera_hermetica_doble_sin_mangas.jpg",
+        "img": "images/banda_sugeridas/hermetica/victimas logo dorso.webp",
         "name": "Dorso Hermética · Logo rojo",
         "selectionLabel": "Dorso Hermética · Logo rojo",
         "previewLabel": "Referencia sin mangas - Frente y dorso",
@@ -19617,13 +19626,14 @@
       },
       {
         "img": "images/banda_sugeridas/hermetica/remera_hermetica_victimas_blanca.jpg",
-        "name": "Dorso Víctimas · Blanca · Logo rojo",
-        "selectionLabel": "Dorso Víctimas · Blanca · Logo rojo",
+        "name": "Dorso Víctimas · Blanca · Logo rojo y tracklist",
+        "selectionLabel": "Dorso Víctimas · Blanca · Logo rojo y tracklist",
         "role": "back",
-        "backTargetDesignId": "hermetica-victimas-del-vaciamiento"
+        "backTargetDesignId": "hermetica-victimas-del-vaciamiento",
+        "color": "blanco"
       },
       {
-        "img": "images/banda_sugeridas/hermetica/victimas doble estampa logo rojo.jpg",
+        "img": "images/banda_sugeridas/hermetica/hermetica victimas con lista de temas.jpg",
         "name": "Víctimas del Vaciamiento · 1994 · Frente y dorso / Tracklist",
         "publicName": "Víctimas del Vaciamiento · 1994",
         "designId": "hermetica-victimas-del-vaciamiento",
@@ -19631,7 +19641,16 @@
         "color": "negro",
         "defaultPrintMode": "double",
         "autoSelectBack": "Dorso Víctimas · Logo rojo y tracklist",
-        "modalOrder": -24
+        "modalOrder": -24,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/hermetica victimas con lista de temas sin mangas.webp",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Víctimas · Logo rojo · Sin mangas negra · Frente y dorso / Tracklist",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Víctimas · Logo rojo y tracklist"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/hermetica/dorso victimas del vaciamiento.jpg",
@@ -31101,13 +31120,40 @@
         "color": "negro",
         "defaultPrintMode": "double",
         "autoSelectBack": "Dorso Hermética 1989 · Tracklist",
-        "modalOrder": -24
+        "modalOrder": -24,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas sin mangas.webp",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Hermética · 1989 · Sin mangas negra · Frente y dorso / Tracklist",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Hermética 1989 · Tracklist"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/hermetica/dorso hermetica 1989.webp",
         "name": "Dorso Hermética 1989 · Tracklist",
         "selectionLabel": "Dorso Hermética 1989 · Tracklist",
         "role": "back",
+        "backTargetDesignId": "hermetica-1989"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas blanca.webp",
+        "name": "Hermética · 1989 · Blanca · Frente y dorso / Tracklist",
+        "publicName": "Hermética · 1989",
+        "designId": "hermetica-1989",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Hermética 1989 · Blanca · Tracklist"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/remera_hermetica_1989_con lista de temas blanca.webp",
+        "name": "Dorso Hermética 1989 · Blanca · Tracklist",
+        "selectionLabel": "Dorso Hermética 1989 · Blanca · Tracklist",
+        "role": "back",
+        "color": "blanco",
         "backTargetDesignId": "hermetica-1989"
       }
     ]
@@ -31313,13 +31359,49 @@
         "role": "front",
         "color": "negro",
         "defaultPrintMode": "double",
-        "autoSelectBack": "Dorso Ácido Argentino · Banda y canciones"
+        "autoSelectBack": "Dorso Ácido Argentino · Banda y canciones",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/acido argentino doble con lista de temas sin mangas.webp",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Ácido Argentino · Original · Sin mangas negra · Frente y dorso / Tracklist",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Ácido Argentino · Banda y canciones"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/hermetica/dorso acido argentino.jpg",
         "name": "Dorso Ácido Argentino · Banda y canciones",
         "selectionLabel": "Dorso Ácido Argentino · Banda y canciones",
         "role": "back",
+        "backTargetDesignId": "hermetica-acido-argentino-original-logo-blanco"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/hermetica acido argentino original blanca.webp",
+        "name": "Ácido Argentino · Original / Logo blanco · Blanca · Solo frente",
+        "publicName": "Ácido Argentino · Original / Logo blanco",
+        "designId": "hermetica-acido-argentino-original-logo-blanco",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/acido argentino doble con lista de temas blancas.webp",
+        "name": "Ácido Argentino · Original · Blanca · Frente y dorso / Tracklist",
+        "publicName": "Ácido Argentino · Original / Logo blanco",
+        "designId": "hermetica-acido-argentino-original-logo-blanco",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Ácido Argentino · Blanca · Banda y canciones"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/acido argentino doble con lista de temas blancas.webp",
+        "name": "Dorso Ácido Argentino · Blanca · Banda y canciones",
+        "selectionLabel": "Dorso Ácido Argentino · Blanca · Banda y canciones",
+        "role": "back",
+        "color": "blanco",
         "backTargetDesignId": "hermetica-acido-argentino-original-logo-blanco"
       }
     ]
@@ -31357,6 +31439,24 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "preferredPreview": true
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/remera_hermetica_acido_logo_arg.webp",
+        "name": "Ácido Argentino · Logo argentino · Frente y dorso",
+        "publicName": "Ácido Argentino · Logo argentino",
+        "designId": "hermetica-acido-argentino-logo-argentino",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Ácido Argentino · Logo argentino"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/acido logo dorso.webp",
+        "name": "Dorso Ácido Argentino · Logo argentino",
+        "selectionLabel": "Dorso Ácido Argentino · Logo argentino",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "hermetica-acido-argentino-logo-argentino"
       }
     ]
   },
