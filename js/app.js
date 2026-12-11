@@ -8482,7 +8482,7 @@ const FEATURED_COLLECTION_ART = Object.freeze({
     megadeth: { image: 'images/albums/Rust_in_peace/rust_in_peace_portada.jpg', alt: 'Remera Megadeth Rust in Peace - Frente y dorso' },
     slayer: { image: 'images/slayer/dobles/remera_reign_in_blood_doble.jpg', alt: 'Remera Slayer Reign in Blood - Frente y dorso' },
     'iron maiden': { image: 'images/iron_maiden/iron_maiden_eddie_argentina_doble_estampa.jpg', alt: 'Remera Iron Maiden Eddie Argentina - Frente y dorso' },
-    'ricardo iorio': { image: 'images/banda_sugeridas/ricardo_iorio/remera_v8_hermetica_almafuerte_iorio.jpg', alt: 'Remera Ricardo Iorio - V8, Hermética y Almafuerte - Frente y dorso' },
+    hermetica: { image: 'images/banda_sugeridas/hermetica/hermetica frente.jpg', alt: 'Remera Hermética 1989 - Estampa frontal' },
     epica: { image: 'images/banda_sugeridas/epica/hoodie_epica_the_phantom_agony.jpg', alt: 'Hoodie EPICA The Phantom Agony' },
     helloween: {
         image: 'images/banda_sugeridas/helloween/helloween_40_tour.jpg',
@@ -8505,7 +8505,7 @@ function renderCatalogBandDirectory(products) {
     groups.forEach(group => group.sort(compareProductsByVisibilityThenPriority));
 
     const findLabel = label => [...groups.keys()].find(groupLabel => normalizeText(groupLabel) === normalizeText(label));
-    const initialLabels = ['Megadeth', 'Slayer', 'Iron Maiden', 'Ricardo Iorio', 'Helloween', 'Metallica']
+    const initialLabels = ['Megadeth', 'Slayer', 'Iron Maiden', 'Hermética', 'Helloween', 'Metallica']
         .map(findLabel)
         .filter(Boolean);
     const allLabels = [...groups.keys()]
