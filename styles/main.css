@@ -14986,3 +14986,32 @@ body.custom-order-open { overflow: hidden; }
 .cart-item-quantity input { width:62px; text-align:center; }
 body.cart-preview-open #cartBtn, body.cart-preview-open .fab-wa, body.modal-open #cartBtn, body.modal-open .fab-wa { visibility:hidden!important; pointer-events:none; transition:none!important; }
 @media(max-width:600px) { .cart-item-controls { margin-left:-4px; } .cart-item-controls > button { flex:1; } .cart-item-quantity { flex-basis:100%; } }
+
+/* Local stage 3: the existing purchase action remains outside the scrolling content. */
+.conversion-dock { flex:0 0 auto; padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px)); background:#101010; border-top:1px solid #333; z-index:8; }
+.conversion-dock-top { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
+.conversion-dock strong { color:var(--magic-green); font-size:.95rem; }
+.conversion-dock button { min-height:44px; }
+.conversion-dock-top button { padding:8px 12px; color:white; background:#191919; border:1px solid #555; border-radius:8px; }
+#conversionDock #btnBuyNow { width:100%; margin:0; min-height:48px; }
+.purchase-flow[data-compact="true"] .purchase-flow-panel { margin-bottom:14px; }
+.purchase-flow[data-compact="true"] .purchase-flow-start-price { display:none; }
+.cart-recommendations { margin-top:18px; border-top:1px solid #333; padding-top:14px; }
+.cart-recommendations h3 { font-size:1rem; margin:0 0 10px; }
+.cart-recommendation-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.cart-recommendation-list button { background:#111; border:1px solid #333; border-radius:8px; padding:5px; color:white; text-align:left; font:inherit; font-size:.75rem; }
+.cart-recommendation-list img { display:block; width:100%; height:auto; aspect-ratio:4/5; object-fit:contain; }
+.cart-recommendation-list span { display:block; margin-top:5px; }
+
+@media(max-width:700px) {
+    #modal.guided-purchase-modal .carousel-slide img { max-height:40vh; max-height:40svh; object-fit:contain; }
+}
+
+#modal.guided-purchase-modal .modal-body { min-height:0; }
+@media(min-width:801px) {
+    #modal.guided-purchase-modal .modal-body { grid-template-rows:minmax(0,1fr); }
+    #modal.guided-purchase-modal .carousel-container { min-height:0; display:flex; flex-direction:column; }
+    #modal.guided-purchase-modal .carousel { flex:1 1 0; min-height:0; height:auto; }
+    #modal.guided-purchase-modal .carousel-indicators { flex:0 0 auto; }
+    #modal.guided-purchase-modal .carousel-container > button { align-self:flex-start; }
+}

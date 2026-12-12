@@ -1627,6 +1627,8 @@ function parseProductCode(query) {
     // Conservamos el código interno y descartamos únicamente los signos externos.
     const normalized = String(query || '')
         .trim()
+        .replace(/\s+/g, '')
+        .replace(/[–—]/g, '-')
         .replace(/^\s*[\(\[\{]\s*/, '')
         .replace(/\s*[\)\]\}]\s*$/, '')
         .toLowerCase();
@@ -1646,6 +1648,8 @@ function parseProductCode(query) {
 function isCompleteVariantCode(query) {
     const normalized = String(query || '')
         .trim()
+        .replace(/\s+/g, '')
+        .replace(/[–—]/g, '-')
         .replace(/^\s*[\(\[\{]\s*/, '')
         .replace(/\s*[\)\]\}]\s*$/, '');
     return /^(?:[a-z0-9]+-)?0*\d+\.v\d+$/i.test(normalized);
@@ -1672,21 +1676,55 @@ function normalizeBandSearch(value) {
     return aliases[key] || key;
 }
 
+const catalogSearchDocuments = new WeakMap();
+function getCatalogSearchDocument(design) {
+    if (!catalogSearchDocuments.has(design)) {
+        const primary = normalizeText(`${design.band} ${design.publicName}`).replace(/[^a-z0-9]+/g, ' ').trim();
+        const text = getCatalogDesignSearchText(design).replace(/[^a-z0-9]+/g, ' ').trim();
+        catalogSearchDocuments.set(design, { primary, text, words: [...new Set(text.split(' '))] });
+    }
+    return catalogSearchDocuments.get(design);
+}
+function isSimpleCatalogTypo(a, b) {
+    if (a.length < 4 || b.length < 4 || Math.abs(a.length - b.length) > 1) return false;
+    if (a.length === b.length) {
+        const different = [];
+        for (let i=0;i<a.length;i++) if(a[i]!==b[i]) different.push(i);
+        return different.length === 1 || different.length === 2 && different[1] === different[0]+1 && a[different[0]] === b[different[1]] && a[different[1]] === b[different[0]];
+    }
+    const shorter = a.length < b.length ? a : b, longer = a.length < b.length ? b : a;
+    let i=0,j=0,skipped=false;
+    while(i<shorter.length&&j<longer.length){if(shorter[i]===longer[j]){i++;j++;}else{if(skipped)return false;skipped=true;j++;}}
+    return true;
+}
+function getCatalogSearchScore(design, query) {
+    const text = normalizeText(query).replace(/[^a-z0-9]+/g, ' ').trim();
+    if (!text) return 0;
+    const code = parseProductCode(query);
+    if (code && (/[a-z].*[-.]|\.v/i.test(query) || db.some(p=>Number(p.id)===code.id))) {
+        if (Number.isFinite(code.variantIndex)) return getCatalogDesignExactCodeRef(design, query) ? 1200 : 0;
+        return (design.sourceProductIds || []).some(id=>Number(id)===code.id) ? 1100 : 0;
+    }
+    if (normalizeBandSearch(design.band) === normalizeBandSearch(query)) return 1000;
+    const doc = getCatalogSearchDocument(design);
+    if (normalizeText(design.publicName).replace(/[^a-z0-9]+/g,' ').trim() === text) return 950;
+    if (doc.primary.includes(text)) return 900;
+    if (doc.text.includes(text)) return 800;
+    const words = text.split(' ');
+    const exact = token => doc.words.some(word=>word===token || token.length>=3&&word.startsWith(token));
+    if (words.every(exact)) return 700;
+    return words.every(token=>exact(token)||doc.words.some(word=>isSimpleCatalogTypo(token,word))) ? 300 : 0;
+}
 function getCatalogSearchMatches(query, designs = catalogDesigns) {
-    const text = normalizeText(query);
     const bandKey = normalizeBandSearch(query);
     const bands = [...new Set(designs.map(design => design.band))];
     const exactBand = bandKey && bands.find(band => normalizeBandSearch(band) === bandKey);
-    const matchingBands = exactBand ? [exactBand] : bands.filter(band => (
-        bandKey && normalizeBandSearch(band).includes(bandKey)
-    )).sort((a, b) => a.localeCompare(b, 'es'));
-    const results = exactBand
-        ? designs.filter(design => normalizeBandSearch(design.band) === bandKey)
-        : designs.filter(design => getCatalogDesignSearchText(design).includes(text));
+    const matchingBands = exactBand ? [exactBand] : bands.filter(band => bandKey && (normalizeBandSearch(band).includes(bandKey) || isSimpleCatalogTypo(bandKey,normalizeBandSearch(band))));
+    const results = designs.map((design,index)=>({design,index,score:getCatalogSearchScore(design,query)})).filter(row=>row.score>0).sort((a,b)=>b.score-a.score||a.index-b.index).map(row=>row.design);
     if (exactBand) {
         const order = BAND_ARCHIVE_CONFIGS.find(config => normalizeBandSearch(config.band) === bandKey)?.designOrder || [];
-        const positions = new Map(order.map((id, index) => [id, index]));
-        results.sort((a, b) => (positions.get(a.designId) ?? Infinity) - (positions.get(b.designId) ?? Infinity));
+        const positions = new Map(order.map((id,index)=>[id,index]));
+        results.sort((a,b)=>(positions.get(a.designId)??Infinity)-(positions.get(b.designId)??Infinity));
     }
     return { bands: matchingBands, designs: results };
 }
@@ -5718,6 +5756,8 @@ let modalImageZoom = {
 
 function removeModalPurchaseFlow() {
     const flow = document.getElementById('modalPurchaseFlow');
+    document.getElementById('conversionDock')?.querySelector('#btnBuyNow') && document.querySelector('.modal-actions-primary')?.prepend(document.getElementById('btnBuyNow'));
+    document.getElementById('conversionDock')?.remove();
     if (!flow) return;
     // Return the existing controls before mounting another product. Never clone inputs.
     flow.querySelectorAll('.purchase-flow-panel').forEach(panel => {
@@ -5801,6 +5841,14 @@ function getModalPurchaseProblem(throughStep) {
 function setModalPurchaseStep(step, focus = true) {
     const flow = document.getElementById('modalPurchaseFlow');
     if (!flow) return;
+    if (flow.dataset.compact === 'true') {
+        const problem = step > 1 ? getModalPurchaseProblem(step - 1) : null;
+        const error = flow.querySelector('.purchase-flow-error');
+        error.textContent = problem?.message || ''; error.hidden = !problem; error.dataset.group = problem?.group || '';
+        updateModalPurchaseFlow();
+        if (focus) document.getElementById(problem?.group || (step === 3 ? 'printModeSelector' : 'modalGarmentGroup'))?.scrollIntoView({block:'nearest',behavior:'instant'});
+        return;
+    }
     if (BAND_LANDING_BAND === 'Slayer' && flow.dataset.quickPurchase === 'true') {
         if (step === 3) {
             flow.dataset.editBack = 'true';
@@ -5885,6 +5933,17 @@ function updateModalPurchaseFlow() {
             : 'Solo frente seleccionado.';
         preset.querySelector('[data-quick-back]').textContent = selectedPrintMode === 'double' ? 'Cambiar dorso' : 'Agregar dorso';
         preset.querySelector('[data-quick-simple]').hidden = selectedPrintMode === 'simple';
+    }
+    if (flow.dataset.compact === 'true') {
+        flow.setAttribute('aria-label', 'Elegí prenda, color, talle y estampa');
+        flow.querySelector('h3').textContent = 'Elegí tu prenda';
+        flow.querySelector('.purchase-flow-progress').hidden = true;
+        flow.querySelector('.purchase-flow-nav').hidden = true;
+        flow.querySelector('.purchase-flow-edits').hidden = true;
+        flow.querySelectorAll('.purchase-flow-panel').forEach(panel => { panel.hidden = false; });
+        if (preset) preset.hidden = true;
+        const dockPrice = document.getElementById('conversionDockPrice');
+        if (dockPrice && startPrice) dockPrice.textContent = startPrice.textContent;
     }
     const composition = flow.querySelector('.purchase-flow-composition');
     composition.hidden = !shownComposition;
@@ -5995,6 +6054,13 @@ function setupModalPurchaseFlow() {
     document.querySelector('#colorGroup .option-label').textContent = 'Color de la prenda:';
     document.querySelector('#printModeSelector .print-mode-title').textContent = '¿Cómo querés la estampa?';
     modal.classList.add('guided-purchase-modal');
+    flow.dataset.compact = 'true';
+    const dock = document.createElement('div'); dock.id = 'conversionDock'; dock.className = 'conversion-dock';
+    const dockTop = document.createElement('div'); dockTop.className = 'conversion-dock-top';
+    const dockPrice = document.createElement('strong'); dockPrice.id = 'conversionDockPrice'; dockPrice.setAttribute('aria-live','polite');
+    const guide = document.createElement('button'); guide.type='button'; guide.textContent='Ver medidas'; guide.onclick=openSizeGuideForCurrentGarment;
+    dockTop.append(dockPrice,guide); dock.append(dockTop,document.getElementById('btnBuyNow'));
+    modal.querySelector('.modal-body').parentElement.append(dock);
     setModalPurchaseStep(1, false);
     updatePrintModeUI();
     updateModalOrderSummary();
@@ -6210,7 +6276,7 @@ function renderCurrentModalCarousel() {
     carousel.innerHTML = modalImages.map((v, index) => `
         <div class="carousel-slide">
             ${renderModalDesignBadge(currentModalSourceIndexes[index])}
-            <img src="${v.img}" alt="${currentProduct?.name || ''}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async">
+            <img src="${v.img}" alt="${currentProduct?.name || ''}" loading="${index === 0 ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${index === 0 ? 'high' : 'low'}" width="1080" height="1350">
         </div>
     `).join('');
     carouselDots.innerHTML = renderModalCarouselIndicators(modalImages, 0);
@@ -6703,7 +6769,7 @@ function openModal(id, variantIndex = undefined, scopedVariantIndexes = undefine
     carousel.innerHTML = modalImages.map((v, index) => `
         <div class="carousel-slide">
             ${renderModalDesignBadge(currentModalSourceIndexes[index])}
-            <img src="${v.img}" alt="${v.alt || currentCatalogDesign?.publicName || currentProduct.name}" loading="${index === 0 || index === currentSlide ? 'eager' : 'lazy'}" decoding="async">
+            <img src="${v.img}" alt="${v.alt || currentCatalogDesign?.publicName || currentProduct.name}" loading="${index === currentSlide ? 'eager' : 'lazy'}" decoding="async" fetchpriority="${index === currentSlide ? 'high' : 'low'}" width="1080" height="1350">
         </div>
     `).join('');
     resetModalImageZoom();
@@ -8108,7 +8174,7 @@ function getCatalogDesignSearchText(design) {
         design?.band,
         design?.orderCodeBase,
         ...(design?.designFamilyIds || []),
-        ...sourceProducts.flatMap(product => [product.name, product.category, product.album, ...(product.tags || [])]),
+        ...sourceProducts.flatMap(product => [product.name, product.category, product.album, product.description, ...(product.tags || []), ...[product.songs,product.tracks,product.tracklist,product.searchTerms].flatMap(value=>Array.isArray(value)?value.map(track=>typeof track==='string'?track:track?.title||track?.name||''):typeof value==='string'?[value]:[])]),
         ...refs.flatMap(ref => [ref.name, ref.label, ref.selectionLabel, ref.previewLabel])
     ].filter(Boolean).join(' '));
 }
@@ -8204,6 +8270,7 @@ function getCatalogDesignResults() {
 
     if (!designs) return null;
     designs.sort((a, b) => {
+        if (currentSearch) { const match = getCatalogSearchScore(b,currentSearch)-getCatalogSearchScore(a,currentSearch); if(match)return match; }
         if (isBandLandingMode() && BAND_LANDING_DESIGN_ORDER_INDEX.size) {
             const fallbackOrder = Number.MAX_SAFE_INTEGER;
             const archiveOrderDiff = (BAND_LANDING_DESIGN_ORDER_INDEX.get(a.designId) ?? fallbackOrder)
@@ -8257,6 +8324,20 @@ function updateBandLandingFinalMessage() {
 function setCatalogUniversalGarmentNoteVisible(visible) {
     document.getElementById('catalogUniversalGarmentNote')?.classList.toggle('is-hidden', !visible);
 }
+
+const visibleCatalogImageObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.fetchPriority='high';entry.target.loading='eager';visibleCatalogImageObserver.unobserve(entry.target);}});
+},{rootMargin:'100px'}) : null;
+function prioritizeVisibleCatalogImages() {
+    visibleCatalogImageObserver?.disconnect();
+    document.querySelectorAll('#productsGrid .catalog-design-media img').forEach(img=>visibleCatalogImageObserver?.observe(img));
+}
+
+let catalogImagePriorityFrame = null;
+if (productsGrid && visibleCatalogImageObserver) new MutationObserver(()=>{
+    if (catalogImagePriorityFrame !== null) return;
+    catalogImagePriorityFrame = requestAnimationFrame(()=>{catalogImagePriorityFrame=null;prioritizeVisibleCatalogImages();});
+}).observe(productsGrid,{childList:true,subtree:true});
 
 function renderCatalogDesignResults(designs) {
     const homeSearch = document.querySelector('.home-band-search');
@@ -8351,7 +8432,7 @@ function renderCatalogDesignResults(designs) {
             <button type="button" class="catalog-design-card-main" onclick="${openAction}" aria-label="Ver diseño ${design.publicName}${design.displayGarment ? ` en ${getBandLandingGarmentLabel(design.displayGarment).toLowerCase()}` : ''}">
                 <span class="catalog-design-media">
                     ${cardBadges.length ? `<span class="catalog-design-badges">${cardBadges.map(badge => `<span class="catalog-design-badge ${badge.className}">${badge.label}</span>`).join('')}</span>` : ''}
-                    <img src="${cardImage}" alt="${preview.alt || `${design.publicName} - ${design.band}`}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/logo/MARCA DE AGUA.png';">
+                    <img src="${cardImage}" alt="${preview.alt || `${design.publicName} - ${design.band}`}" width="1080" height="1350" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src='images/logo/MARCA DE AGUA.png';">
                 </span>
                 <span class="catalog-design-copy">
                     <span class="catalog-design-band">${design.band}</span>
@@ -8679,6 +8760,7 @@ function renderFilteredProducts(filtered) {
     setView(currentView);
 }
 
+let catalogRenderSearchTimer = null;
 let catalogSearchEventTimer = null;
 let lastTrackedCatalogSearch = '';
 
@@ -8694,13 +8776,18 @@ function queueCatalogSearchEvent(searchTerm) {
         lastTrackedCatalogSearch = normalizedTerm;
         trackCatalogEvent('catalog_search', {
             band: currentCategory || BAND_LANDING_BAND || undefined,
-            search_term: normalizedTerm
+            query_length: normalizedTerm.length,
+            results_count: getCatalogSearchMatches(normalizedTerm).designs.length,
+            query_type: parseProductCode(normalizedTerm) ? 'code' : 'text'
         });
     }, 800);
 }
 
 searchInput.addEventListener('input', (e) => {
-    currentSearch = e.target.value.toLowerCase().trim();
+    const query = e.target.value.toLowerCase().trim();
+    if (currentSearch === query) return;
+    currentSearch = query;
+    clearTimeout(catalogRenderSearchTimer);
     resetCatalogPagination();
     searchClear.classList.toggle('visible', currentSearch.length > 0);
     if (isCompleteVariantCode(currentSearch)) {
@@ -8708,7 +8795,7 @@ searchInput.addEventListener('input', (e) => {
             if (openExactCodeMatch(searchInput.value)) searchInput.blur();
         }, 0);
     }
-    filterProducts();
+    catalogRenderSearchTimer = setTimeout(filterProducts, 120);
     queueCatalogSearchEvent(currentSearch);
 });
 
@@ -8723,6 +8810,7 @@ searchInput.addEventListener('keydown', (e) => {
 });
 
 function clearCatalogSearch() {
+    clearTimeout(catalogRenderSearchTimer);
     searchInput.value = '';
     currentSearch = '';
     resetCatalogPagination();
@@ -9876,6 +9964,39 @@ function editCartItem(index) {
     }, 0);
 }
 
+function getCartRecommendations(items = cart.getCart()) {
+    const last = items.at(-1);
+    if (!last) return [];
+    const source = catalogDesignById.get(last.designId) || catalogDesigns.find(design=>(design.sourceProductIds||[]).includes(last.id));
+    if (!source) return [];
+    const addedIds = new Set(items.map(item=>item.designId).filter(Boolean));
+    const addedProducts = new Set(items.map(item=>item.id));
+    const order = BAND_ARCHIVE_CONFIGS.find(config=>normalizeText(config.band)===normalizeText(source.band))?.designOrder || [];
+    return catalogDesigns.filter(design=>normalizeText(design.band)===normalizeText(source.band)&&design.designId!==source.designId&&!addedIds.has(design.designId)&&!(design.sourceProductIds||[]).some(id=>addedProducts.has(id)))
+        .sort((a,b)=>(order.includes(a.designId)?order.indexOf(a.designId):999)-(order.includes(b.designId)?order.indexOf(b.designId):999)||Number(b.commercialPriority||0)-Number(a.commercialPriority||0)).slice(0,4);
+}
+function renderCartRecommendations() {
+    document.getElementById('cartRecommendations')?.remove();
+    const designs = getCartRecommendations();
+    if (!designs.length) return;
+    const section = document.createElement('section');section.id='cartRecommendations';section.className='cart-recommendations';
+    const title=document.createElement('h3');title.textContent='Más diseños de '+designs[0].band;
+    const list=document.createElement('div');list.className='cart-recommendation-list';
+    designs.forEach(design=>{
+        const button=document.createElement('button');button.type='button';button.dataset.recommendation=design.designId;
+        const image=document.createElement('img');image.src=design.front.image;image.alt=design.publicName;image.width=120;image.height=150;image.loading='lazy';image.decoding='async';image.fetchPriority='low';
+        const name=document.createElement('span');name.textContent=design.publicName;button.append(image,name);
+        button.onclick=()=>{
+            const returnPosition=cartReturnScrollPosition;
+            closeCartPreview(true);
+            if(isCatalogDesignInScope(design)) { openCatalogDesign(design.designId); scrollPosition=returnPosition??scrollPosition; }
+            else window.location.href=window.FMDCatalogCommerce.getDesignUrl(design,BAND_ARCHIVE_CONFIGS,location.origin);
+        };
+        list.append(button);
+    });
+    section.append(title,list);document.querySelector('#cartPreviewFooter .cart-preview-actions')?.after(section);
+}
+
 function renderCartPreview() {
     const body = document.getElementById('cartPreviewBody');
     const footer = document.getElementById('cartPreviewFooter');
@@ -10133,6 +10254,7 @@ function renderCartPreview() {
         </div>
     `;
 
+    renderCartRecommendations();
     hydrateAndBindShippingForm();
     window.FMDYearEndUI?.updateCart();
 }
@@ -10574,9 +10696,16 @@ function showCatalogSearchResults(query) {
 function submitCatalogSearch(query, close) {
     const value = String(query || '').trim();
     if (!value) return;
+    queueCatalogSearchEvent(value);
     if (openExactCodeMatch(value, close)) return;
     const matches = getCatalogSearchMatches(value);
     close();
+    if (matches.designs.length === 1 && getCatalogSearchScore(matches.designs[0], value) >= 700) {
+        const design = matches.designs[0];
+        if (isCatalogDesignInScope(design)) openCatalogDesign(design.designId);
+        else location.href = window.FMDCatalogCommerce.getDesignUrl(design,BAND_ARCHIVE_CONFIGS,location.origin);
+        return;
+    }
     if (matches.bands.length === 1) openCatalogSearchBand(matches.bands[0]);
     else showCatalogSearchResults(value);
 }
@@ -10586,6 +10715,7 @@ function renderCatalogSearchSuggestions(input, container, close) {
     container.replaceChildren();
     container.hidden = !query;
     if (!query) return;
+    queueCatalogSearchEvent(query);
     if (isCompleteVariantCode(query) && openExactCodeMatch(query, close)) return;
     const matches = getCatalogSearchMatches(query);
     const makeItem = (title, detail, action, band = '') => {
