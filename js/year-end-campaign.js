@@ -43,9 +43,11 @@
    try{
     const before=monotonic();const controller=new AbortController();const timer=setTimeout(()=>controller.abort(),6000);
     let response;try{response=await fetch('/site.webmanifest?fmd_clock='+Math.random().toString(36).slice(2),{method:'HEAD',cache:'no-store',signal:controller.signal});}finally{clearTimeout(timer);}
-    const date=Date.parse(response.headers.get('Date'));const age=Number(response.headers.get('Age')||0);
-    if(!response.ok||!Number.isFinite(date)||!Number.isFinite(age))return false;
-    anchor=date+age*1000+(monotonic()-before)/2;at=monotonic();return true;
+    const date=Date.parse(response.headers.get('Date'));
+    if(!response.ok||!Number.isFinite(date))return false;
+    // GitHub's edge refreshes Date even for cache hits. Age describes the cached
+    // file, not an offset to add to that current server time.
+    anchor=date+(monotonic()-before)/2;at=monotonic();return true;
    }catch(_){return false;}
   })();try{return await inflight;}finally{inflight=null;}
  }

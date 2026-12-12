@@ -47,17 +47,20 @@ assert.equal(api.quote(marked,prices.slice(0,3),[0,0,0],'retiro_andreani').total
 const custom=[{...shirts[0],isCustom:true},shirts[1]];
 assert.equal(api.quote(custom,[44000,46000],[5000,0],'retiro_andreani').total,81000);
 async function clockTests(){
- let tick=0,serverDate='Sat, 12 Dec 2026 03:00:00 GMT',deviceNow=Date.UTC(2045,0,1),valid=true;
+ let tick=0,serverDate='Sat, 12 Dec 2026 02:59:00 GMT',deviceNow=Date.UTC(2045,0,1),valid=true;
  const NativeDate=Date;
  class WrongDeviceDate extends NativeDate { constructor(...args){super(...(args.length?args:[deviceNow]));}static now(){return deviceNow;} }
  const context=vm.createContext({module:{exports:{}},Date:WrongDeviceDate,Intl,AbortController,setTimeout,clearTimeout,
   location:{hostname:'catalogo.fivemagicsdesigns.com',search:'?fmd_preview_at=2050-01-01'},
-  performance:{now:()=>tick},fetch:async()=>({ok:true,headers:{get:name=>name==='Date'?(valid?serverDate:null):name==='Age'?'0':null}})});
+  performance:{now:()=>tick},fetch:async()=>({ok:true,headers:{get:name=>name==='Date'?(valid?serverDate:null):name==='Age'?'599':null}})});
  vm.runInContext(fs.readFileSync(require.resolve('../js/year-end-campaign.js'),'utf8'),context);
  const clock=context.module.exports;
  assert.equal(clock.now(),null);assert.equal(clock.setPreview,undefined);
+ assert(await clock.sync());assert.equal(clock.now(),Date.UTC(2026,11,12,2,59));assert(!clock.active());
+ serverDate='Sat, 12 Dec 2026 03:00:00 GMT';
  assert(await clock.sync());assert.equal(clock.now(),Date.UTC(2026,11,12,3));assert(clock.active());
  deviceNow=Date.UTC(2001,0,1);tick+=2000;assert(clock.active());assert.equal(clock.now(),Date.UTC(2026,11,12,3,0,2));
+ serverDate='Sun, 20 Dec 2026 02:59:59 GMT';assert(await clock.sync());assert(clock.active());
  serverDate='Sun, 20 Dec 2026 03:00:00 GMT';assert(await clock.sync());assert(!clock.active());
  valid=false;assert.equal(await clock.sync(),false);
  const bad=vm.createContext({module:{exports:{}},Date:WrongDeviceDate,Intl,AbortController,setTimeout,clearTimeout,
