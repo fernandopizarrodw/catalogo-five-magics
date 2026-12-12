@@ -3675,7 +3675,7 @@ class CartSystem {
         };
 
         item.lockedUnitPrice = calculateItemBasePrice(item) + getPersonalizationExtra(item.isCustom, item.isDouble, item.customPrintCount);
-        item.pricingVersion = '2026-12-02';
+        item.pricingVersion = FECHA_VIGENCIA;
         this.cart.push(item);
         this.saveCart();
         this.updateCartUI();
@@ -3723,9 +3723,7 @@ class CartSystem {
             const parsed = stored ? JSON.parse(stored) : [];
             if (!Array.isArray(parsed)) return [];
             const activeItems = archiveWithdrawnCartItems(parsed);
-            freezeLegacyCartPrices(activeItems);
-
-            let migrated = false;
+            let migrated = refreshSavedCartPrices(activeItems);
             const cartItems = activeItems.map(rawItem => {
                 const item = rawItem && typeof rawItem === 'object' ? { ...rawItem } : {};
                 ['delivery', 'deliveryMethod', 'shippingMethod', 'postalCode', 'codigoPostal', 'cp'].forEach(key => {
@@ -3747,7 +3745,10 @@ class CartSystem {
                 return item;
             });
 
-            if (migrated) localStorage.setItem('fmd_cart', JSON.stringify(cartItems));
+            if (migrated) {
+                try { localStorage.setItem('fmd_cart', JSON.stringify(cartItems)); }
+                catch (error) { console.warn('No se pudieron guardar los precios actualizados del carrito.', error); }
+            }
             return cartItems;
         } catch (error) {
             return [];
@@ -9569,23 +9570,26 @@ function calculateItemBasePrice(item) {
     return item.isDouble ? prices.doble : prices.simple;
 }
 
-function freezeLegacyCartPrices(items) {
-    const charged = new Set();
+function refreshSavedCartPrices(items) {
+    let changed = false;
     items.forEach(item => {
-        if (!item || typeof item !== 'object') return;
-        if (Number(item.lockedUnitPrice) > 0) return;
-        const hoodie = /hoodie/i.test(item.category || '');
-        const buzo = item.category === 'Buzo Cuello Redondo';
-        const prices = hoodie ? [53000, 60000] : buzo ? [51000, 56000]
-            : item.age === 'chico' ? [33000, 36000] : item.cut === 'oversize' ? [41000, 48000] : [38000, 45000];
-        const override = Number(item.priceOverride?.[item.isDouble ? 'doble' : 'simple']);
+        if (!item || typeof item !== 'object' || item.yearEndGift) return;
+        const previous = Number(item.lockedUnitPrice);
         const custom = item.isCustom || normalizeText(item.category) === 'personalizados';
-        const key = (item.designId || normalizeText(item.productName || item.frontName || item.code || String(item.id))) + '::' + normalizeText(item.customizationText || 'catalogo');
-        const extra = custom && !charged.has(key) ? 5000 : 0;
-        if (custom) charged.add(key);
-        item.lockedUnitPrice = (override > 0 ? override : prices[item.isDouble ? 1 : 0]) + extra;
-        item.pricingVersion = 'legacy';
+        const extra = getPersonalizationExtra(custom, item.isDouble, item.customPrintCount || 1);
+        const current = calculateItemBasePrice({ ...item, lockedUnitPrice: 0, priceOverride: null }) + extra;
+        if (previous !== current) {
+            item.priceUpdate = { previous: previous > 0 ? previous : null, current };
+            changed = true;
+        }
+        if (item.pricingVersion !== FECHA_VIGENCIA || item.personalizationExtra !== extra) changed = true;
+        if (item.priceOverride) changed = true;
+        item.priceOverride = null;
+        item.lockedUnitPrice = current;
+        item.personalizationExtra = extra;
+        item.pricingVersion = FECHA_VIGENCIA;
     });
+    return changed;
 }
 
 function isHoodieItem(item) {
@@ -9814,6 +9818,7 @@ function renderCartPreview() {
                         <span class="cart-preview-option-tag">${color === 'Blanca' ? '⚪' : '⚫'} ${color}</span>
                     </div>
                     <div class="cart-preview-item-price">$${(item.yearEndGift?0:precio).toLocaleString('es-AR')}${item.yearEndGift&&precio>0?' + personalización $'+precio.toLocaleString('es-AR'):''}${item.yearEndGift?' · Valor habitual $'+calculateItemBasePrice(item).toLocaleString('es-AR'):''}</div>
+                    ${item.priceUpdate ? `<p class="cart-customer-hint" data-cart-price-update role="status">${item.priceUpdate.previous ? 'Precio actualizado: $'+item.priceUpdate.previous.toLocaleString('es-AR')+' → $'+precio.toLocaleString('es-AR')+'.' : 'Precio actualizado al tarifario vigente.'} Revisá el importe antes de confirmar.</p>` : ''}
                 </div>
                 <button class="cart-preview-item-remove" onclick="removeAndRefreshPreview(${idx})" title="Eliminar">
                     ✕
@@ -9945,13 +9950,13 @@ function renderCartPreview() {
                 <span class="value">$${totals.total.toLocaleString('es-AR')}</span>
             </div>
         </div>
-        ${BAND_LANDING_BAND === 'Slayer' ? `<p class="slayer-cart-benefit" role="status">${totals.cantidad === 1 ? 'Sumá una más y obtené envío gratis a punto de retiro.' : totals.cantidad === 2 ? 'Sumá una más y obtené 10% OFF + envío gratis a punto de retiro.' : 'Beneficios aplicados, según modalidad de entrega.'} Domicilio y moto se cotizan aparte.</p>` : ''}
+        ${BAND_LANDING_BAND === 'Slayer' && !yearEndActive() ? `<p class="slayer-cart-benefit" role="status">${totals.cantidad === 1 ? 'Sumá una más y obtené envío gratis a punto de retiro.' : totals.cantidad === 2 ? 'Sumá una más y obtené 10% OFF + envío gratis a punto de retiro.' : 'Beneficios aplicados, según modalidad de entrega.'} Domicilio y moto se cotizan aparte.</p>` : ''}
         ${totals.promotion.comparisonNote ? `<p class="cart-customer-hint">${totals.promotion.comparisonNote}</p>` : ''}
         ${deliverySelector}
         ${shippingForm}
         <div class="cart-preview-info" style="margin-top:12px;padding:12px;background:#0a0a0a;border:1px solid #222;border-radius:8px;font-size:0.8rem;color:#888;">
             <div style="margin-bottom:8px;">
-                ${totals.promotion.bundleApplied ? `<strong>${totals.promotion.label}</strong><p>${totals.promotion.description}</p>` : `                <span style="color:#39ff14;">📦 ENVÍOS A TODO EL PAÍS:</span> Sucursal o punto de retiro desde $7.000 · Domicilio desde $10.000. 2 prendas: envío gratis a sucursal o punto de retiro; a domicilio abonás la tarifa de tu zona. 3 prendas o más: 10% OFF + envío gratis a punto Andreani; domicilio con tarifa según zona. Retiro coordinado por Villa Martelli sin cargo.
+                ${totals.promotion.bundleApplied || yearEndActive() ? `<strong>${totals.promotion.label}</strong><p>${totals.promotion.description}</p>` : `                <span style="color:#39ff14;">📦 ENVÍOS A TODO EL PAÍS:</span> Sucursal o punto de retiro desde $7.000 · Domicilio desde $10.000. 2 prendas: envío gratis a sucursal o punto de retiro; a domicilio abonás la tarifa de tu zona. 3 prendas o más: 10% OFF + envío gratis a punto Andreani; domicilio con tarifa según zona. Retiro coordinado por Villa Martelli sin cargo.
                 <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>`}
 
             </div>

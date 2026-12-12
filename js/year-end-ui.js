@@ -36,7 +36,15 @@
   title.textContent=totals.promotion.discountRate?Math.round(totals.promotion.discountRate*100)+'% OFF DE ANIVERSARIO EN TUS REMERAS':'ENVÍO PROMOCIONAL DE ANIVERSARIO';
   const detail=document.createElement('p');
   detail.textContent=selectedDeliveryMethod==='retiro_andreani'?campaign.shippingText:selectedDeliveryMethod==='domicilio'&&!totals.shippingPending?'Envío a domicilio: $'+totals.envio.toLocaleString('es-AR'):selectedDeliveryMethod==='taller'?'Retiro sin cargo en Villa Martelli.':campaign.homeShippingText+'. Punto Andreani gratis.';
-  box.append(title,detail);box.insertAdjacentHTML('beforeend',conditions());document.getElementById('cartPreviewFooter').prepend(box);
+  box.append(title,detail);
+  const quantity=totals.promotion.eligiblePaid;
+  if(quantity>0){
+   const incentive=document.createElement('p');incentive.dataset.anniversaryIncentive='';incentive.setAttribute('role','status');
+   incentive.textContent=quantity===1?'Sumá otra y obtené 10% OFF.':quantity===2?'Sumá una más y obtené 15% OFF.':'Ya aprovechaste el máximo descuento de aniversario.';
+   const continueButton=document.createElement('button');continueButton.type='button';continueButton.className='btn-preview-continue';continueButton.textContent='Seguir eligiendo';continueButton.addEventListener('click',()=>closeCartPreview());
+   box.append(incentive,continueButton);
+  }
+  box.insertAdjacentHTML('beforeend',conditions());document.getElementById('cartPreviewFooter').prepend(box);
  }
  function refresh(){
   const active=FMDYearEnd.active(),time=FMDYearEnd.now();

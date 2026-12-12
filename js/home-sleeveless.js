@@ -45,6 +45,13 @@
     function render() {
         const grid = document.getElementById('homeSleevelessGrid');
         if (!grid || !catalogDesigns.length) return;
+        const prices = document.getElementById('homeSleevelessPrices');
+        if (prices) {
+            const black = getCommercialPrices({ garment: 'sin_mangas', color: 'negro' });
+            const white = getCommercialPrices({ garment: 'sin_mangas', color: 'blanco' });
+            const money = value => '$' + value.toLocaleString('es-AR');
+            prices.textContent = `Negra: solo frente ${money(black.simple)} · frente + dorso ${money(black.doble)}. Blanca: solo frente ${money(white.simple)} · frente + dorso ${money(white.doble)}.`;
+        }
         grid.replaceChildren(...cards.map((card, index) => {
             const design = getDesign(card);
             if (!design) return null;
