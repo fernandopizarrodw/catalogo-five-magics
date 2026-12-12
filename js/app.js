@@ -6370,6 +6370,8 @@ function getCatalogDesignFrontRefs(design) {
         isStylePreview: true
     })));
     return [...baseRefs, ...colorRefs, ...styleRefs].sort((a, b) => {
+        const colorOrder = ref => normalizeText(ref.color) === 'blanco' ? 1 : 0;
+        if (colorOrder(a) !== colorOrder(b)) return colorOrder(a) - colorOrder(b);
         if (Boolean(a.isColorPreview) !== Boolean(b.isColorPreview)) return a.isColorPreview ? 1 : -1;
         const aOrder = Number.isFinite(a.modalOrder) ? a.modalOrder : Number.MAX_SAFE_INTEGER;
         const bOrder = Number.isFinite(b.modalOrder) ? b.modalOrder : Number.MAX_SAFE_INTEGER;
