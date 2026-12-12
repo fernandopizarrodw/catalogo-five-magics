@@ -14976,3 +14976,13 @@ body.custom-order-open { overflow: hidden; }
 .catalog-design-card-main .catalog-design-media { width:100%; aspect-ratio:4/5; flex-shrink:0; }
 .catalog-design-card-main .catalog-design-media img { width:100%; height:100%; object-fit:contain; object-position:center; }
 .catalog-design-card-main:hover .catalog-design-media img { transform:none; }
+
+/* Cart editing reuses the existing configurator and per-unit totals. */
+.cart-item-controls { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.cart-item-controls button, .cart-item-quantity input { min-height:44px; border:1px solid #444; border-radius:8px; background:#111; color:#fff; padding:8px 12px; font:inherit; }
+.cart-item-controls button:disabled { opacity:.35; }
+.cart-item-quantity { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.cart-item-quantity label { font-size:.8rem; }
+.cart-item-quantity input { width:62px; text-align:center; }
+body.cart-preview-open #cartBtn, body.cart-preview-open .fab-wa, body.modal-open #cartBtn, body.modal-open .fab-wa { visibility:hidden!important; pointer-events:none; transition:none!important; }
+@media(max-width:600px) { .cart-item-controls { margin-left:-4px; } .cart-item-controls > button { flex:1; } .cart-item-quantity { flex-basis:100%; } }

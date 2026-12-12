@@ -2415,6 +2415,16 @@ function selectAge(age) {
 }
 
 // Función para seleccionar talle
+function isCompatibleModalSize(size) {
+    const guide = selectedModalGarment === 'sin_mangas' ? 'sin_mangas'
+        : selectedModalGarment === 'hoodie' ? 'hoodies'
+        : selectedModalGarment === 'buzo' ? 'buzo-redondo'
+        : selectedAge === 'chico' ? 'ninos'
+        : selectedCut === 'oversize' ? 'oversize'
+        : selectedCut === 'mujer' ? 'mujer' : 'hombre';
+    return Boolean(size) && MODAL_SIZE_GUIDES[guide].rows.some(row => row[0] === size);
+}
+
 function selectSize(size) {
     if (!selectedAge) {
         showNotification('Primero elegí edad.', 1800);
@@ -2720,6 +2730,7 @@ function selectRemeraVariant(variantId, shouldTrack = true) {
     if (!variant || !available.includes(variant.garment)) return;
 
     const previousSelection = `${getSelectedModalGarmentType()}:${getSelectedRemeraVariantId()}`;
+    const previousSize = selectedSize;
 
     selectedModalGarment = variant.garment;
     selectedAge = variant.age;
@@ -2734,6 +2745,7 @@ function selectRemeraVariant(variantId, shouldTrack = true) {
     updateModalGarmentUI();
     updateModalPrices();
     updateModalSizeRange();
+    if (isCompatibleModalSize(previousSize)) selectSize(previousSize);
     updateModalOrderSummary();
 
     const currentSelection = `${getSelectedModalGarmentType()}:${getSelectedRemeraVariantId()}`;
@@ -2751,6 +2763,7 @@ function selectRemeraVariant(variantId, shouldTrack = true) {
 function selectModalGarment(garment, shouldTrack = true) {
     const available = getAvailableModalGarments(currentProduct);
     const previousGarment = getSelectedModalGarmentType();
+    const previousSize = selectedSize;
     selectedModalGarment = available.includes(garment) ? garment : (available[0] || 'remera_clasica');
 
     if (selectedModalGarment === 'sin_mangas') {
@@ -2776,6 +2789,7 @@ function selectModalGarment(garment, shouldTrack = true) {
     updateModalGarmentUI();
     updateModalPrices();
     updateModalSizeRange();
+    if (isCompatibleModalSize(previousSize)) selectSize(previousSize);
     updateModalOrderSummary();
 
     const currentGarment = getSelectedModalGarmentType();
@@ -3106,7 +3120,8 @@ function inferShippingZone(data = {}) {
     if (['catamarca', 'chaco', 'chubut', 'corrientes', 'formosa', 'jujuy', 'la rioja', 'mendoza', 'misiones', 'neuquen', 'rio negro', 'salta', 'san juan', 'san luis', 'santa cruz', 'santiago del estero', 'tierra del fuego', 'tucuman'].includes(province)) return 'resto';
     // Only this confirmed city/postal pair is inferred without an explicit province.
     if (!province && normalizeText(data.localidad || '').trim() === 'rosario' && normalizePostalCode(data.cp) === '2000') return 'centro';
-    // Buenos Aires alone cannot distinguish GBA from the provincial interior.
+    // The explicit promotional region resolves Buenos Aires without assuming GBA.
+    if (yearEndActive() && promotionalShippingRegion === 'national' && ['buenos aires', 'bs as', 'bs. as.'].includes(province)) return 'centro';
     return '';
 }
 
@@ -3138,7 +3153,8 @@ function getShippingCost(method, quantity, zoneId) {
         const promotion = calculateVolumePromotion(items, method, zoneId);
         if (promotion.bundleApplied) return promotion.shippingCost;
     }
-    return getStandardShippingCost(method, quantity, zoneId);
+    const rateZone = yearEndActive() && !zoneId && method === 'domicilio' && promotionalShippingRegion === 'national' ? 'resto' : zoneId;
+    return getStandardShippingCost(method, quantity, rateZone);
 }
 
 function renderShippingRateTable() {
@@ -3166,7 +3182,8 @@ function saveOrderCheckoutState() {
     try {
         localStorage.setItem(ORDER_CHECKOUT_STORAGE_KEY, JSON.stringify({
             deliveryMethod: selectedDeliveryMethod || '',
-            shippingZone: selectedShippingZone
+            shippingZone: selectedShippingZone,
+            promotionalShippingRegion
         }));
     } catch (error) {
         // El checkout sigue funcionando aunque el navegador bloquee storage.
@@ -3179,7 +3196,19 @@ selectedDeliveryMethod = DELIVERY_LABELS[loadOrderCheckoutState().deliveryMethod
 let selectedShippingZone = SHIPPING_ZONES[loadOrderCheckoutState().shippingZone]
     ? loadOrderCheckoutState().shippingZone
     : '';
+let promotionalShippingRegion = ['amba', 'national'].includes(loadOrderCheckoutState().promotionalShippingRegion) ? loadOrderCheckoutState().promotionalShippingRegion : '';
 let shippingZoneWasInferred = false;
+
+function selectPromotionalShippingRegion(region) {
+    if (!yearEndActive()) return;
+    const data = getShippingCustomerData();
+    saveShippingCustomerDataToStorage(data);
+    promotionalShippingRegion = ['amba', 'national'].includes(region) ? region : '';
+    const inferred = inferShippingZone(data);
+    selectedShippingZone = inferred || (region === 'amba' ? 'amba' : region === 'national' && selectedShippingZone !== 'amba' ? selectedShippingZone : '');
+    shippingZoneWasInferred = Boolean(inferred);
+    saveOrderCheckoutState(); renderCartPreview();
+}
 
 function selectShippingZone(zoneId) {
     const data = getShippingCustomerData();
@@ -3676,7 +3705,10 @@ class CartSystem {
 
         item.lockedUnitPrice = calculateItemBasePrice(item) + getPersonalizationExtra(item.isCustom, item.isDouble, item.customPrintCount);
         item.pricingVersion = FECHA_VIGENCIA;
-        this.cart.push(item);
+        const replaceIndex = options.replaceItem ? this.cart.indexOf(options.replaceItem) : -1;
+        if (options.replaceItem && replaceIndex < 0) return false;
+        if (replaceIndex >= 0) this.cart.splice(replaceIndex, 1, item);
+        else this.cart.push(item);
         this.saveCart();
         this.updateCartUI();
         return true;
@@ -5650,6 +5682,7 @@ let currentModalSourceRefs = [];
 let currentAlbumGarmentFilter = 'all';
 let scrollPosition = 0;
 let cartReturnScrollPosition = null;
+let cartEditSession = null;
 let modalReturnElement = null;
 let modalReturnDesignId = '';
 let isScrolling = false;
@@ -6019,7 +6052,7 @@ function configureCatalogConversionModalLayout(previewOnly = false) {
     if (showDeliveryNote) showDeliveryNote.after(actions);
     if (advanced?.querySelector('summary')) advanced.querySelector('summary').textContent = 'Detalles del producto';
     if (primaryAction) {
-        primaryAction.textContent = 'AGREGAR AL PEDIDO';
+        primaryAction.textContent = cartEditSession ? 'GUARDAR CAMBIOS' : 'AGREGAR AL PEDIDO';
         primaryAction.onclick = addToOrderAndOpenCart;
     }
     if (secondaryAction) {
@@ -6404,7 +6437,7 @@ function renderModalDesignBadge(sourceIndex) {
 
 function openCatalogDesign(designId, initialGarment = '', entrySource = 'catalog') {
     const design = catalogDesignById.get(designId);
-    if (!design?.front || !isCatalogDesignInScope(design)) return;
+    if (!design?.front || (!isCatalogDesignInScope(design) && cartEditSession?.designId !== design.designId)) return;
     const requestedGarment = initialGarment || (isBandLandingMode() ? getBandLandingModalGarment() : '');
     trackCatalogEvent('design_open', {
         ...(BAND_LANDING_BAND === 'Slayer' ? {
@@ -6973,7 +7006,10 @@ function closeModal(fromHistory = false, shouldRestorePosition = true) {
             added_to_cart: flow?.dataset.addedToCart === 'true'
         });
     }
-    const returnScrollPosition = scrollPosition;
+    const editing = cartEditSession;
+    cartEditSession = null;
+    document.getElementById('cancelCartEdit')?.remove();
+    const returnScrollPosition = editing ? editing.returnPosition : scrollPosition;
     const root = document.documentElement;
     const previousInlineScrollBehavior = root.style.scrollBehavior;
     root.style.setProperty('scroll-behavior', 'auto', 'important');
@@ -6995,7 +7031,7 @@ function closeModal(fromHistory = false, shouldRestorePosition = true) {
     selectedCatalogBackRef = null;
     selectedCatalogBackDeferred = false;
     selectedCatalogFrontRef = null;
-    if (!fromHistory && /^#(?:producto|diseno)-/i.test(window.location.hash)) {
+    if (!editing && !fromHistory && /^#(?:producto|diseno)-/i.test(window.location.hash)) {
         history.replaceState(
             { catalog: true, category: currentCategory || null },
             '',
@@ -7019,6 +7055,10 @@ function closeModal(fromHistory = false, shouldRestorePosition = true) {
     }
     resetModalImageZoom();
     closeZoom(true);
+    if (editing) {
+        openCartPreview(editing.returnPosition, true);
+        if (!fromHistory && history.state?.modal) history.back();
+    }
 }
 
 function requestModalClose() {
@@ -9106,7 +9146,16 @@ window.addEventListener('popstate', () => {
         closeImageModal(true);
         return;
     }
-    if (modal.classList.contains('active')) closeModal(true);
+    if (history.state?.cartPreview) {
+        if (cartEditSession && modal.classList.contains('active')) closeModal(true, false);
+        else if (!document.getElementById('cartPreviewModal')?.classList.contains('active')) openCartPreview(cartReturnScrollPosition, true);
+        return;
+    }
+    if (document.getElementById('cartPreviewModal')?.classList.contains('active')) {
+        closeCartPreview(true);
+        return;
+    }
+    if (modal.classList.contains('active') && !history.state?.modal) closeModal(true);
 });
 
 // Agregár soporte de teclado para navegación del carousel
@@ -9369,7 +9418,7 @@ function getMissingShippingFields(data, method = selectedDeliveryMethod) {
 }
 
 function focusFirstMissingShippingField(fieldKey) {
-    const inputId = fieldKey === 'zona' ? 'shippingZone' : SHIPPING_FORM_FIELD_MAP[fieldKey];
+    const inputId = fieldKey === 'zona' ? (document.getElementById('shippingRegion') ? 'shippingRegion' : 'shippingZone') : SHIPPING_FORM_FIELD_MAP[fieldKey];
     if (!inputId) return;
     const input = document.getElementById(inputId);
     if (!input) return;
@@ -9506,8 +9555,11 @@ window.visualViewport?.addEventListener('resize', syncCartViewport);
 window.visualViewport?.addEventListener('scroll', syncCartViewport);
 window.addEventListener('resize', syncCartViewport);
 
-function openCartPreview(returnScrollPosition = null) {
-    cartReturnScrollPosition = Number.isFinite(returnScrollPosition) ? returnScrollPosition : null;
+function openCartPreview(returnScrollPosition = null, fromHistory = false) {
+    if (!document.getElementById('cartPreviewModal')?.classList.contains('active')) {
+        cartReturnScrollPosition = Number.isFinite(returnScrollPosition) ? returnScrollPosition : (document.getElementById('modal')?.classList.contains('active') ? scrollPosition : window.scrollY);
+        if (!fromHistory && !history.state?.cartPreview) history.pushState({ ...history.state, cartPreview: true }, '', location.href);
+    }
     trackCatalogEvent('cart_open', {
         ...getSlayerPurchaseContext(),
         cart_items: cart.getCart().length,
@@ -9521,6 +9573,7 @@ function openCartPreview(returnScrollPosition = null) {
     }
 
     modal.classList.add('active');
+    document.body.classList.add('cart-preview-open');
     syncCartViewport();
     document.body.style.overflow = 'hidden';
 
@@ -9530,18 +9583,22 @@ function openCartPreview(returnScrollPosition = null) {
         console.error('Error renderizando vista previa del carrito:', error);
         // Fallback seguro para no perder funcionalidad
         modal.classList.remove('active');
+        document.body.classList.remove('cart-preview-open');
         document.body.style.overflow = '';
         toggleCartPanel();
     }
 }
 
-function closeCartPreview() {
+function closeCartPreview(fromHistory = false) {
     const modal = document.getElementById('cartPreviewModal');
+    if (!modal?.classList.contains('active')) return;
     if (modal) {
         modal.classList.remove('active');
+        document.body.classList.remove('cart-preview-open');
         document.body.style.overflow = '';
     }
-    if (Number.isFinite(cartReturnScrollPosition)) {
+    if (!fromHistory && history.state?.cartPreview) history.back();
+    if (!document.getElementById('modal')?.classList.contains('active') && Number.isFinite(cartReturnScrollPosition)) {
         const returnPosition = cartReturnScrollPosition;
         cartReturnScrollPosition = null;
         requestAnimationFrame(() => window.scrollTo({ top: returnPosition, behavior: 'instant' }));
@@ -9741,6 +9798,84 @@ function openCartItemVisual(index, side = 'front') {
 
 window.openCartItemVisual = openCartItemVisual;
 
+function getCartItemGroups(items = cart.getCart()) {
+    const groups = new Map();
+    items.forEach((item, index) => {
+        const { timestamp, priceUpdate, pricingVersion, bundleOfferId, bundleGroupId, entrySource, ...selection } = item;
+        const key = JSON.stringify(selection);
+        if (!groups.has(key)) groups.set(key, { item, index, indexes: [] });
+        groups.get(key).indexes.push(index);
+    });
+    return [...groups.values()];
+}
+
+function setCartItemQuantity(index, value) {
+    const quantity = Number(value);
+    const group = getCartItemGroups().find(row => row.indexes.includes(index));
+    if (!group || !Number.isSafeInteger(quantity) || quantity < 1) { renderCartPreview(); return; }
+    group.indexes.slice(quantity).reverse().forEach(position => cart.cart.splice(position, 1));
+    for (let count = group.indexes.length; count < quantity; count++) {
+        const copy = JSON.parse(JSON.stringify(group.item));
+        copy.timestamp = Date.now();
+        delete copy.bundleOfferId; delete copy.bundleGroupId; delete copy.entrySource; delete copy.priceUpdate;
+        cart.cart.push(copy);
+    }
+    cart.saveCart(); cart.updateCartUI(); renderCartPreview();
+}
+
+function duplicateCartItem(index) {
+    const group = getCartItemGroups().find(row => row.indexes.includes(index));
+    if (group) setCartItemQuantity(index, group.indexes.length + 1);
+}
+
+function removeCartItemGroup(index) {
+    const group = getCartItemGroups().find(row => row.indexes.includes(index));
+    if (!group) return;
+    group.indexes.slice().reverse().forEach(position => cart.cart.splice(position, 1));
+    cart.saveCart(); cart.updateCartUI(); renderCartPreview();
+}
+
+function editCartItem(index) {
+    const item = cart.getCart()[index];
+    if (!item) return;
+    const returnPosition = cartReturnScrollPosition ?? window.scrollY;
+    saveShippingCustomerDataToStorage(getShippingCustomerData());
+    closeCartPreview(true);
+    if (modal.classList.contains('active')) closeModal(true, false);
+    const design = catalogDesignById.get(item.designId) || catalogDesigns.find(candidate =>
+        Object.values(candidate.previewsByGarment || {}).flat().some(ref => ref.productId === item.id && (ref.orderVariantIndex ?? ref.variantIndex) === item.variantIndex));
+    const garment = item.garment === 'buzo_cuello_redondo' ? 'buzo' : item.garment || (/hoodie/i.test(item.category) ? 'hoodie' : /buzo/i.test(item.category) ? 'buzo' : item.cut === 'sin_mangas' ? 'sin_mangas' : item.cut === 'oversize' ? 'oversize' : item.cut === 'mujer' ? 'mujer' : 'remera_clasica');
+    cartEditSession = { item, returnPosition, designId: design?.designId || '' };
+    if (design) openCatalogDesign(design.designId, garment);
+    else openModal(item.id, item.variantIndex);
+    if (!modal.classList.contains('active')) { cartEditSession = null; openCartPreview(returnPosition, true); return; }
+    const primary = document.getElementById('btnBuyNow');
+    if (primary) { primary.textContent = 'GUARDAR CAMBIOS'; primary.onclick = addToOrderAndOpenCart; }
+    const cancel = document.createElement('button'); cancel.id = 'cancelCartEdit'; cancel.type = 'button'; cancel.className = 'btn-preview-continue'; cancel.textContent = 'Cancelar edición'; cancel.onclick = requestModalClose;
+    document.querySelector('.modal-actions')?.append(cancel);
+    setTimeout(() => {
+        if (cartEditSession?.item !== item || !modal.classList.contains('active')) return;
+        selectModalGarment(garment, false);
+        selectAge(item.age || 'adulto');
+        const refs = getCatalogDesignFrontRefs(currentCatalogDesign);
+        const ref = refs.find(ref => item.frontImage && isSameAssetPath(ref.image, item.frontImage)) || refs.find(ref => ref.productId === item.id && (ref.orderVariantIndex ?? ref.variantIndex) === item.variantIndex && (ref.garmentStyle === 'sin_mangas') === (garment === 'sin_mangas') && (ref.color || 'negro') === item.color);
+        if (ref) {
+            selectedCatalogFrontRef = ref;
+            const position = currentModalSourceRefs.findIndex(candidate => isSameAssetPath(candidate.image, ref.image));
+            if (position >= 0) goToSlide(position, false);
+        }
+        selectedAge = item.age || 'adulto'; selectedCut = item.cut || 'clasica'; selectedModalGarment = garment;
+        selectColor(item.color || 'negro');
+        selectPrintMode(item.isDouble ? 'double' : 'simple');
+        selectedCatalogBackRef = item.isDouble ? getCatalogDesignBackChoices().find(ref => item.backCode && cart.generateCode(ref.productId, ref.variantIndex) === item.backCode) || null : null;
+        selectedCatalogBackDeferred = Boolean(item.isDouble && !selectedCatalogBackRef && item.backIndex < 0);
+        selectedBackIndex = item.isDouble ? item.backIndex : -1;
+        selectedDorsoChips = new Set(item.backIdeas || []);
+        const custom = document.getElementById('dorsoCustomInput'); if (custom) custom.value = item.customizationText || '';
+        updateModalGarmentUI(); selectSize(item.size); renderDorsoSelector(); updateModalPrices(); updateModalOrderSummary();
+    }, 0);
+}
+
 function renderCartPreview() {
     const body = document.getElementById('cartPreviewBody');
     const footer = document.getElementById('cartPreviewFooter');
@@ -9770,7 +9905,7 @@ function renderCartPreview() {
     
     // Renderizar items
     const itemPrices = calculateCartItemPrices(items);
-    body.innerHTML = items.map((item, idx) => {
+    body.innerHTML = getCartItemGroups(items).map(({ item, index: idx, indexes }) => {
         const img = item.frontImage || getProductImage(item.id, item.variantIndex);
         const backImg = item.isDouble ? item.backImage : '';
         const precio = itemPrices[idx];
@@ -9818,9 +9953,19 @@ function renderCartPreview() {
                         <span class="cart-preview-option-tag">${color === 'Blanca' ? '⚪' : '⚫'} ${color}</span>
                     </div>
                     <div class="cart-preview-item-price">$${(item.yearEndGift?0:precio).toLocaleString('es-AR')}${item.yearEndGift&&precio>0?' + personalización $'+precio.toLocaleString('es-AR'):''}${item.yearEndGift?' · Valor habitual $'+calculateItemBasePrice(item).toLocaleString('es-AR'):''}</div>
+                    <div class="cart-item-controls">
+                        <button type="button" onclick="editCartItem(${idx})">${indexes.length > 1 ? 'Editar una' : 'Editar'}</button>
+                        <button type="button" onclick="duplicateCartItem(${idx})">Duplicar</button>
+                        <div class="cart-item-quantity" role="group" aria-label="Cantidad de prendas iguales">
+                            <button type="button" onclick="setCartItemQuantity(${idx}, ${indexes.length - 1})" aria-label="Quitar una prenda" ${indexes.length === 1 ? 'disabled' : ''}>−</button>
+                            <label>Cantidad <input type="number" inputmode="numeric" min="1" step="1" value="${indexes.length}" onchange="setCartItemQuantity(${idx}, this.value)" aria-label="Cantidad de prendas iguales"></label>
+                            <button type="button" onclick="setCartItemQuantity(${idx}, ${indexes.length + 1})" aria-label="Sumar una prenda">+</button>
+                        </div>
+                    </div>
+                    ${indexes.length > 1 ? `<p class="cart-customer-hint">${indexes.length} prendas · Precio por unidad: $${precio.toLocaleString('es-AR')} · Total: $${(precio * indexes.length).toLocaleString('es-AR')}</p>` : ''}
                     ${item.priceUpdate ? `<p class="cart-customer-hint" data-cart-price-update role="status">${item.priceUpdate.previous ? 'Precio actualizado: $'+item.priceUpdate.previous.toLocaleString('es-AR')+' → $'+precio.toLocaleString('es-AR')+'.' : 'Precio actualizado al tarifario vigente.'} Revisá el importe antes de confirmar.</p>` : ''}
                 </div>
-                <button class="cart-preview-item-remove" onclick="removeAndRefreshPreview(${idx})" title="Eliminar">
+                <button class="cart-preview-item-remove" onclick="removeCartItemGroup(${idx})" title="Eliminar ${indexes.length > 1 ? 'estas prendas' : 'prenda'}" aria-label="Eliminar ${indexes.length > 1 ? 'estas prendas' : 'prenda'}">
                     ✕
                 </button>
             </div>
@@ -9846,7 +9991,15 @@ function renderCartPreview() {
                 <button type="button" class="option-btn modal-delivery-btn ${selectedDeliveryMethod === 'domicilio' ? 'active' : ''}" data-order-delivery data-delivery="domicilio" onclick="selectDeliveryMethod('domicilio')">${homeDeliveryLabel}</button>
                 <button type="button" class="option-btn modal-delivery-btn ${selectedDeliveryMethod === 'taller' ? 'active' : ''}" data-order-delivery data-delivery="taller" onclick="selectDeliveryMethod('taller')">Retiro sin cargo en Villa Martelli</button>
             </div>
-            ${selectedDeliveryMethod && selectedDeliveryMethod !== 'taller' ? `<div class="cart-customer-grid single"><div class="cart-cp-field">
+            ${yearEndActive() ? (selectedDeliveryMethod === 'domicilio' ? `<div class="cart-customer-grid single"><div class="cart-cp-field">
+                <label for="shippingRegion">Destino del envío</label>
+                <select id="shippingRegion" onchange="selectPromotionalShippingRegion(this.value)">
+                    <option value="">Elegí tu destino</option>
+                    <option value="amba" ${(selectedShippingZone === 'amba' || !selectedShippingZone && promotionalShippingRegion === 'amba') ? 'selected' : ''}>CABA y GBA · $${FMDYearEnd.campaign.shipping.home.amba.toLocaleString('es-AR')}</option>
+                    <option value="national" ${(selectedShippingZone && selectedShippingZone !== 'amba' || !selectedShippingZone && promotionalShippingRegion === 'national') ? 'selected' : ''}>Resto de Argentina · $${FMDYearEnd.campaign.shipping.home.resto.toLocaleString('es-AR')}</option>
+                </select>
+                <small>Interior de Buenos Aires corresponde a resto de Argentina.</small>
+            </div></div>` : '') : selectedDeliveryMethod && selectedDeliveryMethod !== 'taller' ? `<div class="cart-customer-grid single"><div class="cart-cp-field">
                 <label for="shippingZone">Zona de envío${totals.envio === 0 && !totals.shippingPending ? ' (opcional · envío gratis)' : ''}</label>
                 <select id="shippingZone" onchange="selectShippingZone(this.value)">${shippingZoneOptions(selectedShippingZone)}</select>
                 <small>Región Centro: Córdoba, Santa Fe, Entre Ríos y La Pampa.</small>
@@ -10203,6 +10356,7 @@ function addToCartFromModal() {
         customizationText: (document.getElementById('dorsoCustomInput')?.value || '').trim(),
         publicGarmentLabel: selectedModalGarment === 'sin_mangas' || usesBandLandingShownComposition() ? getModalGarmentLabel(currentProduct) : '',
         priceOverride: resolveModalPriceConfig(currentProduct).priceOverride,
+        ...(cartEditSession ? { replaceItem: cartEditSession.item } : {}),
         designName: currentCatalogDesign?.publicName || '',
         frontName: selectedCatalogFrontRef?.selectionLabel || '',
         orderCodeBase: getCurrentCatalogOrderCode(variantIndex) || '',
@@ -10217,6 +10371,10 @@ function addToCartFromModal() {
         backImage: orderVisuals?.backImage || ''
     };
     
+    if (cartEditSession?.item.bundleOfferId) {
+        const original = cartEditSession.item;
+        Object.assign(options, { bundleOfferId: original.bundleOfferId, bundleGroupId: original.bundleGroupId, entrySource: original.entrySource });
+    }
     options.yearEndGift=selectingYearEndGift();
     const success = cart.addToCart(currentProduct.id, variantIndex, isDouble, options);
     if(!success&&options.yearEndGift)showNotification('Revisá el pedido: el regalo requiere 3 remeras pagas, estampa simple y un máximo de un regalo.',4500);
@@ -10238,7 +10396,7 @@ function addToCartFromModal() {
             currency: 'ARS',
             cart_items: cart.getCart().length
         });
-        const msg = options.usesShownComposition
+        const msg = cartEditSession ? '✓ Cambios guardados' : options.usesShownComposition
             ? '✓ Agregado con la composición mostrada'
             : isDouble && (selectedBackIndex >= 0 || selectedCatalogBackRef)
             ? '✓ Agregado con frente y dorso'
@@ -10251,9 +10409,13 @@ function addToCartFromModal() {
 
 function addToOrderAndOpenCart() {
     if (!addToCartFromModal()) return;
-    const returnScrollPosition = scrollPosition;
-    closeModal(false, false);
-    openCartPreview(returnScrollPosition);
+    const editing = cartEditSession;
+    const returnScrollPosition = editing ? editing.returnPosition : scrollPosition;
+    cartEditSession = null;
+    document.getElementById('cancelCartEdit')?.remove();
+    closeModal(Boolean(editing), false);
+    if (editing && history.state?.modal) history.back();
+    openCartPreview(returnScrollPosition, Boolean(editing));
 }
 
 // Compatibilidad con botones guardados en HTML anterior.
