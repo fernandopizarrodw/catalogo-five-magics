@@ -9375,6 +9375,7 @@ const SHIPPING_FORM_FIELD_MAP = {
     direccion: 'inputDireccion',
     cp: 'inputCP',
     localidad: 'inputLocalidad',
+    referenciaPunto: 'inputReferenciaPunto',
     provincia: 'inputProvincia'
 };
 
@@ -9485,7 +9486,8 @@ function getShippingCustomerData() {
     const localidad = (document.getElementById('inputLocalidad')?.value || '').trim();
     const provincia = (document.getElementById('inputProvincia')?.value || '').trim();
 
-    return { nombre, apellido, telefono, direccion, cp, localidad, provincia };
+    const referenciaPunto = (document.getElementById('inputReferenciaPunto')?.value || '').trim();
+    return { nombre, apellido, telefono, direccion, cp, localidad, provincia, referenciaPunto };
 }
 
 function getRequiredShippingFields(method = selectedDeliveryMethod) {
@@ -9623,6 +9625,7 @@ function formatWhatsappCustomer(data = {}, method = '') {
     if(method==='domicilio'&&data.direccion)lines.push('Dirección: '+data.direccion);
     if(data.telefono)lines.push('Teléfono: '+data.telefono);
     if(method==='retiro_andreani'){
+        if(String(data.referenciaPunto || '').trim())lines.push('Referencia para el punto de retiro: '+String(data.referenciaPunto).trim());
         const point=data.puntoAndreani || data.pickupPoint || data.sucursal;
         const description=typeof point==='string'?point:point?[point.nombre||point.name,point.direccion||point.address].filter(Boolean).join(' · '):'';
         lines.push('Entrega: '+(description?'Punto Andreani · '+description:'Punto Andreani a coordinar'));
@@ -10167,7 +10170,12 @@ function renderCartPreview() {
             <div class="cart-customer-grid">
             <div class="cart-cp-field"><label for="inputCP">Código postal</label><input type="text" id="inputCP" placeholder="Ej: 1425" maxlength="8" inputmode="numeric" autocomplete="postal-code"><small>Lo usamos para encontrar la sucursal o punto de retiro más conveniente.</small></div>
                 <div class="cart-cp-field"><label for="inputLocalidad">Localidad</label><input type="text" id="inputLocalidad" placeholder="Ej: CABA" autocomplete="address-level2"></div>
-            </div>`;
+            </div>
+            <div class="cart-customer-grid single"><div class="cart-cp-field">
+                <label for="inputReferenciaPunto">Barrio o calles de referencia (opcional)</label>
+                <input type="text" id="inputReferenciaPunto" placeholder="Ej. Palermo, Gallo al 1500, entre Charcas y Güemes." aria-describedby="referenciaPuntoHelp">
+                <small id="referenciaPuntoHelp">Así podemos ofrecerte el punto de retiro más cercano.</small>
+            </div></div>`;
         customerHint = totals.cantidad === 1
             ? `Envío a sucursal o punto de retiro ${zone ? `$${zone.point.toLocaleString('es-AR')}` : 'desde $7.000'}, según zona.`
             : 'Con 2 prendas o más, el envío a sucursal o punto de retiro es gratis.';
