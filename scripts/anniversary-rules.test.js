@@ -38,7 +38,7 @@ for(let n=0;n<=4;n++){
  const base=prices.slice(0,n).reduce((a,b)=>a+b,0);
  assert.equal(q.eligiblePaid,n);assert.equal(q.eligibleSubtotal,base);
  assert.equal(q.descuento,Math.round(base*(n>=3?.15:n===2?.10:0)));
- assert.equal(q.envioGratisPuntoAndreani,n>=1);
+ assert.equal(q.envioGratisPuntoAndreani,true);
  assert.equal(q.subtotal,unitPrices.reduce((a,b)=>a+b,0));
 }
 // Existing configuration markers cannot stack discounts; the individual prices stay intact.
@@ -46,6 +46,17 @@ const marked=shirts.slice(0,3).map(item=>({...item,bundleOfferId:'old-offer',bun
 assert.equal(api.quote(marked,prices.slice(0,3),[0,0,0],'retiro_andreani').total,105400);
 const custom=[{...shirts[0],isCustom:true},shirts[1]];
 assert.equal(api.quote(custom,[44000,46000],[5000,0],'retiro_andreani').total,81000);
+for(const quantity of [1,2,3,4,7])for(const [zone,home]of Object.entries({amba:5000,centro:7000,resto:7000})){
+ assert.equal(api.shippingCost('retiro_andreani',quantity,zone,api.start),0);
+ assert.equal(api.shippingCost('domicilio',quantity,zone,api.start),home);
+ assert.equal(api.shippingCost('domicilio',quantity,zone,api.end-1),home);
+ assert.equal(api.shippingCost('domicilio',quantity,zone,api.start-1),undefined);
+ assert.equal(api.shippingCost('domicilio',quantity,zone,api.end),undefined);
+}
+assert.equal(api.shippingCost('domicilio',1,'',api.start),null);
+assert.equal(api.shippingCost('domicilio',1,'constructor',api.start),null);
+assert.equal(api.shippingCost('retiro_andreani',1,'',api.start),0);
+assert.equal(api.shippingCost('moto',1,'amba',api.start),undefined);
 async function clockTests(){
  let tick=0,serverDate='Sat, 12 Dec 2026 02:59:00 GMT',deviceNow=Date.UTC(2045,0,1),valid=true;
  const NativeDate=Date;

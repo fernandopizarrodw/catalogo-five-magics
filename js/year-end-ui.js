@@ -2,11 +2,11 @@
  'use strict';
  const campaign=FMDYearEnd.campaign;
  const banner=document.createElement('section');banner.id='yearEndBanner';banner.hidden=true;
- banner.innerHTML='<img src="/images/logo/MARCA%20DE%20AGUA.png" alt="FIVE MAGICS DESIGNS" width="88" height="88"><div><h2><span>'+campaign.headline+'</span><span>'+campaign.subheadline+'</span></h2><div class="year-end-offers"><div><b>1 REMERA</b><strong>ENVÍO GRATIS</strong></div><div><b>2 REMERAS</b><strong>10% OFF</strong><small>+ ENVÍO GRATIS</small></div><div><b>3 O MÁS REMERAS</b><strong>15% OFF</strong><small>+ ENVÍO GRATIS</small></div></div><p class="year-end-shipping">'+campaign.shippingText+'</p><p>12 AL 19 DE DICIEMBRE INCLUSIVE · '+campaign.terms+'</p></div>';
+ banner.innerHTML='<img src="/images/logo/MARCA%20DE%20AGUA.png" alt="FIVE MAGICS DESIGNS" width="88" height="88"><div><h2><span>'+campaign.headline+'</span><span>'+campaign.subheadline+'</span></h2><div class="year-end-offers"><div><b>1 REMERA</b><strong>ENVÍO GRATIS</strong></div><div><b>2 REMERAS</b><strong>10% OFF</strong><small>+ ENVÍO GRATIS</small></div><div><b>3 O MÁS REMERAS</b><strong>15% OFF</strong><small>+ ENVÍO GRATIS</small></div></div><p class="year-end-shipping">'+campaign.shippingText+'</p><p class="year-end-shipping">'+campaign.homeShippingText+'</p><p>12 AL 19 DE DICIEMBRE INCLUSIVE · '+campaign.terms+'</p></div>';
  (document.querySelector('.hero,.band-landing-hero')||document.querySelector('main'))?.after(banner);
  const bar=document.createElement('div');bar.id='yearEndHeader';bar.hidden=true;bar.textContent='ANIVERSARIO FMD · ENVÍO GRATIS DESDE 1 REMERA · 10% x 2 · 15% DESDE 3';document.querySelector('header')?.after(bar);
  const originals=new Map();let lastActive=null,timer;
- const promoMarkup='<strong>ANIVERSARIO FIVE MAGICS · 12 AL 19/12</strong><p>'+campaign.offersText+'</p><p>'+campaign.shippingText+'.</p><p>'+campaign.terms+'</p>';
+ const promoMarkup='<strong>ANIVERSARIO FIVE MAGICS · 12 AL 19/12</strong><p>'+campaign.offersText+'</p><p>'+campaign.shippingText+'.</p><p>'+campaign.homeShippingText+'.</p><p>'+campaign.terms+'</p>';
  function badges(){
   const active=FMDYearEnd.active();
   document.querySelectorAll('.catalog-design-card').forEach(card=>{
@@ -24,10 +24,10 @@
   nodes.forEach(node=>{
    if(active&&!originals.has(node)){
     const original=node.innerHTML;originals.set(node,original);
-    if(node.matches('.logistica-show-copy p'))node.innerHTML=original.replace(/Con 2 prendas[\s\S]*$/, '<br>'+campaign.offersText+' '+campaign.shippingText+'. Domicilio y moto con tarifa habitual.');
+    if(node.matches('.logistica-show-copy p'))node.innerHTML=original.replace(/Con 2 prendas[\s\S]*$/, '<br>'+campaign.offersText+' '+campaign.shippingText+'. '+campaign.homeShippingText+'. Moto con tarifa habitual.');
     else if(node.matches('.faq-content')){
-     const table=node.querySelector('.shipping-rate-table-wrap')?.outerHTML||'';
-     node.innerHTML=promoMarkup+'<p>Tarifas habituales para envíos sin beneficio:</p>'+table+'<p>Retiro coordinado por Villa Martelli sin cargo. Te pasamos el seguimiento apenas despachamos.</p>';
+     const table=renderShippingRateTable();
+     node.innerHTML=promoMarkup+'<p>Envíos promocionales por pedido:</p>'+table+'<p>Retiro coordinado por Villa Martelli sin cargo. Te pasamos el seguimiento apenas despachamos.</p>';
     }else node.innerHTML=promoMarkup;
    }else if(!active&&originals.has(node)){node.innerHTML=originals.get(node);originals.delete(node);}
   });
@@ -50,6 +50,7 @@
   document.body.classList.toggle('year-end-active',active);document.body.classList.remove('year-end-choosing-gift');
   banner.hidden=bar.hidden=!active;restorePromos(active);badges();
   if(lastActive!==active){lastActive=active;
+   document.querySelectorAll('.shipping-rate-details').forEach(node=>{node.outerHTML=renderShippingRateTable();});
    if(document.getElementById('cartPreviewModal')?.classList.contains('active'))saveShippingCustomerDataToStorage(getShippingCustomerData());
    cart.getCart();cart.updateCartUI();
    if(document.getElementById('cartPreviewModal')?.classList.contains('active'))renderCartPreview();

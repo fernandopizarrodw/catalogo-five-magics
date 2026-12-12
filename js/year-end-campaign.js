@@ -6,7 +6,9 @@
   headline:'UN AÑO DE FIVE MAGICS.',subheadline:'UNA SEMANA DE PROMOCIONES.',
   offersText:'1 remera: envío gratis · 2 remeras: 10% OFF + envío gratis · 3 o más: 15% OFF + envío gratis.',
   shippingText:'Envío gratis a sucursal o punto Andreani en todo el país',
-  terms:'Remeras clásicas, oversize y sin mangas. Combiná bandas, diseños, colores, modelos, talles y estampas. Hoodies, buzos e infantiles no participan ni cuentan para alcanzar las cantidades. No acumulable con otras ofertas. Domicilio y moto conservan sus tarifas habituales.'
+  homeShippingText:'Domicilio: CABA y GBA $5.000 · Resto de Argentina $7.000',
+  shipping:Object.freeze({point:0,home:Object.freeze({amba:5000,centro:7000,resto:7000})}),
+  terms:'Descuentos en remeras clásicas, oversize y sin mangas. Combiná bandas, diseños, colores, modelos, talles y estampas. Hoodies, buzos e infantiles no participan del descuento ni cuentan para alcanzar las cantidades. Envíos promocionales por pedido, independientemente de la cantidad de prendas. No acumulable con otras ofertas. Moto con tarifa habitual.'
  });
  const start=Date.parse(campaign.startsAt),end=Date.parse(campaign.endsAt);
  const validUntilLabel=new Intl.DateTimeFormat('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'2-digit',month:'2-digit',year:'numeric'}).format(end-1);
@@ -15,6 +17,13 @@
  const monotonic=()=>typeof performance!=='undefined'?performance.now():0;
  function now(){return preview!==null?preview+monotonic()-at:anchor===null?null:anchor+monotonic()-at;}
  function active(time=now()){return time!==null&&time>=start&&time<end;}
+ function shippingCost(method,quantity,zoneId,time=now()){
+  if(!active(time))return undefined;
+  if(!quantity||method==='taller')return 0;
+  if(method==='retiro_andreani')return campaign.shipping.point;
+  if(method==='domicilio')return Object.hasOwn(campaign.shipping.home,zoneId)?campaign.shipping.home[zoneId]:null;
+  return undefined;
+ }
  function eligible(item){
   if(!item||item.yearEndGift)return false;
   const text=String([item.category,item.garment,item.cut,item.publicGarmentLabel].filter(Boolean).join(' ')).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -27,11 +36,11 @@
   const subtotal=prices.reduce((sum,price)=>sum+(Number(price)||0),0);
   const eligibleSubtotal=prices.reduce((sum,price,index)=>sum+(eligible(items[index])?(Number(price)||0):0),0);
   const discount=Math.round(eligibleSubtotal*rate);
-  const freePoint=quantity>=1&&method==='retiro_andreani';
+  const freePoint=items.length>=1&&method==='retiro_andreani';
   const tier=quantity>=3?'3_plus':String(quantity);
-  const label=quantity>=3?'Aniversario · 3 o más remeras: 15% OFF + envío gratis a punto Andreani':quantity===2?'Aniversario · 2 remeras: 10% OFF + envío gratis a punto Andreani':quantity===1?'Aniversario · 1 remera: envío gratis a punto Andreani':'Aniversario · Sin remeras participantes';
+  const label=quantity>=3?'Aniversario · 3 o más remeras: 15% OFF + envío gratis a punto Andreani':quantity===2?'Aniversario · 2 remeras: 10% OFF + envío gratis a punto Andreani':quantity===1?'Aniversario · 1 remera: envío gratis a punto Andreani':'Aniversario · Envíos promocionales';
   return {id:'anniversary_'+tier,campaignId:campaign.id,label,validUntilLabel,discountLabel:rate?Math.round(rate*100)+'% OFF en remeras participantes · Aniversario':'',
-   description:quantity?campaign.shippingText+'. Domicilio y moto con tarifa habitual. No acumulable.':'Este pedido no incluye remeras participantes; se mantienen los precios y las tarifas de envío sin beneficio.',
+   description:campaign.shippingText+'. '+campaign.homeShippingText+'. Tarifas por pedido. No acumulable. Moto con tarifa habitual.'+(quantity?'':' Este pedido no incluye remeras participantes del descuento.'),
    subtotal,eligibleSubtotal,descuento:discount,total:subtotal-discount,discountRate:rate,
    envioGratis:freePoint||method==='taller',envioGratisPuntoAndreani:freePoint,eligiblePaid:quantity,
    giftAllowed:false,giftSelected:false,giftSaving:0};
@@ -53,5 +62,5 @@
  }
  function setPreview(value){if(!local)throw Error('Preview is local only');const date=Date.parse(value);if(!Number.isFinite(date))throw Error('Invalid preview date');preview=date;at=monotonic();}
  if(local){const value=new URLSearchParams(location.search).get('fmd_preview_at');if(value)setPreview(value);}
- return {campaign,start,end,timeZone:'America/Argentina/Buenos_Aires',now,active,eligible,quote,sync,setPreview:local?setPreview:undefined,get trusted(){return preview!==null||anchor!==null;},get preview(){return preview!==null;}};
+ return {campaign,start,end,timeZone:'America/Argentina/Buenos_Aires',now,active,shippingCost,eligible,quote,sync,setPreview:local?setPreview:undefined,get trusted(){return preview!==null||anchor!==null;},get preview(){return preview!==null;}};
 });

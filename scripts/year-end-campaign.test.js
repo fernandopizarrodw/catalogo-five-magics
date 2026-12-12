@@ -134,13 +134,13 @@ async function main() {
                 let message=await evaluate('qaMessages[0].message');assert(message.includes(money(base-discount))&&message.includes('GRATIS')&&message.includes('19/12/2026')&&message.includes('No acumulable'));
                 if(n>=2)assert(message.includes((n>=3?'15%':'10%')+' OFF'));
                 await mockWhatsapp();await evaluate('consultFirstViaWhatsapp()');await waitFor('qaMessages.length===1');assert((await evaluate('qaMessages[0].message')).includes(money(base-discount)));
-                for(const [zone,rate] of Object.entries({amba:10000,centro:11000,resto:12000})){
+                for(const [zone,rate] of Object.entries({amba:5000,centro:7000,resto:7000})){
                     await evaluate('selectDeliveryMethod("domicilio");selectShippingZone('+JSON.stringify(zone)+')');
                     totals=await evaluate('calculateCartTotal()');assert.equal(totals.envio,rate);assert.equal(totals.total,base-discount+rate);assert(!totals.envioGratisPuntoAndreani);
                     if(n>=3)assert(await evaluate('!document.querySelector("#cartCustomerData .cart-customer-hint").textContent.includes("10% OFF")'));
                 }
                 await mockWhatsapp();await evaluate('sendViaWhatsapp("2000",{nombre:"Prueba",apellido:"FMD",telefono:"1112345678",direccion:"Calle 123",localidad:"Rosario",provincia:"Santa Fe"})');await waitFor('qaMessages.length===1');
-                message=await evaluate('qaMessages[0].message');assert(message.includes(money(base-discount+12000))&&message.includes('Envío a domicilio: $12.000'));
+                message=await evaluate('qaMessages[0].message');assert(message.includes(money(base-discount+7000))&&message.includes('Envío a domicilio: $7.000'));
                 matrix.push({quantity:n,subtotal:base,discount,totalPoint:base-discount});
             }
             for(let n=0;n<=4;n++){
@@ -149,7 +149,7 @@ async function main() {
                 const total=rows.reduce((sum,r)=>sum+r.price,0),eligibleBase=fixtures.slice(0,n).reduce((sum,r)=>sum+r.price,0);
                 const discount=Math.round(eligibleBase*(n>=3?.15:n===2?.1:0));
                 const totals=await evaluate('calculateCartTotal()');
-                assert.equal(totals.subtotal,total);assert.equal(totals.promotion.eligiblePaid,n);assert.equal(totals.descuento,discount);assert.equal(totals.envio,n?0:9000);assert.equal(totals.total,total-discount+(n?0:9000));
+                assert.equal(totals.subtotal,total);assert.equal(totals.promotion.eligiblePaid,n);assert.equal(totals.descuento,discount);assert.equal(totals.envio,0);assert.equal(totals.total,total-discount);
             }
             await fill([]);
             await navigate('/hermetica/?fmd_preview_at='+during);await waitFor('document.getElementById("hermeticaTrilogyPrice").textContent.includes("119.850")');
@@ -182,13 +182,14 @@ async function main() {
                 const base=rows.reduce((sum,r)=>sum+r.price,0),totals=await evaluate('calculateCartTotal()');
                 assert.equal(totals.descuento,n>=3?base*.1:0);assert.equal(totals.envio,n>=2?0:9000);
             }
-            results.push({width,matrix,mixedCounts:[0,1,2,3,4],excludedProducts:true,allZones:true,homeShippingUnchanged:true,whatsapp:true,trilogy:119850,trilogySimple:99450,noStacking:true,restoredAfter20:true});
+            results.push({width,matrix,mixedCounts:[0,1,2,3,4],excludedProducts:true,allZones:true,promotionalHomeShipping:true,whatsapp:true,trilogy:119850,trilogySimple:99450,noStacking:true,restoredAfter20:true});
         }
         // Every dedicated public collection loads the anniversary communication.
         let pages=0;
         for(const pathname of ['/',...configs.map(c=>'/'+c.slug+'/')]){
             await navigate(pathname+'?fmd_preview_at='+during);await waitFor('!document.getElementById("yearEndBanner").hidden');
             assert(await evaluate('document.getElementById("yearEndBanner").textContent.includes("UNA SEMANA DE PROMOCIONES.")'));
+            assert(await evaluate('document.getElementById("yearEndBanner").textContent.includes(FMDYearEnd.campaign.homeShippingText)'));
             assert(await evaluate('document.documentElement.scrollWidth<=innerWidth+1'),pathname);pages++;
         }
         // Real timer transitions: no reload or focus event, customer data stays in place.

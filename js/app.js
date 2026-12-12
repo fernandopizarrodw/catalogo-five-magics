@@ -3124,7 +3124,9 @@ function syncShippingZoneFromCustomerData(data) {
 function getStandardShippingCost(method, quantity, zoneId, campaignItems = cart.getCart()) {
     if (!quantity || method === 'taller') return 0;
     if (!method) return null;
-    if (method === 'retiro_andreani' && (yearEndActive() ? campaignItems.some(item=>FMDYearEnd.eligible(item)) : quantity>=2)) return 0;
+    const campaignShipping = window.FMDYearEnd?.shippingCost?.(method, quantity, zoneId);
+    if (campaignShipping !== undefined) return campaignShipping;
+    if (method === 'retiro_andreani' && quantity>=2) return 0;
     const zone = SHIPPING_ZONES[zoneId];
     if (!zone) return null;
     return method === 'retiro_andreani' ? zone.point : zone.home;
@@ -3140,11 +3142,11 @@ function getShippingCost(method, quantity, zoneId) {
 }
 
 function renderShippingRateTable() {
-    return `<details class="shipping-rate-details"><summary>${yearEndActive()?'Ver tarifas habituales sin beneficio':'Ver tarifas por zona'}</summary>
-        ${yearEndActive()?'<p class="shipping-service-note">'+FMDYearEnd.campaign.shippingText+' desde 1 remera participante. Domicilio y moto conservan sus tarifas habituales.</p>':''}
+    return `<details class="shipping-rate-details"><summary>${yearEndActive()?'Ver tarifas de aniversario':'Ver tarifas por zona'}</summary>
+        ${yearEndActive()?'<p class="shipping-service-note">'+FMDYearEnd.campaign.shippingText+'. '+FMDYearEnd.campaign.homeShippingText+'. Tarifas por pedido, independientemente de la cantidad de prendas. Moto con tarifa habitual.</p>':''}
         <div class="shipping-rate-table-wrap"><table class="shipping-rate-table">
         <thead><tr><th>Zona</th><th>Sucursal o punto de retiro</th><th>Domicilio</th></tr></thead>
-        <tbody>${Object.values(SHIPPING_ZONES).map(zone => `<tr><th scope="row">${zone.label}</th><td>$${zone.point.toLocaleString('es-AR')}</td><td>$${zone.home.toLocaleString('es-AR')}</td></tr>`).join('')}</tbody></table></div>
+        <tbody>${Object.entries(SHIPPING_ZONES).map(([id,zone]) => `<tr><th scope="row">${zone.label}</th><td>${yearEndActive()?'GRATIS':'$'+zone.point.toLocaleString('es-AR')}</td><td>$${(yearEndActive()?FMDYearEnd.shippingCost('domicilio',1,id):zone.home).toLocaleString('es-AR')}</td></tr>`).join('')}</tbody></table></div>
         <p class="cart-customer-hint">Región Centro: Córdoba, Santa Fe, Entre Ríos y La Pampa. Confirmamos la zona y el valor según localidad y código postal antes de finalizar el pedido.</p>
         </details>`;
 }
@@ -5129,6 +5131,15 @@ function updateCustomOrderQuote() {
     const quote = document.getElementById('customOrderQuote');
     if (!quote) return;
     const details = getCustomOrderDetails();
+    const deliveryOptions = document.getElementById('customOrderDelivery');
+    if (deliveryOptions) {
+        deliveryOptions.querySelector('[value="andreani"]').textContent = yearEndActive()
+            ? 'Sucursal o punto Andreani · GRATIS'
+            : `Sucursal o punto de retiro · desde $${SHIPPING_ZONES.amba.point.toLocaleString('es-AR')}`;
+        deliveryOptions.querySelector('[value="domicilio"]').textContent = yearEndActive()
+            ? FMDYearEnd.campaign.homeShippingText
+            : `Domicilio · desde $${SHIPPING_ZONES.amba.home.toLocaleString('es-AR')}`;
+    }
     quote.dataset.quoteKey=JSON.stringify([details.productPrice,details.shipping,details.total]);
     const zone = document.getElementById('customOrderZone');
     const pickup = document.getElementById('customOrderDelivery')?.value === 'retiro';
@@ -9932,7 +9943,8 @@ function renderCartPreview() {
     const pointDeliveryLabel = getShippingCost('retiro_andreani', totals.cantidad, selectedShippingZone) !== 0
         ? `Sucursal o punto de retiro · ${zone ? `$${zone.point.toLocaleString('es-AR')}` : 'desde $7.000'}`
         : 'Sucursal o punto de retiro · GRATIS';
-    const homeDeliveryLabel = `Domicilio · ${zone ? `$${zone.home.toLocaleString('es-AR')}` : 'desde $10.000'}`;
+    const homeCost = getShippingCost('domicilio', totals.cantidad, selectedShippingZone);
+    const homeDeliveryLabel = `Domicilio · ${homeCost !== null ? `$${homeCost.toLocaleString('es-AR')}` : yearEndActive() ? 'CABA y GBA $5.000 · resto del país $7.000' : 'desde $10.000'}`;
 
     const deliverySelector = `
         <div class="cart-customer-fields cart-delivery-checkout" id="cartDeliveryGroup">
