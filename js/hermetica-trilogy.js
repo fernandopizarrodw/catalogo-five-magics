@@ -46,7 +46,7 @@
         const items = entries.map((entry,index)=>itemFor(entry, selects[index].value));
         const method=selectedDeliveryMethod || (printMode==='double'?'retiro_andreani':'');
         const promotion=calculateVolumePromotion(items,method,selectedShippingZone);
-        const shippingCost=promotion.bundleApplied ? promotion.shippingCost : FMDBundleCampaigns.shippingCost(method,selectedShippingZone,SHIPPING_ZONES,promotion.envioGratisPuntoAndreani,items.length);
+        const shippingCost=promotion.bundleApplied ? promotion.shippingCost : getStandardShippingCost(method,items.length,selectedShippingZone,items);
         return {entries,items,...promotion,method,shippingCost};
     }
     const quoteKey = value => value && JSON.stringify([value.id,value.total,value.descuento,value.envioGratisPuntoAndreani,value.method,value.shippingCost,printMode]);
@@ -76,7 +76,7 @@
         const terms=document.getElementById('hermeticaTrilogyTerms');terms.hidden=!campaignActive;
         if(campaignActive)setText(terms,'Hasta el '+new Intl.DateTimeFormat('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'2-digit',month:'2-digit',year:'numeric'}).format(Date.parse(rule.endsAt)-1)+' inclusive · Talles combinables · No acumulable.');
         const anniversary = FMDYearEnd.active();
-        setText(benefitNode, anniversary ? '15% OFF + '+FMDYearEnd.campaign.shippingText+'. No acumulable.' : value.bundleApplied ? value.description : (value.comparisonNote ? '10% OFF + envío gratis a punto Andreani. '+value.comparisonNote : '10% OFF + envío gratis a punto Andreani.'));
+        setText(benefitNode, anniversary ? '15% OFF · Envío gratis a punto Andreani' : value.bundleApplied ? value.description : (value.comparisonNote ? '10% OFF + envío gratis a punto Andreani. '+value.comparisonNote : '10% OFF + envío gratis a punto Andreani.'));
         savingNode.hidden = value.descuento <= 0;
         setText(document.getElementById('hermeticaTrilogyOriginalPrice'), value.descuento>0 ? money(value.subtotal) : '');
         setText(document.getElementById('hermeticaTrilogySavingText'), value.descuento>0 ? ' · Ahorrás '+money(value.descuento) : '');

@@ -1,18 +1,62 @@
-/* Scheduled anniversary campaign; regular catalog styles remain intact. */
-#yearEndBanner[hidden],#yearEndHeader[hidden]{display:none!important}
-#yearEndBanner{display:flex;align-items:center;gap:22px;max-width:1100px;margin:20px auto;padding:22px;border:1px solid #38633c;border-radius:12px;background:#101611;color:#fff;box-sizing:border-box;font-family:Inter,Arial,sans-serif}
-#yearEndBanner>div{flex:1;min-width:0}
-#yearEndBanner h2{font-size:clamp(1.2rem,2.5vw,2rem);margin:0 0 16px;letter-spacing:.02em}
+/* Anniversary presentation only. Prices, eligibility and checkout remain shared. */
+#yearEndBanner[hidden],#yearEndHeader[hidden],[data-slayer-show-note][hidden]{display:none!important}
+.year-end-active .purchase-volume-promo,.year-end-active .promo-mini-banner,.year-end-active .slayer-benefits,.year-end-active .cart-preview-info>div:first-child{display:none!important}
+#yearEndBanner{--anniversary-green:#68ff89;position:relative;width:min(1100px,calc(100% - 32px));margin:20px auto;padding:22px 32px 16px;box-sizing:border-box;isolation:isolate;border:1px solid #3b7550;border-radius:14px;color:#fff;background:radial-gradient(ellipse at 50% 0,rgba(61,255,123,.1),transparent 65%),linear-gradient(120deg,#060907,#101410 50%,#050806);box-shadow:0 12px 32px #0005;font-family:Inter,Arial,sans-serif;text-align:center}
+#yearEndBanner::before{content:"";position:absolute;inset:0 20% auto;height:2px;background:linear-gradient(90deg,transparent,var(--anniversary-green),transparent)}
+#yearEndBanner{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.8fr);column-gap:22px}
+.year-end-topline{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.year-end-brand{display:flex;align-items:center;gap:10px;color:#c1d3c4;font-size:11px;font-weight:700;letter-spacing:.13em}
+.year-end-brand img{display:block;object-fit:contain;flex-shrink:0}
+#yearEndBanner .year-end-dates{margin:0;color:var(--anniversary-green);font:600 14px/1.2 Oswald,Arial,sans-serif;letter-spacing:.08em}
+#yearEndBanner h2{align-self:center;text-align:left;margin:0 0 12px;font:400 clamp(30px,4.1vw,48px)/1.02 "Bebas Neue",Impact,sans-serif;letter-spacing:.025em;color:#fff}
 #yearEndBanner h2 span{display:block}
-#yearEndBanner p{font-size:.8rem;line-height:1.5;color:#bbb;margin:10px 0 0}
-#yearEndBanner .year-end-shipping{color:#e9f4e8;font-weight:600}
-#yearEndBanner img{object-fit:contain;flex-shrink:0}
-.year-end-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.year-end-offers b{display:block;font-size:.8rem;margin-bottom:6px}
-.year-end-offers strong{display:block;font-size:clamp(1.1rem,2.4vw,1.8rem);color:#91d99b}
-.year-end-offers small{display:block;font-size:.8rem;color:#fff;margin-top:5px}
-#yearEndHeader{background:#17221a;border-bottom:1px solid #38633c;color:#e8f1e9;text-align:center;padding:8px 12px;font:600 .8rem/1.4 Inter,Arial,sans-serif}
-.year-end-badge{display:block;width:fit-content;font:600 .7rem/1.4 Inter,Arial,sans-serif;border:1px solid #527b58;color:#c2ecc9;padding:4px 7px;border-radius:5px;margin-top:6px}
-.year-end-cart{background:#121d15;border:1px solid #38633c;border-radius:8px;padding:14px;margin-bottom:14px;color:#fff;line-height:1.5}
-.year-end-cart p{margin:8px 0 0;font-size:.85rem}
-@media(max-width:700px){#yearEndBanner{display:block;margin:12px;padding:16px}#yearEndBanner img{display:none}.year-end-offers{gap:8px}.year-end-offers b{font-size:.7rem}.year-end-offers strong{font-size:1.1rem}.year-end-offers small{font-size:.7rem}#yearEndHeader{font-size:.72rem}}
+#yearEndBanner h2 em{font:inherit;white-space:nowrap}
+#yearEndBanner h2 span+span{margin-top:5px;font-size:.7em;color:var(--anniversary-green)}
+.year-end-offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 auto 18px;max-width:850px}
+#yearEndBanner .year-end-offers{width:100%;align-self:center}
+.year-end-offers>div{position:relative;min-width:0;padding:0 24px}
+.year-end-offers>div+div{border-left:1px solid #428a58}
+.year-end-number{display:block;color:#fff;font:400 90px/.88 "Bebas Neue",Impact,sans-serif;letter-spacing:-.02em}
+.year-end-offers b{display:block;margin:6px 0 10px;color:#fff;font:600 18px/1.15 Oswald,Arial,sans-serif}
+.year-end-offers strong{display:flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:7px 10px;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);background:var(--anniversary-green);color:#06130a;font:700 clamp(18px,2.3vw,27px)/1.15 Oswald,Arial,sans-serif;white-space:nowrap}
+.year-end-offers>div:first-child strong{font-size:20px}
+.year-end-offers small{display:block;margin-top:7px;color:#fff;font:600 13px/1.2 Oswald,Arial,sans-serif;letter-spacing:.03em}
+#yearEndBanner .year-end-shipping{grid-column:1/-1;margin:0;color:#fff;font-size:13px;font-weight:600;line-height:1.5}
+#yearEndBanner .year-end-home{grid-column:1/-1;margin:5px 0 0;color:#b9c5bc;font-size:12px;line-height:1.4}
+#yearEndConditions{grid-column:1/-1}
+.year-end-conditions{margin-top:9px;color:#aebbb1;font:400 12px/1.55 Inter,Arial,sans-serif}
+.year-end-conditions summary{display:list-item;width:fit-content;margin:auto;cursor:pointer;min-height:26px;padding:4px 0;text-underline-offset:3px;text-decoration:underline}
+.year-end-conditions summary:focus-visible{outline:2px solid #68ff89;outline-offset:4px}
+.year-end-conditions p{max-width:760px;margin:8px auto 0;font-size:12px;line-height:1.6}
+#yearEndHeader{padding:5px 12px;background:#0a120c;border-bottom:1px solid #23432b;text-align:center;color:#b8d2be;font:600 10px/1.4 Inter,Arial,sans-serif;letter-spacing:.1em}
+.year-end-cart{padding:10px 0 12px;margin-bottom:12px;border-bottom:1px solid #375c40;color:#eaf3eb;font:400 13px/1.5 Inter,Arial,sans-serif}
+.year-end-cart>strong{color:#78f997;font-size:12px;letter-spacing:.03em}
+.year-end-cart p{margin:4px 0 0}
+.year-end-cart .year-end-conditions summary,.year-end-active .modal-shipping-promo .year-end-conditions summary{margin-inline:0}
+.year-end-active .modal-shipping-promo{background:none;border-width:1px 0 0;border-radius:0;padding:10px 0;box-shadow:none}
+.year-end-active .modal-shipping-promo>p{font-size:12px;line-height:1.5;margin:4px 0}
+.year-end-active .hero.fmd-institutional-hero{min-height:0;padding-block:28px}
+.year-end-active .hero.fmd-institutional-hero .hero-description{margin-block:10px}
+@media(max-width:700px){
+ #yearEndBanner{display:block;margin:12px auto;padding:14px 12px 9px;border-radius:10px}
+ .year-end-topline{gap:8px;margin-bottom:10px}
+ .year-end-brand{gap:6px;font-size:9px;letter-spacing:.07em}
+ .year-end-brand img{width:28px;height:28px}
+ #yearEndBanner .year-end-dates{font-size:10px;letter-spacing:.04em}
+ #yearEndBanner h2{text-align:center;font-size:clamp(27px,7.3vw,39px);margin-bottom:16px}
+ #yearEndBanner h2 span+span{font-size:.65em;margin-top:4px}
+ .year-end-offers{margin-bottom:12px}
+ .year-end-offers>div{padding-inline:8px}
+ .year-end-number{font-size:64px}
+ .year-end-offers b{font-size:12px;margin:4px 0 7px}
+ .year-end-offers strong{font-size:22px;min-height:34px;padding:6px 2px;clip-path:polygon(2% 0,100% 0,98% 100%,0 100%)}
+ .year-end-offers>div:first-child strong{font-size:13px}
+ .year-end-offers small{font-size:11px;margin-top:5px;letter-spacing:0}
+ #yearEndBanner .year-end-shipping{font-size:11px;line-height:1.45;max-width:360px;margin:auto}
+ #yearEndBanner .year-end-home{font-size:10px;line-height:1.45}
+ .year-end-conditions{margin-top:5px;font-size:11px}
+ .year-end-conditions summary{min-height:28px;padding-top:6px;font-size:11px}
+ #yearEndHeader{font-size:9px;padding-block:4px}
+ .year-end-active .hero.fmd-institutional-hero{padding-block:20px}
+}
+@media(max-width:360px){.year-end-offers>div{padding-inline:5px}.year-end-offers strong{font-size:20px}.year-end-number{font-size:58px}.year-end-brand{font-size:8px}}

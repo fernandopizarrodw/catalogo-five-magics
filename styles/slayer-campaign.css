@@ -294,73 +294,18 @@ body[data-band="Slayer"] .slayer-family-card:focus-visible { outline:2px solid #
 
 body[data-band="Slayer"] .products-section { scroll-margin-top: 85px; }
 
-/* Aviso comercial exclusivo de Slayer: cierre de pedidos para el show. */
-body[data-band="Slayer"] .slayer-show-deadline {
-    margin: 18px 0;
-    padding: 16px 18px;
-    border: 1px solid #8d3c30;
-    border-left: 4px solid var(--band-accent);
-    border-radius: 10px;
-    background: #1b100e;
-    color: #f1e8e6;
+/* Keep Slayer products first; the delivery cutoff is secondary information. */
+body[data-band="Slayer"] .band-landing-hero.slayer-simple-hero { min-height:0; width:min(1100px,calc(100% - 32px)); padding:24px 30px; margin-top:16px; border-radius:16px; }
+body[data-band="Slayer"] .slayer-simple-hero h1 { margin:2px 0; font-size:clamp(54px,7vw,82px); }
+body[data-band="Slayer"] .slayer-simple-hero h2 { margin:4px 0; font-size:clamp(16px,2vw,23px); }
+body[data-band="Slayer"] .slayer-simple-hero .slayer-event { margin:10px 0 0; font-size:12px; letter-spacing:.06em; }
+body[data-band="Slayer"] .slayer-simple-hero .slayer-catalog-intro { margin:8px 0 0; font-size:13px; color:#c3c3c3; }
+body[data-band="Slayer"] .slayer-catalog-actions { width:min(1100px,calc(100% - 32px)); margin:12px auto 20px; }
+body[data-band="Slayer"] .slayer-show-note { margin:12px 0 0; padding:0; border:0; background:none; color:#aaa; font:400 12px/1.5 Inter,Arial,sans-serif; }
+body[data-band="Slayer"] #modal .slayer-show-note--modal { margin:0; padding:8px 16px; border-bottom:1px solid #292929; font-size:11px; flex-shrink:0; }
+@media(max-width:700px){
+ body[data-band="Slayer"] .band-landing-hero.slayer-simple-hero { padding:18px 20px; }
+ body[data-band="Slayer"] .slayer-catalog-actions { gap:8px; margin:10px auto 16px; }
+ body[data-band="Slayer"] .slayer-catalog-actions .band-landing-primary-cta { min-height:44px; display:flex; align-items:center; justify-content:center; padding-block:10px; }
+ body[data-band="Slayer"] .slayer-catalog-actions .slayer-secondary-cta { padding:8px 12px; min-height:36px; }
 }
-body[data-band="Slayer"] .slayer-show-deadline h3 {
-    margin: 0 0 10px;
-    color: #ffab9c;
-    font: 700 clamp(1rem, 1.5vw, 1.15rem)/1.4 "Oswald", sans-serif;
-}
-body[data-band="Slayer"] .slayer-show-deadline p {
-    margin: 0;
-    font-size: .95rem;
-    line-height: 1.55;
-}
-body[data-band="Slayer"] .slayer-show-deadline .slayer-show-deadline-action {
-    margin-top: 10px;
-    color: #fff;
-    font-weight: 700;
-}
-@media (max-width: 700px) {
-    body[data-band="Slayer"] .slayer-show-deadline { padding: 14px; }
-    body[data-band="Slayer"] .slayer-show-deadline p { font-size: .9rem; }
-}
-
-body[data-band="Slayer"] .slayer-show-deadline {
-    border-color: #ff705a;
-    background: #35110c;
-}
-body[data-band="Slayer"] .slayer-show-deadline h3 { color: #fff; }
-body[data-band="Slayer"] .slayer-deadline-badge {
-    display: inline-block;
-    margin-bottom: 12px;
-    padding: 7px 10px;
-    border-radius: 5px;
-    background: #b92e1b;
-    color: #fff;
-    font: 700 .9rem/1.35 "Oswald", sans-serif;
-    letter-spacing: .04em;
-}
-body[data-band="Slayer"] #modal .slayer-modal-deadline {
-    flex-shrink: 0;
-    padding: 10px 16px;
-    background: #35110c;
-    border-bottom: 2px solid #e8432e;
-    color: #fff;
-}
-body[data-band="Slayer"] #modal .slayer-modal-deadline strong {
-    display: block;
-    font: 700 .95rem/1.35 "Oswald", sans-serif;
-}
-body[data-band="Slayer"] #modal .slayer-modal-deadline span {
-    display: block;
-    margin-top: 4px;
-    color: #f2d8d2;
-    font-size: .8rem;
-    line-height: 1.4;
-}
-@media (max-width: 700px) {
-    body[data-band="Slayer"] #modal .slayer-modal-deadline { padding: 9px 12px; }
-    body[data-band="Slayer"] #modal .slayer-modal-deadline strong { font-size: .85rem; }
-    body[data-band="Slayer"] #modal .slayer-modal-deadline span { font-size: .75rem; }
-}
-
-body[data-band="Slayer"] .slayer-show-deadline p + p { margin-top:8px; }

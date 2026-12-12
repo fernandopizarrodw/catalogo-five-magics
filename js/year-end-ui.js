@@ -1,34 +1,27 @@
 (()=>{
  'use strict';
  const campaign=FMDYearEnd.campaign;
- const banner=document.createElement('section');banner.id='yearEndBanner';banner.hidden=true;
- banner.innerHTML='<img src="/images/logo/MARCA%20DE%20AGUA.png" alt="FIVE MAGICS DESIGNS" width="88" height="88"><div><h2><span>'+campaign.headline+'</span><span>'+campaign.subheadline+'</span></h2><div class="year-end-offers"><div><b>1 REMERA</b><strong>ENVÍO GRATIS</strong></div><div><b>2 REMERAS</b><strong>10% OFF</strong><small>+ ENVÍO GRATIS</small></div><div><b>3 O MÁS REMERAS</b><strong>15% OFF</strong><small>+ ENVÍO GRATIS</small></div></div><p class="year-end-shipping">'+campaign.shippingText+'</p><p class="year-end-shipping">'+campaign.homeShippingText+'</p><p>12 AL 19 DE DICIEMBRE INCLUSIVE · '+campaign.terms+'</p></div>';
- (document.querySelector('.hero,.band-landing-hero')||document.querySelector('main'))?.after(banner);
- const bar=document.createElement('div');bar.id='yearEndHeader';bar.hidden=true;bar.textContent='ANIVERSARIO FMD · ENVÍO GRATIS DESDE 1 REMERA · 10% x 2 · 15% DESDE 3';document.querySelector('header')?.after(bar);
+ const showCutoff=Date.parse('2026-12-15T00:00:00-03:00');
+ const conditions=()=>'<details class="year-end-conditions"><summary>Condiciones de la promoción</summary><p>'+campaign.terms+'</p></details>';
+ const banner=document.createElement('section');banner.id='yearEndBanner';banner.hidden=true;banner.setAttribute('aria-labelledby','yearEndTitle');
+ banner.innerHTML='<div class="year-end-topline"><div class="year-end-brand"><img src="/images/logo/MARCA%20DE%20AGUA.png" alt="FIVE MAGICS DESIGNS" width="44" height="44"><span>PRIMER ANIVERSARIO</span></div><p class="year-end-dates">12 AL 19 DE DICIEMBRE</p></div><h2 id="yearEndTitle"><span>'+campaign.headline.replace('FIVE MAGICS.','<em>FIVE MAGICS.</em>')+'</span><span>'+campaign.subheadline+'</span></h2><div class="year-end-offers" role="list" aria-label="Promociones por cantidad"><div role="listitem"><span class="year-end-number">1</span><b>REMERA</b><strong>ENVÍO GRATIS</strong><small class="year-end-offer-spacer" aria-hidden="true">&nbsp;</small></div><div role="listitem"><span class="year-end-number">2</span><b>REMERAS</b><strong>10% OFF</strong><small>+ ENVÍO GRATIS</small></div><div role="listitem" aria-label="3 o más remeras: 15% OFF más envío gratis"><span class="year-end-number">3+</span><b>REMERAS</b><strong>15% OFF</strong><small>+ ENVÍO GRATIS</small></div></div><p class="year-end-shipping">'+campaign.shippingText+'</p><p class="year-end-home">'+campaign.homeShippingText+'</p><div id="yearEndConditions">'+conditions()+'</div>';
+ // The trilogy stays first. Other collections retain their own hero and artwork.
+ const hero=[...document.querySelectorAll('.hero,.band-landing-hero')].find(node=>node.getClientRects().length&&getComputedStyle(node).display!=='none');
+ (document.getElementById('hermeticaTrilogy')||hero||document.querySelector('main'))?.after(banner);
+ const bar=document.createElement('div');bar.id='yearEndHeader';bar.hidden=true;bar.textContent='FMD CUMPLE UN AÑO · CELEBRAMOS HASTA EL 19/12';document.querySelector('header')?.after(bar);
  const originals=new Map();let lastActive=null,timer;
- const promoMarkup='<strong>ANIVERSARIO FIVE MAGICS · 12 AL 19/12</strong><p>'+campaign.offersText+'</p><p>'+campaign.shippingText+'.</p><p>'+campaign.homeShippingText+'.</p><p>'+campaign.terms+'</p>';
- function badges(){
-  const active=FMDYearEnd.active();
-  document.querySelectorAll('.catalog-design-card').forEach(card=>{
-   const eligible=FMDYearEnd.eligible({garment:card.dataset.garment||card.dataset.displayGarment||'',age:card.dataset.age||'adulto'});
-   const existing=card.querySelector('.year-end-badge');
-   if(active&&eligible&&!existing){const badge=document.createElement('span');badge.className='year-end-badge';badge.textContent='ANIVERSARIO · ENVÍO GRATIS A PUNTO ANDREANI';card.querySelector('.catalog-design-copy')?.append(badge);}
-   if((!active||!eligible)&&existing)existing.remove();
-  });
- }
+ const purchaseMarkup='<p><strong>ANIVERSARIO FMD</strong> · 2 remeras: 10% OFF · 3 o más: 15% OFF.</p><p>'+campaign.shippingText+'. '+campaign.homeShippingText+'.</p>'+conditions();
  function restorePromos(active){
-  const nodes=[...document.querySelectorAll('.purchase-volume-promo,.promo-mini-banner,.slayer-benefits,.modal-shipping-promo,.cart-preview-info > div:first-child,.slayer-cart-benefit')];
+  const nodes=[...document.querySelectorAll('.modal-shipping-promo')];
   document.querySelectorAll('.faq-content,.logistica-show-copy p').forEach(node=>{
    if(originals.has(node)||/Con 2 prendas|Desde 3 prendas|10% OFF/.test(node.textContent))nodes.push(node);
   });
   nodes.forEach(node=>{
    if(active&&!originals.has(node)){
     const original=node.innerHTML;originals.set(node,original);
-    if(node.matches('.logistica-show-copy p'))node.innerHTML=original.replace(/Con 2 prendas[\s\S]*$/, '<br>'+campaign.offersText+' '+campaign.shippingText+'. '+campaign.homeShippingText+'. Moto con tarifa habitual.');
-    else if(node.matches('.faq-content')){
-     const table=renderShippingRateTable();
-     node.innerHTML=promoMarkup+'<p>Envíos promocionales por pedido:</p>'+table+'<p>Retiro coordinado por Villa Martelli sin cargo. Te pasamos el seguimiento apenas despachamos.</p>';
-    }else node.innerHTML=promoMarkup;
+    if(node.matches('.logistica-show-copy p'))node.innerHTML=original.replace(/Con 2 prendas[\s\S]*$/, '<br>'+campaign.shippingText+'. '+campaign.homeShippingText+'.');
+    else if(node.matches('.faq-content'))node.innerHTML='<p>Promoción de aniversario vigente hasta el 19/12. Los beneficios se aplican automáticamente al pedido.</p>'+renderShippingRateTable()+conditions()+'<p>Retiro coordinado por Villa Martelli sin cargo. Te pasamos el seguimiento apenas despachamos.</p>';
+    else node.innerHTML=purchaseMarkup;
    }else if(!active&&originals.has(node)){node.innerHTML=originals.get(node);originals.delete(node);}
   });
  }
@@ -39,16 +32,21 @@
   document.getElementById('yearEndCartOffer')?.remove();
   if(!FMDYearEnd.active())return;
   const box=document.createElement('div');box.id='yearEndCartOffer';box.className='year-end-cart';
-  const title=document.createElement('strong');title.textContent=totals.promotion.label;
-  const detail=document.createElement('p');detail.textContent=totals.promotion.description;
-  const exclusions=document.createElement('p');exclusions.textContent='Hoodies, buzos e infantiles no participan del descuento ni cuentan para alcanzar las cantidades.';
-  box.append(title,detail,exclusions);document.getElementById('cartPreviewFooter').prepend(box);
+  const title=document.createElement('strong');
+  title.textContent=totals.promotion.discountRate?Math.round(totals.promotion.discountRate*100)+'% OFF DE ANIVERSARIO EN TUS REMERAS':'ENVÍO PROMOCIONAL DE ANIVERSARIO';
+  const detail=document.createElement('p');
+  detail.textContent=selectedDeliveryMethod==='retiro_andreani'?campaign.shippingText:selectedDeliveryMethod==='domicilio'&&!totals.shippingPending?'Envío a domicilio: $'+totals.envio.toLocaleString('es-AR'):selectedDeliveryMethod==='taller'?'Retiro sin cargo en Villa Martelli.':campaign.homeShippingText+'. Punto Andreani gratis.';
+  box.append(title,detail);box.insertAdjacentHTML('beforeend',conditions());document.getElementById('cartPreviewFooter').prepend(box);
  }
  function refresh(){
-  const active=FMDYearEnd.active();
+  const active=FMDYearEnd.active(),time=FMDYearEnd.now();
   sessionStorage.removeItem('fmd_select_year_end_gift');
   document.body.classList.toggle('year-end-active',active);document.body.classList.remove('year-end-choosing-gift');
-  banner.hidden=bar.hidden=!active;restorePromos(active);badges();
+  banner.hidden=bar.hidden=!active;restorePromos(active);
+  document.querySelectorAll('.year-end-badge').forEach(badge=>badge.remove());
+  document.querySelectorAll('[data-slayer-show-note]').forEach(note=>{
+   if(FMDYearEnd.trusted&&time>=showCutoff)note.remove();else note.hidden=!FMDYearEnd.trusted;
+  });
   if(lastActive!==active){lastActive=active;
    document.querySelectorAll('.shipping-rate-details').forEach(node=>{node.outerHTML=renderShippingRateTable();});
    if(document.getElementById('cartPreviewModal')?.classList.contains('active'))saveShippingCustomerDataToStorage(getShippingCustomerData());
@@ -58,13 +56,14 @@
    window.dispatchEvent(new Event('fmd:campaign-change'));
   }
   clearTimeout(timer);
-  const time=FMDYearEnd.now();
   if(!FMDYearEnd.trusted)return;
-  const boundary=time<FMDYearEnd.start?FMDYearEnd.start:active?FMDYearEnd.end:null;
-  if(boundary!==null)timer=setTimeout(refresh,Math.min(2147483647,Math.max(1,boundary-time+20)));
+  const boundaries=[time<FMDYearEnd.start?FMDYearEnd.start:active?FMDYearEnd.end:null];
+  if(document.querySelector('[data-slayer-show-note]')&&time<showCutoff)boundaries.push(showCutoff);
+  const boundary=boundaries.filter(value=>value!==null).sort((a,b)=>a-b)[0];
+  if(boundary!==undefined)timer=setTimeout(refresh,Math.min(2147483647,Math.max(1,boundary-time+20)));
  }
  const api=window.FMDYearEndUI={refresh,updateCart,lastQuoteKey:null};
- new MutationObserver(()=>{badges();restorePromos(FMDYearEnd.active());}).observe(document.body,{childList:true,subtree:true});
+ new MutationObserver(()=>{document.querySelectorAll('.year-end-badge').forEach(badge=>badge.remove());restorePromos(FMDYearEnd.active());}).observe(document.body,{childList:true,subtree:true});
  FMDYearEnd.sync().then(refresh);
  setInterval(()=>FMDYearEnd.sync().then(refresh),300000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)FMDYearEnd.sync().then(refresh);});
