@@ -130,10 +130,10 @@ async function main() {
 
                     let message=await whatsapp();
                     assert(message.includes('Envío a domicilio: '+money(place.home))&&message.includes(money(totals.total)),place.name);
-                    assert(message.includes(place.localidad)&&message.includes(await evaluate('SHIPPING_ZONES[selectedShippingZone].label')),place.name+' destination changed');
+                    assert(message.includes(place.localidad)&&message.includes(place.cp),place.name+' destination changed');
                     await evaluate('selectDeliveryMethod("retiro_andreani")');
                     assert.equal(await evaluate('calculateCartTotal().envio'),0);
-                    message=await whatsapp();assert(message.includes('GRATIS'));
+                    message=await whatsapp();assert(/envío gratis/i.test(message));
                 }
             }
             await evaluate('cart.clearCart();cart.addToCart(6016,0,false,{age:"adulto",garment:"hoodie",size:"M",color:"negro",category:"Hoodies Otras Bandas"})');

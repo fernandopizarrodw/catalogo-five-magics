@@ -171,17 +171,10 @@
     };
     document.getElementById('hermeticaTrilogyConsult').onclick=async()=>{
         const value=await syncQuote();if(!value)return;
-        const lines=value.entries.map((entry,index)=>{
-            const item=value.items[index];
-            return `${index+1}) ${entry.design.publicName}\n* Prenda: Remera clásica hombre negra · ${item.isDouble?'Frente y dorso':'Solo frente'}\n* Talle: ${selects[index].value || 'A confirmar'}\n* Frente: ${entry.front.label} (${item.frontCode})${item.isDouble?'\n* Dorso: '+entry.back.label+' ('+item.backCode+')':''}\n* Precio: ${money(calculateItemBasePrice(item))}`;
-        });
-        const message=['Hola Five Magics! Quiero la trilogía completa de Hermética.',...lines,
-            'Subtotal: '+money(value.subtotal),value.descuento?(value.discountLabel||'10% OFF')+': -'+money(value.descuento):value.label,
-            'Total de prendas: '+money(value.total),value.shippingCost===null?'Envío a confirmar según destino y modalidad.':value.method==='taller'?'Retiro en Villa Martelli sin cargo.':value.shippingCost===0?'Envío gratis a punto Andreani.':'Envío: '+money(value.shippingCost),
-            value.shippingCost!==null?'Total con entrega: '+money(value.total+value.shippingCost):'',
-            value.bundleApplied?'Promoción '+value.label+' · No acumulable · Hasta el '+value.validUntilLabel+' inclusive.':'',value.comparisonNote||'',
-            FMDYearEnd.active()?'Promoción aniversario · No acumulable · Hasta el 19/12/2026 inclusive.':'',
-            '¿Me confirmás cómo seguimos?'].filter(Boolean).join('\n\n');
+        const items=value.entries.map((entry,index)=>({...value.items[index],band:'Hermética',productName:entry.design.publicName,frontName:entry.front.label,backName:entry.back?.label}));
+        const totals={...value,envio:value.shippingCost||0,shippingPending:value.shippingCost===null,total:value.total+(value.shippingCost||0),promotion:value};
+        const summary=formatWhatsappOrderSummary(items,calculateCartItemPrices(items),totals,value.method,FMDYearEnd.active());
+        const message='Hola! Quiero hacer este pedido:\n\n'+summary+'\n\n'+formatWhatsappCustomer(getShippingCustomerData(),value.method)+'\n\nQuiero confirmar el pedido y coordinar el pago';
         openWhatsapp(message,'hermetica_trilogy_consulta');
     };
     document.querySelectorAll('[data-trilogy-print]').forEach(button=>button.onclick=()=>{

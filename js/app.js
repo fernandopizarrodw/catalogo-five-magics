@@ -3756,98 +3756,13 @@ class CartSystem {
 
     // Generar resumen para copiar
     generateSummary() {
-        if (this.cart.length === 0) return 'Pedido vacío';
-
-        // Ordenar productos: adulto primero, luego niño; dentro de adulto, hoodie/remera
-        const sortOrder = item => {
-            // 0: adulto hoodie, 1: adulto remera, 2: niño
-            if (item.age === 'chico') return 2;
-            if (item.category === 'Hoodies FMD') return 0;
-            return 1;
-        };
-        const sortedCart = [...this.cart].sort((a, b) => sortOrder(a) - sortOrder(b));
-        const itemPrices = calculateCartItemPrices(sortedCart);
-
-        // Detalles compactos de cada producto.
-        const details = sortedCart.map((item, idx) => {
-            const productName = item.designId === 'helloween-keeper-i-setlist-buenos-aires-2026'
-                ? 'Keeper of the Seven Keys Part I'
-                : item.productName;
-            const isHoodie = item.category === 'Hoodies FMD' || item.category === 'Hoodies Otras Bandas';
-            const isBuzoRedondo = item.category === 'Buzo Cuello Redondo';
-            const talle = item.size;
-            const color = item.color === 'blanco' ? 'Blanca' : 'Negra';
-            let tipoPrenda;
-            if (item.age === 'chico') {
-                tipoPrenda = 'Remera infantil';
-            } else if (item.publicGarmentLabel) {
-                tipoPrenda = item.publicGarmentLabel;
-            } else if (isBuzoRedondo) {
-                tipoPrenda = 'Buzo cuello redondo oversize unisex';
-            } else if (isHoodie) {
-                tipoPrenda = 'Hoodie canguro oversize unisex';
-            } else if (item.cut === 'oversize') {
-                tipoPrenda = 'Remera oversize unisex';
-            } else if (item.cut === 'mujer') {
-                tipoPrenda = 'Remera con corte clásico mujer';
-            } else {
-                tipoPrenda = 'Remera con corte clásico hombre';
-            }
-            if (tipoPrenda === 'Remera clásica hombre') tipoPrenda = 'Remera con corte clásico hombre';
-            if (tipoPrenda === 'Remera clásica mujer') tipoPrenda = 'Remera con corte clásico mujer';
-
-            const estampado = item.isDouble ? 'Frente y dorso' : 'Solo frente';
-            const additionalDetails = [];
-            if (item.customizationText) {
-                additionalDetails.push(`Personalización: ${item.customizationText}`);
-            }
-            if (item.isCustom && item.pricingVersion !== 'legacy') {
-                additionalDetails.push(`Adicional de personalización incluido: $${getPersonalizationExtra(true, item.isDouble, item.customPrintCount).toLocaleString('es-AR')}`);
-            }
-            const frontCode = item.frontCode || item.code;
-            const frontName = String(item.frontName || productName).replace(/^Frente\s+/i, '').trim();
-            const frontLine = `* Frente: ${frontName} (${frontCode})`;
-            const backLine = !item.isDouble
-                ? ''
-                : item.backCode && item.backName
-                    ? `\n* Dorso: ${String(item.backName).replace(/^Dorso\s+/i, '').trim()} (${item.backCode})`
-                    : item.backIdeas?.length ? `\n* Idea de dorso: ${item.backIdeas.join(' + ')} · A confirmar` : '\n* Dorso: a definir';
-            const extraLines = additionalDetails.length
-                ? `\n${additionalDetails.map(detail => `* ${detail}`).join('\n')}`
-                : '';
-            return `${item.yearEndGift?'REGALO · ':''}${idx + 1}) ${productName}
-* Prenda: ${tipoPrenda}
-* Talle: ${talle}
-* Color: ${color}
-* Estampa: ${estampado}
-${frontLine}${backLine}${extraLines}
-* Precio: $${Math.round(item.yearEndGift?0:itemPrices[idx]).toLocaleString('es-AR')}${item.yearEndGift&&itemPrices[idx]>0?' · Adicional de personalización: $'+Math.round(itemPrices[idx]).toLocaleString('es-AR'):''}${item.yearEndGift?' · Valor habitual: $'+Math.round(calculateItemBasePrice(item)).toLocaleString('es-AR'):''}`;
-        }).join('\n');
-
-        const total = this.cart.length;
-        const totals = calculateCartTotal();
-        const campaignLine=yearEndActive()?'\n'+totals.promotion.label+' · No acumulable · Hasta el '+totals.promotion.validUntilLabel+' inclusive':'';
-        const discountLine = totals.descuento > 0
-            ? `\n${totals.promotion.discountLabel || '10% OFF'}: -$${Math.round(totals.descuento).toLocaleString('es-AR')}`
-            : '';
-        const shippingLabel = selectedDeliveryMethod === 'domicilio'
-            ? 'Envío a domicilio'
-            : selectedDeliveryMethod === 'retiro_andreani'
-                ? 'Envío a sucursal/punto de retiro'
-                : selectedDeliveryMethod === 'taller'
-                    ? 'Retiro en Villa Martelli'
-                    : '';
-        const shippingLine = shippingLabel
-            ? `\n${shippingLabel}: ${totals.shippingPending ? 'A confirmar según zona' : totals.envio > 0 ? `$${Math.round(totals.envio).toLocaleString('es-AR')}` : 'GRATIS'}`
-            : '';
-        const totalLabel = totals.shippingPending ? 'Total sin envío' : 'Total';
-
-        if (total === 1) {
-            if (!shippingLine) return `${details}${campaignLine}\n\n${totals.shippingPending?'TOTAL SIN ENVÍO':'TOTAL'}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
-            return `${details}\n\nRESUMEN\n1 prenda · Subtotal: $${Math.round(totals.subtotal).toLocaleString('es-AR')}${campaignLine}${shippingLine}\n${totalLabel}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
-        }
-
-        return `${details}\n\nRESUMEN\n${total} prendas · Subtotal: $${Math.round(totals.subtotal).toLocaleString('es-AR')}${campaignLine}${totals.promotion.bundleApplied?'\n'+totals.promotion.label+' · No acumulable · Hasta el '+totals.promotion.validUntilLabel+' inclusive':''}${totals.promotion.comparisonNote?'\n'+totals.promotion.comparisonNote:''}${discountLine}${shippingLine}\n${totalLabel}: $${Math.round(totals.total).toLocaleString('es-AR')}`;
+        const items = this.cart.map(item => {
+            const product = db.find(product => Number(product.id) === Number(item.id));
+            const design = typeof catalogDesignById !== 'undefined' ? catalogDesignById.get(item.designId) : null;
+            return {...item, band: design?.band || (product ? getCatalogBandLabel(product) : ''),
+                frontCode:item.frontCode || item.code || this.generateCode(item.id,item.variantIndex)};
+        });
+        return formatWhatsappOrderSummary(items,calculateCartItemPrices(this.cart),calculateCartTotal(),selectedDeliveryMethod,yearEndActive());
     }
 
     generateConsultationSummary() {
@@ -5182,29 +5097,9 @@ async function submitCustomOrder(event) {
     }
     const text = id => (document.getElementById(id)?.value || '').trim();
     const garmentLabel = details.garment === 'oversize' ? 'Remera oversize unisex' : 'Remera clásica';
-    const message = [
-        'Hola Five Magics!',
-        '',
-        'Quiero pedir un diseño personalizado.',
-        '',
-        `Prenda: ${garmentLabel}`,
-        `Estampa: ${details.printLabel}`,
-        `Diseño o referencia: ${text('customOrderReference')}`,
-        ...(text('customOrderBand') ? [`Banda o temática: ${text('customOrderBand')}`] : []),
-        `Talle: ${text('customOrderSize')}`,
-        `Color: ${document.getElementById('customOrderColor')?.value || 'Negra'}`,
-        '',
-        'RESUMEN',
-        `Prenda personalizada: ${formatCustomOrderPrice(details.productPrice)}`,
-        `${details.deliveryLabel}: ${details.shipping ? formatCustomOrderPrice(details.shipping) : 'GRATIS'}`,
-        `Total: ${formatCustomOrderPrice(details.total)}`,
-        ...(SHIPPING_ZONES[details.zoneId] && document.getElementById('customOrderDelivery')?.value !== 'retiro'
-            ? [`Zona de envío: ${SHIPPING_ZONES[details.zoneId].label}`] : []),
-        '',
-        `Código postal: ${text('customOrderCP') || 'A confirmar'}`,
-        '',
-        '¿Me confirmás cómo avanzamos?'
-    ].join('\n');
+    const method=document.getElementById('customOrderDelivery')?.value==='domicilio'?'domicilio':document.getElementById('customOrderDelivery')?.value==='retiro'?'taller':'retiro_andreani';
+    const summary=formatWhatsappOrderSummary([{productName:text('customOrderBand')||'Diseño personalizado',publicGarmentLabel:garmentLabel,color:document.getElementById('customOrderColor')?.value,size:text('customOrderSize'),isDouble:details.printLabel==='Frente + dorso',printLabel:details.printLabel,customizationText:text('customOrderReference')}],[details.productPrice],{subtotal:details.productPrice,descuento:0,envio:details.shipping,total:details.total,shippingPending:false,promotion:{}},method,yearEndActive());
+    const message='Hola! Quiero hacer este pedido:\n\n'+summary+'\n\n'+formatWhatsappCustomer({cp:text('customOrderCP')},method)+'\n\nQuiero confirmar el pedido y coordinar el pago';
     closeCustomOrderBuilder();
     openWhatsapp(message, 'custom_order_builder');
 }
@@ -9497,41 +9392,7 @@ function getShippingFieldLabel(fieldKey) {
 }
 
 function buildCustomerDataForWhatsapp(data) {
-    if (selectedDeliveryMethod === 'retiro_andreani') {
-        const lines = [];
-        if (data.nombre) lines.push(data.nombre);
-        const location = [data.cp ? `CP ${data.cp}` : '', data.localidad]
-            .filter(Boolean)
-            .join(' · ');
-        if (location) lines.push(location);
-        return lines.length
-            ? `\n\nDATOS\n${lines.join('\n')}`
-            : '\n\nDATOS\nA confirmar por WhatsApp';
-    }
-
-    if (selectedDeliveryMethod === 'taller') {
-        return data.nombre
-            ? `\n\n${data.nombre}`
-            : '\n\nNombre a confirmar por WhatsApp';
-    }
-
-    const lines = [];
-    const fullName = [data.nombre, data.apellido].filter(Boolean).join(' ');
-    if (fullName) lines.push(fullName);
-    if (selectedDeliveryMethod === 'domicilio') {
-        const location = [data.cp ? `CP ${data.cp}` : '', data.localidad, data.provincia]
-            .filter(Boolean)
-            .join(' · ');
-        if (location) lines.push(location);
-        if (data.direccion) lines.push(`Dirección: ${data.direccion}`);
-        if (data.telefono) lines.push(`Teléfono: ${data.telefono}`);
-    }
-
-    if (!lines.length) {
-        return '\n\nDATOS\nA confirmar por WhatsApp';
-    }
-
-    return `\n\nDATOS\n${lines.join('\n')}`;
+    return '\n\n'+formatWhatsappCustomer(data,selectedDeliveryMethod);
 }
 
 function updateCheckoutWhatsappAvailability() {
@@ -9559,27 +9420,7 @@ function updateCheckoutWhatsappAvailability() {
 }
 
 function buildShippingContextForWhatsapp(postalCode = '', customerData = null) {
-    const totals = calculateCartTotal();
-    let deliveryBenefit = '';
-    let deliveryHeading = 'ENTREGA';
-    if (totals.shippingPending) {
-        deliveryBenefit = 'Envío a confirmar según zona';
-    } else if (selectedDeliveryMethod === 'retiro_andreani') {
-        deliveryBenefit = totals.envio > 0
-            ? 'Sucursal o punto de retiro'
-            : 'Sucursal o punto de retiro · Envío gratis';
-    } else if (selectedDeliveryMethod === 'domicilio') {
-        deliveryBenefit = totals.envio > 0
-            ? 'Domicilio'
-            : 'Domicilio · Envío gratis';
-    } else if (selectedDeliveryMethod === 'taller') {
-        deliveryHeading = 'RETIRO';
-        deliveryBenefit = 'Villa Martelli · Zona Tecnópolis\nLunes a viernes de 10 a 16 h';
-    }
-    const zone = selectedDeliveryMethod !== 'taller' ? SHIPPING_ZONES[selectedShippingZone] : null;
-    const deliveryContext = `\n\n${deliveryHeading}\n${deliveryBenefit}${zone ? `\nZona: ${zone.label}` : ''}`;
-    const customerContext = customerData ? buildCustomerDataForWhatsapp(customerData) : '';
-    return `${deliveryContext}${customerContext}`;
+    return '\n\n'+formatWhatsappCustomer({...getShippingCustomerData(),...(customerData||{}),...(!customerData?.cp&&postalCode?{cp:postalCode}:{})},selectedDeliveryMethod);
 }
 
 async function sendViaWhatsapp(postalCode = '', customerData = null) {
@@ -9593,16 +9434,60 @@ async function sendViaWhatsapp(postalCode = '', customerData = null) {
     if(beforeGift&&!cart.getCart().some(item=>item.yearEndGift)){renderCartPreview();showNotification('La promoción cambió. Revisá el pedido actualizado antes de enviar.',4500);return;}
     const summary = cart.generateSummary();
     const shippingContext = buildShippingContextForWhatsapp(postalCode, customerData);
-    const closing = selectedDeliveryMethod === 'taller'
-        ? '¿Me confirmás el pedido y cómo seguimos con el pago?'
-        : selectedDeliveryMethod === 'retiro_andreani'
-            ? '¿Me indicás la sucursal o punto de retiro más conveniente y cómo seguimos?'
-            : selectedDeliveryMethod === 'domicilio'
-                ? '¿Me confirmás el pedido y cómo seguimos con el pago?'
-                : '¿Me confirmás cómo seguimos?';
-    const message = `Hola Five Magics!\n\nQuiero hacer este pedido:\n\n${summary}${shippingContext}\n\n${closing}`;
+    const message = `Hola! Quiero hacer este pedido:\n\n${summary}${shippingContext}\n\nQuiero confirmar el pedido y coordinar el pago`;
     trackCatalogEvent('order_start', { order_type: 'configured_order', cart_items: cart.getCart().length, currency: 'ARS' });
     openWhatsapp(message, 'cart_confirmar_pedido');
+}
+
+
+function formatWhatsappOrderSummary(items, prices, totals, method, anniversary = false) {
+    if (!items.length) return 'Pedido vacío';
+    const money = value => '$'+Math.round(value).toLocaleString('es-AR');
+    const details = items.map((item,index) => {
+        const band = item.band === 'Hermetica' ? 'Hermética' : (item.band || '');
+        let name = item.productName || item.frontName || 'Diseño personalizado';
+        if (band && normalizeText(name) === normalizeText(band) && item.frontName) name = item.frontName;
+        if (band && !normalizeText(name).startsWith(normalizeText(band))) name = band+' – '+name;
+        const label = item.publicGarmentLabel || '';
+        const garment = item.garment === 'sin_mangas' || item.cut === 'sin_mangas' || /sin mangas/i.test(label) ? 'Sin mangas unisex'
+            : /hoodie/i.test([item.category,item.garment,label].join(' ')) ? 'Hoodie oversize unisex'
+            : /buzo/i.test([item.category,item.garment,label].join(' ')) ? 'Buzo cuello redondo oversize unisex'
+            : item.age === 'chico' ? 'Remera infantil'
+            : item.cut === 'oversize' || /oversize/i.test(label) ? 'Oversize unisex'
+            : item.cut === 'mujer' || /mujer/i.test(label) ? 'Clásica mujer' : /unisex/i.test(label) ? 'Clásica unisex' : 'Clásica hombre';
+        const color = item.color === 'blanco' ? 'blanca' : item.color === 'negro' ? 'negra' : item.color || 'Color a confirmar';
+        const print = item.printLabel || (item.isDouble ? 'Frente y dorso' : 'Solo frente');
+        const codes = item.isDouble ? ['Frente: '+(item.frontCode || item.code || 'a definir'), 'Dorso: '+(item.backCode || (item.backIdeas?.length ? item.backIdeas.join(' + ')+' (a confirmar)' : item.backName || 'a definir'))]
+            : ['Diseño: '+(item.frontCode || item.code || 'a definir')];
+        return [`${index+1}. ${name}`,`${garment} ${color} | ${item.size || 'Talle a confirmar'} | ${print}`,
+            ...codes,...(item.customizationText?['Personalización: '+item.customizationText]:item.isCustom?['Personalizada']:[]),money(prices[index])].join('\n');
+    }).join('\n\n');
+    const summary=['Subtotal: '+money(totals.subtotal)];
+    if(totals.descuento>0){
+        const rate=totals.promotion?.discountRate;
+        const explicit=(totals.promotion?.discountLabel || totals.promotion?.label || '').match(/\d+(?:[.,]\d+)?%\s*OFF/i)?.[0];
+        const label=anniversary&&rate?'Promo aniversario '+Math.round(rate*100)+'% OFF':explicit || 'Descuento aplicado';
+        summary.push(label+': -'+money(totals.descuento));
+    }
+    if(method==='retiro_andreani')summary.push(totals.shippingPending?'Envío a punto Andreani: a confirmar':totals.envio===0?'Envío gratis a punto Andreani':'Envío a punto Andreani: '+money(totals.envio));
+    else if(method==='domicilio')summary.push('Envío a domicilio: '+(totals.shippingPending?'a confirmar':money(totals.envio)));
+    else if(method==='taller')summary.push('Retiro por taller: sin cargo');
+    return details+'\n\n'+summary.join('\n')+'\n\n'+(totals.shippingPending?'TOTAL SIN ENVÍO: ':'TOTAL: ')+money(totals.total);
+}
+
+function formatWhatsappCustomer(data = {}, method = '') {
+    const name=[data.nombre,data.apellido].filter(Boolean).join(' ');
+    const lines=[name || 'Nombre a confirmar'];
+    const location=[data.localidad,data.provincia,data.cp?'CP '+data.cp:''].filter(Boolean).join(' · ');
+    if(location)lines.push(location);
+    if(method==='domicilio'&&data.direccion)lines.push('Dirección: '+data.direccion);
+    if(data.telefono)lines.push('Teléfono: '+data.telefono);
+    if(method==='retiro_andreani'){
+        const point=data.puntoAndreani || data.pickupPoint || data.sucursal;
+        const description=typeof point==='string'?point:point?[point.nombre||point.name,point.direccion||point.address].filter(Boolean).join(' · '):'';
+        lines.push('Entrega: '+(description?'Punto Andreani · '+description:'Punto Andreani a coordinar'));
+    }else lines.push('Entrega: '+(method==='domicilio'?'Domicilio':method==='taller'?'Retiro por taller · Villa Martelli':'A coordinar'));
+    return lines.join('\n');
 }
 
 // === MODAL VISTA PREVIA DEL CARRITO ===
@@ -10143,13 +10028,9 @@ function confirmAndSendWhatsapp() {
 }
 
 async function consultFirstViaWhatsapp() {
-    const hasBundle = cart.getCart().some(item => item.bundleOfferId);
     if (!await FMDYearEnd.sync()) { showNotification('No pudimos verificar las promociones vigentes. Intentá nuevamente.',4000); return; }
-    const summary = hasBundle || yearEndActive() ? cart.generateSummary() : cart.generateConsultationSummary();
     const customerData = getShippingCustomerData();
-    const hasCustomerData = Object.values(customerData).some(Boolean);
-    const partialShippingContext = hasCustomerData ? buildCustomerDataForWhatsapp(customerData) : '';
-    const message = `Hola Five Magics! Quiero consultar antes de confirmar este pedido:\n\n${summary}${partialShippingContext}\n\n¿Me confirmás cómo avanzamos?`;
+    const message = `Hola! Quiero hacer este pedido:\n\n${cart.generateSummary()}${buildShippingContextForWhatsapp(customerData.cp,customerData)}\n\nQuiero confirmar el pedido y coordinar el pago`;
     saveShippingCustomerDataToStorage(customerData);
     openWhatsapp(message, 'cart_consulta');
 }

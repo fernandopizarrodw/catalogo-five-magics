@@ -14971,3 +14971,8 @@ body.custom-order-open { overflow: hidden; }
 .modal-band-link:focus-visible {
     color: var(--magic-green);
 }
+
+/* Mixed square and portrait catalog assets share a full-width 4:5 frame. */
+.catalog-design-card-main .catalog-design-media { width:100%; aspect-ratio:4/5; flex-shrink:0; }
+.catalog-design-card-main .catalog-design-media img { width:100%; height:100%; object-fit:contain; object-position:center; }
+.catalog-design-card-main:hover .catalog-design-media img { transform:none; }

@@ -101,7 +101,7 @@ async function main() {
             }
         };
         const stage=async date=>{await evaluate('FMDYearEnd.setPreview('+JSON.stringify(date)+');FMDYearEndUI.refresh()');};
-        const mockWhatsapp=async()=>evaluate('window.qaMessages=[];window.openWhatsapp=(message,source)=>qaMessages.push({message,source})');
+        const mockWhatsapp=async()=>evaluate('window.qaMessages=[];window.openWhatsapp=(message,source)=>{if(source!=="custom_order_builder"){if(!message.startsWith("Hola! Quiero hacer este pedido:")||!message.endsWith("Quiero confirmar el pedido y coordinar el pago")||/No acumulable|Hasta el|RESUMEN|DATOS/.test(message))throw Error("Invalid compact message");for(const item of cart.getCart()){for(const code of [item.frontCode||item.code,item.isDouble?item.backCode:null].filter(Boolean))if(!message.includes(code))throw Error("Missing production code: "+code)}}qaMessages.push({message,source})}');
         const money=n=>'$'+n.toLocaleString('es-AR');
         const screenshot=async name=>{
             await evaluate('closeCartPreview();window.scrollTo(0,0);document.fonts.ready');await pause(50);
@@ -131,7 +131,7 @@ async function main() {
                 assert.deepEqual(await evaluate('cart.getCart().map(i=>i.lockedUnitPrice)'),rows.map(r=>r.price));
                 assert(await evaluate('!/(25%|3\\+1|remera de regalo)/i.test(document.getElementById("cartPreviewFooter").textContent)'));
                 await mockWhatsapp();await evaluate('sendViaWhatsapp("2000",{nombre:"Prueba",localidad:"Rosario"})');await waitFor('qaMessages.length===1');
-                let message=await evaluate('qaMessages[0].message');assert(message.includes(money(base-discount))&&message.includes('GRATIS')&&message.includes('19/12/2026')&&message.includes('No acumulable'));
+                let message=await evaluate('qaMessages[0].message');assert(message.includes(money(base-discount))&&/envío gratis/i.test(message)&&!message.includes('No acumulable')&&!message.includes('19/12/2026'));
                 if(n>=2)assert(message.includes((n>=3?'15%':'10%')+' OFF'));
                 await mockWhatsapp();await evaluate('consultFirstViaWhatsapp()');await waitFor('qaMessages.length===1');assert((await evaluate('qaMessages[0].message')).includes(money(base-discount)));
                 for(const [zone,rate] of Object.entries({amba:5000,centro:7000,resto:7000})){
@@ -171,7 +171,7 @@ async function main() {
             assert.equal(await evaluate('document.querySelectorAll("#productsGrid .year-end-badge").length'),0);
             await evaluate('openCustomOrderBuilder();document.getElementById("customOrderDelivery").value="andreani";document.getElementById("customOrderZone").value="";updateCustomOrderQuote()');
             assert.equal(await evaluate('getCustomOrderDetails().shipping'),0);assert.equal(await evaluate('document.getElementById("customOrderZone").required'),false);
-            await mockWhatsapp();await evaluate('submitCustomOrder({preventDefault(){}})');await waitFor('qaMessages.length===1');assert((await evaluate('qaMessages[0].message')).includes('GRATIS'));
+            await mockWhatsapp();await evaluate('submitCustomOrder({preventDefault(){}})');await waitFor('qaMessages.length===1');assert((await evaluate('qaMessages[0].message')).toLowerCase().includes('gratis'));
             await evaluate('closeCustomOrderBuilder()');
             await stage('2026-12-20T00:00:00-03:00');
             assert(await evaluate('document.getElementById("yearEndBanner").hidden'));
