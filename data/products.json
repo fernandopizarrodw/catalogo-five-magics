@@ -31723,5 +31723,119 @@
         "backTargetDesignId": "hermetica-logo-argentina"
       }
     ]
+  },
+  {
+    "id": 7385,
+    "band": "Iron Maiden",
+    "category": "Iron Maiden",
+    "name": "Killers Wall",
+    "designId": "iron-maiden-killers-wall",
+    "designSlug": "iron-maiden-killers-wall",
+    "year": "1981",
+    "album": "Killers",
+    "publishedAt": "2026-12-13",
+    "img": "images/iron_maiden/iron maiden  killers wall.jpg",
+    "desc": "Eddie con su hacha frente a un muro iluminado. Reinterpretación FMD de Killers.",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "visibilityTier": "catalog",
+    "commercialPriority": 85,
+    "isNew": true,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Originales FMD",
+      "FMD Editions",
+      "Killers"
+    ],
+    "tags": [
+      "Iron Maiden",
+      "Killers",
+      "Killers Wall",
+      "Eddie",
+      "FMD",
+      "remera",
+      "EDICIÓN FMD"
+    ],
+    "fmdBadge": "EDICIÓN FMD",
+    "variants": [
+      {
+        "img": "images/iron_maiden/iron maiden  killers wall.jpg",
+        "name": "Killers Wall",
+        "publicName": "Killers Wall",
+        "designId": "iron-maiden-killers-wall",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "fmdBadge": "EDICIÓN FMD"
+      },
+      {
+        "img": "images/iron_maiden/dorsos opcionales/iron_maiden_killers_dorso.jpg",
+        "name": "Dorso Killers",
+        "selectionLabel": "Dorso Killers",
+        "role": "back",
+        "backTargetDesignId": "iron-maiden-killers-wall"
+      }
+    ]
+  },
+  {
+    "id": 7386,
+    "band": "Iron Maiden",
+    "category": "Iron Maiden",
+    "name": "Killers Wall · 3D FMD",
+    "designId": "iron-maiden-killers-wall-3d-fmd",
+    "designSlug": "iron-maiden-killers-wall-3d-fmd",
+    "year": "1981",
+    "album": "Killers",
+    "publishedAt": "2026-12-13",
+    "img": "images/iron_maiden/iron maiden 3d edition killers wall.jpg",
+    "desc": "Eddie con su hacha frente a un muro iluminado. Edición 3D FMD.",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "visibilityTier": "catalog",
+    "commercialPriority": 85,
+    "isNew": true,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Originales FMD",
+      "FMD Editions",
+      "Killers"
+    ],
+    "tags": [
+      "Iron Maiden",
+      "Killers",
+      "Killers Wall",
+      "Eddie",
+      "FMD",
+      "remera",
+      "3D FMD"
+    ],
+    "fmdBadge": "3D FMD",
+    "variants": [
+      {
+        "img": "images/iron_maiden/iron maiden 3d edition killers wall.jpg",
+        "name": "Killers Wall · 3D FMD",
+        "publicName": "Killers Wall · 3D FMD",
+        "designId": "iron-maiden-killers-wall-3d-fmd",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "fmdBadge": "3D FMD"
+      },
+      {
+        "img": "images/iron_maiden/dorsos opcionales/iron_maiden_killers_dorso.jpg",
+        "name": "Dorso Killers",
+        "selectionLabel": "Dorso Killers",
+        "role": "back",
+        "backTargetDesignId": "iron-maiden-killers-wall-3d-fmd"
+      }
+    ]
   }
 ]
