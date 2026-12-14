@@ -787,12 +787,12 @@ ${postShow ? `    <script>
             syncEventDayState();
         })();
     </script>
-` : ''}    <script src="/js/band-archives-config.js?v=maiden-killers-wall-20261213" defer></script>
+` : ''}    <script src="/js/band-archives-config.js?v=hermetica-cleanup-20261214" defer></script>
     <script src="/js/catalog-design.js" defer></script>
     <script src="/js/year-end-campaign.js?v=anniversary-shipping-20261212" defer></script>
     <script src="/js/catalog-commerce.js?v=20261210-sleeveless" defer></script>
     <script src="/js/bundle-campaigns.js?v=20261210" defer></script>
-    <script src="/js/app.js?v=andreani-reference-20261212" defer></script>
+    <script src="/js/app.js?v=hermetica-cleanup-20261214" defer></script>
     <script src="/js/year-end-ui.js?v=cart-stage1-20261212" defer></script>
     <link rel="stylesheet" href="/styles/year-end-campaign.css?v=anniversary-visual-20261212">
 </body>

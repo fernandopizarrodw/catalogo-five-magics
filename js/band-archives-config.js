@@ -1817,8 +1817,8 @@
             "title": "Hermética: remeras, hoodies y buzos | Five Magics Designs",
             "description": "Diseños de Hermética en remeras, hoodies y buzos hechos a pedido. Elegí solo frente o frente y dorso, talle, color y forma de entrega.",
             "canonical": "https://catalogo.fivemagicsdesigns.com/hermetica/",
-            "image": "/images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido.png",
-            "imageUrl": "https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido.png",
+            "image": "/images/banda_sugeridas/hermetica/dobles/negras/hermetica acido argentino doble.jpg",
+            "imageUrl": "https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/hermetica/dobles/negras/hermetica acido argentino doble.jpg",
             "heroTitle": "REMERAS, HOODIES Y BUZOS",
             "heroCopy": "Explorá diseños de Hermética y homenajes a Ricardo Iorio. Elegí tu favorito y armá tu pedido.",
             "relatedArchive": {
@@ -1837,7 +1837,7 @@
                     "key": "remera",
                     "title": "REMERAS",
                     "price": "Negra: frontal $39.000 · doble $47.000. Blanca: $36.000 / $44.000",
-                    "image": "/images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido.png",
+                    "image": "/images/banda_sugeridas/hermetica/dobles/negras/hermetica acido argentino doble.jpg",
                     "alt": "Remera Hermética Ácido Argentino"
                 },
                 {

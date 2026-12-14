@@ -10240,14 +10240,18 @@
     "tipoPrecio": "doble",
     "defaultPrintMode": "doble",
     "isNew": true,
-    "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido.png",
+    "img": "images/banda_sugeridas/hermetica/dobles/negras/hermetica acido argentino doble.jpg",
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/dobles/negras/remera_hermetica_acido.png",
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/hermetica acido argentino doble.jpg",
         "name": "Ácido Argentino - Remera frente y dorso",
         "designId": "hermetica-acido-argentino",
         "defaultPrintMode": "double",
-        "publicName": "Ácido Argentino · 1991"
+        "publicName": "Ácido Argentino · 1991",
+        "role": "front",
+        "color": "negro",
+        "autoSelectBack": "Dorso Ácido Argentino · Logo blanco",
+        "modalOrder": -25
       },
       {
         "img": "images/banda_sugeridas/hermetica/hoodies/hoodie_hermetica_acido.jpg",
