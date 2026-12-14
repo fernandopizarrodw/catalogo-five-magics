@@ -4367,7 +4367,8 @@ function migrateHermeticaCartImagePaths() {
         else if(value&&typeof value==='object')Object.values(value).forEach(collect);
     };
     collect(db);
-    paths.set('remera_hermetica_acido.png', prefix+'dobles/negras/hermetica acido argentino doble.jpg');
+    const acidoPreview = db.find(product=>Number(product.id)===5010)?.variants?.[4]?.img;
+    if(acidoPreview)paths.set('remera_hermetica_acido.png',acidoPreview.replace(/^\/+/,''));
     let changed=false;
     cart.getCart().forEach(item=>{
         for(const key of ['frontImage','backImage']){
