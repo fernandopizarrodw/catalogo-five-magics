@@ -309,3 +309,20 @@ body[data-band="Slayer"] #modal .slayer-show-note--modal { margin:0; padding:8px
  body[data-band="Slayer"] .slayer-catalog-actions .band-landing-primary-cta { min-height:44px; display:flex; align-items:center; justify-content:center; padding-block:10px; }
  body[data-band="Slayer"] .slayer-catalog-actions .slayer-secondary-cta { padding:8px 12px; min-height:36px; }
 }
+
+/* The five post-show backs use the existing back selector and configurator. */
+body[data-band="Slayer"] .slayer-setlist { border-color:rgba(237,34,53,.65); background:linear-gradient(145deg,#21090c,#080808 65%); padding:22px; }
+body[data-band="Slayer"] .slayer-setlist .band-featured-collection-head p { color:#ff6d77; }
+body[data-band="Slayer"] .slayer-setlist .band-featured-collection-card { width:100%; }
+body[data-band="Slayer"] .slayer-setlist .band-featured-collection-card img { height:auto; object-fit:contain; }
+body[data-band="Slayer"] .slayer-setlist .band-featured-collection-card strong { display:flex; align-items:center; justify-content:space-between; gap:6px; min-height:44px; }
+body[data-band="Slayer"] .slayer-setlist-card { min-width:0; }
+body[data-band="Slayer"] .slayer-setlist-card strong span { color:#bdbdbd; font-size:.6rem; }
+body[data-band="Slayer"] .slayer-setlist-choose { width:100%; min-height:44px; margin-top:6px; padding:8px; border:1px solid #ed2235; border-radius:8px; color:#fff; background:#aa1423; font-family:"Oswald",sans-serif; font-weight:700; font-size:.78rem; cursor:pointer; }
+body[data-band="Slayer"] .slayer-setlist button:focus-visible { outline:2px solid #fff; outline-offset:3px; }
+@media(max-width:767px) {
+ body[data-band="Slayer"] .slayer-setlist { padding:16px; }
+ body[data-band="Slayer"] .slayer-setlist .band-featured-collection-head h2 { font-size:2rem; }
+ body[data-band="Slayer"] .slayer-setlist .band-featured-collection-grid { display:flex; overflow-x:auto; gap:12px; scroll-snap-type:x proximity; padding-bottom:8px; }
+ body[data-band="Slayer"] .slayer-setlist-card { flex:0 0 68%; scroll-snap-align:start; }
+}

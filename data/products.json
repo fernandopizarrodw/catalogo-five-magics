@@ -31841,5 +31841,72 @@
         "backTargetDesignId": "iron-maiden-killers-wall-3d-fmd"
       }
     ]
+  },
+  {
+    "id": 7387,
+    "category": "Dorsales",
+    "band": "Slayer",
+    "name": "Dorsos conmemorativos Slayer · Set List Argentina 2026",
+    "year": "2026",
+    "tipoPrecio": "doble",
+    "img": "images/slayer/dorso/fecha + set list completo/V1.jpg",
+    "desc": "Cinco dorsos con la fecha y los 23 temas del show del 14 de diciembre de 2026 en Movistar Arena. Combinables con cualquier frente de Slayer.",
+    "variants": [
+      {
+        "img": "images/slayer/dorso/fecha + set list completo/V1.jpg",
+        "name": "Dorso Clásico · Set List Slayer Argentina 2026",
+        "selectionLabel": "Clásico · Set List Argentina 2026",
+        "role": "back",
+        "featuredBack": true
+      },
+      {
+        "img": "images/slayer/dorso/fecha + set list completo/V2.jpg",
+        "name": "Dorso Águila · Set List Slayer Argentina 2026",
+        "selectionLabel": "Águila · Set List Argentina 2026",
+        "role": "back",
+        "featuredBack": true
+      },
+      {
+        "img": "images/slayer/dorso/fecha + set list completo/V3.jpg",
+        "name": "Dorso Banda · Set List Slayer Argentina 2026",
+        "selectionLabel": "Banda · Set List Argentina 2026",
+        "role": "back",
+        "featuredBack": true
+      },
+      {
+        "img": "images/slayer/dorso/fecha + set list completo/V4.jpg",
+        "name": "Dorso Buenos Aires · Set List Slayer Argentina 2026",
+        "selectionLabel": "Buenos Aires · Set List Argentina 2026",
+        "role": "back",
+        "featuredBack": true
+      },
+      {
+        "img": "images/slayer/dorso/fecha + set list completo/V5.jpg",
+        "name": "Dorso Reign 40 · Set List Slayer Argentina 2026",
+        "selectionLabel": "Reign 40 · Set List Argentina 2026",
+        "role": "back",
+        "featuredBack": true
+      }
+    ],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Dorsos disponibles",
+      "Argentina 2026"
+    ],
+    "campaigns": [
+      "Slayer Argentina 2026"
+    ],
+    "visibilityTier": "catalog",
+    "legacyCategory": "Dorsales",
+    "tags": [
+      "Slayer",
+      "Dorso",
+      "Set List",
+      "Argentina 2026",
+      "Movistar Arena",
+      "Reign in Blood"
+    ]
   }
 ]
