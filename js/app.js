@@ -10253,7 +10253,7 @@ function renderCartPreview() {
                 ← Seguir eligiendo
             </button>
             <button class="btn-preview-continue" onclick="consultFirstViaWhatsapp()">
-                Consultar primero
+                Necesito ayuda con este pedido
             </button>
             <button class="btn-preview-whatsapp" id="btnConfirmCartWhatsapp" onclick="confirmAndSendWhatsapp()">
                 <svg viewBox="0 0 24 24" fill="currentColor">
@@ -10320,11 +10320,38 @@ function confirmAndSendWhatsapp() {
 }
 
 async function consultFirstViaWhatsapp() {
-    if (!await FMDYearEnd.sync()) { showNotification('No pudimos verificar las promociones vigentes. Intentá nuevamente.',4000); return; }
+    const clockVerified = window.FMDYearEnd ? await FMDYearEnd.sync().catch(() => false) : true;
+    const summary = clockVerified ? cart.generateSummary() : cart.generateConsultationSummary()+'\n\nTotal, promociones y envío a confirmar con FMD.';
     const customerData = getShippingCustomerData();
-    const message = `Hola! Quiero hacer este pedido:\n\n${cart.generateSummary()}${buildShippingContextForWhatsapp(customerData.cp,customerData)}\n\nQuiero confirmar el pedido y coordinar el pago`;
+    const message = `Hola FMD! Necesito ayuda para terminar de armar este pedido:\n\n${summary}${buildShippingContextForWhatsapp(customerData.cp,customerData)}\n\nQuiero revisar lo que falta y consultar antes de confirmar. También puedo sumar otras remeras.`;
     saveShippingCustomerDataToStorage(customerData);
     openWhatsapp(message, 'cart_consulta');
+}
+
+function consultCatalogAssistance() {
+    if (cart.getCart().length) return consultFirstViaWhatsapp();
+    const band = BAND_LANDING_BAND ? ` de ${BAND_LANDING_BAND}` : '';
+    openWhatsapp(`Hola FMD! Necesito ayuda para elegir y armar mi pedido${band}.\n\nBusco estas bandas, discos o diseños: `, 'catalog_assistance');
+}
+
+function installCatalogAssistance() {
+    const grid = document.getElementById('productsGrid');
+    if (!grid || document.getElementById('catalogAssistance')) return;
+    const help = document.createElement('aside');
+    help.id = 'catalogAssistance';
+    help.className = 'catalog-assistance';
+    help.setAttribute('aria-label', 'Ayuda para comprar');
+    help.innerHTML = `
+        <strong>¿Querés varias remeras o necesitás ayuda?</strong>
+        <p>Te ayudamos a elegir diseños, resolver dudas y armar tu pedido.</p>
+        <button type="button" onclick="consultCatalogAssistance()">Armamos tu pedido por WhatsApp</button>
+        <details><summary>Cómo comprar y preguntas frecuentes</summary>
+            <details><summary>¿Cómo pido dos o más remeras?</summary><p>Elegí una remera, completá sus opciones y agregala al pedido. Tocá «Seguir eligiendo» para sumar las demás. Al terminar, abrí tu pedido y continuá por WhatsApp.</p></details>
+            <details><summary>¿Puedo combinar bandas, talles y modelos?</summary><p>Sí. Configurá cada prenda por separado. El carrito calcula los beneficios vigentes según los productos participantes y las condiciones de la promoción.</p></details>
+            <details><summary>¿Cómo elijo el talle o una doble estampa?</summary><p>Al abrir un diseño podés consultar sus medidas y elegir las opciones disponibles de prenda, color, talle, frente y dorso. Si falta la combinación que buscás, consultanos.</p></details>
+            <details><summary>¿Cómo consulto el envío o pido algo personalizado?</summary><p>El pedido muestra las modalidades de entrega y calcula el envío según el destino y la promoción vigente. Para un diseño personalizado o cualquier otra duda, escribinos por WhatsApp.</p><button type="button" onclick="consultCatalogAssistance()">Consultar con FMD</button></details>
+        </details>`;
+    grid.before(help);
 }
 
 function toggleCartPanel() {
@@ -10385,9 +10412,12 @@ function buildModalConsultationWhatsappMessage() {
         `Diseño: ${displayName}`,
         `Código: ${code}`,
         `Link: ${designLink}`,
-        isWhiteSleevelessSelection() ? getModalOrderSummaryParts().join(' · ') : '',
+        getModalOrderSummaryParts().join(' · '),
+        selectedPrintMode === 'double' ? `Dorso: ${selectedCatalogBackRef ? cart.generateCode(selectedCatalogBackRef.productId, selectedCatalogBackRef.variantIndex) + ' · ' + selectedCatalogBackRef.label : getSelectedBackLabelForWhatsapp()}` : '',
+        (document.getElementById('dorsoCustomInput')?.value || '').trim() ? `Personalización: ${document.getElementById('dorsoCustomInput').value.trim()}` : '',
         '',
-        'Quería hacerles una consulta sobre este diseño.'
+        'Quería hacerles una consulta sobre este diseño.',
+        cart.getCart().length ? '\nAdemás, ya tengo estas prendas en mi pedido:\n'+cart.generateConsultationSummary() : ''
     ].filter(Boolean).join('\n');
 }
 
@@ -11250,6 +11280,7 @@ function initMegadethShowcase() {
 // Inicializar
 document.addEventListener('DOMContentLoaded', () => {
     ensureProductionTrackingStrip();
+    installCatalogAssistance();
     renderLandingSizeGuide('hombre');
     initRealProductProofCarousel();
 

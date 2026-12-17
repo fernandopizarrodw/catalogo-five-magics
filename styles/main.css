@@ -15015,3 +15015,13 @@ body.cart-preview-open #cartBtn, body.cart-preview-open .fab-wa, body.modal-open
     #modal.guided-purchase-modal .carousel-indicators { flex:0 0 auto; }
     #modal.guided-purchase-modal .carousel-container > button { align-self:flex-start; }
 }
+
+/* Inline purchase assistance: no overlay and no interruption of checkout. */
+.catalog-assistance { margin:0 0 20px; padding:14px 16px; border:1px solid #394438; border-radius:10px; background:#10140f; color:#eee; }
+.catalog-assistance > strong { display:block; font-size:1rem; }
+.catalog-assistance p { margin:7px 0 10px; font-size:.88rem; line-height:1.5; color:#ccc; }
+.catalog-assistance button { min-height:44px; padding:9px 14px; border:1px solid #67bd54; border-radius:7px; background:#1a2b17; color:#fff; font:inherit; font-size:.88rem; cursor:pointer; }
+.catalog-assistance summary { min-height:44px; padding:12px 0; cursor:pointer; font-size:.88rem; }
+.catalog-assistance details details { padding-left:12px; border-top:1px solid #30382e; }
+.catalog-assistance button:focus-visible,.catalog-assistance summary:focus-visible { outline:2px solid #8deb75; outline-offset:3px; }
+@media(max-width:600px) { .catalog-assistance > button { width:100%; } }
