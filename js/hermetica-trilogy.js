@@ -73,6 +73,7 @@
     }
     let printMode = 'double';
     const source = 'hermetica_trilogy';
+    const analyticsSource = linkTrial ? 'hermetica_trilogy_link' : source;
     let lastQuote = null;
     let pending = false;
     let clockTimer;
@@ -160,11 +161,13 @@
         const added=draft.completed || cart.getCart().some(item=>item.trilogyLinkGroup===groupId);
         form.querySelector('[type=submit]').disabled=pending||added||!value;
         document.querySelector('[data-trilogy-open]').disabled=false;
-        setText(priceNode,value?'Total prendas: '+money(value.total):complete?'Verificando promoción…':'Elegí tus opciones para ver el total');
+        const includesOtherItems=cart.getCart().some(item=>item.trilogyLinkGroup!==groupId);
+        const displayTotal=value?value.total+(includesOtherItems?(value.shippingCost||0):0):0;
+        setText(priceNode,value?(includesOtherItems?'Tu pedido completo: ':'Las 3 remeras: ')+money(displayTotal)+(includesOtherItems&&value.shippingCost===null?' · Envío a confirmar':''):complete?'Verificando promoción…':'Elegí tus opciones para ver el total');
         savingNode.hidden=!value||value.descuento<=0;
         setText(document.getElementById('hermeticaTrilogyOriginalPrice'),value?money(value.subtotal):'');
         setText(document.getElementById('hermeticaTrilogySavingText'),value?' · Ahorrás '+money(value.descuento):'');
-        setText(benefitNode,value?'Importe de prendas del pedido completo'+(cart.getCart().length&&!added?' · Incluye las prendas que ya tenías en el carrito.':'.'):'');
+        setText(benefitNode,value&&includesOtherItems?'Incluye lo que ya tenías en el carrito.':'');
         setText(document.getElementById('hermeticaTrilogyFormQuote'),value?(value.shippingCost===null?'Envío a confirmar.':value.method==='taller'?'Retiro sin cargo.':value.shippingCost===0?'Envío gratis a punto Andreani.':'Envío: '+money(value.shippingCost)+'. Total con envío: '+money(value.total+value.shippingCost)+'.'):'');
         if(added)setText(errorNode,'Esta trilogía ya se agregó. Podés revisar o editar las prendas en el carrito.');
         clearTimeout(clockTimer);
@@ -192,7 +195,7 @@
         syncQuote();
         form.scrollIntoView({block:'start',behavior:'instant'});
         (linkTrial?form.querySelector('.trilogy-shared-fields select'):selects[0])?.focus({preventScroll:true});
-        trackCatalogEvent('trilogy_open',{band:'Hermetica',entry_source:'hermetica_trilogy'});
+        trackCatalogEvent('trilogy_open',{band:'Hermetica',entry_source:analyticsSource});
     };
     document.querySelectorAll('[data-trilogy-back-preview]').forEach(button=>button.onclick=()=>{
         const image=button.querySelector('img');
@@ -245,11 +248,17 @@
                 setText(errorNode,'No se pudo completar la trilogía. Tu pedido anterior se conservó. Intentá nuevamente.');return;
             }
             if(linkTrial){cart.saveCart();draft.completed=true;saveDraft();}
-            value.entries.forEach((entry,index)=>trackCatalogEvent('add_to_cart',{
-                band:'Hermetica',design_id:entry.design.designId,item_id:(linkTrial?value.trio:value.items)[index].frontCode,
-                garment:'remera_clasica',color:'negro',size:sizes[index],print_mode:printMode,
-                value:calculateItemBasePrice((linkTrial?value.trio:value.items)[index]),currency:'ARS',quantity:1,entry_source:'hermetica_trilogy'
-            }));
+            value.entries.forEach((entry,index)=>{
+                const item=(linkTrial?value.trio:value.items)[index];
+                const sleeveless=item.garment==='sin_mangas';
+                trackCatalogEvent('add_to_cart',{
+                    band:'Hermetica',design_id:entry.design.designId,item_id:item.frontCode,
+                    garment:sleeveless?'sin_mangas':'remera',
+                    garment_variant:sleeveless?undefined:item.cut==='oversize'?'oversize_unisex':'hombre_clasica',
+                    color:item.color,size:item.size,print_mode:item.isDouble?'double':'simple',
+                    value:calculateItemBasePrice(item),currency:'ARS',quantity:1,entry_source:analyticsSource
+                });
+            });
             if(!selectedDeliveryMethod&&(linkTrial||printMode==='double'))selectDeliveryMethod('retiro_andreani');
             setText(errorNode,'Las tres remeras se agregaron a tu pedido.');
             openCartPreview();

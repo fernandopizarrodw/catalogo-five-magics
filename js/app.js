@@ -2014,13 +2014,13 @@ function renderHomeNews() {
         const price = getCatalogDesignStartingPrice(design).toLocaleString('es-AR');
         return `
             <article class="home-news-card">
-                <button type="button" onclick="openCatalogDesign('${design.designId}')" aria-label="Ver diseño ${design.publicName}">
+                <button type="button" onclick="openCatalogDesign('${design.designId}')" aria-label="${getCatalogDesignCardCtaLabel(design.front.garment)}: ${design.publicName}">
                     <img src="${design.front.image}" alt="${design.front.alt || `${design.publicName} - ${design.band}`}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/logo/MARCA DE AGUA.png';">
                     <span>
                         <small>${getRecentMetalUniverse(design)}</small>
                         <strong>${design.publicName}</strong>
                         <b>Desde $${price}</b>
-                        <em>VER DISEÑO</em>
+                        <em>${getCatalogDesignCardCtaLabel(design.front.garment)}</em>
                     </span>
                 </button>
             </article>`;
@@ -3202,6 +3202,7 @@ function renderShippingRateTable() {
         <thead><tr><th>Zona</th><th>Sucursal o punto de retiro</th><th>Domicilio</th></tr></thead>
         <tbody>${Object.entries(SHIPPING_ZONES).map(([id,zone]) => `<tr><th scope="row">${zone.label}</th><td>${yearEndActive()?'GRATIS':'$'+zone.point.toLocaleString('es-AR')}</td><td>$${(yearEndActive()?FMDYearEnd.shippingCost('domicilio',1,id):zone.home).toLocaleString('es-AR')}</td></tr>`).join('')}</tbody></table></div>
         <p class="cart-customer-hint">Región Centro: Córdoba, Santa Fe, Entre Ríos y La Pampa. Confirmamos la zona y el valor según localidad y código postal antes de finalizar el pedido.</p>
+        <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Domicilio según la tarifa de tu zona. Las entregas express por moto se cotizan aparte. Retiro coordinado por Villa Martelli sin cargo.</p>
         </details>`;
 }
 
@@ -4389,6 +4390,28 @@ function migrateHermeticaCartImagePaths() {
     if(changed)cart.saveCart();
 }
 
+let cartReferenceCorrectionNotice = false;
+function repairSavedCartDesignReferences() {
+    let changed = false;
+    cart.getCart().forEach(item => {
+        const design = catalogDesignById.get(item.designId);
+        if (!design) return;
+        const refs = getCatalogDesignFrontRefs(design).filter(ref => ref.role === 'front');
+        const matches = item.frontImage ? refs.filter(ref => isSameAssetPath(ref.image, item.frontImage)) : [];
+        const sources = new Set(matches.map(ref => `${ref.productId}:${ref.orderVariantIndex ?? ref.variantIndex}`));
+        const ref = (sources.size === 1 ? matches[0] : null) || refs.find(ref => Number(ref.productId) === Number(item.id)
+            && Number(ref.orderVariantIndex ?? ref.variantIndex) === Number(item.variantIndex))
+            || refs.find(ref => Number(ref.productId) === Number(item.id) && Number(ref.variantIndex) === Number(item.variantIndex));
+        if (!ref) return;
+        const variantIndex = ref.orderVariantIndex ?? ref.variantIndex;
+        const code = cart.generateCode(ref.productId, variantIndex);
+        if (!code || (item.frontCode === code && item.code === code && item.id === ref.productId && item.variantIndex === variantIndex)) return;
+        item.id = ref.productId;item.variantIndex = variantIndex;item.frontCode = item.code = code;
+        changed = true;
+    });
+    if (changed) { cart.saveCart();cartReferenceCorrectionNotice = true; }
+}
+
 // Cargar productos desde JSON
 async function loadProducts() {
     try {
@@ -4398,6 +4421,7 @@ async function loadProducts() {
         db = normalizeBandLandingProductAssets(repairCatalogEncoding(await response.json())).filter(product => !isWithdrawnCatalogItem(product));
         migrateHermeticaCartImagePaths();
         initializeCatalogDesigns();
+        repairSavedCartDesignReferences();
         buildDorsoAutocompletePool();
         updateCountsUI();
         if (ENABLE_UNIVERSE_SHOWCASES) renderUniverseShowcases();
@@ -6223,8 +6247,7 @@ function getActiveVariantIndex() {
 }
 
 function getCurrentCatalogOrderCode(fallbackVariantIndex = getActiveVariantIndex()) {
-    const isEddieGaucho = currentCatalogDesign?.designId === 'cd-iron-maiden-eddie-gaucho-argentino--p7040';
-    if ((isEddieGaucho || normalizeText(currentCatalogDesign?.band) === 'slayer') && selectedCatalogFrontRef) {
+    if (currentCatalogDesign && selectedCatalogFrontRef) {
         const orderVariantIndex = Number.isInteger(selectedCatalogFrontRef.orderVariantIndex)
             ? selectedCatalogFrontRef.orderVariantIndex
             : selectedCatalogFrontRef.variantIndex;
@@ -8046,13 +8069,17 @@ function getBandLandingDesignStartingPrice(design, garment = bandLandingGarment)
     return getCatalogDesignStartingPrice(design);
 }
 
+function getCatalogDesignCardCtaLabel(garment = 'remera') {
+    return /hoodie/i.test(garment) ? 'Elegí tu hoodie' : /buzo/i.test(garment) ? 'Elegí tu buzo' : 'Elegí tu remera';
+}
+
 function getCatalogDesignCardPriceText(design, preview, selectedGarment = bandLandingGarment) {
     const garment = selectedGarment || preview?.garment || 'remera';
     const prices = getCommercialPrices({ garment, color: preview?.color || 'negro' });
     const double = /double|doble/.test(normalizeText(preview?.defaultPrintMode || design?.defaultPrintMode || ''));
     const extra = getPersonalizationExtra(design?.isPersonalized, double, double ? 2 : 1);
     return double ? `Frente y dorso $${(prices.doble + extra).toLocaleString('es-AR')}`
-        : `Desde $${(prices.simple + extra).toLocaleString('es-AR')}`;
+        : `Solo frente desde $${(prices.simple + extra).toLocaleString('es-AR')}`;
 }
 
 function isSimpleFrontPreview(preview) {
@@ -8431,7 +8458,7 @@ function renderCatalogDesignResults(designs) {
             .filter((badge, index, all) => all.findIndex(item => normalizeText(item.label) === normalizeText(badge.label)) === index)
             .slice(0, 2);
         return `<article class="catalog-design-card" data-design-id="${design.designId}" data-display-garment="${cardGarment || preview.garment}">
-            <button type="button" class="catalog-design-card-main" onclick="${openAction}" aria-label="Ver diseño ${design.publicName}${design.displayGarment ? ` en ${getBandLandingGarmentLabel(design.displayGarment).toLowerCase()}` : ''}">
+            <button type="button" class="catalog-design-card-main" onclick="${openAction}" aria-label="${getCatalogDesignCardCtaLabel(cardGarment || preview.garment)}: ${design.publicName}${design.displayGarment ? ` en ${getBandLandingGarmentLabel(design.displayGarment).toLowerCase()}` : ''}">
                 <span class="catalog-design-media">
                     ${cardBadges.length ? `<span class="catalog-design-badges">${cardBadges.map(badge => `<span class="catalog-design-badge ${badge.className}">${badge.label}</span>`).join('')}</span>` : ''}
                     <img src="${cardImage}" alt="${preview.alt || `${design.publicName} - ${design.band}`}" width="1080" height="1350" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src='images/logo/MARCA DE AGUA.png';">
@@ -8442,16 +8469,16 @@ function renderCatalogDesignResults(designs) {
                     ${design.publicSubtitle ? `<span class="catalog-design-subtitle">${getPublicCommerceText(design.publicSubtitle)}</span>` : ''}
                     ${design.displayGarment ? `<span class="catalog-design-garments"><b>Prenda:</b> ${getBandLandingGarmentLabel(design.displayGarment)}</span>` : garmentLabels.length ? `<span class="catalog-design-garments"><b>Disponible en:</b> ${garmentLabels.join(' · ')}</span>` : ''}
                     <span class="catalog-design-price">${priceText}</span>
-                    <span class="catalog-design-cta">VER DISEÑO</span>
+                    <span class="catalog-design-cta">${getCatalogDesignCardCtaLabel(cardGarment || preview.garment)}</span>
                 </span>
             </button>
         </article>`;
     }).join('');
     if (!visibleDesigns.length && currentSearch) {
         productsGrid.innerHTML = `<div class="catalog-empty-state">
-            <strong>NO ENCONTRAMOS ESE DISEÑO EN ESTE FILTRO</strong>
-            <span>Podés limpiar la búsqueda y seguir recorriendo toda la colección.</span>
-            <button type="button" onclick="clearCatalogSearch()">VER TODA LA COLECCIÓN</button>
+            <strong>No encontramos coincidencias.</strong>
+            <span>Limpiá la búsqueda para seguir explorando con tus filtros actuales.</span>
+            <button type="button" onclick="clearCatalogSearch()">Limpiar búsqueda</button>
             <span>¿Buscás algo que no está en el catálogo? Contanos tu idea o mandanos una referencia.</span>
             <button type="button" data-custom-order onclick="openCustomOrderBuilder()">PEDIR DISEÑO PERSONALIZADO</button>
         </div>`;
@@ -9649,6 +9676,10 @@ window.visualViewport?.addEventListener('scroll', syncCartViewport);
 window.addEventListener('resize', syncCartViewport);
 
 function openCartPreview(returnScrollPosition = null, fromHistory = false) {
+    if (cartReferenceCorrectionNotice) {
+        cartReferenceCorrectionNotice = false;
+        showNotification('Actualizamos los códigos de los diseños guardados. Las prendas y sus precios se mantienen.', 4500);
+    }
     if (!document.getElementById('cartPreviewModal')?.classList.contains('active')) {
         cartReturnScrollPosition = Number.isFinite(returnScrollPosition) ? returnScrollPosition : (document.getElementById('modal')?.classList.contains('active') ? scrollPosition : window.scrollY);
         if (!fromHistory && !history.state?.cartPreview) history.pushState({ ...history.state, cartPreview: true }, '', location.href);
@@ -10240,8 +10271,8 @@ function renderCartPreview() {
         ${shippingForm}
         <div class="cart-preview-info" style="margin-top:12px;padding:12px;background:#0a0a0a;border:1px solid #222;border-radius:8px;font-size:0.8rem;color:#888;">
             <div style="margin-bottom:8px;">
-                ${totals.promotion.bundleApplied || yearEndActive() ? `<strong>${totals.promotion.label}</strong><p>${totals.promotion.description}</p>` : `                <span style="color:#39ff14;">📦 ENVÍOS A TODO EL PAÍS:</span> Sucursal o punto de retiro desde $7.000 · Domicilio desde $10.000. 2 prendas: envío gratis a sucursal o punto de retiro; a domicilio abonás la tarifa de tu zona. 3 prendas o más: 10% OFF + envío gratis a punto Andreani; domicilio con tarifa según zona. Retiro coordinado por Villa Martelli sin cargo.
-                <p class="shipping-service-note">El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>`}
+                ${totals.promotion.bundleApplied || yearEndActive() ? `<strong>${totals.promotion.label}</strong><p>${totals.promotion.description}</p>` : `                <span style="color:#39ff14;">2 prendas:</span> envío gratis a punto Andreani.<br><span style="color:#39ff14;">3 o más:</span> 10% OFF + envío gratis a punto Andreani.
+                <p class="shipping-service-note">Combiná bandas y diseños. Domicilio y moto se abonan aparte.</p>`}
 
             </div>
             <div>
@@ -10259,7 +10290,7 @@ function renderCartPreview() {
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                 </svg>
-                Confirmar y enviar por WhatsApp
+                Enviar pedido por WhatsApp
             </button>
         </div>
     `;
@@ -10501,7 +10532,9 @@ function addToCartFromModal() {
         return false;
     }
     const isCustom = isPersonalizedSelection(currentProduct);
-    const variantIndex = getActiveVariantIndex();
+    const orderFront = currentCatalogDesign ? selectedCatalogFrontRef : null;
+    const orderProductId = orderFront?.productId ?? currentProduct.id;
+    const variantIndex = Number.isInteger(orderFront?.orderVariantIndex) ? orderFront.orderVariantIndex : getActiveVariantIndex();
     
     const orderVisuals = getSelectedOrderVisuals();
     const options = {
@@ -10529,7 +10562,7 @@ function addToCartFromModal() {
             ? cart.generateCode(selectedCatalogBackRef.productId, selectedCatalogBackRef.variantIndex)
             : '',
         frontImage: selectedCatalogFrontRef?.color === 'blanco' ? selectedCatalogFrontRef.image
-            : orderVisuals?.frontImage || (selectedCatalogFrontRef?.isStylePreview ? selectedCatalogFrontRef.image : ''),
+            : orderVisuals?.frontImage || selectedCatalogFrontRef?.image || '',
         backImage: orderVisuals?.backImage || ''
     };
     
@@ -10538,7 +10571,7 @@ function addToCartFromModal() {
         Object.assign(options, { bundleOfferId: original.bundleOfferId, bundleGroupId: original.bundleGroupId, entrySource: original.entrySource });
     }
     options.yearEndGift=selectingYearEndGift();
-    const success = cart.addToCart(currentProduct.id, variantIndex, isDouble, options);
+    const success = cart.addToCart(orderProductId, variantIndex, isDouble, options);
     if(!success&&options.yearEndGift)showNotification('Revisá el pedido: el regalo requiere 3 remeras pagas, estampa simple y un máximo de un regalo.',4500);
     if(success&&options.yearEndGift){sessionStorage.removeItem('fmd_select_year_end_gift');window.FMDYearEndUI?.refresh();}
     

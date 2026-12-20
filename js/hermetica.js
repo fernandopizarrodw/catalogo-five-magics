@@ -9,7 +9,7 @@
     let thumbnails = {};
     let browsingAll = false;
     const families = [
-        {key:'acido', title:'Ácido Argentino · 1991', primary:'hermetica-acido-argentino-original-logo-blanco', ids:['hermetica-acido-argentino','hermetica-acido-argentino-original-logo-blanco','hermetica-acido-argentino-logo-argentino'], labels:['Ilustración','Original / Logo blanco','Logo argentino']},
+        {key:'acido', title:'Ácido Argentino · 1991', primary:'hermetica-acido-argentino-original-logo-blanco', ids:['hermetica-acido-argentino','hermetica-acido-argentino-original-logo-blanco','hermetica-acido-argentino-logo-argentino'], labels:['Logo acero','Original · Logo blanco','Logo argentino']},
         {key:'victimas', title:'Víctimas del Vaciamiento · 1994', primary:'hermetica-victimas-del-vaciamiento', ids:['hermetica-victimas-del-vaciamiento','hermetica-victimas-logo-blanco'], labels:['Logo rojo','Logo blanco']}
     ];
     const featuredIds = new Set(['hermetica-1989', ...families.flatMap(f=>f.ids)]);
@@ -100,7 +100,7 @@
                     const badges=card.querySelector('.catalog-design-badges');
                     if(badges && !badges.childElementCount)badges.remove();
                     card.querySelector('.catalog-design-price').textContent = getCatalogDesignCardPriceText(design, preview, garment(preview));
-                    card.querySelector('.catalog-design-cta').textContent = 'VER OPCIONES Y COMPRAR';
+                    card.querySelector('.catalog-design-cta').textContent = getCatalogDesignCardCtaLabel(garment(preview));
                     card.querySelector('.catalog-design-subtitle')?.remove();
                     if(expanded){
                         const subtitle=document.createElement('span');subtitle.className='catalog-design-subtitle';
