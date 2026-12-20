@@ -6044,7 +6044,7 @@
   {
     "designId": "cd-almafuerte-en-vida--p5118",
     "id": 5118,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Almafuerte En Vida",
     "tipoPrecio": "simple",
@@ -6052,15 +6052,14 @@
     "desc": "Almafuerte En Vida.",
     "band": "Almafuerte",
     "universe": [
-      "Argentina Heavy",
-      "Custom Archive"
+      "Argentina Heavy"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 58,
@@ -6069,7 +6068,6 @@
     "tags": [
       "Almafuerte",
       "Argentina Heavy",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6077,7 +6075,7 @@
   {
     "designId": "cd-amon-amarth-amon-amarth--p310",
     "id": 310,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Amon Amarth",
     "tipoPrecio": "simple",
@@ -6085,15 +6083,14 @@
     "desc": "Amon Amarth.",
     "band": "Amon Amarth",
     "universe": [
-      "Modern Metal",
-      "Custom Archive"
+      "Modern Metal"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 55,
@@ -6102,7 +6099,6 @@
     "tags": [
       "Amon Amarth",
       "Modern Metal",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6110,22 +6106,20 @@
   {
     "designId": "cd-aphex-twin-aphex-twin--p5122",
     "id": 5122,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Aphex Twin",
     "tipoPrecio": "simple",
     "img": "images/personalizado/aphex_twin.jpg",
     "desc": "Aphex Twin.",
     "band": "Aphex Twin",
-    "universe": [
-      "Custom Archive"
-    ],
+    "universe": [],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 52,
@@ -6133,7 +6127,6 @@
     "legacyCategory": "Personalizados",
     "tags": [
       "Aphex Twin",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6141,7 +6134,7 @@
   {
     "designId": "cd-personalizados-bifrost-argentina--p49",
     "id": 49,
-    "category": "Personalizados",
+    "category": "Otros diseños",
     "year": "2025",
     "name": "Bifrost Argentina",
     "tipoPrecio": "simple",
@@ -6156,7 +6149,7 @@
       "remera"
     ],
     "collections": [
-      "Custom Archive",
+      "Diseños del catálogo",
       "Revision Manual"
     ],
     "campaigns": [],
@@ -6173,7 +6166,7 @@
   {
     "designId": "cd-personalizados-calavera-guitar--p56",
     "id": 56,
-    "category": "Personalizados",
+    "category": "Otros diseños",
     "year": "2025",
     "name": "Calavera Guitar",
     "tipoPrecio": "simple",
@@ -6188,7 +6181,7 @@
       "remera"
     ],
     "collections": [
-      "Custom Archive",
+      "Diseños del catálogo",
       "Revision Manual"
     ],
     "campaigns": [],
@@ -6205,7 +6198,7 @@
   {
     "designId": "cd-personalizados-diego-maradona--p5121",
     "id": 5121,
-    "category": "Personalizados",
+    "category": "Otros diseños",
     "year": "2025",
     "name": "Diego Maradona",
     "tipoPrecio": "simple",
@@ -6220,7 +6213,7 @@
       "remera"
     ],
     "collections": [
-      "Custom Archive",
+      "Diseños del catálogo",
       "Revision Manual"
     ],
     "campaigns": [],
@@ -6236,7 +6229,7 @@
   },
   {
     "id": 432,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2026",
     "name": "Down",
     "tipoPrecio": "simple",
@@ -6255,15 +6248,14 @@
     "desc": "Down â€” Frente + Dorso en una sola card (carrusel).",
     "band": "Down",
     "universe": [
-      "Groove Metal",
-      "Custom Archive"
+      "Groove Metal"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6272,7 +6264,6 @@
     "tags": [
       "Down",
       "Groove Metal",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6280,22 +6271,20 @@
   {
     "designId": "cd-flema-flema--p51",
     "id": 51,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Flema",
     "tipoPrecio": "simple",
     "img": "images/personalizado/flema.jpg",
     "desc": "Flema.",
     "band": "Flema",
-    "universe": [
-      "Custom Archive"
-    ],
+    "universe": [],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6303,7 +6292,6 @@
     "legacyCategory": "Personalizados",
     "tags": [
       "Flema",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6311,7 +6299,7 @@
   {
     "designId": "cd-personalizados-guitarrista-blues--p311",
     "id": 311,
-    "category": "Personalizados",
+    "category": "Otros diseños",
     "year": "2025",
     "name": "Guitarrista Blues",
     "tipoPrecio": "simple",
@@ -6326,7 +6314,7 @@
       "remera"
     ],
     "collections": [
-      "Custom Archive",
+      "Diseños del catálogo",
       "Revision Manual"
     ],
     "campaigns": [],
@@ -6342,7 +6330,7 @@
   },
   {
     "id": 312,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Jason Becker",
     "tipoPrecio": "simple",
@@ -6362,15 +6350,14 @@
     "desc": "Jason Becker con opción TH.",
     "band": "Jason Becker",
     "universe": [
-      "Heavy Metal Classics",
-      "Custom Archive"
+      "Heavy Metal Classics"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 52,
@@ -6379,14 +6366,13 @@
     "tags": [
       "Jason Becker",
       "Heavy Metal Classics",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
   },
   {
     "id": 305,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "John Petrucci",
     "tipoPrecio": "simple",
@@ -6405,15 +6391,14 @@
     "desc": "John Petrucci con opción de dorso Dream Theater.",
     "band": "Dream Theater",
     "universe": [
-      "Modern Metal",
-      "Custom Archive"
+      "Modern Metal"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6422,7 +6407,6 @@
     "tags": [
       "Dream Theater",
       "Modern Metal",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6430,7 +6414,7 @@
   {
     "designId": "cd-judas-priest-judas-priest--p5120",
     "id": 5120,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Judas Priest",
     "tipoPrecio": "simple",
@@ -6438,15 +6422,14 @@
     "desc": "Judas Priest.",
     "band": "Judas Priest",
     "universe": [
-      "Heavy Metal Classics",
-      "Custom Archive"
+      "Heavy Metal Classics"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 62,
@@ -6455,7 +6438,6 @@
     "tags": [
       "Judas Priest",
       "Heavy Metal Classics",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6463,7 +6445,7 @@
   {
     "designId": "cd-nirvana-kurt-nirvana--p41",
     "id": 41,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Kurt Nirvana",
     "tipoPrecio": "simple",
@@ -6471,15 +6453,14 @@
     "desc": "Kurt Cobain (Nirvana).",
     "band": "Nirvana",
     "universe": [
-      "Rock Legends",
-      "Custom Archive"
+      "Rock Legends"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6488,7 +6469,6 @@
     "tags": [
       "Nirvana",
       "Rock Legends",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6496,7 +6476,7 @@
   {
     "designId": "cd-motorhead-lemmy-stone-deaf-forever--p62",
     "id": 62,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2026",
     "name": "Lemmy Stone Deaf Forever",
     "tipoPrecio": "simple",
@@ -6505,15 +6485,14 @@
     "band": "Motorhead",
     "universe": [
       "Heavy Metal Classics",
-      "Rock Legends",
-      "Custom Archive"
+      "Rock Legends"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6523,14 +6502,13 @@
       "Motorhead",
       "Heavy Metal Classics",
       "Rock Legends",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
   },
   {
     "id": 422,
-    "category": "Personalizados",
+    "category": "Otros diseños",
     "year": "2025",
     "name": "M'era Luna",
     "tipoPrecio": "simple",
@@ -6556,7 +6534,7 @@
       "remera"
     ],
     "collections": [
-      "Custom Archive",
+      "Diseños del catálogo",
       "Revision Manual"
     ],
     "campaigns": [],
@@ -6568,12 +6546,13 @@
       "remera",
       "Revision Manual"
     ],
-    "reviewStatus": "manual-review"
+    "reviewStatus": "manual-review",
+    "designId": "cd-personalizados-m-era-luna--p422"
   },
   {
     "designId": "cd-motorhead-motorhead--p63",
     "id": 63,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2026",
     "name": "Motorhead",
     "tipoPrecio": "simple",
@@ -6582,15 +6561,14 @@
     "band": "Motorhead",
     "universe": [
       "Heavy Metal Classics",
-      "Rock Legends",
-      "Custom Archive"
+      "Rock Legends"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6600,7 +6578,6 @@
       "Motorhead",
       "Heavy Metal Classics",
       "Rock Legends",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6608,7 +6585,7 @@
   {
     "designId": "cd-primal-fear-primal-fear--p59",
     "id": 59,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Primal Fear",
     "tipoPrecio": "simple",
@@ -6616,15 +6593,14 @@
     "desc": "Primal Fear.",
     "band": "Primal Fear",
     "universe": [
-      "Heavy Metal Classics",
-      "Custom Archive"
+      "Heavy Metal Classics"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6633,7 +6609,6 @@
     "tags": [
       "Primal Fear",
       "Heavy Metal Classics",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6641,7 +6616,7 @@
   {
     "designId": "cd-saltatio-mortis-saltatio-mortis--p54",
     "id": 54,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Saltatio Mortis",
     "tipoPrecio": "simple",
@@ -6649,15 +6624,14 @@
     "desc": "Saltatio Mortis.",
     "band": "Saltatio Mortis",
     "universe": [
-      "Modern Metal",
-      "Custom Archive"
+      "Modern Metal"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6666,7 +6640,6 @@
     "tags": [
       "Saltatio Mortis",
       "Modern Metal",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6674,7 +6647,7 @@
   {
     "designId": "cd-personalizados-slinka-mascota--p50",
     "id": 50,
-    "category": "Personalizados",
+    "category": "Otros diseños",
     "year": "2025",
     "name": "Slinka Mascota",
     "tipoPrecio": "simple",
@@ -6689,7 +6662,7 @@
       "remera"
     ],
     "collections": [
-      "Custom Archive",
+      "Diseños del catálogo",
       "Revision Manual"
     ],
     "campaigns": [],
@@ -6706,7 +6679,7 @@
   {
     "designId": "cd-personalizados-stranger-things-original--p421",
     "id": 421,
-    "category": "Personalizados",
+    "category": "Otros diseños",
     "year": "2025",
     "name": "Stranger Things Original",
     "tipoPrecio": "simple",
@@ -6721,7 +6694,7 @@
       "remera"
     ],
     "collections": [
-      "Custom Archive",
+      "Diseños del catálogo",
       "Revision Manual"
     ],
     "campaigns": [],
@@ -6737,7 +6710,7 @@
   },
   {
     "id": 43,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Symphony X",
     "tipoPrecio": "simple",
@@ -6745,15 +6718,14 @@
     "desc": "Symphony X.",
     "band": "Symphony X",
     "universe": [
-      "Modern Metal",
-      "Custom Archive"
+      "Modern Metal"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6762,7 +6734,6 @@
     "tags": [
       "Symphony X",
       "Modern Metal",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ],
@@ -6800,7 +6771,7 @@
   {
     "designId": "cd-ramones-the-ramones--p57",
     "id": 57,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "The Ramones",
     "tipoPrecio": "simple",
@@ -6808,15 +6779,14 @@
     "desc": "The Ramones.",
     "band": "Ramones",
     "universe": [
-      "Rock Legends",
-      "Custom Archive"
+      "Rock Legends"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6825,14 +6795,13 @@
     "tags": [
       "Ramones",
       "Rock Legends",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
   },
   {
     "id": 58,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "WASP",
     "tipoPrecio": "simple",
@@ -6851,15 +6820,14 @@
     "desc": "WASP con opción de dorso.",
     "band": "WASP",
     "universe": [
-      "Heavy Metal Classics",
-      "Custom Archive"
+      "Heavy Metal Classics"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 60,
@@ -6868,14 +6836,13 @@
     "tags": [
       "WASP",
       "Heavy Metal Classics",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
   },
   {
     "id": 322,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "WASP v2",
     "tipoPrecio": "simple",
@@ -6894,15 +6861,14 @@
     "desc": "WASP V2 con opción de dorso.",
     "band": "WASP",
     "universe": [
-      "Heavy Metal Classics",
-      "Custom Archive"
+      "Heavy Metal Classics"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6911,7 +6877,6 @@
     "tags": [
       "WASP",
       "Heavy Metal Classics",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6919,7 +6884,7 @@
   {
     "designId": "cd-wintersun-wintersun--p53",
     "id": 53,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2025",
     "name": "Wintersun",
     "tipoPrecio": "simple",
@@ -6927,15 +6892,14 @@
     "desc": "Wintersun.",
     "band": "Wintersun",
     "universe": [
-      "Modern Metal",
-      "Custom Archive"
+      "Modern Metal"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -6944,7 +6908,6 @@
     "tags": [
       "Wintersun",
       "Modern Metal",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]
@@ -6952,7 +6915,7 @@
   {
     "designId": "cd-kanonenfieber-argentina--p5130",
     "id": 5130,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2026",
     "name": "Kanonenfieber Argentina",
     "tipoPrecio": "simple",
@@ -6960,15 +6923,14 @@
     "desc": "Diseño de Kanonenfieber Argentina.",
     "band": "Kanonenfieber",
     "universe": [
-      "Modern Metal",
-      "Custom Archive"
+      "Modern Metal"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [
       "Argentina 2026"
@@ -6979,7 +6941,6 @@
     "tags": [
       "Kanonenfieber",
       "Modern Metal",
-      "Custom Archive",
       "remera",
       "Personalizados FMD",
       "Argentina 2026"
@@ -14593,7 +14554,7 @@
   },
   {
     "id": 5031,
-    "category": "Personalizados",
+    "category": "Bandas Sugeridas",
     "year": "2026",
     "name": "Black Label",
     "tipoPrecio": "doble",
@@ -14613,15 +14574,14 @@
     "band": "Black Label Society",
     "universe": [
       "Groove Metal",
-      "Heavy Metal Classics",
-      "Custom Archive"
+      "Heavy Metal Classics"
     ],
     "album": null,
     "garments": [
       "remera"
     ],
     "collections": [
-      "Personalizados FMD"
+      "Diseños del catálogo"
     ],
     "campaigns": [],
     "commercialPriority": 56,
@@ -14631,7 +14591,6 @@
       "Black Label Society",
       "Groove Metal",
       "Heavy Metal Classics",
-      "Custom Archive",
       "remera",
       "Personalizados FMD"
     ]

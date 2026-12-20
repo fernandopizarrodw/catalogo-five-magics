@@ -2606,9 +2606,7 @@ function selectColor(color) {
 function isPersonalizedSelection(product = currentProduct) {
     if (!product) return false;
 
-    const personalizedByCategory = normalizeText(product.category) === 'personalizados';
-    const personalizedByInput = Boolean((document.getElementById('dorsoCustomInput')?.value || '').trim());
-    return personalizedByCategory || personalizedByInput;
+    return Boolean((document.getElementById('dorsoCustomInput')?.value || '').trim());
 }
 
 function isWhiteSleevelessSelection() {
@@ -2619,7 +2617,7 @@ function resolveModalPriceConfig(product = currentProduct) {
     const category = product ? getActiveGarmentCategory(product) : '';
     const base = getCommercialPrices({ category, cut: selectedCut, age: selectedAge, color: selectedColor, garment: selectedModalGarment });
     const isCustom = isPersonalizedSelection(product);
-    const customPrintCount = normalizeText(product?.category) === 'personalizados' ? 2 : 1;
+    const customPrintCount = 1; // Catalog artwork is ready; only the requested new artwork is additional.
     return {
         simple: base.simple + getPersonalizationExtra(isCustom, false),
         doble: base.doble + getPersonalizationExtra(isCustom, true, customPrintCount),
@@ -2641,7 +2639,7 @@ function getActiveGarmentCategory(product = currentProduct) {
     if (selectedModalGarment === 'buzo') return 'Buzo Cuello Redondo';
     if (selectedModalGarment === 'sin_mangas') return 'Bandas Sugeridas';
     if (currentCatalogDesign && ['remera_clasica', 'mujer', 'oversize'].includes(selectedModalGarment)) {
-        return normalizeText(product.category) === 'personalizados' ? 'Personalizados' : 'Bandas Sugeridas';
+        return 'Bandas Sugeridas';
     }
     if (product.category === 'Slayer') {
         if (slayerGarmentPreference === 'hoodie') return 'Hoodies Otras Bandas';
@@ -4423,6 +4421,7 @@ async function loadProducts() {
         db = normalizeBandLandingProductAssets(repairCatalogEncoding(await response.json())).filter(product => !isWithdrawnCatalogItem(product));
         migrateHermeticaCartImagePaths();
         initializeCatalogDesigns();
+        if (refreshSavedCartPrices(cart.getCart())) cart.saveCart();
         repairSavedCartDesignReferences();
         buildDorsoAutocompletePool();
         updateCountsUI();
@@ -5940,7 +5939,7 @@ function updateModalPurchaseFlow() {
         });
         const double = selectedPrintMode === 'double';
         const extra = selectedColor ? 0 : getPersonalizationExtra(isPersonalizedSelection(currentProduct), double,
-            normalizeText(currentProduct?.category) === 'personalizados' ? 2 : 1);
+            1);
         startPrice.textContent = `${selectedColor ? 'Precio' : 'Desde'} $${(prices[double ? 'doble' : 'simple'] + extra).toLocaleString('es-AR')} · ${double ? 'Frente + dorso' : 'Solo frente'}`;
     }
     const shownComposition = selectedPrintMode === 'double' && usesBandLandingShownComposition();
@@ -9758,7 +9757,13 @@ function refreshSavedCartPrices(items) {
     items.forEach(item => {
         if (!item || typeof item !== 'object' || item.yearEndGift) return;
         const previous = Number(item.lockedUnitPrice);
-        const custom = item.isCustom || normalizeText(item.category) === 'personalizados';
+        const catalogProduct = db.find(product => Number(product.id) === Number(item.id) && window.FMDCatalogCommerce.isPublicProduct(product));
+        if (catalogProduct && !String(item.customizationText || '').trim()) {
+            if (item.isCustom) changed = true;
+            item.isCustom = false;
+            if (normalizeText(item.category) === 'personalizados') { item.category = catalogProduct.category;changed = true; }
+        }
+        const custom = isCustomCartItem(item);
         const extra = getPersonalizationExtra(custom, item.isDouble, item.customPrintCount || 1);
         const current = calculateItemBasePrice({ ...item, lockedUnitPrice: 0, priceOverride: null }) + extra;
         if (previous !== current) {
@@ -9788,8 +9793,7 @@ function isAdultRemeraItem(item) {
 }
 
 function isCustomCartItem(item) {
-    const product = db.find(p => Number(p?.id) === Number(item?.id));
-    return Boolean(item?.isCustom) || normalizeText(product?.category || '') === 'personalizados';
+    return Boolean(item?.isCustom) || Boolean(String(item?.customizationText || '').trim());
 }
 
 function getCustomDesignKey(item) {
@@ -10548,7 +10552,7 @@ function addToCartFromModal() {
         backIndex: selectedBackIndex, // índice del dorso seleccionado
         isCustom: isCustom,
         garment: selectedModalGarment,
-        customPrintCount: normalizeText(currentProduct.category) === 'personalizados' && isDouble ? 2 : 1,
+        customPrintCount: 1,
         designId: currentCatalogDesign?.designId || '',
         customizationText: (document.getElementById('dorsoCustomInput')?.value || '').trim(),
         publicGarmentLabel: selectedModalGarment === 'sin_mangas' || usesBandLandingShownComposition() ? getModalGarmentLabel(currentProduct) : '',

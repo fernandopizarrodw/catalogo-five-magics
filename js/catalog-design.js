@@ -415,7 +415,7 @@
                 commercialPriority: group.commercialPriority,
                 year: sourceProduct?.year || '',
                 category: sourceProduct?.category || '',
-                isPersonalized: normalizeText(sourceProduct?.category) === 'personalizados',
+                isPersonalized: false, // Existing catalog artwork never adds a new-art surcharge.
                 orderCodeBase: canonicalFront && sourceProduct
                     ? (String(sourceProduct.orderCodeBase || '').trim() || generateOrderCodeBase(sourceProduct, canonicalFront.variantIndex))
                     : null,

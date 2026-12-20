@@ -25,6 +25,7 @@ jobs:
         run: |
           node scripts/anniversary-rules.test.js
           node scripts/catalog-commerce.test.js
+          node scripts/catalog-personalization.test.js
       - name: Build public catalog
         run: |
           node scripts/build-public-catalog.js
