@@ -3846,6 +3846,8 @@ class CartSystem {
             const isBuzoRedondo = isBuzoRedondoItem(item);
             const garment = item.age === 'chico'
                 ? 'Remera infantil'
+                : item.garment === 'sin_mangas' || item.cut === 'sin_mangas' || /sin mangas/i.test(item.publicGarmentLabel || '')
+                    ? 'SIN MANGAS unisex'
                 : item.publicGarmentLabel || (isBuzoRedondo
                 ? 'Buzo cuello redondo oversize unisex'
                 : isHoodie
@@ -9620,7 +9622,7 @@ function formatWhatsappOrderSummary(items, prices, totals, method, anniversary =
         if (band && normalizeText(name) === normalizeText(band) && item.frontName) name = item.frontName;
         if (band && !normalizeText(name).startsWith(normalizeText(band))) name = band+' – '+name;
         const label = item.publicGarmentLabel || '';
-        const garment = item.garment === 'sin_mangas' || item.cut === 'sin_mangas' || /sin mangas/i.test(label) ? 'Sin mangas unisex'
+        const garment = item.garment === 'sin_mangas' || item.cut === 'sin_mangas' || /sin mangas/i.test(label) ? 'SIN MANGAS unisex'
             : /hoodie/i.test([item.category,item.garment,label].join(' ')) ? 'Hoodie oversize unisex'
             : /buzo/i.test([item.category,item.garment,label].join(' ')) ? 'Buzo cuello redondo oversize unisex'
             : item.age === 'chico' ? 'Remera infantil'
@@ -10443,7 +10445,7 @@ function buildModalConsultationWhatsappMessage() {
         `Diseño: ${displayName}`,
         `Código: ${code}`,
         `Link: ${designLink}`,
-        getModalOrderSummaryParts().join(' · '),
+        getModalOrderSummaryParts().join(' · ').replace(/sin mangas/gi, 'SIN MANGAS'),
         selectedPrintMode === 'double' ? `Dorso: ${selectedCatalogBackRef ? cart.generateCode(selectedCatalogBackRef.productId, selectedCatalogBackRef.variantIndex) + ' · ' + selectedCatalogBackRef.label : getSelectedBackLabelForWhatsapp()}` : '',
         (document.getElementById('dorsoCustomInput')?.value || '').trim() ? `Personalización: ${document.getElementById('dorsoCustomInput').value.trim()}` : '',
         '',

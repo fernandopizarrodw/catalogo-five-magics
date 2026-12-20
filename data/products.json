@@ -7231,7 +7231,15 @@
       {
         "designId": "cd-metallica-justice-classic--p1062",
         "img": "images/metallica/metallica_and_justice-classic.jpg",
-        "name": "Justice Classic"
+        "name": "Justice Classic",
+        "stylePreviews": [
+          {
+            "img": "images/metallica/and justice for all sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Justice Classic · Sin mangas negra · Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/metallica/metallica_and_justice-classic-dorso.jpg",
