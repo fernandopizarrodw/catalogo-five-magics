@@ -29,6 +29,18 @@ assert(canonicalAcido.backOptions.some(ref=>ref.color==='blanco'));
 
 assert.equal(new Set(designs.map(design=>api.getDesignUrl(design,configs))).size,designs.length);
 
+// Presentation-only double mockups retain the production code of their actual front.
+for (const [productId, aliases] of [[7373, [[1,0],[4,0],[6,3]]], [7377, [[1,0],[4,3]]], [7379, [[1,0]]]]) {
+    const product=byId.get(productId);
+    for (const [preview, front] of aliases) {
+        assert.equal(product.variants[preview].orderVariantIndex,front);
+        assert.equal(product.variants[preview].designId,product.variants[front].designId);
+        assert.equal(product.variants[preview].color,product.variants[front].color);
+        assert(product.variants[preview].autoSelectBack);
+        assert.equal(product.variants[front].role,'front');
+    }
+}
+
 // Titles may change; all previously shared identities must still resolve.
 const renamed=structuredClone(products);
 for(const product of renamed){

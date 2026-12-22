@@ -4420,7 +4420,7 @@ function repairSavedCartDesignReferences() {
 // Cargar productos desde JSON
 async function loadProducts() {
     try {
-        const productsUrl = `${isBandLandingMode() ? '/data/products.json' : 'data/products.json'}?v=hermetica-folders-20261211`;
+        const productsUrl = `${isBandLandingMode() ? '/data/products.json' : 'data/products.json'}?v=front-artwork-codes-20261222`;
         const response = await fetch(productsUrl, { cache: 'no-cache' });
         if (!response.ok) throw new Error('Error cargando productos');
         db = normalizeBandLandingProductAssets(repairCatalogEncoding(await response.json())).filter(product => !isWithdrawnCatalogItem(product));

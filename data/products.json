@@ -32365,7 +32365,8 @@
         "color": "negro",
         "defaultPrintMode": "double",
         "autoSelectBack": "Dorso Hermética 1989 · Logo blanco",
-        "publicName": "Hermética · 1989"
+        "publicName": "Hermética · 1989",
+        "orderVariantIndex": 0
       },
       {
         "img": "images/banda_sugeridas/hermetica/dorsos/dorso hermetica 1989 logo.webp",
@@ -32402,7 +32403,8 @@
             "defaultPrintMode": "double",
             "autoSelectBack": "Dorso Hermética 1989 · Tracklist"
           }
-        ]
+        ],
+        "orderVariantIndex": 0
       },
       {
         "img": "images/banda_sugeridas/hermetica/dorsos/dorso hermetica 1989.webp",
@@ -32419,7 +32421,8 @@
         "role": "front",
         "color": "blanco",
         "defaultPrintMode": "double",
-        "autoSelectBack": "Dorso Hermética 1989 · Blanca · Tracklist"
+        "autoSelectBack": "Dorso Hermética 1989 · Blanca · Tracklist",
+        "orderVariantIndex": 3
       },
       {
         "img": "images/banda_sugeridas/hermetica/dobles/blancas/remera_hermetica_1989_con lista de temas blanca.webp",
@@ -32645,7 +32648,8 @@
             "defaultPrintMode": "double",
             "autoSelectBack": "Dorso Ácido Argentino · Banda y canciones"
           }
-        ]
+        ],
+        "orderVariantIndex": 0
       },
       {
         "img": "images/banda_sugeridas/hermetica/dorsos/dorso acido argentino.jpg",
@@ -32671,7 +32675,8 @@
         "role": "front",
         "color": "blanco",
         "defaultPrintMode": "double",
-        "autoSelectBack": "Dorso Ácido Argentino · Blanca · Banda y canciones"
+        "autoSelectBack": "Dorso Ácido Argentino · Blanca · Banda y canciones",
+        "orderVariantIndex": 3
       },
       {
         "img": "images/banda_sugeridas/hermetica/dobles/blancas/acido argentino doble con lista de temas blancas.webp",
@@ -32796,7 +32801,8 @@
             "previewLabel": "Sin mangas · Frente y dorso",
             "autoSelectBack": "Dorso Víctimas · Logo blanco y tracklist"
           }
-        ]
+        ],
+        "orderVariantIndex": 0
       },
       {
         "img": "images/banda_sugeridas/hermetica/dorsos/dorso victimas logo blanco tracklist.jpg",
