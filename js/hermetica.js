@@ -187,7 +187,7 @@
     }
     new MutationObserver(updateArtChoices).observe(document.getElementById('modal'),{attributes:true,attributeFilter:['class']});
     new MutationObserver(updateArtChoices).observe(document.getElementById('modalName'),{childList:true});
-    fetch('/images/banda_sugeridas/hermetica/thumbnails/manifest.json?v=9a05703f8e')
+    fetch('/images/banda_sugeridas/hermetica/thumbnails/manifest.json?v=new-mocks-20261222')
         .then(response => response.json()).then(data => { thumbnails = data; enhance(); }).catch(() => {});
     enhance();
 })();

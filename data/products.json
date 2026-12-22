@@ -1054,11 +1054,29 @@
         "defaultPrintMode": "simple",
         "isNew": true,
         "stylePreviews": [
-          { "img": "images/albums/SFSGSW/FRENTE.png", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" },
-          { "img": "images/albums/SFSGSW/megadeth_sfsgsw_sin_mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso So Far, So Good... So What!" }
+          {
+            "img": "images/albums/SFSGSW/FRENTE.png",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          },
+          {
+            "img": "images/albums/SFSGSW/megadeth_sfsgsw_sin_mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso So Far, So Good... So What!"
+          }
         ],
         "colorPreviews": [
-          { "img": "images/albums/SFSGSW/sin mangas blanca so far.jpg", "color": "blanco", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas blanca - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso So Far, So Good... So What!" }
+          {
+            "img": "images/albums/SFSGSW/sin mangas blanca so far.jpg",
+            "color": "blanco",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas blanca - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso So Far, So Good... So What!"
+          }
         ]
       },
       {
@@ -1153,7 +1171,13 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "stylePreviews": [
-          { "img": "images/remeras sin mangas/megadeth_sin_mangas/RIP TRACKLIST.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Rust in Peace · Canciones" },
+          {
+            "img": "images/remeras sin mangas/megadeth_sin_mangas/RIP TRACKLIST.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Rust in Peace · Canciones"
+          },
           {
             "img": "images/remeras sin mangas/remera_rust_in_peace_doble_sin_mangas.jpg",
             "garmentStyle": "sin_mangas",
@@ -1181,7 +1205,15 @@
         "publicName": "Rust in Peace - Edición FMD",
         "role": "front",
         "designId": "cd-megadeth-rust-in-peace--rust-in-peace-fmd",
-        "stylePreviews": [{ "img": "images/remeras sin mangas/megadeth_sin_mangas/RIP ALTERNATIVE.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Rust in Peace - Formación clásica" }],
+        "stylePreviews": [
+          {
+            "img": "images/remeras sin mangas/megadeth_sin_mangas/RIP ALTERNATIVE.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Rust in Peace - Formación clásica"
+          }
+        ],
         "isNew": true,
         "fmdBadge": "ORIGINAL FMD",
         "fmdBadgeDescription": "Creación FMD inspirada en la estética de Rust in Peace."
@@ -1203,10 +1235,20 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "stylePreviews": [
-          { "img": "images/albums/Rust_in_peace/alternate-rip_sin_mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }
+          {
+            "img": "images/albums/Rust_in_peace/alternate-rip_sin_mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
         ],
         "colorPreviews": [
-          { "img": "images/albums/Rust_in_peace/rust in peace white circular.jpg", "color": "blanco", "previewLabel": "Blanca - Solo frente", "defaultPrintMode": "simple" }
+          {
+            "img": "images/albums/Rust_in_peace/rust in peace white circular.jpg",
+            "color": "blanco",
+            "previewLabel": "Blanca - Solo frente",
+            "defaultPrintMode": "simple"
+          }
         ]
       },
       {
@@ -1240,7 +1282,15 @@
         "publicName": "Rust in Peace - Edición 3D",
         "role": "front",
         "designId": "cd-megadeth-rust-in-peace--rust-in-peace-3d",
-        "stylePreviews": [{ "img": "images/remeras sin mangas/megadeth_sin_mangas/RIP FMD EDITION.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Rust in Peace - Edición 3D" }],
+        "stylePreviews": [
+          {
+            "img": "images/remeras sin mangas/megadeth_sin_mangas/RIP FMD EDITION.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Rust in Peace - Edición 3D"
+          }
+        ],
         "isNew": true,
         "fmdBadge": "ORIGINAL FMD",
         "fmdBadgeDescription": "Creación FMD de autor con foco en impacto visual, espíritu thrash y lectura premium en prenda."
@@ -1773,7 +1823,15 @@
       {
         "designId": "cd-megadeth-cryptic-writings--original-negro",
         "img": "images/albums/Cryptic_Writings/cryptic_writings_original.jpg",
-        "name": "Original (negro)"
+        "name": "Original (negro)",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Cryptic_Writings/megadeth cryptic writings sin mangas frente.jpg",
+            "garmentStyle": "sin_mangas",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Sin mangas · Solo frente"
+          }
+        ]
       },
       {
         "img": "images/albums/Cryptic_Writings/cryptic_writings_original_dorso.jpg",
@@ -3076,7 +3134,15 @@
         "img": "images/musicians/Dave_Mustaine/dave_90s_rip_live.jpg",
         "name": "Frente",
         "role": "front",
-        "stylePreviews": [{ "img": "images/remeras sin mangas/megadeth_sin_mangas/DAVE MUS 90S DOBLE.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Dave Mustaine - Silueta y firma" }]
+        "stylePreviews": [
+          {
+            "img": "images/remeras sin mangas/megadeth_sin_mangas/DAVE MUS 90S DOBLE.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Dave Mustaine - Silueta y firma"
+          }
+        ]
       },
       {
         "designId": "cd-megadeth-bn-90s--p2802",
@@ -3821,8 +3887,18 @@
         "designId": "cd-megadeth-1990-rip--p29",
         "img": "images/musicians/Marty_Friedman/Marty_1990_RIP.jpg",
         "name": "1990 RIP",
-        "collectionIds": ["rust"],
-        "stylePreviews": [{ "img": "images/remeras sin mangas/megadeth_sin_mangas/NARTY DOBLE.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso logo Rust in Peace dorado" }]
+        "collectionIds": [
+          "rust"
+        ],
+        "stylePreviews": [
+          {
+            "img": "images/remeras sin mangas/megadeth_sin_mangas/NARTY DOBLE.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso logo Rust in Peace dorado"
+          }
+        ]
       },
       {
         "designId": "cd-megadeth-1992-firma--p29",
@@ -4084,8 +4160,18 @@
         "designId": "cd-megadeth-rip-tour--p30",
         "img": "images/musicians/Nick_Menza/nick_menza_rip_tour.jpg",
         "name": "RIP Tour Frente",
-        "collectionIds": ["rust"],
-        "stylePreviews": [{ "img": "images/remeras sin mangas/megadeth_sin_mangas/NICK DOBLE.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "RIP Tour Dorso" }]
+        "collectionIds": [
+          "rust"
+        ],
+        "stylePreviews": [
+          {
+            "img": "images/remeras sin mangas/megadeth_sin_mangas/NICK DOBLE.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "RIP Tour Dorso"
+          }
+        ]
       },
       {
         "img": "images/musicians/Nick_Menza/nick_menza_rip_tour_dorso.jpg",
@@ -4111,8 +4197,18 @@
         "name": "Nick Menza Live",
         "alt": "Remera negra Megadeth Nick Menza tocando en vivo",
         "designId": "megadeth-nick-menza-live",
-        "collectionIds": ["rust"],
-        "stylePreviews": [{ "img": "images/remeras sin mangas/megadeth_sin_mangas/NICK-2-DOBLE.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso logo Megadeth azul metálico" }],
+        "collectionIds": [
+          "rust"
+        ],
+        "stylePreviews": [
+          {
+            "img": "images/remeras sin mangas/megadeth_sin_mangas/NICK-2-DOBLE.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso logo Megadeth azul metálico"
+          }
+        ],
         "color": "negro",
         "isNew": true,
         "fmdBadge": "ORIGINAL FMD",
@@ -4584,6 +4680,16 @@
         "name": "Dorso Tour Merch",
         "role": "back",
         "isNew": true
+      },
+      {
+        "img": "images/tours/Tour_argentina/megadeth tour argentina set list 2026.jpg",
+        "name": "Tour Argentina · Frente y dorso",
+        "designId": "cd-megadeth-poster-tour-argentina-white--p40",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Set List Show Dorso",
+        "orderVariantIndex": 11
       }
     ],
     "desc": "Tour Argentina: ediciÃ³n especial consolidada con variantes clave (frentes y dorsos) de la cÃ¡psula 2026.",
@@ -6345,6 +6451,15 @@
         "designId": "cd-jason-becker-jason-becker-th--p312",
         "img": "images/personalizado/jason_becker_th.jpg",
         "name": "Jason Becker TH"
+      },
+      {
+        "img": "images/banda_sugeridas/jason/jason perpetual burn frente.jpg",
+        "name": "Jason Becker · Perpetual Burn",
+        "designId": "cd-jason-becker-jason-becker--p312",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 0
       }
     ],
     "desc": "Jason Becker con opción TH.",
@@ -7949,6 +8064,23 @@
       {
         "img": "images/banda_sugeridas/black_sabbath/black_sabbath_tour_dorso.jpg",
         "name": "Tour Dorso"
+      },
+      {
+        "img": "images/banda_sugeridas/black_sabbath/black_sabbath_tour_dorso.jpg",
+        "name": "Tour Dorso",
+        "selectionLabel": "Tour Dorso",
+        "role": "back",
+        "backTargetDesignId": "cd-black-sabbath-tour--p5003"
+      },
+      {
+        "img": "images/banda_sugeridas/black_sabbath/black sabbath tour.jpg",
+        "name": "Black Sabbath · Frente y dorso",
+        "designId": "cd-black-sabbath-tour--p5003",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Tour Dorso",
+        "orderVariantIndex": 2
       }
     ],
     "desc": "Black Sabbath - Los padres del heavy metal con variantes clÃ¡sicas y versiÃ³n tour frente y dorso.",
@@ -8180,7 +8312,8 @@
         "color": "negro",
         "preferredPreview": true,
         "defaultPrintMode": "double",
-        "isNew": true
+        "isNew": true,
+        "autoSelectBack": "Dorso Scenes from a Memory · Canciones"
       },
       {
         "img": "images/banda_sugeridas/dream_theater/hoodie_dream_theater_scenes.jpg",
@@ -8324,7 +8457,8 @@
         "color": "negro",
         "preferredPreview": true,
         "defaultPrintMode": "double",
-        "isNew": true
+        "isNew": true,
+        "autoSelectBack": "Dorso Black Clouds · Canciones"
       },
       {
         "img": "images/banda_sugeridas/dream_theater/hoodie_dream_theater_black_clouds.jpg",
@@ -8427,6 +8561,42 @@
         "previewLabel": "Solo frente",
         "defaultPrintMode": "simple",
         "orderVariantIndex": 21,
+        "preferredPreview": true,
+        "modalOrder": -20
+      },
+      {
+        "img": "images/banda_sugeridas/dream_theater/remera_dream_theater_scenes.jpg",
+        "name": "Dorso Scenes from a Memory · Canciones",
+        "selectionLabel": "Dorso Scenes from a Memory · Canciones",
+        "role": "back",
+        "backTargetDesignId": "dream-theater-scenes-from-a-memory"
+      },
+      {
+        "img": "images/banda_sugeridas/dream_theater/dream theater - scenes - frente.jpg",
+        "name": "Scenes from a Memory · Solo frente",
+        "designId": "dream-theater-scenes-from-a-memory",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 6,
+        "preferredPreview": true,
+        "modalOrder": -20
+      },
+      {
+        "img": "images/banda_sugeridas/dream_theater/remera_dream_theater_black_clouds.jpg",
+        "name": "Dorso Black Clouds · Canciones",
+        "selectionLabel": "Dorso Black Clouds · Canciones",
+        "role": "back",
+        "backTargetDesignId": "dream-theater-black-clouds"
+      },
+      {
+        "img": "images/banda_sugeridas/dream_theater/remera_dream_theater_black_clouds frente.jpg",
+        "name": "Black Clouds · Solo frente",
+        "designId": "dream-theater-black-clouds",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 18,
         "preferredPreview": true,
         "modalOrder": -20
       }
@@ -8783,7 +8953,7 @@
         "garmentCategory": "Bandas Sugeridas"
       },
       {
-        "img": "images/banda_sugeridas/helloween/show_2026_verticales/remera_helloween_18_keeper_I_doble.jpg",
+        "img": "images/banda_sugeridas/helloween/remera_helloween_18_keeper_I_doble.jpg",
         "name": "Helloween Keeper of the Seven Keys Part I",
         "alt": "Remera negra Helloween Keeper of the Seven Keys Part I frente y dorso",
         "designId": "helloween-keeper-of-the-seven-keys-part-i",
@@ -8795,7 +8965,7 @@
         "isNew": true,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/helloween/show_2026_verticales/remera_helloween_18_keeper_I_sin_mangas.jpg",
+            "img": "images/banda_sugeridas/helloween/remera_helloween_18_keeper_I_sin_mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Sin mangas - Frente y dorso",
             "defaultPrintMode": "double",
@@ -9384,7 +9554,14 @@
         "defaultPrintMode": "simple",
         "campaignPreview": "helloween-show-2026",
         "campaignThumbnail": "images/banda_sugeridas/helloween/show_2026_verticales/thumbs/remera_helloween_18_keeper_I.jpg",
-        "colorPreviews": [{ "img": "images/banda_sugeridas/helloween/show_2026_verticales/remera_helloween_18_keeper_I_blanca.jpg", "color": "blanco", "previewLabel": "Blanca - Solo frente", "defaultPrintMode": "simple" }],
+        "colorPreviews": [
+          {
+            "img": "images/banda_sugeridas/helloween/show_2026_verticales/remera_helloween_18_keeper_I_blanca.jpg",
+            "color": "blanco",
+            "previewLabel": "Blanca - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ],
         "isNew": true
       },
       {
@@ -10167,6 +10344,23 @@
         "orderVariantIndex": 21,
         "defaultPrintMode": "double",
         "autoSelectBack": "Dorso Keeper of the Seven Keys Part I"
+      },
+      {
+        "img": "images/banda_sugeridas/helloween/dorso/helloween keeper I - II dorso.jpg",
+        "name": "Dorso Keeper I & II · Canciones",
+        "selectionLabel": "Dorso Keeper I & II · Canciones",
+        "role": "back",
+        "backTargetDesignId": "helloween-keeper-of-the-seven-keys-parts-i-ii-arte-original-fmd"
+      },
+      {
+        "img": "images/banda_sugeridas/helloween/helloween keeper I - II.png",
+        "name": "Helloween · Frente y dorso",
+        "designId": "helloween-keeper-of-the-seven-keys-parts-i-ii-arte-original-fmd",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Keeper I & II · Canciones",
+        "orderVariantIndex": 104
       }
     ],
     "desc": "Selección de diseños de Helloween disponibles en remeras, hoodies y buzos.",
@@ -11345,7 +11539,15 @@
         "defaultPrintMode": "simple",
         "orderVariantIndex": 8,
         "preferredPreview": true,
-        "modalOrder": -20
+        "modalOrder": -20,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/epica/epica the phantom agony sin mangas frente.jpg",
+            "garmentStyle": "sin_mangas",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Sin mangas · Solo frente"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/epica/Epica_retrospect.jpg",
@@ -11633,6 +11835,40 @@
         "orderVariantIndex": 0,
         "defaultPrintMode": "double",
         "autoSelectBack": "Dorso Dawn of Victory · Dragón"
+      },
+      {
+        "img": "images/banda_sugeridas/rhapsody/RHAPSODY SYMPHONY OF ENCHANTED LAND DORSO V1.jpg",
+        "name": "Dorso Symphony · Tracklist",
+        "selectionLabel": "Dorso Symphony · Tracklist",
+        "role": "back",
+        "backTargetDesignId": "cd-rhapsody-symphony-of-enchanted-lands--p5083"
+      },
+      {
+        "img": "images/banda_sugeridas/rhapsody/RHAPSODY SYMPHONY OF ENCHANTED LAND V1.jpg",
+        "name": "Rhapsody Argentina 2027 · Frente y dorso",
+        "designId": "cd-rhapsody-symphony-of-enchanted-lands--p5083",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Symphony · Tracklist",
+        "orderVariantIndex": 5
+      },
+      {
+        "img": "images/banda_sugeridas/rhapsody/RHAPSODY SYMPHONY OF ENCHANTED LAND DORSO V2.jpg",
+        "name": "Dorso Symphony · Tracklist enmarcado",
+        "selectionLabel": "Dorso Symphony · Tracklist enmarcado",
+        "role": "back",
+        "backTargetDesignId": "cd-rhapsody-symphony-of-enchanted-lands--p5083"
+      },
+      {
+        "img": "images/banda_sugeridas/rhapsody/RHAPSODY SYMPHONY OF ENCHANTED LAND DOBLE V2.jpg",
+        "name": "Rhapsody Argentina 2027 · Frente y dorso",
+        "designId": "cd-rhapsody-symphony-of-enchanted-lands--p5083",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Symphony · Tracklist enmarcado",
+        "orderVariantIndex": 5
       }
     ],
     "desc": "Archivo Rhapsody Argentina 2027 con disenos disponibles en remera, hoodie y buzo cuello redondo segun variante. Tambien se puede pedir personalizado o adaptar a otras prendas.",
@@ -13403,10 +13639,31 @@
         "defaultPrintMode": "double",
         "orderVariantIndex": 0,
         "colorPreviews": [
-          {"img":"images/slayer/dobles/BLANCA - 4-5 IG DOBLE copia.jpg","color":"blanco","previewLabel":"Frente y dorso","defaultPrintMode":"double","autoSelectBack":"Dorso Seasons in the Abyss · Tracklist"},
-          {"img":"images/slayer/dobles/SIN MANGAS BLANCA DOBLE.jpg","color":"blanco","garmentStyle":"sin_mangas","previewLabel":"Sin mangas - Frente y dorso","defaultPrintMode":"double","autoSelectBack":"Dorso Seasons in the Abyss · Tracklist"}
+          {
+            "img": "images/slayer/dobles/BLANCA - 4-5 IG DOBLE copia.jpg",
+            "color": "blanco",
+            "previewLabel": "Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Seasons in the Abyss · Tracklist"
+          },
+          {
+            "img": "images/slayer/dobles/SIN MANGAS BLANCA DOBLE.jpg",
+            "color": "blanco",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Seasons in the Abyss · Tracklist"
+          }
         ],
-        "stylePreviews": [{"img":"images/slayer/dobles/SIN MANGAS NEGRA DOBLE.jpg","garmentStyle":"sin_mangas","previewLabel":"Sin mangas - Frente y dorso","defaultPrintMode":"double","autoSelectBack":"Dorso Seasons in the Abyss · Tracklist"}],
+        "stylePreviews": [
+          {
+            "img": "images/slayer/dobles/SIN MANGAS NEGRA DOBLE.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Seasons in the Abyss · Tracklist"
+          }
+        ],
         "modalOrder": 3
       },
       {
@@ -14069,11 +14326,30 @@
         "defaultPrintMode": "double",
         "autoSelectBack": "Dorso Souls of Black - Tracklist",
         "colorPreviews": [
-          { "img": "images/banda_sugeridas/testament/testament_souls_of_black_blanca.jpg", "color": "blanco", "previewLabel": "Blanca - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Souls of Black - Tracklist" },
-          { "img": "images/banda_sugeridas/testament/testament sin mangas/testament_souls_of_black_blanca_sin_mangas.jpg", "color": "blanco", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas blanca - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Souls of Black - Tracklist" }
+          {
+            "img": "images/banda_sugeridas/testament/testament_souls_of_black_blanca.jpg",
+            "color": "blanco",
+            "previewLabel": "Blanca - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Souls of Black - Tracklist"
+          },
+          {
+            "img": "images/banda_sugeridas/testament/testament sin mangas/testament_souls_of_black_blanca_sin_mangas.jpg",
+            "color": "blanco",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas blanca - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Souls of Black - Tracklist"
+          }
         ],
         "stylePreviews": [
-          { "img": "images/banda_sugeridas/testament/testament sin mangas/testament_souls_of_black_negra_sin_mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas negra - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Souls of Black - Tracklist" }
+          {
+            "img": "images/banda_sugeridas/testament/testament sin mangas/testament_souls_of_black_negra_sin_mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas negra - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Souls of Black - Tracklist"
+          }
         ]
       },
       {
@@ -15749,7 +16025,15 @@
         "designId": "cd-megadeth-hangar-18--p5053",
         "img": "images/singles/hangar_18_single_frente.jpg",
         "name": "Frente",
-        "stylePreviews": [{ "img": "images/remeras sin mangas/megadeth_sin_mangas/HANGAR SINGLE.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Rust in Peace circular" }]
+        "stylePreviews": [
+          {
+            "img": "images/remeras sin mangas/megadeth_sin_mangas/HANGAR SINGLE.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Rust in Peace circular"
+          }
+        ]
       },
       {
         "img": "images/singles/hangar_18_single_dorso.jpg",
@@ -16064,6 +16348,15 @@
       {
         "img": "images/orígenes/dorso_negra.png",
         "name": "Negra â€” Dorso Flyer 1984"
+      },
+      {
+        "img": "images/orígenes/frente_negra_v1.jpg",
+        "name": "Primer arte · 1983 · Negra",
+        "designId": "cd-megadeth-negra-v1--p6022",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 3
       }
     ],
     "desc": "ðŸŽ¸ SKULL SPLITTING METAL ðŸ’€\n\nHace unas horas el Colo mostrÃ³ una de las primeras remeras que diseÃ±Ã³ para Megadeth. 'Fast... Loud... and Rude!' Tomamos ese concepto original y lo llevamos al siguiente nivel con el enfoque de Five Magics Designs.\n\nUn homenaje directo al nacimiento de Megadeth, nada menos que para su despedida. PoÃ©tico. âœï¸\n\nY en el dorso: el flyer original de las primeras fechas de 1984. ðŸ¤¯\n\nLa historia completa, frente y dorso. Don't just wear a shirt, wear the history.\n\nðŸŽ¨ Talles del S al XXL\nâœ¨ ImpresiÃ³n DTG Premium\nðŸ“¦ EnvÃ­o a todo el paÃ­s",
@@ -19121,10 +19414,31 @@
         "name": "Eddie Gaucho Argentino - Versión frente + dorso",
         "color": "negro",
         "colorPreviews": [
-          {"img":"images/iron_maiden/eddie gaucho dobles/eddie gacu hoBLANCA - 4-5 IG DOBLE copia.jpg","color":"blanco","previewLabel":"Frente y dorso","defaultPrintMode":"double","autoSelectBack":"Dorso Buenos Aires 2026"},
-          {"img":"images/iron_maiden/eddie gaucho dobles/EDDIE GAUCHOSIN MANGAS BLANCA DOBLE.jpg","color":"blanco","garmentStyle":"sin_mangas","previewLabel":"Sin mangas - Frente y dorso","defaultPrintMode":"double","autoSelectBack":"Dorso Buenos Aires 2026"}
+          {
+            "img": "images/iron_maiden/eddie gaucho dobles/eddie gacu hoBLANCA - 4-5 IG DOBLE copia.jpg",
+            "color": "blanco",
+            "previewLabel": "Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Buenos Aires 2026"
+          },
+          {
+            "img": "images/iron_maiden/eddie gaucho dobles/EDDIE GAUCHOSIN MANGAS BLANCA DOBLE.jpg",
+            "color": "blanco",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Buenos Aires 2026"
+          }
         ],
-        "stylePreviews": [{"img":"images/iron_maiden/eddie gaucho dobles/EDDIE GAUCHOSIN MANGAS NEGRA DOBLE.jpg","garmentStyle":"sin_mangas","previewLabel":"Sin mangas - Frente y dorso","defaultPrintMode":"double","autoSelectBack":"Dorso Buenos Aires 2026"}],
+        "stylePreviews": [
+          {
+            "img": "images/iron_maiden/eddie gaucho dobles/EDDIE GAUCHOSIN MANGAS NEGRA DOBLE.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Buenos Aires 2026"
+          }
+        ],
         "selectionLabel": "Frente clásico",
         "previewLabel": "Frente y dorso",
         "designId": "cd-iron-maiden-eddie-gaucho-argentino--p7040",
@@ -19839,7 +20153,9 @@
         "img": "images/iron_maiden/eddie_run_for_your_lives_tour/remera_iron_maiden_run_oficial_set_argentina.png",
         "name": "Run For Your Lives World Tour 2026 - Set List Argentina",
         "colorPreviews": [
-          { "img": "images/iron_maiden/remeras blancas maiden/tour RFYL BLANCA-REMERA DOBLE ESTAMPA copia.jpg" }
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/tour RFYL BLANCA-REMERA DOBLE ESTAMPA copia.jpg"
+          }
         ],
         "designId": "iron-maiden-run-for-your-lives-2026-oficial"
       },
@@ -20438,6 +20754,50 @@
         "selectionLabel": "Frente Reign in Blood · 40th Anniversary Tour",
         "defaultPrintMode": "simple",
         "modalOrder": 0
+      },
+      {
+        "img": "images/slayer/dobles/slayer_40_anniversary_frente.jpg.webp",
+        "name": "Reign in Blood · 40th Anniversary",
+        "designId": "cd-slayer-reign-in-blood-40th-anniversary--p7113",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 0,
+        "stylePreviews": [
+          {
+            "img": "images/slayer/frente/slayer reign in blood sin mangas v2.jpg",
+            "garmentStyle": "sin_mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      },
+      {
+        "img": "images/slayer/dobles/slayer 40th anniversary set list arg 2026.webp",
+        "name": "Dorso Reign 40 · Set list completo Argentina 2026",
+        "selectionLabel": "Dorso Reign 40 · Set list completo Argentina 2026",
+        "role": "back",
+        "backTargetDesignId": "cd-slayer-reign-in-blood-40th-anniversary--p7113"
+      },
+      {
+        "img": "images/slayer/dobles/slayer 40th anniversary doble.jpg",
+        "name": "Reign in Blood · 40th Anniversary · Frente y dorso",
+        "designId": "cd-slayer-reign-in-blood-40th-anniversary--p7113",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Reign 40 · Set list completo Argentina 2026",
+        "orderVariantIndex": 0
+      },
+      {
+        "img": "images/slayer/dobles/slayer 40th anniversary doble sin mangas.jpg",
+        "name": "Reign in Blood · 40th Anniversary · Frente y dorso",
+        "designId": "cd-slayer-reign-in-blood-40th-anniversary--p7113",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Reign 40 · Set list completo Argentina 2026",
+        "orderVariantIndex": 0,
+        "garmentStyle": "sin_mangas"
       }
     ],
     "desc": "Slayer Reign In Blood 40th Anniversary 1986-2026 doble estampa frente y dorso.",
@@ -21234,6 +21594,16 @@
         "previewLabel": "Solo frente",
         "defaultPrintMode": "simple",
         "orderVariantIndex": 3
+      },
+      {
+        "img": "images/banda_sugeridas/judas_priest/judas priest painkiller doble.jpg",
+        "name": "Judas Priest - disenos sugeridos · Frente y dorso",
+        "designId": "cd-judas-priest-judas-priest--p5078",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Judas Priest - Logo",
+        "orderVariantIndex": 0
       }
     ],
     "desc": "Seleccion inicial de Judas Priest para sumar al archivo de mas bandas. Formato rapido en remera con estampa frontal.",
@@ -22001,35 +22371,70 @@
         "publicName": "Gods of Violence",
         "designId": "cd-kreator-god-of-violence--p5091",
         "garmentCategory": "Bandas Sugeridas",
-        "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/gods sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/kreator/kreator sin mangas/gods sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-kreator-hate--p5091",
         "img": "images/banda_sugeridas/kreator/remera_kreator_hate.jpg",
         "name": "Kreator Hate - Remera",
         "garmentCategory": "Bandas Sugeridas",
-        "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/hate sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/kreator/kreator sin mangas/hate sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-kreator-krushers--p5091",
         "img": "images/banda_sugeridas/kreator/remera_kreator_krushers.jpg",
         "name": "Kreator Krushers - Remera",
         "garmentCategory": "Bandas Sugeridas",
-        "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/krushers sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/kreator/kreator sin mangas/krushers sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-kreator-krushers-v2--p5091",
         "img": "images/banda_sugeridas/kreator/remera_kreator_krushers_v2.jpg",
         "name": "Kreator Krushers V2 - Remera",
         "garmentCategory": "Bandas Sugeridas",
-        "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/krushers v2 sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/kreator/kreator sin mangas/krushers v2 sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/kreator/remera_kreator_logo.jpg",
         "name": "Kreator Logo - Remera",
         "garmentCategory": "Bandas Sugeridas",
         "designId": "cd-kreator-logo--p5091",
-        "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/logo sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/kreator/kreator sin mangas/logo sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/kreator/remera_kreator_phantom.jpg",
@@ -22037,7 +22442,14 @@
         "publicName": "Phantom Antichrist",
         "designId": "cd-kreator-phantom--p5091",
         "garmentCategory": "Bandas Sugeridas",
-        "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/phantoml sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/kreator/kreator sin mangas/phantoml sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/kreator/remera_kreator_pleasure.jpg",
@@ -22045,7 +22457,14 @@
         "publicName": "Pleasure to Kill",
         "designId": "cd-kreator-pleasure--p5091",
         "garmentCategory": "Bandas Sugeridas",
-        "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/pleasure to kill sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/kreator/kreator sin mangas/pleasure to kill sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/kreator/remera_kreator_pleasure_v2.jpg",
@@ -24669,7 +25088,9 @@
         "img": "images/iron_maiden/iron_maiden_a_matter_doble.png",
         "name": "A Matter of Life and Death - Frente y dorso",
         "colorPreviews": [
-          { "img": "images/iron_maiden/remeras blancas maiden/A MATTER BLANCA-REMERA DOBLE ESTAMPA copia.jpg" }
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/A MATTER BLANCA-REMERA DOBLE ESTAMPA copia.jpg"
+          }
         ],
         "designId": "iron-maiden-a-matter-of-life-and-death",
         "role": "front"
@@ -25131,7 +25552,10 @@
         "img": "images/iron_maiden/9 discos 1 tour/Powerslave (1984).jpg",
         "name": "Powerslave (1984)",
         "colorPreviews": [
-          { "img": "images/iron_maiden/remeras blancas maiden/POWERSLAVE BLANCA-REMERA DOBLE ESTAMPA copia.jpg", "autoSelectBack": "Dorso Powerslave" }
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/POWERSLAVE BLANCA-REMERA DOBLE ESTAMPA copia.jpg",
+            "autoSelectBack": "Dorso Powerslave"
+          }
         ],
         "designId": "iron-maiden-powerslave-1984-run-for-your-lives",
         "role": "front",
@@ -25992,7 +26416,10 @@
         "img": "images/iron_maiden/iron_maiden_eddie_tanguero.jpg",
         "name": "Eddie Tanguero · Frente",
         "colorPreviews": [
-          { "img": "images/iron_maiden/remeras blancas maiden/EDDIE TANGUERO BLANCA-REMERA DOBLE ESTAMPA copia.jpg", "autoSelectBack": "Dorso Eddie Tanguero · Buenos Aires 2026" }
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/EDDIE TANGUERO BLANCA-REMERA DOBLE ESTAMPA copia.jpg",
+            "autoSelectBack": "Dorso Eddie Tanguero · Buenos Aires 2026"
+          }
         ],
         "selectionLabel": "Frente Eddie Tanguero",
         "previewLabel": "Frente solo",
@@ -26436,7 +26863,10 @@
         "img": "images/iron_maiden/remera_iron_maiden_eddie_huracan_frente.jpg",
         "name": "Eddie en Huracán · Frente",
         "colorPreviews": [
-          { "img": "images/iron_maiden/remeras blancas maiden/EDDIE VS HURACAN BLANCA-REMERA DOBLE ESTAMPA copia.jpg", "autoSelectBack": "Dorso Eddie Huracán · Set List Argentina 2026" }
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/EDDIE VS HURACAN BLANCA-REMERA DOBLE ESTAMPA copia.jpg",
+            "autoSelectBack": "Dorso Eddie Huracán · Set List Argentina 2026"
+          }
         ],
         "selectionLabel": "Frente Eddie en Huracán",
         "previewLabel": "Frente solo",
@@ -27440,7 +27870,11 @@
     "album": "Powerslave",
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/9 discos 1 tour/Powerslave_v2.jpg",
     "desc": "Diseño inspirado en Powerslave.",
@@ -27455,14 +27889,28 @@
         "preferredPreview": true
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Powerslave"],
-    "campaigns": ["Run For Your Lives 2026"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Powerslave"
+    ],
+    "campaigns": [
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 88,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "CLÁSICO",
-    "tags": ["Iron Maiden", "Powerslave", "1984", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Powerslave",
+      "1984",
+      "remera"
+    ]
   },
   {
     "id": 7286,
@@ -27475,7 +27923,11 @@
     "album": "Seventh Son of a Seventh Son",
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/singles originales y fmd edition/Iron_Maiden_The Clairvoyant.jpg",
     "desc": "Diseño inspirado en The Clairvoyant.",
@@ -27490,14 +27942,30 @@
         "preferredPreview": true
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Singles de Iron Maiden"],
-    "campaigns": ["Run For Your Lives 2026"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Singles de Iron Maiden"
+    ],
+    "campaigns": [
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 86,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "SINGLE",
-    "tags": ["Iron Maiden", "The Clairvoyant", "Seventh Son of a Seventh Son", "1988", "Single", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "The Clairvoyant",
+      "Seventh Son of a Seventh Son",
+      "1988",
+      "Single",
+      "remera"
+    ]
   },
   {
     "id": 7287,
@@ -27510,7 +27978,11 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/eddie_run_for_your_lives_tour/remera_iron_maiden_run_fmd.jpg",
     "desc": "Edición FMD para Run For Your Lives Argentina 2026.",
@@ -27537,14 +28009,31 @@
         "modalOrder": 2
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Originales FMD", "Tour Argentina 2026"],
-    "campaigns": ["Argentina 2026", "Run For Your Lives 2026"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Originales FMD",
+      "Tour Argentina 2026"
+    ],
+    "campaigns": [
+      "Argentina 2026",
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 94,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Run For Your Lives", "Argentina 2026", "Original FMD", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Run For Your Lives",
+      "Argentina 2026",
+      "Original FMD",
+      "remera"
+    ]
   },
   {
     "id": 7288,
@@ -27557,7 +28046,11 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_eddies_logo.jpg",
     "desc": "Logo de Iron Maiden compuesto por distintas versiones de Eddie.",
@@ -27572,14 +28065,27 @@
         "preferredPreview": true
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Eddies"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Eddies"
+    ],
     "campaigns": [],
     "commercialPriority": 83,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "EDDIES COLLECTION",
-    "tags": ["Iron Maiden", "Eddie", "Logo", "Collection", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Logo",
+      "Collection",
+      "remera"
+    ]
   },
   {
     "id": 7289,
@@ -27592,7 +28098,11 @@
     "album": "Senjutsu",
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_senjutsu_samurai.jpg",
     "desc": "Diseño inspirado en la era Senjutsu.",
@@ -27607,14 +28117,27 @@
         "preferredPreview": true
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Senjutsu"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Senjutsu"
+    ],
     "campaigns": [],
     "commercialPriority": 82,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "SENJUTSU",
-    "tags": ["Iron Maiden", "Senjutsu", "Samurai Eddie", "2021", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Senjutsu",
+      "Samurai Eddie",
+      "2021",
+      "remera"
+    ]
   },
   {
     "id": 7290,
@@ -27627,7 +28150,11 @@
     "album": "A Matter of Life and Death",
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/singles originales y fmd edition/iron_maiden_benjamin_breeg.jpg",
     "desc": "Diseño inspirado en The Reincarnation of Benjamin Breeg.",
@@ -27642,14 +28169,28 @@
         "preferredPreview": true
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Singles de Iron Maiden"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Singles de Iron Maiden"
+    ],
     "campaigns": [],
     "commercialPriority": 84,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "SINGLE",
-    "tags": ["Iron Maiden", "The Reincarnation of Benjamin Breeg", "A Matter of Life and Death", "2006", "Single", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "The Reincarnation of Benjamin Breeg",
+      "A Matter of Life and Death",
+      "2006",
+      "Single",
+      "remera"
+    ]
   },
   {
     "id": 7291,
@@ -27662,7 +28203,11 @@
     "album": "Somewhere in Time",
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/singles originales y fmd edition/iron_maiden_stranger_sepia.jpg",
     "desc": "Diseño sepia inspirado en Stranger in a Strange Land.",
@@ -27677,14 +28222,31 @@
         "preferredPreview": true
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Singles de Iron Maiden"],
-    "campaigns": ["Run For Your Lives 2026"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Singles de Iron Maiden"
+    ],
+    "campaigns": [
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 87,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "SINGLE",
-    "tags": ["Iron Maiden", "Stranger in a Strange Land", "Somewhere in Time", "1986", "Single", "Sepia", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Stranger in a Strange Land",
+      "Somewhere in Time",
+      "1986",
+      "Single",
+      "Sepia",
+      "remera"
+    ]
   },
   {
     "id": 7292,
@@ -27697,27 +28259,46 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/9 discos 1 tour/iron_maiden_v2.jpg",
     "desc": "Eddie clásico en edición amarilla.",
-    "variants": [{
-      "img": "images/iron_maiden/9 discos 1 tour/iron_maiden_v2.jpg",
-      "name": "Eddie clásico · Amarillo",
-      "publicName": "Eddie clásico · Amarillo",
-      "selectionLabel": "Frente Eddie amarillo",
-      "designId": "iron-maiden-eddie-classic-yellow",
-      "role": "front",
-      "preferredPreview": true
-    }],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Eddies"],
+    "variants": [
+      {
+        "img": "images/iron_maiden/9 discos 1 tour/iron_maiden_v2.jpg",
+        "name": "Eddie clásico · Amarillo",
+        "publicName": "Eddie clásico · Amarillo",
+        "selectionLabel": "Frente Eddie amarillo",
+        "designId": "iron-maiden-eddie-classic-yellow",
+        "role": "front",
+        "preferredPreview": true
+      }
+    ],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Eddies"
+    ],
     "campaigns": [],
     "commercialPriority": 82,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "EDDIE CLÁSICO",
-    "tags": ["Iron Maiden", "Eddie", "Eddie clásico", "Amarillo", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Eddie clásico",
+      "Amarillo",
+      "remera"
+    ]
   },
   {
     "id": 7293,
@@ -27730,27 +28311,46 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_run_for_blue.jpg",
     "desc": "Eddie en una edición nocturna azul.",
-    "variants": [{
-      "img": "images/iron_maiden/iron_maiden_run_for_blue.jpg",
-      "name": "Eddie · Noche azul",
-      "publicName": "Eddie · Noche azul",
-      "selectionLabel": "Frente Eddie noche azul",
-      "designId": "iron-maiden-eddie-night-blue",
-      "role": "front",
-      "preferredPreview": true
-    }],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Eddies"],
+    "variants": [
+      {
+        "img": "images/iron_maiden/iron_maiden_run_for_blue.jpg",
+        "name": "Eddie · Noche azul",
+        "publicName": "Eddie · Noche azul",
+        "selectionLabel": "Frente Eddie noche azul",
+        "designId": "iron-maiden-eddie-night-blue",
+        "role": "front",
+        "preferredPreview": true
+      }
+    ],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Eddies"
+    ],
     "campaigns": [],
     "commercialPriority": 82,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "EDDIE",
-    "tags": ["Iron Maiden", "Eddie", "Azul", "Noche", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Azul",
+      "Noche",
+      "remera"
+    ]
   },
   {
     "id": 7294,
@@ -27763,27 +28363,45 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_run_for_eddie_1975.jpg",
     "desc": "Eddie clásico con logo Est. 1975.",
-    "variants": [{
-      "img": "images/iron_maiden/iron_maiden_run_for_eddie_1975.jpg",
-      "name": "Eddie Est. 1975",
-      "publicName": "Eddie Est. 1975",
-      "selectionLabel": "Frente Eddie Est. 1975",
-      "designId": "iron-maiden-eddie-est-1975",
-      "role": "front",
-      "preferredPreview": true
-    }],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Eddies"],
+    "variants": [
+      {
+        "img": "images/iron_maiden/iron_maiden_run_for_eddie_1975.jpg",
+        "name": "Eddie Est. 1975",
+        "publicName": "Eddie Est. 1975",
+        "selectionLabel": "Frente Eddie Est. 1975",
+        "designId": "iron-maiden-eddie-est-1975",
+        "role": "front",
+        "preferredPreview": true
+      }
+    ],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Eddies"
+    ],
     "campaigns": [],
     "commercialPriority": 83,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "EDDIE CLÁSICO",
-    "tags": ["Iron Maiden", "Eddie", "Est. 1975", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Est. 1975",
+      "remera"
+    ]
   },
   {
     "id": 7295,
@@ -27796,27 +28414,46 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_run_for_eddie_1975_v2.jpg",
     "desc": "Eddie clásico con hacha y logo Est. 1975.",
-    "variants": [{
-      "img": "images/iron_maiden/iron_maiden_run_for_eddie_1975_v2.jpg",
-      "name": "Eddie Est. 1975 · Hacha",
-      "publicName": "Eddie Est. 1975 · Hacha",
-      "selectionLabel": "Frente Eddie Est. 1975 con hacha",
-      "designId": "iron-maiden-eddie-est-1975-hacha",
-      "role": "front",
-      "preferredPreview": true
-    }],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Eddies"],
+    "variants": [
+      {
+        "img": "images/iron_maiden/iron_maiden_run_for_eddie_1975_v2.jpg",
+        "name": "Eddie Est. 1975 · Hacha",
+        "publicName": "Eddie Est. 1975 · Hacha",
+        "selectionLabel": "Frente Eddie Est. 1975 con hacha",
+        "designId": "iron-maiden-eddie-est-1975-hacha",
+        "role": "front",
+        "preferredPreview": true
+      }
+    ],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Eddies"
+    ],
     "campaigns": [],
     "commercialPriority": 83,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "EDDIE CLÁSICO",
-    "tags": ["Iron Maiden", "Eddie", "Est. 1975", "Hacha", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Est. 1975",
+      "Hacha",
+      "remera"
+    ]
   },
   {
     "id": 7296,
@@ -27829,27 +28466,45 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_run_for_eddie_sicario.jpg",
     "desc": "Eddie en una edición Chicago Mutant.",
-    "variants": [{
-      "img": "images/iron_maiden/iron_maiden_run_for_eddie_sicario.jpg",
-      "name": "Eddie · Chicago Mutant",
-      "publicName": "Eddie · Chicago Mutant",
-      "selectionLabel": "Frente Eddie Chicago Mutant",
-      "designId": "iron-maiden-eddie-chicago-mutant",
-      "role": "front",
-      "preferredPreview": true
-    }],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Eddies"],
+    "variants": [
+      {
+        "img": "images/iron_maiden/iron_maiden_run_for_eddie_sicario.jpg",
+        "name": "Eddie · Chicago Mutant",
+        "publicName": "Eddie · Chicago Mutant",
+        "selectionLabel": "Frente Eddie Chicago Mutant",
+        "designId": "iron-maiden-eddie-chicago-mutant",
+        "role": "front",
+        "preferredPreview": true
+      }
+    ],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Eddies"
+    ],
     "campaigns": [],
     "commercialPriority": 82,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "EDDIE",
-    "tags": ["Iron Maiden", "Eddie", "Chicago Mutant", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Chicago Mutant",
+      "remera"
+    ]
   },
   {
     "id": 7297,
@@ -27862,27 +28517,48 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/eddie_piloto.jpg",
     "desc": "Eddie y el Ed Force One en pleno vuelo.",
-    "variants": [{
-      "img": "images/iron_maiden/eddie_piloto.jpg",
-      "name": "Eddie Piloto · Ed Force One",
-      "publicName": "Eddie Piloto · Ed Force One",
-      "selectionLabel": "Frente Eddie Piloto",
-      "designId": "iron-maiden-eddie-piloto-ed-force-one",
-      "role": "front",
-      "preferredPreview": true
-    }],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Eddies", "Colección general"],
+    "variants": [
+      {
+        "img": "images/iron_maiden/eddie_piloto.jpg",
+        "name": "Eddie Piloto · Ed Force One",
+        "publicName": "Eddie Piloto · Ed Force One",
+        "selectionLabel": "Frente Eddie Piloto",
+        "designId": "iron-maiden-eddie-piloto-ed-force-one",
+        "role": "front",
+        "preferredPreview": true
+      }
+    ],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Eddies",
+      "Colección general"
+    ],
     "campaigns": [],
     "commercialPriority": 85,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "EDDIE",
-    "tags": ["Iron Maiden", "Eddie", "Ed Force One", "Avión", "Piloto", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Ed Force One",
+      "Avión",
+      "Piloto",
+      "remera"
+    ]
   },
   {
     "id": 7298,
@@ -27895,29 +28571,55 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/eddie_run_for_your_lives_tour/iron_maiden_eddie_argentina.jpg",
     "desc": "Eddie con la camiseta argentina, edición original FMD para Run For Your Lives 2026.",
-    "variants": [{
-      "img": "images/iron_maiden/eddie_run_for_your_lives_tour/iron_maiden_eddie_argentina.jpg",
-      "name": "Eddie Argentina · Selección · Edición FMD",
-      "publicName": "Eddie Argentina · Selección",
-      "selectionLabel": "Frente Eddie Argentina",
-      "designId": "iron-maiden-eddie-argentina-seleccion-fmd",
-      "role": "front",
-      "preferredPreview": true,
-      "fmdBadge": "ORIGINAL FMD",
-      "fmdBadgeDescription": "Diseño original creado por Five Magics Designs."
-    }],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Originales FMD", "Tour Argentina 2026", "Eddies Argentinos"],
-    "campaigns": ["Argentina 2026", "Run For Your Lives 2026"],
+    "variants": [
+      {
+        "img": "images/iron_maiden/eddie_run_for_your_lives_tour/iron_maiden_eddie_argentina.jpg",
+        "name": "Eddie Argentina · Selección · Edición FMD",
+        "publicName": "Eddie Argentina · Selección",
+        "selectionLabel": "Frente Eddie Argentina",
+        "designId": "iron-maiden-eddie-argentina-seleccion-fmd",
+        "role": "front",
+        "preferredPreview": true,
+        "fmdBadge": "ORIGINAL FMD",
+        "fmdBadgeDescription": "Diseño original creado por Five Magics Designs."
+      }
+    ],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Originales FMD",
+      "Tour Argentina 2026",
+      "Eddies Argentinos"
+    ],
+    "campaigns": [
+      "Argentina 2026",
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 96,
     "visibilityTier": "featured",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Eddie", "Argentina", "Selección Argentina", "Run For Your Lives", "Original FMD", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Argentina",
+      "Selección Argentina",
+      "Run For Your Lives",
+      "Original FMD",
+      "remera"
+    ]
   },
   {
     "id": 7305,
@@ -27931,7 +28633,11 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "double",
     "catalogStartingPrice": 38000,
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_eddie_argentina_doble_estampa.jpg",
     "desc": "Eddie Argentina, edición original FMD inspirada en Buenos Aires 2026.",
@@ -27940,8 +28646,15 @@
         "img": "images/iron_maiden/iron_maiden_eddie_argentina_frente.jpg",
         "name": "Eddie Argentina · Estadio Huracán · Frente",
         "colorPreviews": [
-          { "img": "images/iron_maiden/remeras blancas maiden/iron_maiden_eddie_argentina_blanca_doble.jpg", "autoSelectBack": "Dorso Afiche · Set List Argentina 2026" },
-          { "img": "images/iron_maiden/remeras blancas maiden/ART FLAYER NUEVO.jpg", "previewLabel": "Blanca · Otra presentación", "autoSelectBack": "Dorso Afiche · Set List Argentina 2026" }
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/iron_maiden_eddie_argentina_blanca_doble.jpg",
+            "autoSelectBack": "Dorso Afiche · Set List Argentina 2026"
+          },
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/ART FLAYER NUEVO.jpg",
+            "previewLabel": "Blanca · Otra presentación",
+            "autoSelectBack": "Dorso Afiche · Set List Argentina 2026"
+          }
         ],
         "publicName": "Eddie Argentina · Estadio Huracán",
         "selectionLabel": "Frente Eddie Argentina · Estadio Huracán",
@@ -28019,14 +28732,33 @@
         "autoSelectBack": "Dorso Eddie Argentina · Estadio Huracán"
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Originales FMD", "Tour Argentina 2026"],
-    "campaigns": ["Argentina 2026", "Run For Your Lives 2026"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Originales FMD",
+      "Tour Argentina 2026"
+    ],
+    "campaigns": [
+      "Argentina 2026",
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 94,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Eddie Argentina", "Estadio Huracán", "Buenos Aires 2026", "Run For Your Lives", "Original FMD", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie Argentina",
+      "Estadio Huracán",
+      "Buenos Aires 2026",
+      "Run For Your Lives",
+      "Original FMD",
+      "remera"
+    ]
   },
   {
     "id": 7299,
@@ -28040,7 +28772,11 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "double",
     "catalogStartingPrice": 38000,
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_eddie_gaucho_tempestad.jpg",
     "desc": "Eddie Gaucho Tempestad, capitulo final de la saga Eddies Argentinos creada por Five Magics Designs.",
@@ -28049,7 +28785,10 @@
         "img": "images/iron_maiden/iron_maiden_eddie_gaucho_tempestad.jpg",
         "name": "Eddie Gaucho Tempestad - Frente",
         "colorPreviews": [
-          { "img": "images/iron_maiden/remeras blancas maiden/EDDIE BOLEADORAS BLANCA-REMERA DOBLE ESTAMPA copia.jpg", "autoSelectBack": "Dorso Eddie Gaucho Tempestad" }
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/EDDIE BOLEADORAS BLANCA-REMERA DOBLE ESTAMPA copia.jpg",
+            "autoSelectBack": "Dorso Eddie Gaucho Tempestad"
+          }
         ],
         "selectionLabel": "Frente Eddie Gaucho Tempestad",
         "previewLabel": "Frente solo",
@@ -28088,14 +28827,34 @@
         "publicName": "Eddie Gaucho Tempestad"
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Original FMD", "Eddies Argentinos", "Edicion Argentina"],
-    "campaigns": ["Argentina 2026", "Run For Your Lives 2026"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Original FMD",
+      "Eddies Argentinos",
+      "Edicion Argentina"
+    ],
+    "campaigns": [
+      "Argentina 2026",
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 100,
     "visibilityTier": "featured",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Eddie Gaucho Tempestad", "Original FMD", "Eddies Argentinos", "Argentina 2026", "Run For Your Lives", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie Gaucho Tempestad",
+      "Original FMD",
+      "Eddies Argentinos",
+      "Argentina 2026",
+      "Run For Your Lives",
+      "remera"
+    ]
   },
   {
     "id": 7304,
@@ -28109,7 +28868,11 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "double",
     "catalogStartingPrice": 38000,
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/eddie_jinetes_del_apocalipsis_fmd_frente.jpg",
     "desc": "Los 4 Jinetes del Apocalipsis, edición original FMD para la colección Eddies Argentinos de Run For Your Lives 2026.",
@@ -28118,7 +28881,10 @@
         "img": "images/iron_maiden/eddie_jinetes_del_apocalipsis_fmd_frente.jpg",
         "name": "Eddie · Los 4 Jinetes del Apocalipsis · Frente",
         "colorPreviews": [
-          { "img": "images/iron_maiden/remeras blancas maiden/4-jinetes-BLANCA-REMERA DOBLE ESTAMPA copia.jpg", "autoSelectBack": "Dorso Los 4 Jinetes del Apocalipsis · Buenos Aires 2026" }
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/4-jinetes-BLANCA-REMERA DOBLE ESTAMPA copia.jpg",
+            "autoSelectBack": "Dorso Los 4 Jinetes del Apocalipsis · Buenos Aires 2026"
+          }
         ],
         "publicName": "Eddie · Los 4 Jinetes del Apocalipsis",
         "selectionLabel": "Frente Los 4 Jinetes del Apocalipsis",
@@ -28171,14 +28937,35 @@
         "autoSelectBack": "Dorso Los 4 Jinetes del Apocalipsis"
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Original FMD", "Eddies Argentinos", "Edicion Argentina"],
-    "campaigns": ["Argentina 2026", "Run For Your Lives 2026"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Original FMD",
+      "Eddies Argentinos",
+      "Edicion Argentina"
+    ],
+    "campaigns": [
+      "Argentina 2026",
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 99,
     "visibilityTier": "featured",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Eddie", "Los 4 Jinetes del Apocalipsis", "Original FMD", "Eddies Argentinos", "Argentina 2026", "Run For Your Lives", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Los 4 Jinetes del Apocalipsis",
+      "Original FMD",
+      "Eddies Argentinos",
+      "Argentina 2026",
+      "Run For Your Lives",
+      "remera"
+    ]
   },
   {
     "id": 7313,
@@ -28192,7 +28979,11 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "double",
     "catalogStartingPrice": 38000,
-    "catalogGarments": ["remera", "hoodie", "buzo_cuello_redondo"],
+    "catalogGarments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/remera_iron_maiden_fear_helloween_frente.jpg",
     "desc": "Fear of the Dark en una edición original FMD de estética Halloween, disponible con estampa frontal o frente y dorso.",
@@ -28237,14 +29028,31 @@
         "fmdBadge": "ORIGINAL FMD"
       }
     ],
-    "garments": ["remera", "hoodie", "buzo_cuello_redondo"],
-    "collections": ["Archivo Maiden", "Original FMD", "Singles + Canciones"],
-    "campaigns": ["Run For Your Lives 2026"],
+    "garments": [
+      "remera",
+      "hoodie",
+      "buzo_cuello_redondo"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Original FMD",
+      "Singles + Canciones"
+    ],
+    "campaigns": [
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 68,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Fear of the Dark", "Halloween Edition", "Original FMD", "Run For Your Lives", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Fear of the Dark",
+      "Halloween Edition",
+      "Original FMD",
+      "Run For Your Lives",
+      "remera"
+    ]
   },
   {
     "id": 7300,
@@ -28259,7 +29067,9 @@
     "defaultPrintMode": "frontal",
     "catalogStartingPrice": 38000,
     "usesShownComposition": true,
-    "catalogGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_eddie_soldado.jpg",
     "desc": "Eddie Libertador · Cruce de los Andes, edición original FMD con sombrero y bandera argentina para Run For Your Lives 2026.",
@@ -28268,7 +29078,10 @@
         "img": "images/iron_maiden/iron_maiden_eddie_soldado.jpg",
         "name": "Eddie Libertador · Frente",
         "colorPreviews": [
-          { "img": "images/iron_maiden/remeras blancas maiden/LIBERTADOR BLANCA-REMERA DOBLE ESTAMPA copia.jpg", "autoSelectBack": "Dorso Eddie Libertador · Cruce de los Andes" }
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/LIBERTADOR BLANCA-REMERA DOBLE ESTAMPA copia.jpg",
+            "autoSelectBack": "Dorso Eddie Libertador · Cruce de los Andes"
+          }
         ],
         "publicName": "Eddie Libertador · Cruce de los Andes",
         "selectionLabel": "Frente solo",
@@ -28311,14 +29124,32 @@
         "fmdBadgeDescription": "Interpretación fantástica creada por Five Magics Designs para la colección Argentina 2026."
       }
     ],
-    "garments": ["remera"],
-    "collections": ["Archivo Maiden", "Original FMD", "Eddies Argentinos", "Edición Argentina"],
-    "campaigns": ["Argentina 2026", "Run For Your Lives 2026"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Original FMD",
+      "Eddies Argentinos",
+      "Edición Argentina"
+    ],
+    "campaigns": [
+      "Argentina 2026",
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 88,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Eddie Libertador", "Original FMD", "Eddies Argentinos", "Argentina 2026", "Run For Your Lives", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie Libertador",
+      "Original FMD",
+      "Eddies Argentinos",
+      "Argentina 2026",
+      "Run For Your Lives",
+      "remera"
+    ]
   },
   {
     "id": 7303,
@@ -28332,7 +29163,9 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "catalogStartingPrice": 38000,
-    "catalogGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_eddie_soldado_v2.jpg",
     "desc": "Eddie Libertador Cordillera, edición original FMD inspirada en el cruce de los Andes para Run For Your Lives 2026.",
@@ -28350,16 +29183,53 @@
         "defaultPrintMode": "simple",
         "fmdBadge": "ORIGINAL FMD",
         "fmdBadgeDescription": "Diseño original creado por Five Magics Designs para la colección Argentina 2026."
+      },
+      {
+        "img": "images/iron_maiden/iron_maiden_eddie_soldado_v2_doble.png",
+        "name": "Dorso Eddie Libertador · Run For Your Lives",
+        "selectionLabel": "Dorso Eddie Libertador · Run For Your Lives",
+        "role": "back",
+        "backTargetDesignId": "iron-maiden-eddie-libertador-cordillera-original-fmd"
+      },
+      {
+        "img": "images/iron_maiden/iron_maiden_eddie_soldado_v2_doble.png",
+        "name": "Eddie Libertador · Cordillera · Original FMD · Frente y dorso",
+        "designId": "iron-maiden-eddie-libertador-cordillera-original-fmd",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Eddie Libertador · Run For Your Lives",
+        "orderVariantIndex": 0
       }
     ],
-    "garments": ["remera"],
-    "collections": ["Archivo Maiden", "Original FMD", "Eddies Argentinos", "Edición Argentina"],
-    "campaigns": ["Argentina 2026", "Run For Your Lives 2026"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Original FMD",
+      "Eddies Argentinos",
+      "Edición Argentina"
+    ],
+    "campaigns": [
+      "Argentina 2026",
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 87,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Eddie Libertador", "Cordillera", "Cruce de los Andes", "Original FMD", "Eddies Argentinos", "Argentina 2026", "Run For Your Lives", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie Libertador",
+      "Cordillera",
+      "Cruce de los Andes",
+      "Original FMD",
+      "Eddies Argentinos",
+      "Argentina 2026",
+      "Run For Your Lives",
+      "remera"
+    ]
   },
   {
     "id": 7301,
@@ -28372,7 +29242,9 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/eddie_maiden_live_1983.jpg",
     "desc": "Iron Maiden en vivo, con Eddie sobre el escenario en una edición de colección.",
@@ -28386,14 +29258,26 @@
         "preferredPreview": true
       }
     ],
-    "garments": ["remera"],
-    "collections": ["Archivo Maiden", "Eddies", "Colección general"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Eddies",
+      "Colección general"
+    ],
     "campaigns": [],
     "commercialPriority": 84,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "EDDIE",
-    "tags": ["Iron Maiden", "Eddie", "Live 1983", "Concierto", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Live 1983",
+      "Concierto",
+      "remera"
+    ]
   },
   {
     "id": 7302,
@@ -28406,7 +29290,9 @@
     "album": null,
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
-    "catalogGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_eddie_reaper.jpg",
     "desc": "Eddie Reaper, diseño original FMD para la colección Run For Your Lives.",
@@ -28422,14 +29308,28 @@
         "fmdBadgeDescription": "Diseño original creado por Five Magics Designs para Run For Your Lives."
       }
     ],
-    "garments": ["remera"],
-    "collections": ["Archivo Maiden", "Original FMD", "Tour Argentina 2026"],
-    "campaigns": ["Run For Your Lives 2026"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Original FMD",
+      "Tour Argentina 2026"
+    ],
+    "campaigns": [
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 87,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Eddie Reaper", "Original FMD", "Run For Your Lives", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie Reaper",
+      "Original FMD",
+      "Run For Your Lives",
+      "remera"
+    ]
   },
   {
     "id": 7306,
@@ -28443,7 +29343,9 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "catalogStartingPrice": 38000,
-    "catalogGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_clairvoyant_fmd_.jpg",
     "desc": "The Clairvoyant en una edición original FMD inspirada en Seventh Son of a Seventh Son.",
@@ -28460,14 +29362,30 @@
         "fmdBadgeDescription": "Diseño original creado por Five Magics Designs."
       }
     ],
-    "garments": ["remera"],
-    "collections": ["Archivo Maiden", "Original FMD", "Singles + Canciones"],
-    "campaigns": ["Run For Your Lives 2026"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Original FMD",
+      "Singles + Canciones"
+    ],
+    "campaigns": [
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 82,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "The Clairvoyant", "Seventh Son of a Seventh Son", "1988", "Single", "Original FMD", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "The Clairvoyant",
+      "Seventh Son of a Seventh Son",
+      "1988",
+      "Single",
+      "Original FMD",
+      "remera"
+    ]
   },
   {
     "id": 7307,
@@ -28481,7 +29399,9 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "frontal",
     "catalogStartingPrice": 38000,
-    "catalogGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron_maiden_eddie_frente.jpg",
     "desc": "Eddie en llamas en una edición original FMD.",
@@ -28498,14 +29418,25 @@
         "fmdBadgeDescription": "Diseño original creado por Five Magics Designs."
       }
     ],
-    "garments": ["remera"],
-    "collections": ["Archivo Maiden", "Original FMD"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Original FMD"
+    ],
     "campaigns": [],
     "commercialPriority": 80,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Eddie", "Eddie en Llamas", "Original FMD", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Eddie",
+      "Eddie en Llamas",
+      "Original FMD",
+      "remera"
+    ]
   },
   {
     "designId": "cd-rammstein-mutter--p7309",
@@ -28517,15 +29448,28 @@
     "img": "images/banda_sugeridas/rammstein/mutter.jpg",
     "desc": "Rammstein · Mutter (2001).",
     "band": "Rammstein",
-    "universe": ["Modern Metal"],
+    "universe": [
+      "Modern Metal"
+    ],
     "album": "Mutter",
-    "garments": ["remera"],
-    "collections": ["Rammstein Archive"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Rammstein Archive"
+    ],
     "campaigns": [],
     "commercialPriority": 82,
     "visibilityTier": "featured",
     "legacyCategory": "Bandas Sugeridas",
-    "tags": ["Rammstein", "Mutter", "2001", "Industrial Metal", "remera", "Rammstein Archive"]
+    "tags": [
+      "Rammstein",
+      "Mutter",
+      "2001",
+      "Industrial Metal",
+      "remera",
+      "Rammstein Archive"
+    ]
   },
   {
     "designId": "cd-rammstein-logo--p7310",
@@ -28537,15 +29481,27 @@
     "img": "images/banda_sugeridas/rammstein/rammstein logo.jpg",
     "desc": "Rammstein · Logo clasico.",
     "band": "Rammstein",
-    "universe": ["Modern Metal"],
+    "universe": [
+      "Modern Metal"
+    ],
     "album": null,
-    "garments": ["remera"],
-    "collections": ["Rammstein Archive"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Rammstein Archive"
+    ],
     "campaigns": [],
     "commercialPriority": 80,
     "visibilityTier": "featured",
     "legacyCategory": "Bandas Sugeridas",
-    "tags": ["Rammstein", "Logo", "Industrial Metal", "remera", "Rammstein Archive"]
+    "tags": [
+      "Rammstein",
+      "Logo",
+      "Industrial Metal",
+      "remera",
+      "Rammstein Archive"
+    ]
   },
   {
     "designId": "cd-rammstein-sehnsucht--p7311",
@@ -28557,15 +29513,28 @@
     "img": "images/banda_sugeridas/rammstein/setin.jpg",
     "desc": "Rammstein · Sehnsucht (1997).",
     "band": "Rammstein",
-    "universe": ["Modern Metal"],
+    "universe": [
+      "Modern Metal"
+    ],
     "album": "Sehnsucht",
-    "garments": ["remera"],
-    "collections": ["Rammstein Archive"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Rammstein Archive"
+    ],
     "campaigns": [],
     "commercialPriority": 82,
     "visibilityTier": "featured",
     "legacyCategory": "Bandas Sugeridas",
-    "tags": ["Rammstein", "Sehnsucht", "1997", "Industrial Metal", "remera", "Rammstein Archive"]
+    "tags": [
+      "Rammstein",
+      "Sehnsucht",
+      "1997",
+      "Industrial Metal",
+      "remera",
+      "Rammstein Archive"
+    ]
   },
   {
     "id": 7312,
@@ -28580,7 +29549,9 @@
     "defaultPrintMode": "simple",
     "carouselPreviewOnly": true,
     "catalogStartingPrice": 40000,
-    "catalogGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron maiden fmd edition/IRON FMD.jpg",
     "desc": "Diseño conmemorativo original FMD de las dos noches de Iron Maiden en el Estadio Huracán.",
@@ -28626,7 +29597,10 @@
         "img": "images/iron_maiden/iron maiden fmd edition/IRON FMD.jpg",
         "name": "IRON MAIDEN - RUN FOR ARGENTINA • 50 YEARS · Frente",
         "colorPreviews": [
-          { "img": "images/iron_maiden/remeras blancas maiden/DOBLE ESTAMPA.jpg", "autoSelectBack": "Dorso Eddie · Set List Argentina 2026" }
+          {
+            "img": "images/iron_maiden/remeras blancas maiden/DOBLE ESTAMPA.jpg",
+            "autoSelectBack": "Dorso Eddie · Set List Argentina 2026"
+          }
         ],
         "publicName": "IRON MAIDEN - RUN FOR ARGENTINA • 50 YEARS",
         "selectionLabel": "Frente RUN FOR ARGENTINA • 50 YEARS",
@@ -28693,16 +29667,44 @@
         "defaultPrintMode": "double",
         "autoSelectBack": "Dorso Eddie · Set List Argentina 2026",
         "modalOrder": 3
+      },
+      {
+        "img": "images/iron_maiden/iron maiden fmd edition/iron maiden fmd aniversario argentina 2026 blanca.jpg",
+        "name": "IRON MAIDEN - RUN FOR ARGENTINA • 50 YEARS · Frente y dorso",
+        "designId": "iron-maiden-buenos-aires-2026-aniversario-fmd",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Eddie · Set List Argentina 2026",
+        "orderVariantIndex": 0
       }
     ],
-    "garments": ["remera"],
-    "collections": ["Archivo Maiden", "Original FMD", "Tour Argentina 2026"],
-    "campaigns": ["Run For Your Lives 2026", "Argentina 2026"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Original FMD",
+      "Tour Argentina 2026"
+    ],
+    "campaigns": [
+      "Run For Your Lives 2026",
+      "Argentina 2026"
+    ],
     "commercialPriority": 110,
     "visibilityTier": "featured",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Run For Argentina", "50 Years", "Buenos Aires 2026", "Edición Aniversario", "Original FMD", "Run For Your Lives", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Run For Argentina",
+      "50 Years",
+      "Buenos Aires 2026",
+      "Edición Aniversario",
+      "Original FMD",
+      "Run For Your Lives",
+      "remera"
+    ]
   },
   {
     "id": 7308,
@@ -28787,12 +29789,24 @@
         "featuredBack": true
       }
     ],
-    "garments": ["remera"],
-    "collections": ["Dorsos disponibles"],
-    "campaigns": ["Run For Your Lives 2026"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Dorsos disponibles"
+    ],
+    "campaigns": [
+      "Run For Your Lives 2026"
+    ],
     "visibilityTier": "catalog",
     "legacyCategory": "Dorsales",
-    "tags": ["Iron Maiden", "Dorso", "Set List", "Argentina 2026", "Run For Your Lives"]
+    "tags": [
+      "Iron Maiden",
+      "Dorso",
+      "Set List",
+      "Argentina 2026",
+      "Run For Your Lives"
+    ]
   },
   {
     "id": 7315,
@@ -28806,7 +29820,9 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "catalogStartingPrice": 38000,
-    "catalogGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
     "isNew": true,
     "img": "images/iron_maiden/iron maiden - fear of the dark/FOTD FRENTE.jpg",
     "desc": "Fear of the Dark en una edición especial FMD de Halloween, con frente, dorsos conmemorativos y opciones de doble estampa.",
@@ -28875,14 +29891,30 @@
         "fmdBadge": "ORIGINAL FMD"
       }
     ],
-    "garments": ["remera"],
-    "collections": ["Archivo Maiden", "Original FMD", "Singles + Canciones"],
-    "campaigns": ["Run For Your Lives 2026"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Original FMD",
+      "Singles + Canciones"
+    ],
+    "campaigns": [
+      "Run For Your Lives 2026"
+    ],
     "commercialPriority": 88,
     "visibilityTier": "catalog",
     "legacyCategory": "Iron Maiden",
     "fmdBadge": "ORIGINAL FMD",
-    "tags": ["Iron Maiden", "Fear of the Dark", "Halloween", "Buenos Aires 2026", "Original FMD", "Run For Your Lives", "remera"]
+    "tags": [
+      "Iron Maiden",
+      "Fear of the Dark",
+      "Halloween",
+      "Buenos Aires 2026",
+      "Original FMD",
+      "Run For Your Lives",
+      "remera"
+    ]
   },
   {
     "id": 7316,
@@ -29148,7 +30180,9 @@
     "usesShownComposition": false,
     "defaultPrintMode": "simple",
     "isNew": true,
-    "garments": ["remera"],
+    "garments": [
+      "remera"
+    ],
     "variants": [
       {
         "img": "images/slayer/frente/slayer_christ_illusion_frente.jpg",
@@ -29171,7 +30205,9 @@
     "usesShownComposition": false,
     "defaultPrintMode": "simple",
     "isNew": true,
-    "garments": ["remera"],
+    "garments": [
+      "remera"
+    ],
     "variants": [
       {
         "img": "images/slayer/frente/slayer_kerry_king_frente.jpg",
@@ -29195,7 +30231,9 @@
     "defaultPrintMode": "double",
     "catalogPriceText": "Frente y dorso $45.000",
     "isNew": true,
-    "garments": ["remera"],
+    "garments": [
+      "remera"
+    ],
     "variants": [
       {
         "img": "images/slayer/dobles/remera_3_cruces_doble.jpg",
@@ -29910,14 +30948,27 @@
     "tipoPrecio": "simple",
     "defaultPrintMode": "double",
     "catalogStartingPrice": 38000,
-    "catalogGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
     "img": "images/iron_maiden/iron maiden - fear of the dark/iron_maiden_fear_set_list_argentina_2026.jpg",
     "desc": "Logo de Run For Your Lives al frente y dorso Fear of the Dark con Bruce Dickinson y el set list de Buenos Aires 2026.",
     "visibilityTier": "catalog",
     "commercialPriority": 88,
-    "garments": ["remera"],
-    "collections": ["Archivo Maiden", "Run For Your Lives 2026"],
-    "tags": ["Iron Maiden", "Fear of the Dark", "Run For Your Lives", "Set List", "Buenos Aires 2026"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Archivo Maiden",
+      "Run For Your Lives 2026"
+    ],
+    "tags": [
+      "Iron Maiden",
+      "Fear of the Dark",
+      "Run For Your Lives",
+      "Set List",
+      "Buenos Aires 2026"
+    ],
     "isNew": true,
     "variants": [
       {
@@ -30269,9 +31320,17 @@
     "defaultPrintMode": "simple",
     "img": "images/banda_sugeridas/testament/testament_para_bellum.jpg",
     "desc": "Para Bellum · Testament. Disponible a pedido.",
-    "garments": ["remera"],
-    "collections": ["Testament Archive"],
-    "tags": ["Testament", "Para Bellum", "Thrash Metal"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Testament Archive"
+    ],
+    "tags": [
+      "Testament",
+      "Para Bellum",
+      "Thrash Metal"
+    ],
     "isNew": true,
     "variants": [
       {
@@ -30298,9 +31357,17 @@
     "usesShownComposition": true,
     "img": "images/banda_sugeridas/testament/testament_brootherhood_of_the_snake_doble.jpg",
     "desc": "Brotherhood of the Snake · Testament. Disponible a pedido.",
-    "garments": ["remera"],
-    "collections": ["Testament Archive"],
-    "tags": ["Testament", "Brotherhood of the Snake", "Thrash Metal"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Testament Archive"
+    ],
+    "tags": [
+      "Testament",
+      "Brotherhood of the Snake",
+      "Thrash Metal"
+    ],
     "isNew": true,
     "variants": [
       {
@@ -30312,7 +31379,15 @@
         "color": "negro",
         "defaultPrintMode": "double",
         "autoSelectBack": "Dorso Brotherhood of the Snake",
-        "stylePreviews": [{ "img": "images/banda_sugeridas/testament/testament sin mangas/testament_brootherhood_of_the_snake_sin_mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Brotherhood of the Snake" }]
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/testament/testament sin mangas/testament_brootherhood_of_the_snake_sin_mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Brotherhood of the Snake"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/testament/testament_brootherhood_of_the_snake_doble.jpg",
@@ -30337,19 +31412,36 @@
     "defaultPrintMode": "simple",
     "img": "images/banda_sugeridas/testament/testament_practice.jpg",
     "desc": "Practice What You Preach · Testament. Disponible a pedido.",
-    "garments": ["remera"],
-    "collections": ["Testament Archive"],
-    "tags": ["Testament", "Practice What You Preach", "Thrash Metal"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Testament Archive"
+    ],
+    "tags": [
+      "Testament",
+      "Practice What You Preach",
+      "Thrash Metal"
+    ],
     "isNew": true,
-    "variants": [{
-      "img": "images/banda_sugeridas/testament/testament_practice.jpg",
-      "name": "Practice What You Preach",
-      "selectionLabel": "Frente Practice What You Preach",
-      "role": "front",
-      "color": "negro",
-      "defaultPrintMode": "simple",
-      "stylePreviews": [{ "img": "images/banda_sugeridas/testament/testament sin mangas/practice what your preach sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
-    }]
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/testament/testament_practice.jpg",
+        "name": "Practice What You Preach",
+        "selectionLabel": "Frente Practice What You Preach",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/testament/testament sin mangas/practice what your preach sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 7350,
@@ -30364,26 +31456,45 @@
     "defaultPrintMode": "simple",
     "img": "images/banda_sugeridas/testament/testament_the_gathering.jpg",
     "desc": "The Gathering · Testament. Disponible a pedido.",
-    "garments": ["remera"],
-    "collections": ["Testament Archive"],
-    "tags": ["Testament", "The Gathering", "Thrash Metal"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Testament Archive"
+    ],
+    "tags": [
+      "Testament",
+      "The Gathering",
+      "Thrash Metal"
+    ],
     "isNew": true,
-    "variants": [{
-      "img": "images/banda_sugeridas/testament/testament_the_gathering.jpg",
-      "name": "The Gathering",
-      "selectionLabel": "Frente The Gathering",
-      "role": "front",
-      "color": "negro",
-      "defaultPrintMode": "simple",
-      "stylePreviews": [{ "img": "images/banda_sugeridas/testament/testament sin mangas/the gathering sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
-    }]
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/testament/testament_the_gathering.jpg",
+        "name": "The Gathering",
+        "selectionLabel": "Frente The Gathering",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/testament/testament sin mangas/the gathering sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 7351,
     "visibilityTier": "featured",
     "commercialPriority": 140,
     "designId": "megadeth-hangar-18-outbreak-vaccination",
-    "collectionIds": ["rust"],
+    "collectionIds": [
+      "rust"
+    ],
     "name": "Hangar 18 · Outbreak: Vaccination of the Nations",
     "band": "Megadeth",
     "category": "Tour",
@@ -30392,9 +31503,20 @@
     "defaultPrintMode": "double",
     "img": "images/tours/Outbreak Vaccination of the Nations/HANGAR FRENTE 4_5 MOCK OFICIAL.jpg",
     "desc": "Hangar 18 · Outbreak: Vaccination of the Nations. Disponible solo frente o frente y dorso.",
-    "garments": ["remera"],
-    "collections": ["Megadeth Archive", "Tour Archive"],
-    "tags": ["Megadeth", "Hangar 18", "Outbreak", "Vaccination of the Nations", "Tour"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Megadeth Archive",
+      "Tour Archive"
+    ],
+    "tags": [
+      "Megadeth",
+      "Hangar 18",
+      "Outbreak",
+      "Vaccination of the Nations",
+      "Tour"
+    ],
     "isNew": true,
     "variants": [
       {
@@ -30406,10 +31528,28 @@
         "defaultPrintMode": "simple",
         "preferredPreview": true,
         "colorPreviews": [
-          { "img": "images/tours/Outbreak Vaccination of the Nations/HANGAR FRENTE 4_5 MOCK OFICIAL_BLANCA.jpg", "color": "blanco", "previewLabel": "Blanca - Solo frente", "defaultPrintMode": "simple" },
-          { "img": "images/tours/Outbreak Vaccination of the Nations/Hangar 18 frente sin mangas_blanca.jpg", "color": "blanco", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas blanca - Solo frente", "defaultPrintMode": "simple" }
+          {
+            "img": "images/tours/Outbreak Vaccination of the Nations/HANGAR FRENTE 4_5 MOCK OFICIAL_BLANCA.jpg",
+            "color": "blanco",
+            "previewLabel": "Blanca - Solo frente",
+            "defaultPrintMode": "simple"
+          },
+          {
+            "img": "images/tours/Outbreak Vaccination of the Nations/Hangar 18 frente sin mangas_blanca.jpg",
+            "color": "blanco",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas blanca - Solo frente",
+            "defaultPrintMode": "simple"
+          }
         ],
-        "stylePreviews": [{ "img": "images/tours/Outbreak Vaccination of the Nations/Hangar 18 frente sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
+        "stylePreviews": [
+          {
+            "img": "images/tours/Outbreak Vaccination of the Nations/Hangar 18 frente sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/tours/Outbreak Vaccination of the Nations/HANGARDORSO  4_5 MOCK OFICIAL.jpg",
@@ -30428,12 +31568,37 @@
         "autoSelectBack": "Dorso Outbreak: Vaccination of the Nations",
         "previewLabel": "Frente y dorso",
         "colorPreviews": [
-          { "img": "images/tours/Outbreak Vaccination of the Nations/h18BLANCA-REMERA DOBLE ESTAMPA copia.jpg", "color": "blanco", "previewLabel": "Blanca - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Outbreak: Vaccination of the Nations" },
-          { "img": "images/tours/Outbreak Vaccination of the Nations/H18BLANCAS DOBLES.jpg", "color": "blanco", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas blanca - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Outbreak: Vaccination of the Nations" }
+          {
+            "img": "images/tours/Outbreak Vaccination of the Nations/h18BLANCA-REMERA DOBLE ESTAMPA copia.jpg",
+            "color": "blanco",
+            "previewLabel": "Blanca - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Outbreak: Vaccination of the Nations"
+          },
+          {
+            "img": "images/tours/Outbreak Vaccination of the Nations/H18BLANCAS DOBLES.jpg",
+            "color": "blanco",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas blanca - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Outbreak: Vaccination of the Nations"
+          }
         ],
         "stylePreviews": [
-          { "img": "images/tours/Outbreak Vaccination of the Nations/Hangar 18 frente y dorso sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso", "defaultPrintMode": "double", "autoSelectBack": "Dorso Outbreak: Vaccination of the Nations" },
-          { "img": "images/remeras sin mangas/megadeth_sin_mangas/-RIP H18.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Frente y dorso Formación 1990", "defaultPrintMode": "double", "autoSelectBack": "Dorso Rust in Peace - Formación 1990" }
+          {
+            "img": "images/tours/Outbreak Vaccination of the Nations/Hangar 18 frente y dorso sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Outbreak: Vaccination of the Nations"
+          },
+          {
+            "img": "images/remeras sin mangas/megadeth_sin_mangas/-RIP H18.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Frente y dorso Formación 1990",
+            "defaultPrintMode": "double",
+            "autoSelectBack": "Dorso Rust in Peace - Formación 1990"
+          }
         ]
       },
       {
@@ -30458,18 +31623,35 @@
     "tipoPrecio": "simple",
     "img": "images/banda_sugeridas/kreator/kreator coma of souls.jpg",
     "desc": "Coma of Souls · Kreator. Disponible a pedido.",
-    "garments": ["remera"],
-    "collections": ["Kreator Archive"],
-    "tags": ["Kreator", "Coma of Souls", "Thrash Metal"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Kreator Archive"
+    ],
+    "tags": [
+      "Kreator",
+      "Coma of Souls",
+      "Thrash Metal"
+    ],
     "isNew": true,
-    "variants": [{
-      "img": "images/banda_sugeridas/kreator/kreator coma of souls.jpg",
-      "name": "Coma of Souls",
-      "role": "front",
-      "color": "negro",
-      "defaultPrintMode": "simple",
-      "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/kreator coma of souls.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
-    }]
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/kreator/kreator coma of souls.jpg",
+        "name": "Coma of Souls",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/kreator/kreator sin mangas/kreator coma of souls.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 7353,
@@ -30483,11 +31665,27 @@
     "tipoPrecio": "simple",
     "img": "images/banda_sugeridas/kreator/kreator_enemy_of_god.jpg",
     "desc": "Enemy of God · Kreator. Disponible a pedido.",
-    "garments": ["remera"],
-    "collections": ["Kreator Archive"],
-    "tags": ["Kreator", "Enemy of God", "Thrash Metal"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Kreator Archive"
+    ],
+    "tags": [
+      "Kreator",
+      "Enemy of God",
+      "Thrash Metal"
+    ],
     "isNew": true,
-    "variants": [{ "img": "images/banda_sugeridas/kreator/kreator_enemy_of_god.jpg", "name": "Enemy of God", "role": "front", "color": "negro", "defaultPrintMode": "simple" }]
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/kreator/kreator_enemy_of_god.jpg",
+        "name": "Enemy of God",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
   },
   {
     "id": 7354,
@@ -30501,9 +31699,17 @@
     "tipoPrecio": "doble",
     "img": "images/banda_sugeridas/kreator/kreator_extreme_aggression.jpg",
     "desc": "Extreme Aggression · Kreator. Frente y dorso o solo frente.",
-    "garments": ["remera"],
-    "collections": ["Kreator Archive"],
-    "tags": ["Kreator", "Extreme Aggression", "Thrash Metal"],
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Kreator Archive"
+    ],
+    "tags": [
+      "Kreator",
+      "Extreme Aggression",
+      "Thrash Metal"
+    ],
     "isNew": true,
     "variants": [
       {
@@ -30513,7 +31719,14 @@
         "color": "negro",
         "defaultPrintMode": "double",
         "preferredPreview": true,
-        "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/extreme sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/kreator/kreator sin mangas/extreme sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
       }
     ]
   },
@@ -30529,18 +31742,37 @@
     "tipoPrecio": "simple",
     "img": "images/banda_sugeridas/kreator/violent clasica.jpg",
     "desc": "Violent Revolution · Kreator en remera sin mangas. Disponible a pedido.",
-    "garments": ["remera", "sin_mangas"],
-    "collections": ["Kreator Archive"],
-    "tags": ["Kreator", "Violent Revolution", "Thrash Metal", "sin mangas"],
+    "garments": [
+      "remera",
+      "sin_mangas"
+    ],
+    "collections": [
+      "Kreator Archive"
+    ],
+    "tags": [
+      "Kreator",
+      "Violent Revolution",
+      "Thrash Metal",
+      "sin mangas"
+    ],
     "isNew": true,
-    "variants": [{
-      "img": "images/banda_sugeridas/kreator/violent clasica.jpg",
-      "name": "Violent Revolution",
-      "role": "front",
-      "color": "negro",
-      "defaultPrintMode": "simple",
-      "stylePreviews": [{ "img": "images/banda_sugeridas/kreator/kreator sin mangas/violent sin mangas.jpg", "garmentStyle": "sin_mangas", "previewLabel": "Sin mangas - Solo frente", "defaultPrintMode": "simple" }]
-    }]
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/kreator/violent clasica.jpg",
+        "name": "Violent Revolution",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/kreator/kreator sin mangas/violent sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "previewLabel": "Sin mangas - Solo frente",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
+    ]
   },
   {
     "id": 7356,
@@ -30727,7 +31959,9 @@
     "tipoPrecio": "doble",
     "name": "Vic Nuclear - Emblema",
     "designId": "megadeth-vic-nuclear-emblema",
-    "garments": ["remera"],
+    "garments": [
+      "remera"
+    ],
     "img": "images/remeras sin mangas/megadeth_sin_mangas/NUCLEAR EMB.jpg",
     "variants": [
       {
@@ -30927,7 +32161,9 @@
     "defaultPrintMode": "simple",
     "isNew": true,
     "visibilityTier": "catalog",
-    "garments": ["remera"],
+    "garments": [
+      "remera"
+    ],
     "img": "images/metallica/cliff_burton_kill_em_all.jpg"
   },
   {
@@ -30940,7 +32176,9 @@
     "defaultPrintMode": "simple",
     "isNew": true,
     "visibilityTier": "catalog",
-    "garments": ["remera"],
+    "garments": [
+      "remera"
+    ],
     "img": "images/banda_sugeridas/primal_fear/primal fear im alive.jpg"
   },
   {
@@ -31246,8 +32484,12 @@
   {
     "id": 7375,
     "visibilityTier": "catalog",
-    "catalogGarments": ["remera"],
-    "availableGarments": ["remera"],
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
     "band": "Hermetica",
     "category": "Bandas Sugeridas",
     "name": "V8 / Hermética · El metal nunca muere",
@@ -31545,7 +32787,16 @@
         "role": "front",
         "color": "negro",
         "defaultPrintMode": "double",
-        "autoSelectBack": "Dorso Víctimas · Logo blanco y tracklist"
+        "autoSelectBack": "Dorso Víctimas · Logo blanco y tracklist",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/sin mangas/dobles/negras/hermetica victimas logo blanco doble sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "defaultPrintMode": "double",
+            "previewLabel": "Sin mangas · Frente y dorso",
+            "autoSelectBack": "Dorso Víctimas · Logo blanco y tracklist"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/hermetica/dorsos/dorso victimas logo blanco tracklist.jpg",
@@ -31938,6 +33189,285 @@
       "Argentina 2026",
       "Movistar Arena",
       "Reign in Blood"
+    ]
+  },
+  {
+    "id": 7388,
+    "category": "Bandas Sugeridas",
+    "band": "Deftones",
+    "name": "Diamond Eyes",
+    "designId": "deftones-diamond-eyes",
+    "designSlug": "deftones-diamond-eyes",
+    "img": "images/banda_sugeridas/deftones/deftones diemond eyes frente.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "garments": [
+      "remera"
+    ],
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "visibilityTier": "catalog",
+    "isNew": true,
+    "album": "Diamond Eyes",
+    "tags": [
+      "Deftones",
+      "Diamond Eyes"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/deftones/deftones diemond eyes frente.jpg",
+        "name": "Diamond Eyes",
+        "designId": "deftones-diamond-eyes",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7389,
+    "category": "Bandas Sugeridas",
+    "band": "O’Connor",
+    "name": "Logo y calavera",
+    "designId": "oconnor-logo-calavera",
+    "designSlug": "oconnor-logo-calavera",
+    "img": "images/banda_sugeridas/oconnor/oconnor_doble_estampa.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "garments": [
+      "remera"
+    ],
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "visibilityTier": "catalog",
+    "isNew": true,
+    "album": null,
+    "tags": [
+      "O’Connor",
+      "Logo y calavera"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/oconnor/oconnor_doble_estampa.jpg",
+        "name": "Logo y calavera",
+        "designId": "oconnor-logo-calavera",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso O’Connor · Logo"
+      },
+      {
+        "img": "images/banda_sugeridas/oconnor/oconnor_doble_estampa.jpg",
+        "name": "Dorso O’Connor · Logo",
+        "selectionLabel": "Dorso O’Connor · Logo",
+        "role": "back",
+        "backTargetDesignId": "oconnor-logo-calavera"
+      },
+      {
+        "img": "images/banda_sugeridas/oconnor/oconnor_argentina_doble_estampa.png",
+        "name": "Logo y calavera",
+        "designId": "oconnor-logo-calavera",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso O’Connor · Argentina"
+      },
+      {
+        "img": "images/banda_sugeridas/oconnor/oconnor_argentina_doble_estampa.png",
+        "name": "Dorso O’Connor · Argentina",
+        "selectionLabel": "Dorso O’Connor · Argentina",
+        "role": "back",
+        "backTargetDesignId": "oconnor-logo-calavera"
+      }
+    ]
+  },
+  {
+    "id": 7390,
+    "category": "Bandas Sugeridas",
+    "band": "Pearl Jam",
+    "name": "Do the Evolution",
+    "designId": "pearl-jam-do-the-evolution",
+    "designSlug": "pearl-jam-do-the-evolution",
+    "img": "images/banda_sugeridas/pearl jam/pearl_jam_do_the_evolution_doble.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "garments": [
+      "remera"
+    ],
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "visibilityTier": "catalog",
+    "isNew": true,
+    "album": null,
+    "tags": [
+      "Pearl Jam",
+      "Do the Evolution"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/pearl jam/pearl_jam_do_the_evolution_doble.jpg",
+        "name": "Do the Evolution",
+        "designId": "pearl-jam-do-the-evolution",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Do the Evolution"
+      },
+      {
+        "img": "images/banda_sugeridas/pearl jam/pearl_jam_do_the_evolution_doble.jpg",
+        "name": "Dorso Do the Evolution",
+        "selectionLabel": "Dorso Do the Evolution",
+        "role": "back",
+        "backTargetDesignId": "pearl-jam-do-the-evolution"
+      }
+    ]
+  },
+  {
+    "id": 7391,
+    "category": "Bandas Sugeridas",
+    "band": "Radiohead",
+    "name": "OK Computer",
+    "designId": "radiohead-ok-computer",
+    "designSlug": "radiohead-ok-computer",
+    "img": "images/banda_sugeridas/radiohead/radiohead ok cumputer frente.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "garments": [
+      "remera"
+    ],
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "visibilityTier": "catalog",
+    "isNew": true,
+    "album": "OK Computer",
+    "tags": [
+      "Radiohead",
+      "OK Computer"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/radiohead/radiohead ok cumputer frente.jpg",
+        "name": "OK Computer",
+        "designId": "radiohead-ok-computer",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/radiohead/radiohead ok cumputer doble.jpg",
+        "name": "OK Computer",
+        "designId": "radiohead-ok-computer",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso OK Computer · Tracklist",
+        "orderVariantIndex": 0
+      },
+      {
+        "img": "images/banda_sugeridas/radiohead/radiohead ok cumputer doble.jpg",
+        "name": "Dorso OK Computer · Tracklist",
+        "selectionLabel": "Dorso OK Computer · Tracklist",
+        "role": "back",
+        "backTargetDesignId": "radiohead-ok-computer"
+      }
+    ]
+  },
+  {
+    "id": 7392,
+    "category": "Bandas Sugeridas",
+    "band": "Saxon",
+    "name": "Heavy Metal Thunder",
+    "designId": "saxon-heavy-metal-thunder",
+    "designSlug": "saxon-heavy-metal-thunder",
+    "img": "images/banda_sugeridas/saxon/saxon - heavy metal thunder - frente.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "garments": [
+      "remera"
+    ],
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "visibilityTier": "catalog",
+    "isNew": true,
+    "album": null,
+    "tags": [
+      "Saxon",
+      "Heavy Metal Thunder"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/saxon/saxon - heavy metal thunder - frente.jpg",
+        "name": "Heavy Metal Thunder",
+        "designId": "saxon-heavy-metal-thunder",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7393,
+    "category": "Bandas Sugeridas",
+    "band": "Megadeth",
+    "name": "Contaminated · Mr. Nice Guy",
+    "designId": "megadeth-contaminated-mr-nice-guy",
+    "designSlug": "megadeth-contaminated-mr-nice-guy",
+    "img": "images/singles/megadeth contaminated nuclear mr nice guy doble.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "garments": [
+      "remera"
+    ],
+    "catalogGarments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "visibilityTier": "catalog",
+    "isNew": true,
+    "album": null,
+    "tags": [
+      "Megadeth",
+      "Contaminated · Mr. Nice Guy"
+    ],
+    "variants": [
+      {
+        "img": "images/singles/megadeth contaminated nuclear mr nice guy doble.jpg",
+        "name": "Contaminated · Mr. Nice Guy",
+        "designId": "megadeth-contaminated-mr-nice-guy",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Contaminated · Mr. Nice Guy"
+      },
+      {
+        "img": "images/singles/megadeth contaminated nuclear mr nice guy doble.jpg",
+        "name": "Dorso Contaminated · Mr. Nice Guy",
+        "selectionLabel": "Dorso Contaminated · Mr. Nice Guy",
+        "role": "back",
+        "backTargetDesignId": "megadeth-contaminated-mr-nice-guy"
+      }
     ]
   }
 ]

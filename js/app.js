@@ -4397,6 +4397,11 @@ function repairSavedCartDesignReferences() {
         const design = catalogDesignById.get(item.designId);
         if (!design) return;
         const refs = getCatalogDesignFrontRefs(design).filter(ref => ref.role === 'front');
+        if (item.frontImage?.includes('/show_2026_verticales/remera_helloween_18_keeper_I_')) {
+            const name = item.frontImage.split('/').pop().replace(/\.webp$/, '');
+            const moved = refs.find(ref => ref.image.split('/').pop().replace(/\.webp$/, '') === name);
+            if (moved) { item.frontImage = moved.image;changed = true; }
+        }
         const matches = item.frontImage ? refs.filter(ref => isSameAssetPath(ref.image, item.frontImage)) : [];
         const sources = new Set(matches.map(ref => `${ref.productId}:${ref.orderVariantIndex ?? ref.variantIndex}`));
         const ref = (sources.size === 1 ? matches[0] : null) || refs.find(ref => Number(ref.productId) === Number(item.id)
