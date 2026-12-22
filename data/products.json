@@ -32685,6 +32685,17 @@
         "role": "back",
         "color": "blanco",
         "backTargetDesignId": "hermetica-acido-argentino-original-logo-blanco"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/hermetica acido argentino logo blanco doble.jpg",
+        "name": "Ácido Argentino · Original · Frente y dorso / Logo blanco",
+        "publicName": "Ácido Argentino · Original / Logo blanco",
+        "designId": "hermetica-acido-argentino-original-logo-blanco",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Hermética · Logo blanco",
+        "orderVariantIndex": 0
       }
     ]
   },
