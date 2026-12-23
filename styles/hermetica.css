@@ -133,3 +133,11 @@ body[data-band="Hermetica"] .hermetica-trilogy-detail { margin:0; padding:8px 10
 [data-trilogy-link] .trilogy-link-totals > strong { display:block; }
 
 [data-trilogy-link].hermetica-trilogy { scroll-margin-top:80px; }
+
+body[data-band="Hermetica"] .hermetica-iorio-feature { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; max-width:680px; margin:16px auto 0; }
+body[data-band="Hermetica"] .hermetica-iorio-feature .hermetica-trilogy-card img { max-height:340px; }
+body[data-band="Hermetica"] .hermetica-iorio-feature .hermetica-trilogy-copy strong { min-height:0; }
+@media(max-width:700px) {
+    body[data-band="Hermetica"] .hermetica-iorio-feature { gap:8px; }
+    body[data-band="Hermetica"] .hermetica-iorio-feature .hermetica-trilogy-copy strong { font-size:.9rem; }
+}

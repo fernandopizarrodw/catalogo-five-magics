@@ -12,7 +12,7 @@
         {key:'acido', title:'Ácido Argentino · 1991', primary:'hermetica-acido-argentino-original-logo-blanco', ids:['hermetica-acido-argentino','hermetica-acido-argentino-original-logo-blanco','hermetica-acido-argentino-logo-argentino'], labels:['Logo acero','Original · Logo blanco','Logo argentino']},
         {key:'victimas', title:'Víctimas del Vaciamiento · 1994', primary:'hermetica-victimas-del-vaciamiento', ids:['hermetica-victimas-del-vaciamiento','hermetica-victimas-logo-blanco'], labels:['Logo rojo','Logo blanco']}
     ];
-    const featuredIds = new Set(['hermetica-1989', ...families.flatMap(f=>f.ids)]);
+    const featuredIds = new Set(['hermetica-v8-el-metal-nunca-muere', 'hermetica-1989', ...families.flatMap(f=>f.ids)]);
     const familyFor = id => families.find(f=>f.ids.includes(id));
     const isDouble = ref => /double|doble/.test(ref.defaultPrintMode || '');
     const garment = ref => ref.garmentStyle === 'sin_mangas' ? 'sin_mangas' : ref.garment;
