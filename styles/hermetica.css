@@ -145,3 +145,16 @@ body[data-band="Hermetica"] .hermetica-iorio-feature .hermetica-trilogy-copy str
     body[data-band="Hermetica"] .hermetica-iorio-feature { gap:8px; }
     body[data-band="Hermetica"] .hermetica-iorio-feature .hermetica-trilogy-copy strong { font-size:.9rem; }
 }
+
+body[data-band="Hermetica"] .hermetica-workshop { width:min(1180px,calc(100% - 32px)); margin:0 auto 28px; }
+body[data-band="Hermetica"] .hermetica-workshop h2 { margin:0 0 5px; color:#eee; font:1.6rem 'Bebas Neue',sans-serif; }
+body[data-band="Hermetica"] .hermetica-workshop > p { margin:0 0 14px; color:#aaa; font-size:.9rem; }
+body[data-band="Hermetica"] .hermetica-workshop-gallery { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+body[data-band="Hermetica"] .hermetica-workshop-photo { min-width:0; padding:0; overflow:hidden; border:1px solid #333; border-radius:10px; background:#111; color:#ddd; text-align:left; cursor:zoom-in; }
+body[data-band="Hermetica"] .hermetica-workshop-photo img { display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:contain; }
+body[data-band="Hermetica"] .hermetica-workshop-photo span { display:block; padding:10px; font:500 .85rem Oswald,sans-serif; }
+body[data-band="Hermetica"] .hermetica-workshop-photo:focus-visible { outline:2px solid var(--magic-green); outline-offset:2px; }
+@media(max-width:700px) {
+    body[data-band="Hermetica"] .hermetica-workshop-gallery { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
+    body[data-band="Hermetica"] .hermetica-workshop-photo { flex:0 0 65%; scroll-snap-align:start; }
+}
