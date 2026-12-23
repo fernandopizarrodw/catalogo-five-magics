@@ -7,7 +7,7 @@
     const labels = {all:'TODOS', black:'NEGRAS', sleeveless:'SIN MANGAS', white:'BLANCAS', double:'DOBLES', hoodie:'HOODIES', buzo:'BUZOS'};
     let mode = ({sin_mangas:'sleeveless', hoodie:'hoodie', buzo_cuello_redondo:'buzo'})[bandLandingGarment] || 'all';
     let thumbnails = {};
-    let browsingAll = false;
+    let browsingAll = true;
     const families = [
         {key:'acido', title:'Ácido Argentino · 1991', primary:'hermetica-acido-argentino-original-logo-blanco', ids:['hermetica-acido-argentino','hermetica-acido-argentino-original-logo-blanco','hermetica-acido-argentino-logo-argentino'], labels:['Logo acero','Original · Logo blanco','Logo argentino']},
         {key:'victimas', title:'Víctimas del Vaciamiento · 1994', primary:'hermetica-victimas-del-vaciamiento', ids:['hermetica-victimas-del-vaciamiento','hermetica-victimas-logo-blanco'], labels:['Logo rojo','Logo blanco']}
@@ -18,7 +18,7 @@
     const garment = ref => ref.garmentStyle === 'sin_mangas' ? 'sin_mangas' : ref.garment;
     const matches = ref => {
         if (ref.role !== 'front') return false;
-        if (mode === 'all' && browsingAll) return true;
+        if (mode === 'all' && browsingAll) return ref.garment === 'remera';
         if (mode === 'sleeveless') return garment(ref) === 'sin_mangas';
         if (mode === 'hoodie' || mode === 'buzo') return ref.garment === (mode === 'buzo' ? 'buzo_cuello_redondo' : 'hoodie');
         if (ref.garment !== 'remera') return false;
