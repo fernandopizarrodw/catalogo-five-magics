@@ -135,7 +135,11 @@ body[data-band="Hermetica"] .hermetica-trilogy-detail { margin:0; padding:8px 10
 [data-trilogy-link].hermetica-trilogy { scroll-margin-top:80px; }
 
 body[data-band="Hermetica"] .hermetica-iorio-feature { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; max-width:680px; margin:16px auto 0; }
-body[data-band="Hermetica"] .hermetica-iorio-feature .hermetica-trilogy-card img { max-height:340px; }
+body[data-band="Hermetica"] .hermetica-iorio-feature .hermetica-iorio-image { display:block; aspect-ratio:1080/1220; overflow:hidden; }
+body[data-band="Hermetica"] .hermetica-iorio-feature .hermetica-iorio-image img { width:100%; height:100%; max-height:none; aspect-ratio:auto; object-fit:cover; object-position:center bottom; }
+body[data-band="Hermetica"] .hermetica-commercial-hero .hermetica-iorio-title { max-width:760px; font-size:clamp(2rem,4.5vw,3.8rem); line-height:1.05; }
+body[data-band="Hermetica"] .hermetica-commercial-hero .hermetica-iorio-description { max-width:650px; color:#aaa; font-size:.93rem; }
+body[data-band="Hermetica"] .hermetica-commercial-hero .hermetica-iorio-motto { color:#ccc; font:600 .85rem Oswald,sans-serif; letter-spacing:.08em; }
 body[data-band="Hermetica"] .hermetica-iorio-feature .hermetica-trilogy-copy strong { min-height:0; }
 @media(max-width:700px) {
     body[data-band="Hermetica"] .hermetica-iorio-feature { gap:8px; }
