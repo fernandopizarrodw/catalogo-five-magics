@@ -32549,6 +32549,44 @@
             "defaultPrintMode": "simple"
           }
         ]
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/v8 hermetica doble dorso v8 luchando por el metal.jpg",
+        "name": "El metal nunca muere · Frente y dorso V8 · negro",
+        "publicName": "V8 / Hermética · El metal nunca muere",
+        "designId": "hermetica-v8-el-metal-nunca-muere",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso V8 · Luchando por el Metal · Prenda negra",
+        "orderVariantIndex": 0
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/v8 hermetica doble dorso v8 luchando por el metal.jpg",
+        "name": "Dorso V8 · Luchando por el Metal · Prenda negra",
+        "selectionLabel": "Dorso V8 · Luchando por el Metal · Prenda negra",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "hermetica-v8-el-metal-nunca-muere"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/dobles/blancas/v8 hermetica doble dorso v8 luchando por el metal.jpg",
+        "name": "El metal nunca muere · Frente y dorso V8 · blanco",
+        "publicName": "V8 / Hermética · El metal nunca muere",
+        "designId": "hermetica-v8-el-metal-nunca-muere",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso V8 · Luchando por el Metal · Prenda blanca",
+        "orderVariantIndex": 1
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/dobles/blancas/v8 hermetica doble dorso v8 luchando por el metal.jpg",
+        "name": "Dorso V8 · Luchando por el Metal · Prenda blanca",
+        "selectionLabel": "Dorso V8 · Luchando por el Metal · Prenda blanca",
+        "role": "back",
+        "color": "blanco",
+        "backTargetDesignId": "hermetica-v8-el-metal-nunca-muere"
       }
     ]
   },
