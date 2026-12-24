@@ -8158,6 +8158,7 @@ function renderBandSleevelessShowcase(designs) {
     const canShow = band && !currentSearch && !bandLandingOuterwear && currentGarmentFilter !== 'abrigo';
     const sleeveDesigns = canShow ? catalogDesigns.filter(design => (
         (isBandLandingMode() ? isCatalogDesignInScope(design) : normalizeText(design.band) === normalizeText(band))
+        && (BAND_LANDING_BAND !== 'Ricardo Iorio' || normalizeText(design.band) === normalizeText(BAND_LANDING_BAND))
         && getCatalogDesignSleevelessPreview(design)
     )) : [];
     if (!sleeveDesigns.length) {
@@ -8192,7 +8193,7 @@ function renderBandSleevelessShowcase(designs) {
             </button>
         </article>`;
     }).join('')}</div>`}
-    <button type="button" class="catalog-quick-filter" data-band-sleeveless-browse onclick="selectCatalogBandGarment('${isSleeveless ? '' : 'sin_mangas'}')">${isSleeveless ? 'VER TODA LA COLECCI&Oacute;N' : `VER TODAS LAS SIN MANGAS (${sleeveDesigns.length})`}</button>`;
+    <button type="button" class="catalog-quick-filter" data-band-sleeveless-browse onclick="selectCatalogBandGarment('${isSleeveless ? '' : 'sin_mangas'}')">${isSleeveless ? 'VER TODA LA COLECCI&Oacute;N' : BAND_LANDING_BAND === 'Ricardo Iorio' ? 'VER SIN MANGAS DE TODA LA COLECCI&Oacute;N' : `VER TODAS LAS SIN MANGAS (${sleeveDesigns.length})`}</button>`;
 }
 
 function getCatalogDesignSearchText(design) {
