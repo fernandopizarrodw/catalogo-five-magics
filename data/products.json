@@ -33620,6 +33620,9 @@
         "autoSelectBack": "Dorso Unas estrofas más · La verdad y la razón",
         "orderVariantIndex": 0
       }
-    ]
+    ],
+    "typographicBack": {
+      "enabled": true
+    }
   }
 ]

@@ -665,6 +665,7 @@ let catalogHistoricalBacks = [];
 let currentCatalogDesign = null;
 let selectedCatalogBackRef = null;
 let pendingCatalogBackRef = null;
+let selectedTypographicBack = null;
 let selectedCatalogBackDeferred = false;
 let selectedCatalogFrontRef = null;
 let selectedAge = 'adulto';
@@ -2938,6 +2939,7 @@ function selectCatalogDesignPreviewForGarment(modalGarment) {
         backIndex: selectedBackIndex,
         catalogBackRef: selectedCatalogBackRef,
         catalogBackDeferred: selectedCatalogBackDeferred,
+        typographicBack: selectedTypographicBack ? {...selectedTypographicBack} : null,
         dorsoChips: new Set(selectedDorsoChips),
         backs: new Set(selectedBacks),
         customBack: document.getElementById('dorsoCustomInput')?.value || ''
@@ -3042,6 +3044,7 @@ function selectCatalogDesignPreviewForGarment(modalGarment) {
         )) || selectedCatalogBackRef;
     }
     selectedCatalogBackDeferred = preservedSelection.catalogBackDeferred;
+    selectedTypographicBack = preservedSelection.typographicBack;
     selectedDorsoChips = preservedSelection.dorsoChips;
     selectedBacks = preservedSelection.backs;
     const dorsoInput = document.getElementById('dorsoCustomInput');
@@ -3313,7 +3316,7 @@ function updateModalOrderSummary() {
         if (document.getElementById('modalPurchaseFlow')) {
             const rows = [['Prenda', parts[0]], ['Color', parts[3]], ['Talle', selectedSize || 'Por elegir'], ['Estampa', parts[1]]];
             if (selectedPrintMode === 'double') {
-                rows.push([!selectedCatalogBackRef && selectedDorsoChips.size ? 'Idea de dorso' : 'Dorso', selectedCatalogBackRef?.selectionLabel || selectedCatalogBackRef?.label
+                rows.push([!selectedCatalogBackRef && selectedDorsoChips.size ? 'Idea de dorso' : 'Dorso', selectedTypographicBack ? 'Tu frase · Aprobación antes de producir' : selectedCatalogBackRef?.selectionLabel || selectedCatalogBackRef?.label
                     || (selectedDorsoChips.size ? `${Array.from(selectedDorsoChips).join(' + ')} · A confirmar` : '')
                     || (usesBandLandingShownComposition() ? 'Como se muestra en el mock' : 'A definir por WhatsApp')]);
             }
@@ -3422,6 +3425,7 @@ function validateModalSelectionsBeforeWhatsapp() {
     const availableTypes = getAvailableModalGarmentTypes();
     const garmentType = getSelectedModalGarmentType();
     const checks = [
+        {valid:!selectedTypographicBack || Boolean(selectedTypographicBack.text.trim()),group:'dorsoVariantsSection',message:'Escribí la frase que querés en el dorso.'},
         {
             valid: availableTypes.includes(garmentType),
             group: 'modalGarmentGroup',
@@ -3543,6 +3547,7 @@ function selectPrintMode(mode) {
     if (selectedPrintMode === 'simple') {
         selectedBackIndex = -1;
         selectedCatalogBackRef = null;
+        selectedTypographicBack = null;
         selectedCatalogBackDeferred = false;
         selectedDorsoChips.clear();
         selectedBacks.clear();
@@ -3730,6 +3735,7 @@ class CartSystem {
             isCustom: Boolean(options.isCustom),
             designId: options.designId || '',
             customizationText: options.customizationText || '',
+            typographicBack: forceDouble && options.typographicBack ? {...options.typographicBack} : null,
             publicGarmentLabel: options.publicGarmentLabel || '',
             priceOverride: options.priceOverride || null,
             garment: options.garment || '',
@@ -5390,6 +5396,45 @@ function previewCatalogDesignBack(productId, variantIndex) {
 
 window.previewCatalogDesignBack = previewCatalogDesignBack;
 
+// Opt-in typography option, reusable through product.typographicBack.enabled.
+function typographicBackEnabled() {
+    return Boolean(currentCatalogDesign?.sourceProductIds?.some(id => db.find(p => p.id === id)?.typographicBack?.enabled));
+}
+function escapeTypographicText(value) {
+    return String(value || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function selectTypographicBack() {
+    if (!typographicBackEnabled()) return;
+    selectedTypographicBack = selectedTypographicBack || {text:'', emphasis:''};
+    selectedCatalogBackRef = null;
+    selectedCatalogBackDeferred = true;
+    selectedBackIndex = -1;
+    selectedPrintMode = 'double';
+    selectedDorsoChips.clear();
+    const legacy = document.getElementById('dorsoCustomInput'); if (legacy) legacy.value = '';
+    renderDorsoSelector();updateModalPrices();updateDobleWaLink();
+    document.getElementById('typographicBackText')?.focus();
+}
+function updateTypographicBackText(field, value) {
+    if (!selectedTypographicBack || !['text','emphasis'].includes(field)) return;
+    selectedTypographicBack[field] = value;
+    clearSelectionError('dorsoVariantsSection');
+    updateModalOrderSummary();
+}
+function renderTypographicBackOption() {
+    if (!typographicBackEnabled()) return '';
+    const selected = Boolean(selectedTypographicBack);
+    return `<div class="typographic-back-option">
+        <button type="button" class="catalog-design-dorso-help" data-typographic-back aria-pressed="${selected}" onclick="selectTypographicBack()">Personalizá tu frase</button>
+        ${selected ? `<label for="typographicBackText">Tu frase, estrofa o título<textarea id="typographicBackText" rows="4" maxlength="2000" oninput="updateTypographicBackText('text',this.value)" placeholder="Escribí el texto que querés en el dorso">${escapeTypographicText(selectedTypographicBack.text)}</textarea></label>
+        <label for="typographicBackEmphasis">Palabras para destacar (opcional)<input id="typographicBackEmphasis" type="text" maxlength="200" value="${escapeTypographicText(selectedTypographicBack.emphasis)}" oninput="updateTypographicBackText('emphasis',this.value)"></label>
+        <p>Mismo precio de doble estampa. FMD realizará la composición tipográfica y te enviará el diseño para tu aprobación antes de producir.</p>` : ''}
+    </div>`;
+}
+function typographicBackOrderLines(back) {
+    return back?.text ? ['Frase para el dorso: '+back.text, ...(back.emphasis ? ['Palabras para destacar: '+back.emphasis] : []), 'Composición tipográfica FMD: diseño a aprobar antes de producir.'] : [];
+}
+
 function selectCatalogDesignBack(productId, variantIndex) {
     const choice = getCatalogDesignBackChoices().find(ref => (
         Number(ref.productId) === Number(productId) && Number(ref.variantIndex) === Number(variantIndex)
@@ -5400,6 +5445,7 @@ function selectCatalogDesignBack(productId, variantIndex) {
         && Number(selectedCatalogBackRef.variantIndex) === Number(choice.variantIndex);
     selectedCatalogBackRef = isSame ? null : choice;
     if (BAND_LANDING_BAND === 'Slayer') trackCatalogEvent('back_select', { ...getModalAnalyticsContext(), back_code: selectedCatalogBackRef ? `${productId}:${variantIndex}` : 'none' });
+    selectedTypographicBack = null;
     selectedCatalogBackDeferred = false;
     selectedBackIndex = -1;
     if (selectedCatalogBackRef) selectedPrintMode = 'double';
@@ -5416,6 +5462,7 @@ window.selectCatalogDesignBack = selectCatalogDesignBack;
 
 function deferCatalogDesignBack() {
     if (!currentCatalogDesign) return;
+    selectedTypographicBack = null;
     selectedCatalogBackRef = null;
     selectedCatalogBackDeferred = true;
     selectedBackIndex = -1;
@@ -5500,6 +5547,7 @@ function renderDorsoSelector() {
             <div class="catalog-design-dorso-heading"><b>${compactSuggestions ? 'DORSOS PARA ESTE DISE&Ntilde;O' : '2. ELEG&Iacute; EL DORSO'}</b><span>Toc&aacute; el dorso que te guste para elegirlo. Pod&eacute;s ampliarlo con VER DORSO GRANDE.</span></div>
             <label class="catalog-design-dorso-search"><span>BUSCAR DORSO</span><input type="search" placeholder="Buscar dorso por nombre" oninput="filterCatalogDesignBacks(this.value)" autocomplete="off"></label>
             ${recommended.length ? `<div class="catalog-design-dorso-recommended"><p><b>${isEddieGaucho || hasTourRecommendation ? 'DORSO RECOMENDADO' : 'RECOMENDADOS PARA ESTE DISE&Ntilde;O'}</b><span>${isEddieGaucho ? 'La opci&oacute;n Buenos Aires 2026 completa este dise&ntilde;o.' : hasTourRecommendation ? 'Opciones pensadas para completar los dise&ntilde;os del tour.' : 'Opciones creadas para combinar con este frente.'}</span></p><div>${recommended.map(renderChoice).join('')}</div></div>` : ''}
+            ${renderTypographicBackOption()}
             ${commemorative.length && !compactSuggestions ? `<div class="catalog-design-dorso-recommended catalog-design-dorso-commemorative"><p><b>DORSOS CONMEMORATIVOS · ARGENTINA 2026</b><span>Combinables con este frente.</span></p><div>${commemorative.map(renderChoice).join('')}</div></div>` : ''}
             ${historical.length ? (collapseHistoricalBacks
                 ? `<details class="catalog-design-dorso-all"><summary>${recommended.length ? `VER OTROS DORSOS DE ${currentCatalogDesign.band.toUpperCase()}` : `VER DORSOS DISPONIBLES DE ${currentCatalogDesign.band.toUpperCase()}`} <span>${historical.length}</span></summary><div>${historical.map(renderChoice).join('')}</div></details>`
@@ -5511,7 +5559,7 @@ function renderDorsoSelector() {
         if (summarySection) {
             const summaryText = document.getElementById('dorsoSelectionText');
             summarySection.style.display = selectedCatalogBackRef || selectedCatalogBackDeferred ? 'block' : 'none';
-            if (summaryText) summaryText.textContent = selectedCatalogBackRef?.label || (selectedCatalogBackDeferred ? 'A definir por WhatsApp' : '');
+            if (summaryText) summaryText.textContent = selectedTypographicBack ? 'Tu frase · Aprobación antes de producir' : selectedCatalogBackRef?.label || (selectedCatalogBackDeferred ? 'A definir por WhatsApp' : '');
         }
         return;
     }
@@ -5863,6 +5911,7 @@ function getModalPurchaseProblem(throughStep) {
         if (!selectedColor) return { step: 2, group: 'colorGroup', message: 'Elegí el color de la prenda para continuar.' };
         if (!selectedSize) return { step: 2, group: 'sizeGroup', message: 'Elegí el talle para continuar. Podés consultar la tabla de medidas.' };
     }
+    if (throughStep >= 3 && selectedTypographicBack && !selectedTypographicBack.text.trim()) return {step:3,group:'dorsoVariantsSection',message:'Escribí la frase que querés en el dorso.'};
     if (throughStep >= 3 && selectedPrintMode === 'double' && !usesBandLandingShownComposition()
         && getCatalogDesignBackChoices().length && !selectedCatalogBackRef && !selectedCatalogBackDeferred && !selectedDorsoChips.size) {
         return { step: 3, group: 'dorsoVariantsSection', message: 'Elegí un dorso o marcá que preferís definirlo por WhatsApp.' };
@@ -6564,6 +6613,7 @@ function openCatalogDesign(designId, initialGarment = '', entrySource = 'catalog
         : null;
     if (pendingBack) {
         selectedCatalogBackRef = pendingBack;
+        selectedTypographicBack = null;
         selectedCatalogBackDeferred = false;
         selectedBackIndex = -1;
         selectedPrintMode = 'double';
@@ -6624,6 +6674,7 @@ function openCatalogDesignPreview(designId, initialGarment = '', initialPrintMod
             : null;
         if (back) {
             selectedCatalogBackRef = back;
+            selectedTypographicBack = null;
             selectedCatalogBackDeferred = false;
             selectedBackIndex = -1;
             renderDorsoSelector();
@@ -6697,6 +6748,7 @@ function openModal(id, variantIndex = undefined, scopedVariantIndexes = undefine
     currentCatalogDesign = catalogDesignId ? catalogDesignById.get(catalogDesignId) || null : null;
     modal.classList.toggle('catalog-design-modal', Boolean(currentCatalogDesign));
     selectedCatalogBackRef = null;
+    selectedTypographicBack = null;
     selectedCatalogBackDeferred = false;
     selectedCatalogFrontRef = currentCatalogDesign?.front || null;
     const canonicalProductId = currentCatalogDesign?.front?.productId ?? id;
@@ -7126,6 +7178,7 @@ function closeModal(fromHistory = false, shouldRestorePosition = true) {
     currentCatalogDesign = null;
     modal.classList.remove('catalog-design-modal');
     selectedCatalogBackRef = null;
+    selectedTypographicBack = null;
     selectedCatalogBackDeferred = false;
     selectedCatalogFrontRef = null;
     if (!editing && !fromHistory && /^#(?:producto|diseno)-/i.test(window.location.hash)) {
@@ -7656,6 +7709,7 @@ function applyCatalogPreviewSelection(ref, fromCarousel = false) {
         const choice = getCatalogDesignBackChoices().find(back => back.productId === ref.productId && back.variantIndex === ref.variantIndex);
         if (choice) {
             selectedCatalogBackRef = choice;
+            selectedTypographicBack = null;
             selectedCatalogBackDeferred = false;
             selectedBackIndex = -1;
             selectPrintMode('double');
@@ -7685,6 +7739,7 @@ function applyCatalogPreviewSelection(ref, fromCarousel = false) {
     if (!targetBack) return;
 
     selectedCatalogBackRef = targetBack;
+    selectedTypographicBack = null;
     selectedCatalogBackDeferred = false;
     selectedBackIndex = -1;
     if (selectedPrintMode !== 'double') selectPrintMode('double');
@@ -9638,7 +9693,7 @@ function formatWhatsappOrderSummary(items, prices, totals, method, anniversary =
         const codes = item.isDouble ? ['Frente: '+(item.frontCode || item.code || 'a definir'), 'Dorso: '+(item.backCode || (item.backIdeas?.length ? item.backIdeas.join(' + ')+' (a confirmar)' : item.backName || 'a definir'))]
             : ['Diseño: '+(item.frontCode || item.code || 'a definir')];
         return [`${index+1}. ${name}`,`${garment} ${color} | ${item.size || 'Talle a confirmar'} | ${print}`,
-            ...codes,...(item.customizationText?['Personalización: '+item.customizationText]:item.isCustom?['Personalizada']:[]),money(prices[index])].join('\n');
+            ...codes,...typographicBackOrderLines(item.typographicBack),...(item.customizationText?['Personalización: '+item.customizationText]:item.isCustom?['Personalizada']:[]),money(prices[index])].join('\n');
     }).join('\n\n');
     const summary=['Subtotal: '+money(totals.subtotal)];
     if(totals.descuento>0){
@@ -10005,6 +10060,7 @@ function editCartItem(index) {
         selectPrintMode(item.isDouble ? 'double' : 'simple');
         selectedCatalogBackRef = item.isDouble ? getCatalogDesignBackChoices().find(ref => item.backCode && cart.generateCode(ref.productId, ref.variantIndex) === item.backCode) || null : null;
         selectedCatalogBackDeferred = Boolean(item.isDouble && !selectedCatalogBackRef && item.backIndex < 0);
+        selectedTypographicBack = item.isDouble && item.typographicBack ? {...item.typographicBack} : null;
         selectedBackIndex = item.isDouble ? item.backIndex : -1;
         selectedDorsoChips = new Set(item.backIdeas || []);
         const custom = document.getElementById('dorsoCustomInput'); if (custom) custom.value = item.customizationText || '';
@@ -10114,6 +10170,7 @@ function renderCartPreview() {
                     ${item.isDouble && item.backName
                         ? `<div class="cart-preview-item-variant"><b>Dorso:</b> ${item.backName.replace(/^Dorso\s+/i, '')}</div>`
                         : item.isDouble && item.backIdeas?.length ? `<div class="cart-preview-item-variant"><b>Idea de dorso:</b> ${item.backIdeas.join(' + ')} · A confirmar</div>` : ''}
+                    ${item.typographicBack ? `<div class="cart-preview-item-variant" style="white-space:pre-wrap">${typographicBackOrderLines(item.typographicBack).map(escapeTypographicText).join('<br>')}</div>` : ''}
                     ${item.isDouble ? '<span class="cart-preview-item-double">Frente y dorso</span>' : ''}
                     <div class="cart-preview-item-options">
                         <span class="cart-preview-option-tag">👤 ${edad}</span>
@@ -10421,6 +10478,7 @@ function getModalGarmentLabel(product = currentProduct) {
 
 function getSelectedBackLabelForWhatsapp() {
     if (selectedCatalogBackRef) return selectedCatalogBackRef.label;
+    if (selectedTypographicBack) return typographicBackOrderLines(selectedTypographicBack).join('\n');
     if (selectedCatalogBackDeferred) return 'A definir por WhatsApp';
     if (selectedBackIndex >= 0 && currentProduct?.variants?.[selectedBackIndex]) {
         return currentProduct.variants[selectedBackIndex].name;
@@ -10561,6 +10619,7 @@ function addToCartFromModal() {
         customPrintCount: 1,
         designId: currentCatalogDesign?.designId || '',
         customizationText: (document.getElementById('dorsoCustomInput')?.value || '').trim(),
+        typographicBack: isDouble && selectedTypographicBack ? {text:selectedTypographicBack.text.trim(),emphasis:selectedTypographicBack.emphasis.trim()} : null,
         publicGarmentLabel: selectedModalGarment === 'sin_mangas' || usesBandLandingShownComposition() ? getModalGarmentLabel(currentProduct) : '',
         priceOverride: resolveModalPriceConfig(currentProduct).priceOverride,
         ...(cartEditSession ? { replaceItem: cartEditSession.item } : {}),
@@ -10568,7 +10627,7 @@ function addToCartFromModal() {
         frontName: selectedCatalogFrontRef?.selectionLabel || '',
         orderCodeBase: getCurrentCatalogOrderCode(variantIndex) || '',
         usesShownComposition: isDouble && usesBandLandingShownComposition(),
-        backName: selectedCatalogBackRef?.label || (selectedCatalogBackDeferred ? 'A definir por WhatsApp' : ''),
+        backName: selectedTypographicBack ? 'Frase tipográfica · Aprobación pendiente' : selectedCatalogBackRef?.label || (selectedCatalogBackDeferred ? 'A definir por WhatsApp' : ''),
         backIdeas: Array.from(selectedDorsoChips),
         backCode: selectedCatalogBackRef
             ? cart.generateCode(selectedCatalogBackRef.productId, selectedCatalogBackRef.variantIndex)

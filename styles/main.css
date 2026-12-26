@@ -15025,3 +15025,10 @@ body.cart-preview-open #cartBtn, body.cart-preview-open .fab-wa, body.modal-open
 .catalog-assistance details details { padding-left:12px; border-top:1px solid #30382e; }
 .catalog-assistance button:focus-visible,.catalog-assistance summary:focus-visible { outline:2px solid #8deb75; outline-offset:3px; }
 @media(max-width:600px) { .catalog-assistance > button { width:100%; } }
+
+.typographic-back-option { grid-column:1/-1; }
+.typographic-back-option label { display:block; margin:12px 0; color:#ddd; font-size:.9rem; }
+.typographic-back-option textarea,.typographic-back-option input { display:block; box-sizing:border-box; width:100%; min-height:44px; margin-top:6px; padding:10px; border:1px solid #555; border-radius:6px; background:#151515; color:#fff; font:inherit; }
+.typographic-back-option textarea { resize:vertical; }
+.typographic-back-option p { color:#aaa; font-size:.85rem; line-height:1.5; }
+.typographic-back-option [aria-pressed="true"] { border-color:var(--magic-green); color:#fff; }
