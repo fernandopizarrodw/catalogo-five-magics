@@ -1985,6 +1985,7 @@
                 }
             ],
             designOrder: [
+                "almafuerte-unas-estrofas-mas-toro-y-pampa",
                 "ricardo-iorio-metal-pesado-argentino",
                 "ricardo-iorio-metal-pesado-argentino-en-vivo",
                 "ricardo-iorio-metal-pesado-argentino-en-vivo-v2",
@@ -2000,7 +2001,6 @@
                 "ricardo-iorio-blanco-y-negro",
                 "cd-almafuerte-en-vida--p5118",
                 "ricardo-iorio-almafuerte-en-vida",
-                "almafuerte-unas-estrofas-mas-toro-y-pampa",
                 "almafuerte-banda-y-cartas",
                 "almafuerte-a-fondo-blanco",
                 "almafuerte-album-homonimo",
