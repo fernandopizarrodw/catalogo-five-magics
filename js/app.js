@@ -8206,7 +8206,7 @@ function selectCatalogBandGarment(garment = '') {
 window.selectCatalogBandGarment = selectCatalogBandGarment;
 
 function renderBandSleevelessShowcase(designs) {
-    if (BAND_LANDING_BAND === 'Slayer') return;
+    if (BAND_LANDING_BAND === 'Slayer' || BAND_LANDING_BAND === 'Ricardo Iorio') return;
     let section = document.getElementById('catalogBandSleeveless');
     const band = isBandLandingMode() ? BAND_LANDING_BAND : currentCategory;
     const garment = isBandLandingMode() ? bandLandingGarment : currentGarmentFilter;
@@ -8378,6 +8378,18 @@ function getCatalogDesignResults() {
         if (priorityDiff) return priorityDiff;
         return a.publicName.localeCompare(b.publicName, 'es', { sensitivity: 'base' });
     });
+    if (BAND_LANDING_BAND === 'Ricardo Iorio' && !currentSearch && !bandLandingOuterwear
+        && !['hoodie','buzo_cuello_redondo'].includes(bandLandingGarment)) {
+        return designs.flatMap(design => {
+            const seen = new Set();
+            return getCatalogDesignFrontRefs(design)
+                .filter(ref => ref.role === 'front' && ref.garment === 'remera'
+                    && (bandLandingGarment !== 'sin_mangas' || ref.garmentStyle === 'sin_mangas'))
+                .sort((a,b) => Number(a.color === 'blanco') - Number(b.color === 'blanco'))
+                .filter(ref => {const key=JSON.stringify([ref.image,ref.garmentStyle,ref.defaultPrintMode,ref.autoSelectBack]);if(seen.has(key))return false;seen.add(key);return true;})
+                .map(ref => ({...design, displayGarment:ref.garmentStyle === 'sin_mangas' ? 'sin_mangas' : 'remera', displayPreview:ref}));
+        });
+    }
     if (BAND_LANDING_BAND === 'Slayer' && bandLandingCollection && !bandLandingGarment) {
         return designs.flatMap(design => ['remera', 'sin_mangas', 'hoodie', 'buzo_cuello_redondo']
             .filter(garment => garment === 'sin_mangas'
@@ -8463,7 +8475,7 @@ function renderCatalogDesignResults(designs) {
             : null;
         const preview = backPreview
             ? backPreview
-            : (sleevelessPreview || getBandLandingDesignPreview(design, cardGarment) || design.front);
+            : (design.displayPreview || sleevelessPreview || getBandLandingDesignPreview(design, cardGarment) || design.front);
         const cardImage = backPreview
             ? backPreview.image
             : (isSleeveless
@@ -8490,7 +8502,9 @@ function renderCatalogDesignResults(designs) {
         const directBackRef = exactCodeRef?.role === 'back'
             ? exactCodeRef
             : (searchRef?.role === 'back' ? searchRef : null);
-        const openAction = directBackRef
+        const openAction = design.displayPreview
+            ? `openCatalogDesignPreview('${design.designId}', '${initialGarment}', '${/double|doble/.test(previewPrintMode) ? 'double' : 'simple'}', '${cardImage}')`
+            : directBackRef
             ? `openCatalogDesignPreview('${design.designId}', '${initialGarment}', 'double', '${directBackRef.image}')`
             : exactCodeRef
             ? `openModal(${exactCodeRef.productId}, ${exactCodeRef.variantIndex})`
@@ -8528,7 +8542,7 @@ function renderCatalogDesignResults(designs) {
                 <span class="catalog-design-copy">
                     <span class="catalog-design-band">${design.band}</span>
                     <strong>${design.publicName}</strong>
-                    ${design.publicSubtitle ? `<span class="catalog-design-subtitle">${getPublicCommerceText(design.publicSubtitle)}</span>` : ''}
+                    ${design.displayPreview ? `<span class="catalog-design-subtitle">${isSleeveless ? 'Sin mangas' : 'Clásica'} · ${preview.color === 'blanco' ? 'Blanca' : 'Negra'} · ${/double|doble/.test(previewPrintMode) ? 'Frente y dorso' : 'Solo frente'}</span>` : design.publicSubtitle ? `<span class="catalog-design-subtitle">${getPublicCommerceText(design.publicSubtitle)}</span>` : ''}
                     ${design.displayGarment ? `<span class="catalog-design-garments"><b>Prenda:</b> ${getBandLandingGarmentLabel(design.displayGarment)}</span>` : garmentLabels.length ? `<span class="catalog-design-garments"><b>Disponible en:</b> ${garmentLabels.join(' · ')}</span>` : ''}
                     <span class="catalog-design-price">${priceText}</span>
                     <span class="catalog-design-cta">${getCatalogDesignCardCtaLabel(cardGarment || preview.garment)}</span>

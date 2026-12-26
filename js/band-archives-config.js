@@ -1922,6 +1922,7 @@
             finalCopy: 'También hacemos diseños personalizados a partir de una tapa, imagen o idea.',
             whatsappMessage: 'Hola FMD! Quiero consultar por un diseño de Ricardo Iorio, V8, Hermética o Almafuerte.',
             defaultGarment: 'remera',
+            initialCatalogVisibleLimit: Number.MAX_SAFE_INTEGER,
             usesShownComposition: true,
             sharedDesignIds: [
                 'hermetica-victimas-del-vaciamiento-banda'
