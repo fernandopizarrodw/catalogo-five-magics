@@ -1949,6 +1949,7 @@
                     match: {
                         bands: ['Almafuerte'],
                         designIds: [
+                            "almafuerte-unas-estrofas-mas-toro-y-pampa",
                             'almafuerte-banda-y-cartas',
                             'almafuerte-a-fondo-blanco',
                             'almafuerte-album-homonimo',
@@ -1999,6 +2000,7 @@
                 "ricardo-iorio-blanco-y-negro",
                 "cd-almafuerte-en-vida--p5118",
                 "ricardo-iorio-almafuerte-en-vida",
+                "almafuerte-unas-estrofas-mas-toro-y-pampa",
                 "almafuerte-banda-y-cartas",
                 "almafuerte-a-fondo-blanco",
                 "almafuerte-album-homonimo",

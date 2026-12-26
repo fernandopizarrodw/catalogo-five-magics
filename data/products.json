@@ -33532,5 +33532,94 @@
         "backTargetDesignId": "megadeth-contaminated-mr-nice-guy"
       }
     ]
+  },
+  {
+    "id": 7394,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Unas estrofas más · Toro y Pampa",
+    "designId": "almafuerte-unas-estrofas-mas-toro-y-pampa",
+    "designSlug": "almafuerte-unas-estrofas-mas-toro-y-pampa",
+    "album": "Toro y Pampa",
+    "year": "2006",
+    "publishedAt": "2026-12-25",
+    "visibilityTier": "featured",
+    "commercialPriority": 99,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/iorio-unas estrofas más frente.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "availableGarments": [
+      "remera"
+    ],
+    "catalogGarments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio",
+      "Almafuerte"
+    ],
+    "tags": [
+      "Ricardo Iorio",
+      "Almafuerte",
+      "Unas estrofas más",
+      "Toro y Pampa",
+      "2006"
+    ],
+    "desc": "Unas estrofas más · Almafuerte, Toro y Pampa (2006). Estampa frontal y dos dorsos a elección.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/iorio-unas estrofas más frente.jpg",
+        "name": "Unas estrofas más · Toro y Pampa",
+        "publicName": "Unas estrofas más · Toro y Pampa",
+        "designId": "almafuerte-unas-estrofas-mas-toro-y-pampa",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/iorio-unas estrofas dorso v1.jpg",
+        "name": "Dorso Unas estrofas más · No me podrán cambiar",
+        "selectionLabel": "Dorso Unas estrofas más · No me podrán cambiar",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "almafuerte-unas-estrofas-mas-toro-y-pampa"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/iorio-unas estrofas dorso v2.jpg",
+        "name": "Dorso Unas estrofas más · La verdad y la razón",
+        "selectionLabel": "Dorso Unas estrofas más · La verdad y la razón",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "almafuerte-unas-estrofas-mas-toro-y-pampa"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/iorio-unas estrofas más doble v1.jpg",
+        "name": "Unas estrofas más · Toro y Pampa · Frente y dorso 1",
+        "publicName": "Unas estrofas más · Toro y Pampa",
+        "designId": "almafuerte-unas-estrofas-mas-toro-y-pampa",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Unas estrofas más · No me podrán cambiar",
+        "orderVariantIndex": 0
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/iorio-unas estrofas más doble v2.jpg",
+        "name": "Unas estrofas más · Toro y Pampa · Frente y dorso 2",
+        "publicName": "Unas estrofas más · Toro y Pampa",
+        "designId": "almafuerte-unas-estrofas-mas-toro-y-pampa",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Unas estrofas más · La verdad y la razón",
+        "orderVariantIndex": 0
+      }
+    ]
   }
 ]
