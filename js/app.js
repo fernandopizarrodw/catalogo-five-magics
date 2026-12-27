@@ -8386,7 +8386,7 @@ function getCatalogDesignResults() {
     });
     if (BAND_LANDING_BAND === 'Ricardo Iorio' && !currentSearch && !bandLandingOuterwear
         && !['hoodie','buzo_cuello_redondo'].includes(bandLandingGarment)) {
-        return designs.flatMap(design => {
+        const shirtRows = designs.flatMap(design => {
             const seen = new Set();
             return getCatalogDesignFrontRefs(design)
                 .filter(ref => ref.role === 'front' && ref.garment === 'remera'
@@ -8395,6 +8395,9 @@ function getCatalogDesignResults() {
                 .filter(ref => {const key=JSON.stringify([ref.image,ref.garmentStyle,ref.defaultPrintMode,ref.autoSelectBack]);if(seen.has(key))return false;seen.add(key);return true;})
                 .map(ref => ({...design, displayGarment:ref.garmentStyle === 'sin_mangas' ? 'sin_mangas' : 'remera', displayPreview:ref}));
         });
+        const featuredVersions = ['hermetica-v8-el-metal-nunca-muere','hermetica-v8-el-metal-nunca-muere-vintage'];
+        const summerOrder = row => { const index=featuredVersions.indexOf(row.designId);const ref=row.displayPreview;return index>=0 && row.displayGarment==='remera' && ref.color==='negro' && ref.defaultPrintMode==='simple' ? index : 2; };
+        return shirtRows.sort((a,b)=>summerOrder(a)-summerOrder(b));
     }
     if (BAND_LANDING_BAND === 'Slayer' && bandLandingCollection && !bandLandingGarment) {
         return designs.flatMap(design => ['remera', 'sin_mangas', 'hoodie', 'buzo_cuello_redondo']

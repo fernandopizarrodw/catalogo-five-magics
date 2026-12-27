@@ -158,3 +158,7 @@ body[data-band="Hermetica"] .hermetica-workshop-photo:focus-visible { outline:2p
     body[data-band="Hermetica"] .hermetica-workshop-gallery { display:flex; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; }
     body[data-band="Hermetica"] .hermetica-workshop-photo { flex:0 0 65%; scroll-snap-align:start; }
 }
+
+body[data-band="Hermetica"] #hermeticaIorioFeature { max-width:980px; grid-template-columns:repeat(4,minmax(0,1fr)); }
+body[data-band="Hermetica"] #hermeticaIorioFeature .hermetica-trilogy-copy strong { font-size:.95rem; }
+@media(max-width:700px) { body[data-band="Hermetica"] #hermeticaIorioFeature { grid-template-columns:repeat(2,minmax(0,1fr)); } }
