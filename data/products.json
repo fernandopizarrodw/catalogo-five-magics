@@ -20798,6 +20798,17 @@
         "autoSelectBack": "Dorso Reign 40 · Set list completo Argentina 2026",
         "orderVariantIndex": 0,
         "garmentStyle": "sin_mangas"
+      },
+      {
+        "img": "images/slayer/dobles argentina 2026/slayer reign 40th dorso con set list arg.jpg",
+        "name": "Reign in Blood · 40th Anniversary · Dorso Banda / Set list Argentina 2026",
+        "publicName": "Reign In Blood 40th Anniversary",
+        "designId": "cd-slayer-reign-in-blood-40th-anniversary--p7113",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Banda · Set List Argentina 2026",
+        "orderVariantIndex": 0
       }
     ],
     "desc": "Slayer Reign In Blood 40th Anniversary 1986-2026 doble estampa frente y dorso.",

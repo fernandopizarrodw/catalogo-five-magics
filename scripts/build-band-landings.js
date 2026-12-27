@@ -565,12 +565,13 @@ ${eventDay ? `        if (Date.now() >= Date.parse(${JSON.stringify(eventDay.sta
             document.documentElement.classList.add('fmd-event-day-active');
         }` : ''}
     </script>
+    <link rel="stylesheet" href="/styles/fmd-design-system.css?v=fmd-unified-20261227">
 </head>
 <body class="band-landing-page" data-band="${config.band}">
     <!-- Archivo generado por scripts/build-band-landings.js. -->
     <header class="band-landing-header">
         <div class="header-content">
-            <a href="/#catalogoPrincipal" class="logo" aria-label="Volver al catálogo FMD">FIVE <span>MAGICS</span></a>
+            <a href="/#catalogoPrincipal" class="logo" aria-label="Volver al catálogo FMD">FIVE <span>MAGICS</span><sup class="fmd-registered" aria-label="Marca registrada">®</sup></a>
             <div class="header-actions">
                 <a href="/#catalogoPrincipal" class="btn-back-catalog" aria-label="Explorar más bandas en el catálogo FMD">EXPLORAR MÁS BANDAS</a>
 ${instagram ? `                <a href="${instagram.href}" class="band-landing-instagram-header" target="_blank" rel="noopener" aria-label="Ver ${instagram.handle} en Instagram">

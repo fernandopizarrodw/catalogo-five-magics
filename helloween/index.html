@@ -45,21 +45,19 @@
             document.documentElement.classList.add('fmd-event-day-active');
         }
     </script>
+    <link rel="stylesheet" href="/styles/fmd-design-system.css?v=fmd-unified-20261227">
 </head>
 <body class="band-landing-page" data-band="Helloween">
     <!-- Archivo generado por scripts/build-band-landings.js. -->
     <header class="band-landing-header">
         <div class="header-content">
-            <a href="/#catalogoPrincipal" class="logo" aria-label="Volver al catálogo FMD">FIVE <span>MAGICS</span></a>
+            <a href="/#catalogoPrincipal" class="logo" aria-label="Volver al catálogo FMD">FIVE <span>MAGICS</span><sup class="fmd-registered" aria-label="Marca registrada">®</sup></a>
             <div class="header-actions">
                 <a href="/#catalogoPrincipal" class="btn-back-catalog" aria-label="Explorar más bandas en el catálogo FMD">EXPLORAR MÁS BANDAS</a>
                 <a href="https://www.instagram.com/fivemagicsdesigns/" class="band-landing-instagram-header" target="_blank" rel="noopener" aria-label="Ver @fivemagicsdesigns en Instagram">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.4" cy="6.6" r="1"></circle></svg>
                 </a>
-                <a href="https://wa.me/541169667685?text=Hola%20FMD!%20Quiero%20consultar%20por%20los%20dise%C3%B1os%20de%20Helloween." class="btn-wa-header" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
-                    <span>CONSULTAR</span>
-                </a>
+                <a href="https://wa.me/541169667685?text=Hola%20FMD!%20Quiero%20consultar%20por%20los%20dise%C3%B1os%20de%20Helloween." class="btn-wa-header" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp"><span>CONSULTAR</span></a>
             </div>
         </div>
     </header>
@@ -79,16 +77,7 @@
 
     <main>
 
-        <section class="band-design-showcase" id="bandDesignShowcase" aria-labelledby="bandDesignShowcaseTitle">
-            <div class="band-design-showcase-head">
-                <h2 id="bandDesignShowcaseTitle">DISEÑOS DESTACADOS</h2>
-                <p>Clásicos, tour y originales FMD. Tocá uno para verlo en detalle.</p>
-            </div>
-            <div class="band-design-showcase-viewport" id="bandDesignShowcaseViewport" aria-live="off">
-                <div class="band-design-showcase-track" id="bandDesignShowcaseTrack"></div>
-            </div>
-            <button type="button" class="band-design-showcase-cta" onclick="openBandShowcaseCollection()">VER TODOS LOS DISEÑOS</button>
-        </section>
+
         <section class="band-landing-hero band-landing-pre-show" aria-labelledby="bandLandingTitle">
             <div class="band-landing-hero-copy">
                 <p class="band-landing-brand">FIVE MAGICS DESIGNS</p>
@@ -126,6 +115,14 @@
                 <img src="/images/banda_sugeridas/helloween/helloween_40_tour.jpg" alt="Colección Helloween post-show en Five Magics Designs" width="1200" height="1200">
             </div>
         </section>
+        <section class="purchase-volume-promo fmd-benefits-strip" aria-label="Beneficios por cantidad">
+            <div class="shipping-promo-options">
+                <span><b>2 prendas</b><em>Envío gratis a punto Andreani</em></span>
+                <span class="is-best"><b>3 o más</b><em>10% OFF + envío gratis a punto Andreani</em></span>
+            </div>
+            <details class="fmd-benefits-conditions"><summary>Condiciones de envío y promociones</summary><p>Podés combinar bandas, modelos, colores, talles y estampas simples o dobles. Domicilio siempre pago según zona. El envío gratis aplica a sucursal o punto Andreani. Las entregas por moto se cotizan aparte.</p></details>
+        </section>
+
         <section class="band-landing-garment-selector" id="catalogoPrincipal" aria-label="Elegir prenda Helloween">
             <div class="band-landing-garment-grid" role="tablist" aria-label="Prendas disponibles">
 
@@ -228,6 +225,16 @@
                 </div>
             </section>
         </section>
+        <section class="band-design-showcase" id="bandDesignShowcase" aria-labelledby="bandDesignShowcaseTitle">
+            <div class="band-design-showcase-head">
+                <h2 id="bandDesignShowcaseTitle">DISEÑOS DESTACADOS</h2>
+                <p>Clásicos, tour y originales FMD. Tocá uno para verlo en detalle.</p>
+            </div>
+            <div class="band-design-showcase-viewport" id="bandDesignShowcaseViewport" aria-live="off">
+                <div class="band-design-showcase-track" id="bandDesignShowcaseTrack"></div>
+            </div>
+            <button type="button" class="band-design-showcase-cta" onclick="openBandShowcaseCollection()">VER TODOS LOS DISEÑOS</button>
+        </section>
         <section class="helloween-post-show-featured" aria-labelledby="helloweenFeaturedTitle">
             <div class="helloween-post-show-featured-media has-option-groups">
                 <section class="helloween-featured-option-group">
@@ -283,15 +290,7 @@
             </div>
         </section>
 
-        <section class="july-shipping-promo purchase-volume-promo" aria-label="Promoción por cantidad">
-            <p>ENVÍOS A TODO EL PAÍS 🇦🇷</p>
-            <strong>SUMÁ PRENDAS <em>Y APROVECHÁ LOS BENEFICIOS</em></strong>
-            <div class="shipping-promo-options">
-                <span><b>2 PRENDAS</b><em>ENVÍO GRATIS a sucursal o punto de retiro</em></span>
-                <span class="is-best"><b>3 PRENDAS O MÁS</b><em>10% OFF + ENVÍO GRATIS A PUNTO ANDREANI</em></span>
-            </div>
-            <p class="shipping-service-note">Podés combinar bandas, modelos, colores, talles y estampas simples o dobles. Domicilio siempre pago según zona. El envío gratis aplica al servicio de correo incluido en la promoción. Las entregas express por moto se cotizan aparte.</p>
-        </section>
+
 
 
         <section class="production-tracking-strip" aria-label="Producción y seguimiento">

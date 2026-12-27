@@ -1,0 +1,142 @@
+/* FMD shared visual layer. Presentation only: no purchase state or pricing rules. */
+:root {
+    --fmd-content:1180px;
+    --fmd-surface:#101112;
+    --fmd-border:#303236;
+    --fmd-radius:14px;
+    --fmd-gap:16px;
+}
+body { background-color:#070808; }
+body .fmd-registered { display:inline-block; margin-left:3px; color:#b7c4b5; font:500 .5em/1 Arial,sans-serif; vertical-align:super; letter-spacing:0; }
+body header .logo { white-space:nowrap; }
+body .band-landing-hero,
+body.band-landing-page .band-landing-hero {
+    width:min(var(--fmd-content),calc(100% - 32px)); min-height:0; padding:26px 28px; margin:24px auto 20px;
+    gap:24px; border:1px solid var(--fmd-border); border-radius:var(--fmd-radius);
+    grid-template-columns:minmax(0,1fr) minmax(160px,240px);
+    background:linear-gradient(120deg,#121314,#090a0b); box-shadow:none;
+}
+body.band-landing-page .band-landing-hero:has(.band-landing-hero-copy:only-child),
+body.band-landing-page .band-landing-hero--copy-only,
+body[data-band="Hermetica"] .hermetica-commercial-hero,
+body[data-band="Slayer"] .slayer-simple-hero { grid-template-columns:minmax(0,1fr); }
+body.band-landing-page .band-landing-hero::before { opacity:.12; }
+body.band-landing-page .band-landing-hero-copy { max-width:800px; min-width:0; }
+body.band-landing-page .band-landing-hero h1,
+body[data-band="Hermetica"] .hermetica-commercial-hero .hermetica-iorio-title { margin:4px 0 10px; font:400 clamp(2.1rem,4vw,3.6rem)/1.04 'Bebas Neue',sans-serif; letter-spacing:.015em; overflow-wrap:break-word; }
+body.band-landing-page .band-landing-hero h2 { margin:6px 0; font:500 clamp(1rem,1.8vw,1.35rem)/1.25 Oswald,sans-serif; letter-spacing:.035em; }
+body.band-landing-page .band-landing-hero .band-landing-brand { color:#a5c69e; font:600 .7rem/1.5 Oswald,sans-serif; letter-spacing:.12em; margin:0 0 10px; }
+body.band-landing-page .band-landing-hero-copy > p:not(.band-landing-brand) { max-width:680px; margin:8px 0; color:#b6b8b9; font-size:.92rem; line-height:1.55; }
+body.band-landing-page .band-landing-hero-art { width:100%; max-width:240px; margin:0; justify-self:end; border-radius:10px; overflow:hidden; }
+body.band-landing-page .band-landing-hero-art img { display:block; width:100%; height:auto; max-height:280px; object-fit:contain; }
+body.band-landing-page .band-landing-hero-actions { margin-top:16px; gap:10px; }
+body .fmd-benefits-strip.purchase-volume-promo {
+    width:min(var(--fmd-content),calc(100% - 32px)); padding:14px 20px; margin:16px auto 24px;
+    min-height:0; border:1px solid #37523a; border-radius:var(--fmd-radius); background:#0c100d;
+    box-shadow:none; text-align:left; overflow:visible;
+}
+body .fmd-benefits-strip::before,body .fmd-benefits-strip::after { display:none; }
+body .fmd-benefits-strip .shipping-promo-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:0; padding:0; }
+body .fmd-benefits-strip .shipping-promo-options > span { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:3px; min-height:0; padding:0; margin:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+body .fmd-benefits-strip .shipping-promo-options > span + span { border-left:1px solid #304332; padding-left:18px; }
+body .fmd-benefits-strip .shipping-promo-options b { color:#b1d1a7; font:600 1rem/1.3 Oswald,sans-serif; letter-spacing:.025em; }
+body .fmd-benefits-strip .shipping-promo-options em { color:#d5d9d5; font:400 .85rem/1.45 Arial,sans-serif; text-transform:none; letter-spacing:0; }
+body .fmd-benefits-conditions { margin-top:9px; color:#a1aaa0; font-size:.73rem; line-height:1.5; }
+body .fmd-benefits-conditions summary { cursor:pointer; width:fit-content; padding:4px 0; }
+body .fmd-benefits-conditions p { margin:6px 0 0; max-width:900px; color:#b9c0b8; font-size:.8rem; line-height:1.5; }
+body .production-tracking-strip { width:min(var(--fmd-content),calc(100% - 32px)); min-height:0; margin:16px auto; padding:12px 18px; border:1px solid var(--fmd-border); border-radius:var(--fmd-radius); background:#101112; box-shadow:none; gap:12px; }
+body .production-tracking-strip strong { color:#d5d7d4; font:500 .9rem/1.4 Oswald,sans-serif; }
+body .production-tracking-strip p { color:#aaa; font-size:.8rem; line-height:1.5; }
+body .catalog-design-card,body .catalog-band-card,body .catalog-featured-collection-card { border-color:var(--fmd-border); border-radius:var(--fmd-radius); background:var(--fmd-surface); box-shadow:none; overflow:hidden; }
+body .catalog-design-card .catalog-design-media { display:block; width:100%; aspect-ratio:4/5; height:auto; background:#101112; }
+body .catalog-design-card .catalog-design-media img { width:100%; height:100%; object-fit:contain; object-position:center; }
+body .catalog-design-card-main:hover .catalog-design-media img { transform:none; }
+body .catalog-design-copy { padding:12px; }
+body .catalog-design-copy > strong { color:#f0f0ee; font:500 1rem/1.35 Oswald,sans-serif; letter-spacing:0; }
+body .catalog-design-price { color:#c7d7c3; font-size:.82rem; line-height:1.5; }
+body .catalog-design-cta { display:block; margin-top:8px; color:#accda2; font:600 .78rem/1.4 Oswald,sans-serif; letter-spacing:.025em; }
+body .catalog-design-badge { border-radius:5px; font-size:.62rem; letter-spacing:.035em; padding:4px 6px; }
+body .catalog-design-badge.is-new { background:#17271b; color:#c4d9bf; border:1px solid #3c5c40; }
+body .catalog-quick-filter,body .band-landing-collection-filter,body .hermetica-filters button,body .filter-toggle {
+    border:1px solid #3b3e40; border-radius:8px; background:#151718; color:#d2d4d2; min-height:44px;
+    padding:10px 14px; font:500 .83rem/1.35 Oswald,sans-serif; letter-spacing:.025em; box-shadow:none;
+}
+body .catalog-quick-filter.active,body .hermetica-filters button.active,body .band-landing-collection-filter.active { background:#17231a; color:#c5dfbd; border-color:#67845e; }
+body .search-box { border:1px solid #404448; border-radius:10px; background:#101112; box-shadow:none; }
+body .search-box input { min-height:44px; font-size:1rem; color:#eee; }
+body .search-box:focus-within { border-color:#8aad80; outline:1px solid #8aad80; outline-offset:2px; }
+body .band-landing-primary-cta,body .hero-cta-btn,body .band-design-showcase-cta { min-height:44px; border-radius:8px; padding:12px 18px; font:600 .85rem/1.4 Oswald,sans-serif; letter-spacing:.04em; box-shadow:none; }
+body .band-landing-section-head h2,body .home-simple-head h2,body .band-featured-collection h2,body .slayer-3d h2 { font:400 clamp(1.6rem,2.8vw,2.25rem)/1.15 'Bebas Neue',sans-serif; letter-spacing:.02em; }
+body .band-featured-collection,body .band-curated-selection,body .band-campaign-feature,body .slayer-3d,body .band-design-showcase { border-radius:var(--fmd-radius); border-color:var(--fmd-border); box-shadow:none; margin-top:24px; margin-bottom:24px; }
+body .band-landing-garment-selector { margin-top:20px; margin-bottom:20px; }
+body .band-landing-garment-card { border-radius:var(--fmd-radius); border-color:var(--fmd-border); box-shadow:none; }
+body .band-landing-garment-media { height:150px; }
+body .band-landing-garment-media img { height:100%; object-fit:contain; }
+body .band-landing-garment-copy { padding:12px; }
+body .band-landing-garment-copy strong { font-size:1.2rem; }
+body .band-landing-garment-copy > span { font-size:.8rem; }
+body .hermetica-trilogy,body .hermetica-workshop { margin-top:24px; margin-bottom:28px; }
+body .hermetica-trilogy-card,body .hermetica-trilogy-back { background:var(--fmd-surface); }
+body .hermetica-iorio-feature { max-width:620px; }
+body .slayer-setlist-card,body .hermetica-workshop-photo { border-radius:var(--fmd-radius); border-color:var(--fmd-border); }
+body .slayer-setlist { padding-top:20px; padding-bottom:20px; }
+body .slayer-setlist img { max-height:260px; object-fit:contain; }
+body .slayer-catalog-actions { margin:12px auto; }
+/* Keep home an institutional cover, rather than a band landing. */
+body:not(.band-landing-page) .hero:not(.fmd-institutional-hero) { min-height:0; padding-top:48px; padding-bottom:40px; }
+body:not(.band-landing-page) .hero:not(.fmd-institutional-hero) .hero-content { max-width:900px; }
+body:not(.band-landing-page) .hero:not(.fmd-institutional-hero) h1 { font-size:clamp(2.7rem,6vw,5rem); line-height:1.05; }
+body:not(.band-landing-page) .home-band-entry,body:not(.band-landing-page) .home-custom-section { border-radius:var(--fmd-radius); }
+@media(max-width:700px) {
+    body .header-content { padding-left:12px; padding-right:12px; gap:8px; }
+    body header .logo { font-size:1.2rem; letter-spacing:.03em; }
+    body .header-actions { gap:6px; }
+    body.band-landing-page .btn-back-catalog { padding:10px 8px; font-size:.67rem; letter-spacing:.015em; min-height:44px; }
+    body .band-landing-hero,body.band-landing-page .band-landing-hero { grid-template-columns:minmax(0,1fr); padding:18px; margin-top:14px; margin-bottom:16px; gap:14px; }
+    body.band-landing-page .band-landing-hero h1,body[data-band="Hermetica"] .hermetica-commercial-hero .hermetica-iorio-title { font-size:2.1rem; line-height:1.06; }
+    body.band-landing-page .band-landing-hero h2 { font-size:1.05rem; }
+    body.band-landing-page .band-landing-hero-art { max-width:150px; justify-self:center; }
+    body.band-landing-page .band-landing-hero-art img { max-height:180px; }
+    body .fmd-benefits-strip.purchase-volume-promo { padding:12px 14px; margin:14px auto 18px; }
+    body .fmd-benefits-strip .shipping-promo-options { gap:12px; }
+    body .fmd-benefits-strip .shipping-promo-options > span + span { padding-left:12px; }
+    body .fmd-benefits-strip .shipping-promo-options b { font-size:.95rem; }
+    body .fmd-benefits-strip .shipping-promo-options em { font-size:.76rem; line-height:1.45; }
+    body .production-tracking-strip { display:block; padding:10px 14px; }
+    body .production-tracking-strip p { margin:5px 0 0; }
+    body .products-grid.catalog-design-grid { gap:10px; }
+    body .catalog-design-copy { padding:10px; }
+    body .catalog-design-copy > strong { font-size:.95rem; }
+    body .catalog-design-price { font-size:.76rem; }
+    body .band-landing-garment-media { height:110px; }
+    body .band-landing-garment-copy { padding:9px; }
+    body .band-landing-garment-copy strong { font-size:1rem; }
+    body .band-landing-garment-copy > span { font-size:.72rem; }
+    body .slayer-setlist img { max-height:220px; }
+    body:not(.band-landing-page) .hero:not(.fmd-institutional-hero) { padding-top:30px; padding-bottom:26px; }
+}
+
+/* Override older campaign-specific hero rules, without touching date visibility. */
+html body.band-landing-page main .band-landing-hero {
+    min-height:0 !important; padding:24px 28px !important;
+    background:linear-gradient(120deg,#121314,#090a0b) !important;
+    border:1px solid #303236 !important; border-radius:14px !important;
+}
+html body.band-landing-page main .band-landing-hero .band-landing-hero-copy h1 { font:400 clamp(2.1rem,4vw,3.6rem)/1.04 'Bebas Neue',sans-serif !important; margin:4px 0 10px !important; letter-spacing:.015em !important; text-shadow:none !important; }
+html body.band-landing-page main .band-landing-hero .band-landing-hero-copy h2 { font:500 clamp(1rem,1.8vw,1.35rem)/1.25 Oswald,sans-serif !important; margin:6px 0 !important; text-shadow:none !important; color:#d2d7d0; }
+html body.band-landing-page main .band-landing-hero .band-landing-hero-copy > p { font-size:.92rem; line-height:1.5; }
+html body.band-landing-page main .band-landing-hero .band-landing-hero-actions { margin:14px 0 0; padding:0; }
+html body.band-landing-page main .band-landing-hero .band-landing-hero-art { min-height:0 !important; height:auto !important; padding:0 !important; margin:0 !important; max-width:220px; border:0; background:none; box-shadow:none; }
+html body.band-landing-page main .band-landing-hero .band-landing-hero-art img { max-height:260px !important; height:auto !important; width:100%; object-fit:contain; }
+html body.band-landing-page main .band-landing-hero::before,html body.band-landing-page main .band-landing-hero::after { opacity:0; }
+html body.band-landing-page header .btn-wa-header { display:inline-flex; align-items:center; justify-content:center; min-height:40px; padding:8px 12px; min-width:0; }
+html body.band-landing-page header .btn-wa-header span { display:inline !important; font:600 .72rem/1.3 Oswald,sans-serif; }
+@media(max-width:700px) {
+    html body.band-landing-page main .band-landing-hero { padding:18px !important; }
+    html body.band-landing-page main .band-landing-hero .band-landing-hero-copy h1 { font-size:2.1rem !important; }
+    html body.band-landing-page main .band-landing-hero .band-landing-hero-copy h2 { font-size:1.05rem !important; }
+    html body.band-landing-page main .band-landing-hero .band-landing-hero-art { max-width:130px; }
+    html body.band-landing-page main .band-landing-hero .band-landing-hero-art img { max-height:150px !important; }
+    html body.band-landing-page header .btn-wa-header { padding:8px; }
+    html body.band-landing-page header .btn-wa-header span { font-size:.65rem; }
+}
