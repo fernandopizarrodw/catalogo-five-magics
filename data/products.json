@@ -32500,7 +32500,7 @@
     "designSlug": "hermetica-v8-el-metal-nunca-muere",
     "year": null,
     "album": null,
-    "img": "images/banda_sugeridas/hermetica/simples/negras/v8 hermetica el metal nunca muere.jpg",
+    "img": "images/banda_sugeridas/hermetica/simples/negras/v8 hermetica version fmd.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
@@ -32515,9 +32515,9 @@
     ],
     "variants": [
       {
-        "img": "images/banda_sugeridas/hermetica/simples/negras/v8 hermetica el metal nunca muere.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/negras/v8 hermetica version fmd.jpg",
         "name": "V8 / Hermética · El metal nunca muere · Remera negra",
-        "publicName": "V8 / Hermética · El metal nunca muere",
+        "publicName": "V8 / Hermética · El metal nunca muere · FMD",
         "designId": "hermetica-v8-el-metal-nunca-muere",
         "role": "front",
         "color": "negro",
@@ -32525,7 +32525,7 @@
         "preferredPreview": true,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/v8 hermetica el metal nunca muere sin mangas.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/v8 hermetica version fmd sin mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "El metal nunca muere · Sin mangas negra",
             "defaultPrintMode": "simple"
@@ -32533,9 +32533,9 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/hermetica/simples/blancas/v8 hermetica blanca.jpg",
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/v8 hermetica version fmd.jpg",
         "name": "V8 / Hermética · El metal nunca muere · Remera blanca",
-        "publicName": "V8 / Hermética · El metal nunca muere",
+        "publicName": "V8 / Hermética · El metal nunca muere · FMD",
         "designId": "hermetica-v8-el-metal-nunca-muere",
         "role": "front",
         "color": "blanco",
@@ -32543,7 +32543,7 @@
         "preferredPreview": false,
         "stylePreviews": [
           {
-            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/blancas/v8 hermetica el metal nunca muere sin mangas blanca.jpg",
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/blancas/v8 hermetica sin mangas version fmd.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "El metal nunca muere · Sin mangas blanca",
             "defaultPrintMode": "simple"
@@ -32553,7 +32553,7 @@
       {
         "img": "images/banda_sugeridas/hermetica/dobles/negras/v8 hermetica doble dorso v8 luchando por el metal.jpg",
         "name": "El metal nunca muere · Frente y dorso V8 · negro",
-        "publicName": "V8 / Hermética · El metal nunca muere",
+        "publicName": "V8 / Hermética · El metal nunca muere · FMD",
         "designId": "hermetica-v8-el-metal-nunca-muere",
         "role": "front",
         "color": "negro",
@@ -32572,7 +32572,7 @@
       {
         "img": "images/banda_sugeridas/hermetica/dobles/blancas/v8 hermetica doble dorso v8 luchando por el metal.jpg",
         "name": "El metal nunca muere · Frente y dorso V8 · blanco",
-        "publicName": "V8 / Hermética · El metal nunca muere",
+        "publicName": "V8 / Hermética · El metal nunca muere · FMD",
         "designId": "hermetica-v8-el-metal-nunca-muere",
         "role": "front",
         "color": "blanco",
@@ -32587,6 +32587,44 @@
         "role": "back",
         "color": "blanco",
         "backTargetDesignId": "hermetica-v8-el-metal-nunca-muere"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/simples/negras/v8 hermetica version vintage.jpg",
+        "name": "El metal nunca muere · Vintage · negro",
+        "publicName": "V8 / Hermética · El metal nunca muere · Vintage",
+        "designId": "hermetica-v8-el-metal-nunca-muere-vintage",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/negras/v8 hermetica version vintage sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Vintage · Sin mangas · negro",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/v8 hermetica version vintage.jpg",
+        "name": "El metal nunca muere · Vintage · blanco",
+        "publicName": "V8 / Hermética · El metal nunca muere · Vintage",
+        "designId": "hermetica-v8-el-metal-nunca-muere-vintage",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple",
+        "preferredPreview": false,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/blancas/v8 hermetica sin mangas version vintage.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "previewLabel": "Vintage · Sin mangas · blanco",
+            "defaultPrintMode": "simple"
+          }
+        ]
       }
     ]
   },

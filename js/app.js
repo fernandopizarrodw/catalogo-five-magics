@@ -4374,6 +4374,12 @@ function migrateHermeticaCartImagePaths() {
         else if(value&&typeof value==='object')Object.values(value).forEach(collect);
     };
     collect(db);
+    // Keep existing V8/Hermética cart images valid after the FMD/vintage renames.
+    paths.set("v8 hermetica el metal nunca muere.jpg", "images/banda_sugeridas/hermetica/simples/negras/v8 hermetica version fmd.jpg");
+    paths.set("v8 hermetica blanca.jpg", "images/banda_sugeridas/hermetica/simples/blancas/v8 hermetica version fmd.jpg");
+    paths.set("v8 hermetica el metal nunca muere sin mangas.jpg", "images/banda_sugeridas/hermetica/sin mangas/simples/negras/v8 hermetica version fmd sin mangas.jpg");
+    paths.set("v8 hermetica el metal nunca muere sin mangas blanca.jpg", "images/banda_sugeridas/hermetica/sin mangas/simples/blancas/v8 hermetica sin mangas version fmd.jpg");
+
     const acidoPreview = db.find(product=>Number(product.id)===5010)?.variants?.[4]?.img;
     if(acidoPreview)paths.set('remera_hermetica_acido.png',acidoPreview.replace(/^\/+/,''));
     let changed=false;
@@ -4386,7 +4392,7 @@ function migrateHermeticaCartImagePaths() {
                 if(url.origin!==location.origin)continue;
                 const path=decodeURIComponent(url.pathname.replace(/^\/+/, ''));
                 if(!path.startsWith(prefix)&&path!==legacySleeveless)continue;
-                const target=paths.get(path.split('/').pop());
+                const target=paths.get(path.split('/').pop()) || paths.get(path.split('/').pop().replace(/\.webp$/, ''));
                 if(!target)continue;
                 const next=(/^https?:\/\//.test(value)?url.origin:'')+'/'+target+url.search+url.hash;
                 if(next!==value){item[key]=next;changed=true;}
