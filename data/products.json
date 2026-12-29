@@ -7537,6 +7537,24 @@
         "img": "images/metallica/hoodie_metallica_ajfa_red.jpg",
         "name": "...And Justice for All Red - Hoodie",
         "garmentCategory": "Hoodies Otras Bandas"
+      },
+      {
+        "img": "images/metallica/metallica_and_justice-classic blanca doble con tracklist.jpg",
+        "name": "Justice Classic · Blanca · Frente y dorso / Tracklist",
+        "designId": "cd-metallica-justice-classic--p1062",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Justice Classic · Blanca · Tracklist",
+        "selectionLabel": "Justice Classic"
+      },
+      {
+        "img": "images/metallica/metallica_and_justice-classic blanca doble con tracklist.jpg",
+        "name": "Dorso Justice Classic · Blanca · Tracklist",
+        "selectionLabel": "Dorso Justice Classic · Blanca · Tracklist",
+        "role": "back",
+        "color": "blanco",
+        "backTargetDesignId": "cd-metallica-justice-classic--p1062"
       }
     ],
     "desc": "...And Justice for All. El tercer Ã¡lbum de Metallica de 1988 con mÃºltiples versiones del arte devastador.",
