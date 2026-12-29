@@ -81,7 +81,7 @@ async function main() {
                 const before=(a,b)=>Boolean(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
                 const search=document.querySelector('.home-band-search'),grid=document.getElementById('productsGrid'),combos=document.getElementById('doble-estampa'),sleeveless=document.getElementById('sinMangas'),promo=document.querySelector('.purchase-volume-promo');
                 return {
-                    order:before(search,grid)&&before(grid,combos)&&before(combos,sleeveless)&&before(sleeveless,promo),
+                    order:!combos&&before(search,grid)&&before(grid,sleeveless)&&before(sleeveless,promo),
                     search:!search.hidden&&getComputedStyle(document.querySelector('#catalogoPrincipal > .search-box')).display==='none',
                     font:parseFloat(getComputedStyle(document.querySelector('.catalog-featured-collection-name')).fontSize),
                     featured:[...document.querySelectorAll('.catalog-featured-collection-name')].map(el=>el.textContent),
@@ -92,7 +92,7 @@ async function main() {
                 };
             }.toString()+')()');
             assert(layout.order&&layout.search&&layout.hidden&&!layout.overflow,JSON.stringify(layout));
-            assert.equal(layout.font,width<641?20:26);assert.equal(layout.featured.length,7);
+            assert.equal(layout.font,width<641?20:26);assert.equal(layout.featured.length,6);
             assert.equal(layout.gridCount,1);assert.equal(layout.inputCount,1);
             const allButton=await evaluate('(()=>{const el=document.getElementById("homeAllBandsBtn"),style=getComputedStyle(el);return {height:el.getBoundingClientRect().height,font:parseFloat(style.fontSize)};})()');
             assert(allButton.height>=68&&allButton.font>=24);
@@ -120,8 +120,8 @@ async function main() {
             await evaluate('document.querySelector("#homeBandSearchResults [data-search-band]").click()');
             await waitFor('BAND_LANDING_BAND==="Slayer" && catalogDesigns.length>0');
             await navigate('/');
-            await evaluate('showFullCatalog();homeBandSearchInput.value="DDB-046";homeBandSearchInput.dispatchEvent(new Event("input",{bubbles:true}));homeBandSearchForm.requestSubmit()');
-            await waitFor('currentCatalogDesign?.designId==="cd-pantera-dimebag-darrell-bn--p46"');
+            await evaluate('showFullCatalog();homeBandSearchInput.value="VHEMNM-7375.V1";homeBandSearchInput.dispatchEvent(new Event("input",{bubbles:true}));homeBandSearchForm.requestSubmit()');
+            await waitFor('currentCatalogDesign?.designId==="hermetica-v8-el-metal-nunca-muere"');
             await evaluate('selectColor("negro");selectPrintMode("simple");selectSize("M")');
             assert(await evaluate('addToCartFromModal() && cart.generateSummary().includes("$39.000")'));
             await evaluate('cart.clearCart();closeModal(false,false);showFullCatalog();document.fonts.ready;window.scrollTo({top:0,behavior:"instant"})');
@@ -130,8 +130,8 @@ async function main() {
             await evaluate('document.querySelector("[data-directory-section=featured]").scrollIntoView({block:"start",behavior:"instant"})');
             await pause(250);
             await send('Page.captureScreenshot',{format:'png'}).then(shot=>fs.writeFileSync(path.join(reportDir,'bands-'+width+'.png'),Buffer.from(shot.data,'base64')));
-            assert(await evaluate('document.querySelectorAll("#homeCombinationsGrid a, #homeCombinationsGrid button").length>0 && document.querySelectorAll("#homeSleevelessGrid a, #homeSleevelessGrid button").length>0'));
-            results.push({width,layout,allBands:true,search:true,links:true,cart:true,combinationsAndSleeveless:true});
+            assert(await evaluate('!document.querySelector("#doble-estampa") && document.querySelectorAll("#homeSleevelessGrid a, #homeSleevelessGrid button").length>0'));
+            results.push({width,layout,allBands:true,search:true,links:true,cart:true,combinationsRemovedAndSleevelessPreserved:true});
         }
         assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
         console.log(JSON.stringify({status:'PASS',results,errors,failedAssets}));
