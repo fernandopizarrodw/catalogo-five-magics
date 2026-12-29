@@ -3606,6 +3606,57 @@ function updateDoubleSelectionStatus(isDoubleActive) {
     statusEl.textContent = '';
 }
 
+let replacingMegadethAlbumSelection = false;
+function renderMegadethAlbumSleevelessChoices() {
+    let nav = document.getElementById('megadethAlbumSleevelessChoices');
+    const sourceId = selectedCatalogFrontRef?.productId || currentCatalogDesign?.front?.productId;
+    const albumIds = new Set([1,2,3,4,5,6,8,17,18]);
+    if (selectedModalGarment !== 'sin_mangas' || !albumIds.has(sourceId) || !currentCatalogDesign) { nav?.remove();return; }
+    const options = new Map();
+    catalogDesigns.filter(design => design.sourceProductIds.includes(sourceId)).forEach(design => {
+        getCatalogDesignFrontRefs(design).filter(ref => ref.role === 'front' && ref.garmentStyle === 'sin_mangas'
+            && !/double|doble/.test(ref.defaultPrintMode || '')).forEach(ref => {
+            const color = ref.color || 'negro';
+            options.set([ref.productId,ref.orderVariantIndex ?? ref.variantIndex,color].join(':'), {design,ref,color});
+        });
+    });
+    if (options.size < 2) { nav?.remove();return; }
+    const state = JSON.stringify([sourceId,selectedCatalogFrontRef?.image,selectedColor]);
+    if (nav?.dataset.state === state) return;
+    if (!nav) { nav=document.createElement('section');nav.id='megadethAlbumSleevelessChoices';nav.className='megadeth-album-options';document.getElementById('modalName').after(nav); }
+    nav.dataset.state=state;
+    nav.setAttribute('aria-label','Versiones sin mangas del mismo disco');
+    const title=document.createElement('strong');title.textContent='OTRAS VERSIONES DE ESTE DISCO';
+    const rail=document.createElement('div');rail.className='megadeth-album-options-rail';
+    nav.replaceChildren(title,rail);
+    options.forEach(({design,ref,color}) => {
+        const button=document.createElement('button');button.type='button';button.dataset.albumDesign=design.designId;button.dataset.albumImage=ref.image;
+        const selected=isSameAssetPath(selectedCatalogFrontRef?.image || '',ref.image);
+        button.setAttribute('aria-pressed',String(selected));
+        button.setAttribute('aria-label','Elegir '+(ref.label || design.publicName)+' · '+(color==='blanco'?'Blanca':'Negra'));
+        const image=document.createElement('img');image.src=ref.image;image.alt=ref.label || design.publicName;image.loading='lazy';image.decoding='async';image.width=108;image.height=135;
+        const label=document.createElement('span');label.textContent=ref.label || design.publicName;
+        button.append(image,label);
+        button.onclick=()=>{
+            if(isSameAssetPath(selectedCatalogFrontRef?.image || '',ref.image))return;
+            const previous={size:selectedSize,mode:selectedPrintMode,back:selectedCatalogBackRef,deferred:selectedCatalogBackDeferred,scroll:scrollPosition,returnId:modalReturnDesignId,returnElement:modalReturnElement};
+            replacingMegadethAlbumSelection = true;
+            try { openCatalogDesignPreview(design.designId,'sin_mangas',previous.mode || 'simple',ref.image); }
+            finally { replacingMegadethAlbumSelection = false; }
+            scrollPosition=previous.scroll;modalReturnDesignId=previous.returnId;modalReturnElement=previous.returnElement;
+            selectColor(color);
+            if(previous.size && MODAL_SIZE_GUIDES.sin_mangas.rows.some(row=>row[0]===previous.size))selectSize(previous.size);
+            if(previous.mode==='double' && previous.deferred)deferCatalogDesignBack();
+            else if(previous.mode==='double' && previous.back){
+                const compatible=getCatalogDesignBackChoices().find(back=>back.productId===previous.back.productId&&back.variantIndex===previous.back.variantIndex);
+                if(compatible && (selectedCatalogBackRef?.productId!==compatible.productId || selectedCatalogBackRef?.variantIndex!==compatible.variantIndex))selectCatalogDesignBack(compatible.productId,compatible.variantIndex);
+            }
+            renderMegadethAlbumSleevelessChoices();
+        };
+        rail.append(button);
+    });
+}
+
 function updateModalPrices() {
     if (!currentProduct) return;
     const precios = resolveModalPriceConfig(currentProduct);
@@ -3629,6 +3680,7 @@ function updateModalPrices() {
 
     updateDoubleSelectionStatus(tieneDoble);
     updateModalOrderSummary();
+    renderMegadethAlbumSleevelessChoices();
 }
 
 // === SISTEMA DE CARRITO ===
@@ -6549,6 +6601,7 @@ function getCatalogDesignFrontRefs(design) {
         ...ref,
         image: normalizeBandLandingAssetPath(preview.img),
         garmentStyle: preview.garmentStyle,
+        color: preview.color || ref.color,
         previewLabel: preview.previewLabel || ref.previewLabel,
         defaultPrintMode: preview.defaultPrintMode || ref.defaultPrintMode,
         autoSelectBack: preview.autoSelectBack || ref.autoSelectBack,
@@ -6796,7 +6849,7 @@ function openModal(id, variantIndex = undefined, scopedVariantIndexes = undefine
     document.body.classList.add('modal-open');
     document.body.style.top = `-${scrollPosition}px`;
 
-    history.pushState(
+    history[replacingMegadethAlbumSelection && history.state?.modal ? 'replaceState' : 'pushState'](
         { modal: true, id: canonicalProductId, designId: currentCatalogDesign?.designId || null },
         '',
         currentCatalogDesign ? `#diseno-${currentCatalogDesign.designId}` : `#producto-${canonicalProductId}`
