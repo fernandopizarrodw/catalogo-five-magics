@@ -8212,6 +8212,7 @@ function selectCatalogBandGarment(garment = '') {
 window.selectCatalogBandGarment = selectCatalogBandGarment;
 
 function renderBandSleevelessShowcase(designs) {
+    if (document.getElementById('megadethSleevelessCollection')) return;
     if (BAND_LANDING_BAND === 'Slayer' || BAND_LANDING_BAND === 'Ricardo Iorio') return;
     let section = document.getElementById('catalogBandSleeveless');
     const band = isBandLandingMode() ? BAND_LANDING_BAND : currentCategory;

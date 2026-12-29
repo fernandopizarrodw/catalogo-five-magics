@@ -1,0 +1,8 @@
+body[data-band="Megadeth"] .megadeth-summer { width:min(1180px,calc(100% - 32px)); margin:24px auto 28px; scroll-margin-top:80px; }
+body[data-band="Megadeth"] .megadeth-summer-heading h2 { margin:0 0 8px; color:#eee; font:400 clamp(1.6rem,2.8vw,2.25rem)/1.15 'Bebas Neue',sans-serif; }
+body[data-band="Megadeth"] .megadeth-summer-heading p,body[data-band="Megadeth"] .megadeth-summer-note { margin:8px 0 16px; color:#aaa; font-size:.9rem; line-height:1.5; }
+body[data-band="Megadeth"] .megadeth-summer-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+body[data-band="Megadeth"] .megadeth-summer-grid .catalog-design-copy > strong { min-height:2.7em; }
+body[data-band="Megadeth"] .megadeth-summer-links { display:flex; flex-wrap:wrap; gap:8px; }
+body[data-band="Megadeth"] .megadeth-summer-links a { text-decoration:none; display:inline-flex; align-items:center; }
+@media(max-width:700px) {body[data-band="Megadeth"] .megadeth-summer-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; } body[data-band="Megadeth"] .megadeth-summer-heading p,body[data-band="Megadeth"] .megadeth-summer-note { font-size:.82rem; }}

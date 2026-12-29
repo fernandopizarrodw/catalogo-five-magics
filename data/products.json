@@ -433,32 +433,86 @@
       {
         "designId": "cd-megadeth-killing-is-my-bussines--original-1985",
         "img": "images/albums/Killing_Is_my_bussines/kimb_1985_original_.jpg",
-        "name": "Original 1985"
+        "name": "Original 1985",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Killing_Is_my_bussines/kimb sin mangas v0.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Original 1985 · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-megadeth-killing-is-my-bussines--edicion-2012",
         "img": "images/albums/Killing_Is_my_bussines/kimb_2012.jpg",
-        "name": "EdiciÃ³n 2012"
+        "name": "EdiciÃ³n 2012",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Killing_Is_my_bussines/kimb sin mangas v2.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "EdiciÃ³n 2012 · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-megadeth-killing-is-my-bussines--gris-rojo",
         "img": "images/albums/Killing_Is_my_bussines/kimb_gris_rojo.jpg",
-        "name": "Gris Rojo"
+        "name": "Gris Rojo",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Killing_Is_my_bussines/kimb sin mangas v4.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Gris Rojo · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-megadeth-killing-is-my-bussines--realista-1985",
         "img": "images/albums/Killing_Is_my_bussines/kimb_realistic_1985.jpg",
-        "name": "Realista 1985"
+        "name": "Realista 1985",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Killing_Is_my_bussines/kimb sin mangas v1.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Realista 1985 · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-megadeth-killing-is-my-bussines--realista-2012",
         "img": "images/albums/Killing_Is_my_bussines/kimb_realistic_2012.jpg",
-        "name": "Realista 2012"
+        "name": "Realista 2012",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Killing_Is_my_bussines/kimb sin mangas v3.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Realista 2012 · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-megadeth-killing-is-my-bussines--retro",
         "img": "images/albums/Killing_Is_my_bussines/kimb_retro.jpg",
-        "name": "Retro"
+        "name": "Retro",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Killing_Is_my_bussines/kimb sin mangas v5.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Retro · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/albums/Killing_Is_my_bussines/dorso_kimb.jpg",
@@ -706,7 +760,16 @@
         "color": "negro",
         "preferredPreview": true,
         "defaultPrintMode": "simple",
-        "isNew": true
+        "isNew": true,
+        "stylePreviews": [
+          {
+            "img": "images/albums/Peace_sells/peace sells circular sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Peace Sells - Circular · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/albums/Peace_sells/remera_megadeth_peace_sells_dorso.jpg",
@@ -792,7 +855,16 @@
         "color": "negro",
         "preferredPreview": true,
         "defaultPrintMode": "simple",
-        "isNew": true
+        "isNew": true,
+        "stylePreviews": [
+          {
+            "img": "images/albums/Peace_sells/peace sells v2 sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Peace Sells - Arte clásico · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/albums/Peace_sells/remera_megadeth_peace_sells_dorso.jpg",
@@ -835,7 +907,16 @@
         "color": "negro",
         "preferredPreview": true,
         "defaultPrintMode": "simple",
-        "isNew": true
+        "isNew": true,
+        "stylePreviews": [
+          {
+            "img": "images/albums/Peace_sells/peace sells 3d sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Peace Sells - 40th Anniversary · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/albums/Peace_sells/remera_megadeth_peace_sells_dorso.jpg",
@@ -878,7 +959,16 @@
         "color": "negro",
         "preferredPreview": true,
         "defaultPrintMode": "simple",
-        "isNew": true
+        "isNew": true,
+        "stylePreviews": [
+          {
+            "img": "images/albums/Peace_sells/peace sells fmd sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Peace Sells - Vic violeta · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/albums/Peace_sells/remera_megadeth_peace_sells_dorso.jpg",
@@ -995,6 +1085,26 @@
         "backTargetDesignId": "peace-sells-vic-rojo",
         "garmentCategory": "Album",
         "color": "negro"
+      },
+      {
+        "img": "images/albums/Peace_sells/peace sells 3d v2 sin mangas.jpg",
+        "name": "Peace Sells · 3D V2",
+        "publicName": "Peace Sells · 3D V2",
+        "designId": "peace-sells-3d-v2",
+        "role": "front",
+        "color": "negro",
+        "garmentStyle": "sin_mangas",
+        "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/albums/Peace_sells/peace sells vic sin mangas.jpg",
+        "name": "Peace Sells · Vic · Edición verano",
+        "publicName": "Peace Sells · Vic · Edición verano",
+        "designId": "peace-sells-vic-verano",
+        "role": "front",
+        "color": "negro",
+        "garmentStyle": "sin_mangas",
+        "defaultPrintMode": "simple"
       }
     ],
     "desc": "IcÃ³nica crÃ­tica sociopolÃ­tica plasmada en el sarcasmo de Vic Rattlehead frente a la ONU, envuelta en puro virtuosismo thrash.",
@@ -1044,7 +1154,16 @@
       {
         "designId": "cd-megadeth-so-far-so-good--tapa",
         "img": "images/albums/SFSGSW/1-sfsgsw_tapa.jpg",
-        "name": "Tapa"
+        "name": "Tapa",
+        "stylePreviews": [
+          {
+            "img": "images/albums/SFSGSW/so far so good so what sin mangas original.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Tapa · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-megadeth-so-far-so-good--alternative",
@@ -1055,17 +1174,18 @@
         "isNew": true,
         "stylePreviews": [
           {
-            "img": "images/albums/SFSGSW/FRENTE.png",
-            "garmentStyle": "sin_mangas",
-            "previewLabel": "Sin mangas - Solo frente",
-            "defaultPrintMode": "simple"
-          },
-          {
             "img": "images/albums/SFSGSW/megadeth_sfsgsw_sin_mangas.jpg",
             "garmentStyle": "sin_mangas",
             "previewLabel": "Sin mangas - Frente y dorso",
             "defaultPrintMode": "double",
             "autoSelectBack": "Dorso So Far, So Good... So What!"
+          },
+          {
+            "img": "images/albums/SFSGSW/so far so good so what sin mangas v1.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Alternative · Sin mangas",
+            "defaultPrintMode": "simple"
           }
         ],
         "colorPreviews": [
@@ -1184,6 +1304,13 @@
             "previewLabel": "Sin mangas - Frente y dorso",
             "defaultPrintMode": "double",
             "autoSelectBack": "Dorso Rust in Peace · Canciones"
+          },
+          {
+            "img": "images/albums/Rust_in_peace/rust_in_peace sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Rust in Peace · Sin mangas",
+            "defaultPrintMode": "simple"
           }
         ]
       },
@@ -1439,7 +1566,16 @@
       {
         "designId": "cd-megadeth-countdown-to-extinction--p5-v1",
         "img": "images/albums/Countdown_to_extinction/countdown_to_extinction_frente.jpg",
-        "name": "Frente"
+        "name": "Frente",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Countdown_to_extinction/countdown to extinction sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Frente · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/albums/Countdown_to_extinction/countdown_to_extinction_dorso.jpg",
@@ -1647,6 +1783,15 @@
             "previewLabel": "Remera blanca - Solo frente",
             "defaultPrintMode": "simple"
           }
+        ],
+        "stylePreviews": [
+          {
+            "img": "images/albums/Youthanasia/youthanasia sin manga.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Youthanasia - Edición FMD · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
         ]
       },
       {
@@ -1758,7 +1903,16 @@
         "autoSelectBack": "Dorso Hidden Treasures · Canciones",
         "selectionLabel": "Frente Hidden Treasures · Arte clásico",
         "previewLabel": "Sin mangas - Frente y dorso",
-        "isNew": true
+        "isNew": true,
+        "stylePreviews": [
+          {
+            "img": "images/albums/hidden treasures/hidden treasures sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Hidden Treasures · Arte clásico · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/remeras sin mangas/megadeth_hidden_sin_mangas.jpg",
@@ -1830,6 +1984,13 @@
             "garmentStyle": "sin_mangas",
             "defaultPrintMode": "simple",
             "previewLabel": "Sin mangas · Solo frente"
+          },
+          {
+            "img": "images/albums/Cryptic_Writings/cryptic writings sin mangas original.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Original (negro) · Sin mangas",
+            "defaultPrintMode": "simple"
           }
         ]
       },
@@ -1849,7 +2010,16 @@
       {
         "designId": "cd-megadeth-cryptic-writings--remastered-negro",
         "img": "images/albums/Cryptic_Writings/cryptic_writings_remastered.jpg",
-        "name": "Remastered (negro)"
+        "name": "Remastered (negro)",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Cryptic_Writings/cryptic writings sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Remastered (negro) · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "img": "images/albums/Cryptic_Writings/cryptic_writings_remastered_dorso.jpg",
@@ -2541,12 +2711,30 @@
       {
         "designId": "cd-megadeth-megadeth--vic-llamas-blanca",
         "img": "images/albums/Megadeth/vic_llamas_blanca.jpg",
-        "name": "Vic Llamas Blanca"
+        "name": "Vic Llamas Blanca",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Megadeth/megadeth sin mangas ultimo disco v2.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "previewLabel": "Vic Llamas Blanca · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-megadeth-megadeth--vic-llamas-blanca-v2",
         "img": "images/albums/Megadeth/vic_llamas_blanca_v2.jpg",
-        "name": "Vic Llamas Blanca v2"
+        "name": "Vic Llamas Blanca v2",
+        "stylePreviews": [
+          {
+            "img": "images/albums/Megadeth/megadeth sin mangas ultimo disco.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "previewLabel": "Vic Llamas Blanca v2 · Sin mangas",
+            "defaultPrintMode": "simple"
+          }
+        ]
       },
       {
         "designId": "cd-megadeth-megadeth--vic-llamas-negro",
