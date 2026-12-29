@@ -1271,7 +1271,10 @@
     "megadethEra": "1988",
     "megadethDesignType": "album_cover",
     "isDesignDuplicateCandidate": true,
-    "curationNotes": "Familia relacionada detectada: megadeth-so-far-so-good; no fusionar automáticamente"
+    "curationNotes": "Familia relacionada detectada: megadeth-so-far-so-good; no fusionar automáticamente",
+    "legacyPreviewImages": [
+      "images/albums/SFSGSW/FRENTE.png"
+    ]
   },
   {
     "id": 4,
