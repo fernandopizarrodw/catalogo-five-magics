@@ -23813,7 +23813,9 @@
       "Ricardo Iorio",
       "Almafuerte"
     ],
-    "campaigns": [],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
     "commercialPriority": 94,
     "visibilityTier": "featured",
     "legacyCategory": "Bandas Sugeridas",
@@ -23824,6 +23826,32 @@
       "Argentina Heavy",
       "remera",
       "estampa frontal"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/remera_almafuerte_a_fondo_blanco.jpg",
+        "name": "Almafuerte - A Fondo Blanco",
+        "designId": "almafuerte-a-fondo-blanco",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/a fondo blanco.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Almafuerte - A Fondo Blanco · Sin mangas negra",
+            "defaultPrintMode": "simple"
+          },
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/a fondo blanco blanca.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "previewLabel": "Almafuerte - A Fondo Blanco · Sin mangas blanca",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
     ]
   },
   {
@@ -23849,7 +23877,9 @@
       "Ricardo Iorio",
       "Almafuerte"
     ],
-    "campaigns": [],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
     "commercialPriority": 95,
     "visibilityTier": "hero",
     "legacyCategory": "Bandas Sugeridas",
@@ -23860,6 +23890,25 @@
       "Argentina Heavy",
       "remera",
       "estampa frontal"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/remera_almafuerte_piedra_libre.jpg",
+        "name": "Almafuerte - Piedra Libre",
+        "designId": "almafuerte-piedra-libre",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/piedra libre sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Almafuerte - Piedra Libre · Sin mangas negra",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
     ]
   },
   {
@@ -23885,7 +23934,9 @@
       "Ricardo Iorio",
       "Almafuerte"
     ],
-    "campaigns": [],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
     "commercialPriority": 93,
     "visibilityTier": "featured",
     "legacyCategory": "Bandas Sugeridas",
@@ -23896,6 +23947,36 @@
       "Argentina Heavy",
       "remera",
       "estampa frontal"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/remera_almafuerte_toro_y_pampa.jpg",
+        "name": "Almafuerte - Toro y Pampa",
+        "designId": "almafuerte-toro-y-pampa",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/toro y pampa.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Almafuerte - Toro y Pampa · Sin mangas negra",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/toro y pampa 2.jpg",
+        "name": "Almafuerte · Toro y Pampa · Guitarras",
+        "publicName": "Almafuerte · Toro y Pampa · Guitarras",
+        "designId": "almafuerte-toro-y-pampa-guitarras",
+        "role": "front",
+        "garmentStyle": "sin_mangas",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "isNew": true
+      }
     ]
   },
   {
@@ -23921,7 +24002,9 @@
       "Ricardo Iorio",
       "Almafuerte"
     ],
-    "campaigns": [],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
     "commercialPriority": 94,
     "visibilityTier": "featured",
     "legacyCategory": "Bandas Sugeridas",
@@ -23932,6 +24015,25 @@
       "Argentina Heavy",
       "remera",
       "estampa frontal"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/remera_almafuerte_trillando.jpg",
+        "name": "Almafuerte - Trillando la Fina",
+        "designId": "almafuerte-trillando-la-fina",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/trillando la fina.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Almafuerte - Trillando la Fina · Sin mangas negra",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
     ]
   },
   {
@@ -24076,7 +24178,16 @@
         "alt": "Remera negra Almafuerte con el arte del álbum homónimo de 1995",
         "designId": "almafuerte-album-homonimo",
         "color": "negro",
-        "preferredPreview": true
+        "preferredPreview": true,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/alamafuerte almafuerte sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "previewLabel": "Almafuerte - Álbum homónimo · Sin mangas negra",
+            "defaultPrintMode": "simple"
+          }
+        ]
       }
     ],
     "desc": "Arte del álbum homónimo de Almafuerte, publicado en 1995.",
@@ -24089,7 +24200,9 @@
       "Ricardo Iorio",
       "Almafuerte"
     ],
-    "campaigns": [],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
     "commercialPriority": 94,
     "visibilityTier": "featured",
     "legacyCategory": "Bandas Sugeridas",
@@ -24302,6 +24415,17 @@
         "designId": "almafuerte-en-obras",
         "color": "negro",
         "preferredPreview": true
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/en vivo obras.jpg",
+        "name": "Almafuerte · En vivo Obras · Verano",
+        "publicName": "Almafuerte · En vivo Obras · Verano",
+        "designId": "almafuerte-en-vivo-obras-verano",
+        "role": "front",
+        "garmentStyle": "sin_mangas",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "isNew": true
       }
     ],
     "desc": "Almafuerte en vivo en Obras.",
@@ -24314,7 +24438,9 @@
       "Ricardo Iorio",
       "Almafuerte"
     ],
-    "campaigns": [],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
     "commercialPriority": 96,
     "visibilityTier": "featured",
     "legacyCategory": "Bandas Sugeridas",
@@ -30845,7 +30971,21 @@
         "selectionLabel": "Frente Almafuerte - En Vida",
         "role": "front",
         "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/en vida.jpg",
+        "name": "Almafuerte · En Vida · Verano",
+        "publicName": "Almafuerte · En Vida · Verano",
+        "designId": "almafuerte-en-vida-verano",
+        "role": "front",
+        "garmentStyle": "sin_mangas",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "isNew": true
       }
+    ],
+    "campaigns": [
+      "almafuerte-verano-2026"
     ]
   },
   {
@@ -33882,5 +34022,248 @@
     "typographicBack": {
       "enabled": true
     }
+  },
+  {
+    "id": 7395,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Almafuerte · Mundo Guanaco",
+    "designId": "almafuerte-mundo-guanaco",
+    "designSlug": "almafuerte-mundo-guanaco",
+    "album": "Mundo Guanaco",
+    "publishedAt": "2026-12-30",
+    "visibilityTier": "featured",
+    "commercialPriority": 99,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/mundo guanaco con mangas.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio",
+      "Almafuerte"
+    ],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
+    "tags": [
+      "Ricardo Iorio",
+      "Almafuerte",
+      "Sin mangas",
+      "Verano"
+    ],
+    "desc": "Almafuerte · Mundo Guanaco · Colección sin mangas.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/mundo guanaco con mangas.jpg",
+        "name": "Almafuerte · Mundo Guanaco",
+        "publicName": "Almafuerte · Mundo Guanaco",
+        "designId": "almafuerte-mundo-guanaco",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/mundo guanaco sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Almafuerte · Mundo Guanaco · Sin mangas negra"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7396,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Almafuerte · Del Entorno",
+    "designId": "almafuerte-del-entorno",
+    "designSlug": "almafuerte-del-entorno",
+    "album": "Del Entorno",
+    "publishedAt": "2026-12-30",
+    "visibilityTier": "featured",
+    "commercialPriority": 99,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/del entorno sin mangas.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio",
+      "Almafuerte"
+    ],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
+    "tags": [
+      "Ricardo Iorio",
+      "Almafuerte",
+      "Sin mangas",
+      "Verano"
+    ],
+    "desc": "Almafuerte · Del Entorno · Colección sin mangas.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/del entorno sin mangas.jpg",
+        "name": "Almafuerte · Del Entorno",
+        "publicName": "Almafuerte · Del Entorno",
+        "designId": "almafuerte-del-entorno",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "garmentStyle": "sin_mangas"
+      }
+    ]
+  },
+  {
+    "id": 7397,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Almafuerte · Profeta en su Tierra",
+    "designId": "almafuerte-profeta-en-su-tierra",
+    "designSlug": "almafuerte-profeta-en-su-tierra",
+    "album": "Profeta en su Tierra",
+    "publishedAt": "2026-12-30",
+    "visibilityTier": "featured",
+    "commercialPriority": 99,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/profeta en su tierra.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio",
+      "Almafuerte"
+    ],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
+    "tags": [
+      "Ricardo Iorio",
+      "Almafuerte",
+      "Sin mangas",
+      "Verano"
+    ],
+    "desc": "Almafuerte · Profeta en su Tierra · Colección sin mangas.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/profeta en su tierra.jpg",
+        "name": "Almafuerte · Profeta en su Tierra",
+        "publicName": "Almafuerte · Profeta en su Tierra",
+        "designId": "almafuerte-profeta-en-su-tierra",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "garmentStyle": "sin_mangas"
+      }
+    ]
+  },
+  {
+    "id": 7398,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Almafuerte · Ultimando",
+    "designId": "almafuerte-ultimando",
+    "designSlug": "almafuerte-ultimando",
+    "album": "Ultimando",
+    "publishedAt": "2026-12-30",
+    "visibilityTier": "featured",
+    "commercialPriority": 99,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/ultimando.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio",
+      "Almafuerte"
+    ],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
+    "tags": [
+      "Ricardo Iorio",
+      "Almafuerte",
+      "Sin mangas",
+      "Verano"
+    ],
+    "desc": "Almafuerte · Ultimando · Colección sin mangas.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/ultimando.jpg",
+        "name": "Almafuerte · Ultimando",
+        "publicName": "Almafuerte · Ultimando",
+        "designId": "almafuerte-ultimando",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "garmentStyle": "sin_mangas"
+      }
+    ]
+  },
+  {
+    "id": 7399,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Ricardo Iorio · Retrato",
+    "designId": "ricardo-iorio-retrato",
+    "designSlug": "ricardo-iorio-retrato",
+    "album": null,
+    "publishedAt": "2026-12-30",
+    "visibilityTier": "featured",
+    "commercialPriority": 99,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/iorio.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio",
+      "Almafuerte"
+    ],
+    "campaigns": [
+      "almafuerte-verano-2026"
+    ],
+    "tags": [
+      "Ricardo Iorio",
+      "Almafuerte",
+      "Sin mangas",
+      "Verano"
+    ],
+    "desc": "Ricardo Iorio · Retrato · Colección sin mangas.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/iorio.jpg",
+        "name": "Ricardo Iorio · Retrato",
+        "publicName": "Ricardo Iorio · Retrato",
+        "designId": "ricardo-iorio-retrato",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "preferredPreview": true,
+        "garmentStyle": "sin_mangas"
+      }
+    ]
   }
 ]

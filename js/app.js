@@ -8264,6 +8264,10 @@ function selectCatalogBandGarment(garment = '') {
 
 window.selectCatalogBandGarment = selectCatalogBandGarment;
 
+function getCatalogSleevelessBand(design) {
+    return (design.sourceProductIds || []).some(id => db.find(product => Number(product.id) === Number(id))?.campaigns?.includes('almafuerte-verano-2026')) ? 'Almafuerte' : design.band;
+}
+
 function getCatalogSleevelessRows(designs) {
     return designs.flatMap(design => {
         const seen = new Set();
@@ -8289,7 +8293,7 @@ function initializeSleevelessSummerView() {
     filter.className = 'summer-band-filter';
     const label = document.createElement('label'); label.htmlFor='summerBandFilter';label.textContent='Elegí tu banda';
     const select = document.createElement('select');select.id='summerBandFilter';
-    const bands = [...new Set(getCatalogSleevelessRows(catalogDesigns).map(row=>row.band))].sort((a,b)=>a.localeCompare(b,'es'));
+    const bands = [...new Set(getCatalogSleevelessRows(catalogDesigns).map(row=>getCatalogSleevelessBand(row)))].sort((a,b)=>a.localeCompare(b,'es'));
     select.add(new Option('Todas las bandas',''));
     bands.forEach(band=>select.add(new Option(band,band)));
     const requested = new URLSearchParams(location.search).get('banda');
@@ -8313,7 +8317,8 @@ function renderBandSleevelessShowcase(designs) {
     const band = isBandLandingMode() ? BAND_LANDING_BAND : currentCategory;
     const garment = isBandLandingMode() ? bandLandingGarment : currentGarmentFilter;
     const canShow = band && !currentSearch && !bandLandingOuterwear && currentGarmentFilter !== 'abrigo' && garment !== 'sin_mangas';
-    const scoped = canShow ? catalogDesigns.filter(design => normalizeText(design.band) === normalizeText(band)) : [];
+    const almafuerteFeatured = BAND_LANDING_BAND === 'Ricardo Iorio';
+    const scoped = canShow ? catalogDesigns.filter(design => almafuerteFeatured ? getCatalogSleevelessBand(design) === 'Almafuerte' : normalizeText(design.band) === normalizeText(band)) : [];
     const order = new Map(designs.map((design,index)=>[design.designId,index]));
     scoped.sort((a,b)=>(order.get(a.designId)??Infinity)-(order.get(b.designId)??Infinity));
     const rows = getCatalogSleevelessRows(scoped);
@@ -8324,7 +8329,7 @@ function renderBandSleevelessShowcase(designs) {
         if(isBandLandingMode() && hero)hero.after(section);else productsGrid.before(section);
     }
     section.replaceChildren();
-    const heading=document.createElement('h2');heading.textContent=`SIN MANGAS · ${band}`;section.append(heading);
+    const heading=document.createElement('h2');heading.textContent=almafuerteFeatured ? 'ALMAFUERTE · COLECCIÓN SIN MANGAS' : `SIN MANGAS · ${band}`;section.append(heading);
     const grid=document.createElement('div');grid.className='summer-preview-grid';
     const previewRows = rows.filter((row,index) => rows.findIndex(other=>other.designId===row.designId)===index).slice(0,4);
     const white = rows.find(row=>row.displayPreview.color==='blanco' && !previewRows.some(other=>other.displayPreview.color==='blanco'));
@@ -8336,7 +8341,7 @@ function renderBandSleevelessShowcase(designs) {
         const color=document.createElement('span');color.textContent=ref.color==='blanco'?'Blanca':'Negra';
         button.append(img,title,color);button.onclick=()=>openCatalogDesignPreview(row.designId,'sin_mangas',/doble|double/.test(ref.defaultPrintMode)?'double':'simple',ref.image);grid.append(button);
     });
-    const link=document.createElement('a');link.className='catalog-quick-filter';link.href=`/?prenda=sin_mangas&banda=${encodeURIComponent(band)}`;link.textContent='VER TODAS LAS SIN MANGAS';
+    const link=document.createElement('a');link.className='catalog-quick-filter';link.href=`/?prenda=sin_mangas&banda=${encodeURIComponent(almafuerteFeatured ? 'Almafuerte' : band)}`;link.textContent='VER TODAS LAS SIN MANGAS';
     section.append(grid,link);
 }
 
@@ -8415,7 +8420,7 @@ function getCatalogDesignResults() {
     if (currentGarmentFilter === 'sin_mangas') {
         scopedDesigns = scopedDesigns.filter(design => Boolean(getCatalogDesignSleevelessPreview(design)));
         if (!isBandLandingMode() && currentCategory) {
-            scopedDesigns = scopedDesigns.filter(design => normalizeText(design.band) === normalizeText(currentCategory));
+            scopedDesigns = scopedDesigns.filter(design => normalizeText(getCatalogSleevelessBand(design)) === normalizeText(currentCategory));
         }
     }
     if (isBandLandingMode() && bandLandingGarment) {
@@ -10899,7 +10904,7 @@ function loadProductFromHash() {
 
 // Cargar categoría desde URL query param (?cat=HoodiesFMD)
 function loadCategoryFromURL() {
-    if (isBandLandingMode()) return;
+    if (isBandLandingMode() || requestedBandLandingGarment === 'sin_mangas') return;
     const params = new URLSearchParams(window.location.search);
     const band = String(params.get('banda') || '').trim();
     if (band && catalogDesignBandExists(band)) {
