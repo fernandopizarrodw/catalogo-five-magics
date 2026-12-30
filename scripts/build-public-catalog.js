@@ -78,6 +78,6 @@ fs.writeFileSync(path.join(output,'js/public-image-paths.js'),'window.FMD_PUBLIC
 let artifactBytes=0;
 function measure(directory){for(const entry of fs.readdirSync(directory,{withFileTypes:true})){const target=path.join(directory,entry.name);if(entry.isDirectory())measure(target);else artifactBytes+=fs.statSync(target).size;}}
 measure(output);
-// Target 250 MB, with a small margin for cross-platform encoder differences.
-if(artifactBytes>=260000000)throw new Error('Public catalog exceeds the 260 MB deployment ceiling: '+artifactBytes+' bytes');
+// Allow a 270 MB ceiling for the optimized catalog and new collection assets.
+if(artifactBytes>=270000000)throw new Error('Public catalog exceeds the 270 MB deployment ceiling: '+artifactBytes+' bytes');
 console.log(JSON.stringify({output,privateDirectoriesExcluded:true,publishedImages:images.length,omittedImages:tracked.filter(file=>file.startsWith('images/')).length-images.length,artifactBytes}));

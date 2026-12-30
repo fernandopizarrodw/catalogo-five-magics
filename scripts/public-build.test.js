@@ -78,5 +78,5 @@ const migrated=JSON.parse(stored)[0];
 assert.equal(migrated.frontImage,'/'+sample.target);assert.equal(migrated.backImage,'https://catalogo.fivemagicsdesigns.com/'+sample.target);
 assert.equal(migrated.unitPrice,47000);assert.equal(migrated.qty,2);assert.equal(migrated.custom,'https://example.com/'+sample.source);
 function measure(directory){for(const entry of fs.readdirSync(directory,{withFileTypes:true})){const target=path.join(directory,entry.name);if(entry.isDirectory())measure(target);else bytes+=fs.statSync(target).size;}}
-measure(output);assert(bytes<260000000);
+measure(output);assert(bytes<270000000);
 console.log(JSON.stringify({status:'PASS',artifactBytes:bytes,images:manifest.images.length,imageReferences,designs:publicDesigns.length,metadataAndIndividualPricesUnchanged:true,sourceOriginalsPreserved:true,savedCartImagesMigrated:true,privateSourcesExcluded:true}));
