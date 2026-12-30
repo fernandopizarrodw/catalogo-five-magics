@@ -4457,7 +4457,24 @@ function migrateHermeticaCartImagePaths() {
 let cartReferenceCorrectionNotice = false;
 function repairSavedCartDesignReferences() {
     let changed = false;
+    const movedIorioImages = {
+        "images/banda_sugeridas/ricardo_iorio/buzo_v8_hermetica_almafuerte_iorio_blanca.jpg": "images/banda_sugeridas/ricardo_iorio/blancas/buzo_v8_hermetica_almafuerte_iorio_blanca.jpg",
+        "images/banda_sugeridas/ricardo_iorio/remera_v8_blanca.jpg": "images/banda_sugeridas/ricardo_iorio/blancas/remera_v8_blanca.jpg",
+        "images/banda_sugeridas/ricardo_iorio/remera_v8_hermetica_almafuerte_iorio_blanca.jpg": "images/banda_sugeridas/ricardo_iorio/blancas/remera_v8_hermetica_almafuerte_iorio_blanca.jpg",
+        "images/banda_sugeridas/ricardo_iorio/remera_iorio_leyenda.png": "images/banda_sugeridas/ricardo_iorio/remera_iorio_leyenda.jpg",
+        "images/banda_sugeridas/ricardo_iorio/remera_almafuerte_a_fondo_blanco.jpg": "images/banda_sugeridas/ricardo_iorio/a fondo blanco con mangas.jpg"
+};
     cart.getCart().forEach(item => {
+        for (const key of ['frontImage','backImage']) {
+            if (!item[key]) continue;
+            try {
+                const url=new URL(item[key],location.origin);if(url.origin!==location.origin)continue;
+                const path=decodeURIComponent(url.pathname.replace(/^\//,''));
+                let target=movedIorioImages[path] || movedIorioImages[path.replace(/\.webp$/,'')];
+                if(target?.endsWith('/a fondo blanco con mangas.jpg') && item.color==='blanco')target='images/banda_sugeridas/ricardo_iorio/blancas/remera_almafuerte_a_fondo_blanco.jpg';
+                if(target){item[key]='/'+target;changed=true;}
+            } catch {}
+        }
         const design = catalogDesignById.get(item.designId);
         if (!design) return;
         const refs = getCatalogDesignFrontRefs(design).filter(ref => ref.role === 'front');

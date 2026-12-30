@@ -20276,7 +20276,7 @@
         ]
       },
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/remera_v8_hermetica_almafuerte_iorio_blanca.jpg",
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/remera_v8_hermetica_almafuerte_iorio_blanca.jpg",
         "name": "V8 Hermética Almafuerte Iorio - Remera blanca",
         "alt": "Remera blanca V8 Hermética Almafuerte Ricardo Iorio",
         "designId": "v8-hermetica-almafuerte-iorio",
@@ -20299,7 +20299,7 @@
         "color": "negro"
       },
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/buzo_v8_hermetica_almafuerte_iorio_blanca.jpg",
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/buzo_v8_hermetica_almafuerte_iorio_blanca.jpg",
         "name": "V8 Hermética Almafuerte Iorio - Buzo cuello redondo blanco",
         "alt": "Buzo cuello redondo blanco V8 Hermética Almafuerte Ricardo Iorio",
         "designId": "v8-hermetica-almafuerte-iorio",
@@ -20313,6 +20313,26 @@
         "previewLabel": "Referencia sin mangas - Frente y dorso",
         "role": "back",
         "backTargetDesignId": "v8-hermetica-almafuerte-iorio"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/iorio legado.jpg",
+        "name": "V8 · Hermética · Almafuerte · Iorio",
+        "publicName": "V8 · Hermética · Almafuerte · Iorio",
+        "designId": "v8-hermetica-almafuerte-iorio",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 0
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/iorio legado blanca.jpg",
+        "name": "V8 · Hermética · Almafuerte · Iorio",
+        "publicName": "V8 · Hermética · Almafuerte · Iorio",
+        "designId": "v8-hermetica-almafuerte-iorio",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 1
       }
     ],
     "desc": "Homenaje a V8, Hermética, Almafuerte y Ricardo Iorio. Disponible en remera, hoodie y buzo cuello redondo.",
@@ -23619,6 +23639,26 @@
       "Argentina Heavy",
       "remera",
       "doble estampa"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/remera_ioriov3.jpg",
+        "name": "Ricardo Iorio - En vivo",
+        "designId": "ricardo-iorio-en-vivo-v2",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/ricardo iorio v2.jpg",
+        "name": "Ricardo Iorio - En vivo",
+        "publicName": "Ricardo Iorio - En vivo",
+        "designId": "ricardo-iorio-en-vivo-v2",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 0
+      }
     ]
   },
   {
@@ -23650,11 +23690,14 @@
         "garmentCategory": "Hoodies Otras Bandas"
       },
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/remera_iorio_leyenda.png",
+        "img": "images/banda_sugeridas/ricardo_iorio/remera_iorio_leyenda.jpg",
         "name": "Ricardo Iorio - Leyenda - Frente",
         "alt": "Remera negra Ricardo Iorio Leyenda con estampa frontal",
         "designId": "ricardo-iorio-blanco-y-negro",
-        "role": "front"
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 0
       }
     ],
     "desc": "Ricardo Iorio en blanco y negro. Composición de frente y dorso disponible en remera y hoodie.",
@@ -23714,6 +23757,26 @@
       "Argentina Heavy",
       "remera",
       "doble estampa"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/remera_v8_tiempos.jpg",
+        "name": "V8 - Tiempos Metálicos",
+        "designId": "v8-tiempos-metalicos",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/v8 tiempos metalicos.jpg",
+        "name": "V8 - Tiempos Metálicos",
+        "publicName": "V8 - Tiempos Metálicos",
+        "designId": "v8-tiempos-metalicos",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 0
+      }
     ]
   },
   {
@@ -23749,6 +23812,26 @@
       "Argentina Heavy",
       "remera",
       "doble estampa"
+    ],
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/remera_iorio_ilustracion.jpg",
+        "name": "Ricardo Iorio - Ilustración",
+        "designId": "ricardo-iorio-ilustracion",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/iorio art.jpg",
+        "name": "Ricardo Iorio - Ilustración",
+        "publicName": "Ricardo Iorio - Ilustración",
+        "designId": "ricardo-iorio-ilustracion",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "orderVariantIndex": 0
+      }
     ]
   },
   {
@@ -23802,7 +23885,7 @@
     "defaultPrintMode": "frontal",
     "usesShownComposition": true,
     "isNew": true,
-    "img": "images/banda_sugeridas/ricardo_iorio/remera_almafuerte_a_fondo_blanco.jpg",
+    "img": "images/banda_sugeridas/ricardo_iorio/a fondo blanco con mangas.jpg",
     "desc": "Almafuerte A Fondo Blanco.",
     "band": "Ricardo Iorio",
     "album": "A Fondo Blanco",
@@ -23829,7 +23912,7 @@
     ],
     "variants": [
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/remera_almafuerte_a_fondo_blanco.jpg",
+        "img": "images/banda_sugeridas/ricardo_iorio/a fondo blanco con mangas.jpg",
         "name": "Almafuerte - A Fondo Blanco",
         "designId": "almafuerte-a-fondo-blanco",
         "role": "front",
@@ -23851,6 +23934,15 @@
             "defaultPrintMode": "simple"
           }
         ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/remera_almafuerte_a_fondo_blanco.jpg",
+        "name": "Almafuerte - A Fondo Blanco",
+        "publicName": "Almafuerte - A Fondo Blanco",
+        "designId": "almafuerte-a-fondo-blanco",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ]
   },
@@ -23908,6 +24000,15 @@
             "defaultPrintMode": "simple"
           }
         ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/piedra libre blanca.jpg",
+        "name": "Almafuerte - Piedra Libre",
+        "publicName": "Almafuerte - Piedra Libre",
+        "designId": "almafuerte-piedra-libre",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ]
   },
@@ -23976,6 +24077,15 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "isNew": true
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/toro y pampa blanca.jpg",
+        "name": "Almafuerte - Toro y Pampa",
+        "publicName": "Almafuerte - Toro y Pampa",
+        "designId": "almafuerte-toro-y-pampa",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ]
   },
@@ -24033,6 +24143,15 @@
             "defaultPrintMode": "simple"
           }
         ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/trillando la fina blanca.jpg",
+        "name": "Almafuerte - Trillando la Fina",
+        "publicName": "Almafuerte - Trillando la Fina",
+        "designId": "almafuerte-trillando-la-fina",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ]
   },
@@ -24082,20 +24201,24 @@
     "defaultPrintMode": "frontal",
     "usesShownComposition": true,
     "isNew": true,
-    "img": "images/banda_sugeridas/ricardo_iorio/remera_v8.jpg",
+    "img": "images/banda_sugeridas/ricardo_iorio/v8.jpg",
     "variants": [
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/remera_v8.jpg",
+        "img": "images/banda_sugeridas/ricardo_iorio/v8.jpg",
         "name": "V8 - Luchando por el Metal",
         "alt": "Remera negra V8 Luchando por el Metal",
         "designId": "v8-luchando-por-el-metal",
-        "preferredPreview": true
+        "preferredPreview": true,
+        "color": "negro",
+        "defaultPrintMode": "simple"
       },
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/remera_v8_blanca.jpg",
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/remera_v8_blanca.jpg",
         "name": "V8 - Luchando por el Metal - Remera blanca",
         "alt": "Remera blanca V8 Luchando por el Metal",
-        "designId": "v8-luchando-por-el-metal"
+        "designId": "v8-luchando-por-el-metal",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ],
     "desc": "V8 Luchando por el Metal, disponible en negro o blanco.",
@@ -24121,6 +24244,9 @@
       "negro",
       "blanco",
       "estampa frontal"
+    ],
+    "legacyPreviewImages": [
+      "images/banda_sugeridas/ricardo_iorio/remera_v8.jpg"
     ]
   },
   {
@@ -24188,6 +24314,15 @@
             "defaultPrintMode": "simple"
           }
         ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/almafuerte blanca.jpg",
+        "name": "Almafuerte - Álbum homónimo",
+        "publicName": "Almafuerte - Álbum homónimo",
+        "designId": "almafuerte-album-homonimo",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ],
     "desc": "Arte del álbum homónimo de Almafuerte, publicado en 1995.",
@@ -24417,15 +24552,22 @@
         "preferredPreview": true
       },
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/en vivo obras.jpg",
+        "img": "images/banda_sugeridas/ricardo_iorio/en vivo obras con mangas.jpg",
         "name": "Almafuerte · En vivo Obras · Verano",
         "publicName": "Almafuerte · En vivo Obras · Verano",
         "designId": "almafuerte-en-vivo-obras-verano",
         "role": "front",
-        "garmentStyle": "sin_mangas",
         "color": "negro",
         "defaultPrintMode": "simple",
-        "isNew": true
+        "isNew": true,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/en vivo obras.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "defaultPrintMode": "simple"
+          }
+        ]
       }
     ],
     "desc": "Almafuerte en vivo en Obras.",
@@ -30982,6 +31124,15 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "isNew": true
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/en vida blanca.jpg",
+        "name": "Ricardo Iorio - Almafuerte - En Vida",
+        "publicName": "Ricardo Iorio - Almafuerte - En Vida",
+        "designId": "ricardo-iorio-almafuerte-en-vida",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ],
     "campaigns": [
@@ -33468,6 +33619,15 @@
         "selectionLabel": "Dorso Logo Argentina",
         "role": "back",
         "backTargetDesignId": "hermetica-logo-argentina"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/simples/blancas/logo argentina.jpg",
+        "name": "Logo Argentina",
+        "publicName": "Logo Argentina",
+        "designId": "hermetica-logo-argentina",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ]
   },
@@ -34075,6 +34235,15 @@
             "previewLabel": "Almafuerte · Mundo Guanaco · Sin mangas negra"
           }
         ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/mundo guanaco blanca.jpg",
+        "name": "Almafuerte · Mundo Guanaco",
+        "publicName": "Almafuerte · Mundo Guanaco",
+        "designId": "almafuerte-mundo-guanaco",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ]
   },
@@ -34090,7 +34259,7 @@
     "visibilityTier": "featured",
     "commercialPriority": 99,
     "isNew": true,
-    "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/del entorno sin mangas.jpg",
+    "img": "images/banda_sugeridas/ricardo_iorio/del entorno con mangas.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
@@ -34113,7 +34282,7 @@
     "desc": "Almafuerte · Del Entorno · Colección sin mangas.",
     "variants": [
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/del entorno sin mangas.jpg",
+        "img": "images/banda_sugeridas/ricardo_iorio/del entorno con mangas.jpg",
         "name": "Almafuerte · Del Entorno",
         "publicName": "Almafuerte · Del Entorno",
         "designId": "almafuerte-del-entorno",
@@ -34121,7 +34290,23 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "preferredPreview": true,
-        "garmentStyle": "sin_mangas"
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/del entorno sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/del entorno blanca.jpg",
+        "name": "Almafuerte · Del Entorno",
+        "publicName": "Almafuerte · Del Entorno",
+        "designId": "almafuerte-del-entorno",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ]
   },
@@ -34137,7 +34322,7 @@
     "visibilityTier": "featured",
     "commercialPriority": 99,
     "isNew": true,
-    "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/profeta en su tierra.jpg",
+    "img": "images/banda_sugeridas/ricardo_iorio/profeta en su tierra con mangas.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
@@ -34160,7 +34345,7 @@
     "desc": "Almafuerte · Profeta en su Tierra · Colección sin mangas.",
     "variants": [
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/profeta en su tierra.jpg",
+        "img": "images/banda_sugeridas/ricardo_iorio/profeta en su tierra con mangas.jpg",
         "name": "Almafuerte · Profeta en su Tierra",
         "publicName": "Almafuerte · Profeta en su Tierra",
         "designId": "almafuerte-profeta-en-su-tierra",
@@ -34168,7 +34353,23 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "preferredPreview": true,
-        "garmentStyle": "sin_mangas"
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/profeta en su tierra.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/profeta en su tierra blanca.jpg",
+        "name": "Almafuerte · Profeta en su Tierra",
+        "publicName": "Almafuerte · Profeta en su Tierra",
+        "designId": "almafuerte-profeta-en-su-tierra",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ]
   },
@@ -34184,7 +34385,7 @@
     "visibilityTier": "featured",
     "commercialPriority": 99,
     "isNew": true,
-    "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/ultimando.jpg",
+    "img": "images/banda_sugeridas/ricardo_iorio/ultimando con mangas.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
@@ -34207,7 +34408,7 @@
     "desc": "Almafuerte · Ultimando · Colección sin mangas.",
     "variants": [
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/ultimando.jpg",
+        "img": "images/banda_sugeridas/ricardo_iorio/ultimando con mangas.jpg",
         "name": "Almafuerte · Ultimando",
         "publicName": "Almafuerte · Ultimando",
         "designId": "almafuerte-ultimando",
@@ -34215,7 +34416,23 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "preferredPreview": true,
-        "garmentStyle": "sin_mangas"
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/ultimando.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/ultimando blanca.jpg",
+        "name": "Almafuerte · Ultimando",
+        "publicName": "Almafuerte · Ultimando",
+        "designId": "almafuerte-ultimando",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ]
   },
@@ -34231,7 +34448,7 @@
     "visibilityTier": "featured",
     "commercialPriority": 99,
     "isNew": true,
-    "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/iorio.jpg",
+    "img": "images/banda_sugeridas/ricardo_iorio/ricardo iorio.jpg",
     "tipoPrecio": "simple",
     "defaultPrintMode": "simple",
     "usesShownComposition": false,
@@ -34254,7 +34471,7 @@
     "desc": "Ricardo Iorio · Retrato · Colección sin mangas.",
     "variants": [
       {
-        "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/iorio.jpg",
+        "img": "images/banda_sugeridas/ricardo_iorio/ricardo iorio.jpg",
         "name": "Ricardo Iorio · Retrato",
         "publicName": "Ricardo Iorio · Retrato",
         "designId": "ricardo-iorio-retrato",
@@ -34262,7 +34479,154 @@
         "color": "negro",
         "defaultPrintMode": "simple",
         "preferredPreview": true,
-        "garmentStyle": "sin_mangas"
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/iorio.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7400,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Almafuerte · Logo",
+    "designId": "almafuerte-logo",
+    "designSlug": "almafuerte-logo",
+    "publishedAt": "2026-12-30",
+    "visibilityTier": "catalog",
+    "commercialPriority": 95,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/almafuerte logo.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio",
+      "Almafuerte"
+    ],
+    "tags": [
+      "Ricardo Iorio",
+      "Almafuerte · Logo"
+    ],
+    "desc": "Almafuerte · Logo · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/almafuerte logo.jpg",
+        "name": "Almafuerte · Logo",
+        "designId": "almafuerte-logo",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/logo v2 blanca.jpg",
+        "name": "Almafuerte · Logo",
+        "publicName": "Almafuerte · Logo",
+        "designId": "almafuerte-logo",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7401,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Almafuerte · Logo clásico",
+    "designId": "almafuerte-logo-clasico",
+    "designSlug": "almafuerte-logo-clasico",
+    "publishedAt": "2026-12-30",
+    "visibilityTier": "catalog",
+    "commercialPriority": 95,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/almafuerte logo v2.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio",
+      "Almafuerte"
+    ],
+    "tags": [
+      "Ricardo Iorio",
+      "Almafuerte · Logo clásico"
+    ],
+    "desc": "Almafuerte · Logo clásico · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/almafuerte logo v2.jpg",
+        "name": "Almafuerte · Logo clásico",
+        "designId": "almafuerte-logo-clasico",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/logo blanca.jpg",
+        "name": "Almafuerte · Logo clásico",
+        "publicName": "Almafuerte · Logo clásico",
+        "designId": "almafuerte-logo-clasico",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7402,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Ricardo Iorio · Legado argentino",
+    "designId": "ricardo-iorio-legado-argentino",
+    "designSlug": "ricardo-iorio-legado-argentino",
+    "publishedAt": "2026-12-30",
+    "visibilityTier": "catalog",
+    "commercialPriority": 95,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/iorio legado argentino.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio"
+    ],
+    "tags": [
+      "Ricardo Iorio",
+      "Ricardo Iorio · Legado argentino"
+    ],
+    "desc": "Ricardo Iorio · Legado argentino · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/iorio legado argentino.jpg",
+        "name": "Ricardo Iorio · Legado argentino",
+        "designId": "ricardo-iorio-legado-argentino",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/blancas/iorio legado argentino blanca.jpg",
+        "name": "Ricardo Iorio · Legado argentino",
+        "publicName": "Ricardo Iorio · Legado argentino",
+        "designId": "ricardo-iorio-legado-argentino",
+        "role": "front",
+        "color": "blanco",
+        "defaultPrintMode": "simple"
       }
     ]
   }
