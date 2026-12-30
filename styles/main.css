@@ -15041,3 +15041,25 @@ body.cart-preview-open #cartBtn, body.cart-preview-open .fab-wa, body.modal-open
 .megadeth-album-options-rail img { display:block; width:100%; height:135px; object-fit:contain; }
 .megadeth-album-options-rail span { display:block; padding:7px; font:400 .72rem/1.35 Oswald,sans-serif; }
 .megadeth-album-options-rail button:focus-visible { outline:2px solid #8db781; outline-offset:2px; }
+
+/* Summer discovery: actual sleeveless previews, shared purchase flow. */
+.summer-entry-link { border-color:var(--accent-color,#4fd1b2); }
+.summer-preview-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0; }
+.summer-preview-card { min-width:0;padding:0 0 12px;border:1px solid #303030;border-radius:10px;background:#111;color:#fff;text-align:left;overflow:hidden;cursor:pointer; }
+.summer-preview-card img { display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:#111; }
+.summer-preview-card strong,.summer-preview-card span { display:block;padding:8px 12px 0; }
+.summer-preview-card span { color:#bbb;font-size:.85rem; }
+.summer-band-filter { display:flex;align-items:center;gap:12px;flex-wrap:wrap;width:100%;margin-bottom:16px; }
+.summer-band-filter select { flex:1;min-width:180px;min-height:48px;padding:10px;border:1px solid #555;border-radius:8px;background:#111;color:white;font:inherit; }
+.summer-back-link { display:inline-block;color:#ccc;margin-top:12px; }
+.sleeveless-summer-view > section:not(#heroSection):not(.products-section):not(.purchase-volume-promo),
+.sleeveless-summer-view .home-band-search,.sleeveless-summer-view .catalog-quick-filters,
+.sleeveless-summer-view #catalogUniversalGarmentNote,.sleeveless-summer-view #bandSummerSleeveless { display:none!important; }
+.sleeveless-summer-view #heroSection { min-height:0;padding:36px 16px 24px; }
+.sleeveless-summer-view #heroSection .hero-brand { font-size:clamp(2rem,6vw,4rem); }
+@media(max-width:600px) { .summer-preview-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; } .summer-preview-card strong { font-size:.9rem; } }
+
+.sleeveless-summer-view .band-filters { display:none!important; }
+
+#bandSummerSleeveless { max-width:1200px;margin:20px auto 28px;width:calc(100% - 32px);box-sizing:border-box; }
+#bandSummerSleeveless > a { display:inline-flex;min-height:44px;align-items:center;white-space:normal; }

@@ -4500,6 +4500,7 @@ async function loadProducts() {
         renderBandDesignShowcase();
         renderHomeNews();
         window.FMDHomeSleeveless?.render();
+        initializeSleevelessSummerView();
         renderMaidenWhiteShirts();
         loadProductFromHash(); // Abrir producto desde URL hash si existe
         loadCategoryFromURL();  // Ir a categoría desde ?cat= si existe
@@ -8141,7 +8142,7 @@ function renderUniverseShowcases() {
 }
 
 function resetCatalogPagination() {
-    catalogVisibleLimit = CATALOG_INITIAL_VISIBLE_LIMIT;
+    catalogVisibleLimit = !isBandLandingMode() && requestedBandLandingGarment === 'sin_mangas' ? Number.MAX_SAFE_INTEGER : CATALOG_INITIAL_VISIBLE_LIMIT;
     megadethVisibleLimit = MEGADETH_PAGE_SIZE;
 }
 
@@ -8258,56 +8259,85 @@ function selectCatalogBandGarment(garment = '') {
     currentGarmentFilter = garment === 'sin_mangas' ? garment : null;
     resetCatalogPagination();
     filterProducts();
-    scrollToSection('catalogBandSleeveless');
+    scrollToSection('catalogoPrincipal');
 }
 
 window.selectCatalogBandGarment = selectCatalogBandGarment;
 
+function getCatalogSleevelessRows(designs) {
+    return designs.flatMap(design => {
+        const seen = new Set();
+        return getCatalogDesignFrontRefs(design)
+            .filter(ref => ref.role === 'front' && ref.garmentStyle === 'sin_mangas')
+            .filter(ref => {
+                const key = `${ref.image}|${ref.color || ''}`;
+                if (seen.has(key)) return false;
+                seen.add(key); return true;
+            })
+            .sort((a,b) => Number(a.color === 'blanco') - Number(b.color === 'blanco'))
+            .map(displayPreview => ({...design, displayGarment:'sin_mangas', displayPreview}));
+    });
+}
+
+function initializeSleevelessSummerView() {
+    if (isBandLandingMode() || requestedBandLandingGarment !== 'sin_mangas') return;
+    document.body.classList.add('sleeveless-summer-view');
+    document.title = 'Sin mangas · Todas las bandas | FIVE MAGICS DESIGNS';
+    const hero = document.querySelector('#heroSection .hero-content');
+    if (hero) hero.innerHTML = '<p class="hero-welcome">FIVE MAGICS DESIGNS® · COLECCIÓN DE VERANO</p><h1 class="hero-brand">SIN MANGAS</h1><p class="hero-description">Todas las bandas. Elegí tu diseño, color y talle.</p><a href="/" class="summer-back-link">Explorar el catálogo completo</a>';
+    const filter = document.createElement('div');
+    filter.className = 'summer-band-filter';
+    const label = document.createElement('label'); label.htmlFor='summerBandFilter';label.textContent='Elegí tu banda';
+    const select = document.createElement('select');select.id='summerBandFilter';
+    const bands = [...new Set(getCatalogSleevelessRows(catalogDesigns).map(row=>row.band))].sort((a,b)=>a.localeCompare(b,'es'));
+    select.add(new Option('Todas las bandas',''));
+    bands.forEach(band=>select.add(new Option(band,band)));
+    const requested = new URLSearchParams(location.search).get('banda');
+    currentCategory = bands.includes(requested) ? requested : null;
+    select.value = currentCategory || '';
+    select.onchange = () => {
+        currentCategory = select.value || null; currentGarmentFilter='sin_mangas'; currentSearch='';
+        if(searchInput)searchInput.value='';searchClear?.classList.remove('visible');
+        const url=new URL(location.href);url.searchParams.set('prenda','sin_mangas');
+        if(currentCategory)url.searchParams.set('banda',currentCategory);else url.searchParams.delete('banda');
+        history.replaceState(history.state,'',url);resetCatalogPagination();catalogVisibleLimit=Number.MAX_SAFE_INTEGER;filterProducts();
+    };
+    filter.append(label,select);document.getElementById('catalogoPrincipal').prepend(filter);
+    currentGarmentFilter='sin_mangas';catalogVisibleLimit=Number.MAX_SAFE_INTEGER;filterProducts();
+}
+
 function renderBandSleevelessShowcase(designs) {
+    // Megadeth retains its complete, dedicated summer collection.
     if (document.getElementById('megadethSleevelessCollection')) return;
-    if (BAND_LANDING_BAND === 'Slayer' || BAND_LANDING_BAND === 'Ricardo Iorio') return;
-    let section = document.getElementById('catalogBandSleeveless');
+    let section = document.getElementById('bandSummerSleeveless');
     const band = isBandLandingMode() ? BAND_LANDING_BAND : currentCategory;
     const garment = isBandLandingMode() ? bandLandingGarment : currentGarmentFilter;
-    const canShow = band && !currentSearch && !bandLandingOuterwear && currentGarmentFilter !== 'abrigo';
-    const sleeveDesigns = canShow ? catalogDesigns.filter(design => (
-        (isBandLandingMode() ? isCatalogDesignInScope(design) : normalizeText(design.band) === normalizeText(band))
-        && (BAND_LANDING_BAND !== 'Ricardo Iorio' || normalizeText(design.band) === normalizeText(BAND_LANDING_BAND))
-        && getCatalogDesignSleevelessPreview(design)
-    )) : [];
-    if (!sleeveDesigns.length) {
-        section?.remove();
-        return;
-    }
+    const canShow = band && !currentSearch && !bandLandingOuterwear && currentGarmentFilter !== 'abrigo' && garment !== 'sin_mangas';
+    const scoped = canShow ? catalogDesigns.filter(design => normalizeText(design.band) === normalizeText(band)) : [];
+    const order = new Map(designs.map((design,index)=>[design.designId,index]));
+    scoped.sort((a,b)=>(order.get(a.designId)??Infinity)-(order.get(b.designId)??Infinity));
+    const rows = getCatalogSleevelessRows(scoped);
+    if (!rows.length) { section?.remove();return; }
     if (!section) {
-        section = document.createElement('section');
-        section.id = 'catalogBandSleeveless';
-        section.className = 'catalog-band-sleeveless';
-        section.setAttribute('aria-labelledby', 'catalogBandSleevelessTitle');
-        productsGrid.before(section);
+        section=document.createElement('section');section.id='bandSummerSleeveless';section.className='catalog-band-sleeveless';
+        const hero=document.querySelector('section.hero, .band-landing-hero');
+        if(isBandLandingMode() && hero)hero.after(section);else productsGrid.before(section);
     }
-    const order = new Map(designs.map((design, index) => [design.designId, index]));
-    sleeveDesigns.sort((a, b) => (order.get(a.designId) ?? Infinity) - (order.get(b.designId) ?? Infinity));
-    const isSleeveless = garment === 'sin_mangas';
-    section.innerHTML = `<div>
-        <h2 id="catalogBandSleevelessTitle">REMERAS SIN MANGAS &middot; ${band}</h2>
-        <p>${sleeveDesigns.length} ${sleeveDesigns.length === 1 ? 'dise&ntilde;o disponible' : 'dise&ntilde;os disponibles'} en remera sin mangas.</p>
-    </div>
-    ${isSleeveless ? '' : `<div class="products-grid catalog-design-grid">${sleeveDesigns.slice(0, 4).map(design => {
-        const preview = getCatalogDesignSleevelessPreview(design);
-        return `<article class="catalog-design-card" data-sleeveless-design-id="${design.designId}">
-            <button type="button" class="catalog-design-card-main" onclick="openCatalogDesignForGarment('${design.designId}', 'sin_mangas')" aria-label="Ver ${design.publicName} en remera sin mangas">
-                <span class="catalog-design-media"><img src="${preview.image}" alt="${preview.alt || `${design.publicName} en remera sin mangas`}" loading="lazy" decoding="async"></span>
-                <span class="catalog-design-copy">
-                    <span class="catalog-design-band">SIN MANGAS</span>
-                    <strong>${design.publicName}</strong>
-                    <span class="catalog-design-price">${getCatalogDesignCardPriceText(design, preview, 'sin_mangas')}</span>
-                    <span class="catalog-design-cta">ELEGIR SIN MANGAS</span>
-                </span>
-            </button>
-        </article>`;
-    }).join('')}</div>`}
-    <button type="button" class="catalog-quick-filter" data-band-sleeveless-browse onclick="selectCatalogBandGarment('${isSleeveless ? '' : 'sin_mangas'}')">${isSleeveless ? 'VER TODA LA COLECCI&Oacute;N' : BAND_LANDING_BAND === 'Ricardo Iorio' ? 'VER SIN MANGAS DE TODA LA COLECCI&Oacute;N' : `VER TODAS LAS SIN MANGAS (${sleeveDesigns.length})`}</button>`;
+    section.replaceChildren();
+    const heading=document.createElement('h2');heading.textContent=`SIN MANGAS · ${band}`;section.append(heading);
+    const grid=document.createElement('div');grid.className='summer-preview-grid';
+    const previewRows = rows.filter((row,index) => rows.findIndex(other=>other.designId===row.designId)===index).slice(0,4);
+    const white = rows.find(row=>row.displayPreview.color==='blanco' && !previewRows.some(other=>other.displayPreview.color==='blanco'));
+    if(white && previewRows.length===4)previewRows[3]=white;
+    previewRows.forEach(row=>{
+        const ref=row.displayPreview;const button=document.createElement('button');button.type='button';button.className='summer-preview-card';
+        const img=document.createElement('img');img.src=ref.image;img.alt=`${row.publicName} · Sin mangas ${ref.color==='blanco'?'blanca':'negra'}`;img.loading='lazy';img.decoding='async';img.width=1080;img.height=1350;
+        const title=document.createElement('strong');title.textContent=row.publicName;
+        const color=document.createElement('span');color.textContent=ref.color==='blanco'?'Blanca':'Negra';
+        button.append(img,title,color);button.onclick=()=>openCatalogDesignPreview(row.designId,'sin_mangas',/doble|double/.test(ref.defaultPrintMode)?'double':'simple',ref.image);grid.append(button);
+    });
+    const link=document.createElement('a');link.className='catalog-quick-filter';link.href=`/?prenda=sin_mangas&banda=${encodeURIComponent(band)}`;link.textContent='VER TODAS LAS SIN MANGAS';
+    section.append(grid,link);
 }
 
 function getCatalogDesignSearchText(design) {
@@ -8437,6 +8467,7 @@ function getCatalogDesignResults() {
         if (priorityDiff) return priorityDiff;
         return a.publicName.localeCompare(b.publicName, 'es', { sensitivity: 'base' });
     });
+    if (currentGarmentFilter === 'sin_mangas' || bandLandingGarment === 'sin_mangas') return getCatalogSleevelessRows(designs);
     if (BAND_LANDING_BAND === 'Ricardo Iorio' && !currentSearch && !bandLandingOuterwear
         && !['hoodie','buzo_cuello_redondo'].includes(bandLandingGarment)) {
         const shirtRows = designs.flatMap(design => {
@@ -8519,7 +8550,7 @@ function renderCatalogDesignResults(designs) {
     if (BAND_LANDING_BAND === 'Slayer') document.getElementById('bandCatalogTitle').textContent = slayerCollection?.label || 'TODOS LOS DISEÑOS DE SLAYER';
     let heading = `${designs.length} DISEÑOS DISPONIBLES`;
     if (currentSearch) heading = `${designs.length} RESULTADOS`;
-    else if (currentGarmentFilter === 'sin_mangas') heading = `${designs.length} DISEÑOS · SIN MANGAS`;
+    else if (currentGarmentFilter === 'sin_mangas') heading = `${designs.length} OPCIONES · SIN MANGAS`;
     else if (bandLandingOuterwear) heading = `${designs.length} OPCIONES · HOODIES Y BUZOS HELLOWEEN`;
     else if (isBandLandingMode() && bandLandingGarment) heading = `${designs.length} DISEÑOS · ${getBandLandingGarmentLabel()} ${BAND_LANDING_BAND.toUpperCase()}`;
     else if (currentCategory) heading = `${designs.length} DISEÑOS · ${String(currentCategory).toUpperCase()}`;
@@ -10527,7 +10558,8 @@ function installCatalogAssistance() {
             <details><summary>¿Cómo elijo el talle o una doble estampa?</summary><p>Al abrir un diseño podés consultar sus medidas y elegir las opciones disponibles de prenda, color, talle, frente y dorso. Si falta la combinación que buscás, consultanos.</p></details>
             <details><summary>¿Cómo consulto el envío o pido algo personalizado?</summary><p>El pedido muestra las modalidades de entrega y calcula el envío según el destino y la promoción vigente. Para un diseño personalizado o cualquier otra duda, escribinos por WhatsApp.</p><button type="button" onclick="consultCatalogAssistance()">Consultar con FMD</button></details>
         </details>`;
-    grid.before(help);
+    if (!isBandLandingMode() && requestedBandLandingGarment === 'sin_mangas') grid.after(help);
+    else grid.before(help);
 }
 
 function toggleCartPanel() {
