@@ -8281,8 +8281,16 @@ function selectCatalogBandGarment(garment = '') {
 
 window.selectCatalogBandGarment = selectCatalogBandGarment;
 
+function getIorioDesignStage(design) {
+    const id=String(design?.designId || '');
+    if (id.startsWith('hermetica-') || normalizeText(design?.band)==='hermetica') return 'hermetica';
+    if (id.startsWith('v8-') && id!=='v8-hermetica-almafuerte-iorio') return 'v8';
+    if (id.startsWith('almafuerte-') || id.includes('almafuerte-en-vida') || id==='cd-almafuerte-en-vida--p5118' || id==='ricardo-iorio-unas-estrofas-mas' || normalizeText(design?.band)==='almafuerte') return 'almafuerte';
+    return 'solista';
+}
+
 function getCatalogSleevelessBand(design) {
-    return (design.sourceProductIds || []).some(id => db.find(product => Number(product.id) === Number(id))?.campaigns?.includes('almafuerte-verano-2026')) ? 'Almafuerte' : design.band;
+    return getIorioDesignStage(design)==='almafuerte' ? 'Almafuerte' : design.band;
 }
 
 function getCatalogSleevelessRows(designs) {
@@ -8471,12 +8479,20 @@ function getCatalogDesignResults() {
     }
 
     if (!designs) return null;
+    const designOrderIndex = isBandLandingMode() ? BAND_LANDING_DESIGN_ORDER_INDEX
+        : currentGarmentFilter==='sin_mangas' && currentCategory==='Almafuerte'
+        ? new Map((BAND_ARCHIVE_CONFIGS.find(config=>config.band==='Ricardo Iorio')?.designOrder || []).map((id,index)=>[id,index])) : new Map();
     designs.sort((a, b) => {
+        if (BAND_LANDING_BAND==='Ricardo Iorio' && !currentSearch) {
+            const stages={almafuerte:0,solista:1,v8:2,hermetica:3};
+            const stageDiff=stages[getIorioDesignStage(a)]-stages[getIorioDesignStage(b)];
+            if(stageDiff)return stageDiff;
+        }
         if (currentSearch) { const match = getCatalogSearchScore(b,currentSearch)-getCatalogSearchScore(a,currentSearch); if(match)return match; }
-        if (isBandLandingMode() && BAND_LANDING_DESIGN_ORDER_INDEX.size) {
+        if (designOrderIndex.size) {
             const fallbackOrder = Number.MAX_SAFE_INTEGER;
-            const archiveOrderDiff = (BAND_LANDING_DESIGN_ORDER_INDEX.get(a.designId) ?? fallbackOrder)
-                - (BAND_LANDING_DESIGN_ORDER_INDEX.get(b.designId) ?? fallbackOrder);
+            const archiveOrderDiff = (designOrderIndex.get(a.designId) ?? fallbackOrder)
+                - (designOrderIndex.get(b.designId) ?? fallbackOrder);
             if (archiveOrderDiff) return archiveOrderDiff;
         }
         if (isBandLandingMode() && BAND_LANDING_ALBUM_ORDER_INDEX.size) {
@@ -8501,9 +8517,7 @@ function getCatalogDesignResults() {
                 .filter(ref => {const key=JSON.stringify([ref.image,ref.garmentStyle,ref.defaultPrintMode,ref.autoSelectBack]);if(seen.has(key))return false;seen.add(key);return true;})
                 .map(ref => ({...design, displayGarment:ref.garmentStyle === 'sin_mangas' ? 'sin_mangas' : 'remera', displayPreview:ref}));
         });
-        const featuredVersions = ['hermetica-v8-el-metal-nunca-muere','hermetica-v8-el-metal-nunca-muere-vintage'];
-        const summerOrder = row => { const index=featuredVersions.indexOf(row.designId);const ref=row.displayPreview;return index>=0 && row.displayGarment==='remera' && ref.color==='negro' && ref.defaultPrintMode==='simple' ? index : 2; };
-        return shirtRows.sort((a,b)=>summerOrder(a)-summerOrder(b));
+        return shirtRows;
     }
     if (BAND_LANDING_BAND === 'Slayer' && bandLandingCollection && !bandLandingGarment) {
         return designs.flatMap(design => ['remera', 'sin_mangas', 'hoodie', 'buzo_cuello_redondo']
@@ -8579,7 +8593,7 @@ function renderCatalogDesignResults(designs) {
     if (slayerCollection && !bandLandingGarment) heading = `${designs.length} OPCIONES · REMERAS, SIN MANGAS Y ABRIGOS`;
     document.getElementById('productsCount').textContent = heading;
 
-    productsGrid.innerHTML = visibleDesigns.map(design => {
+    productsGrid.innerHTML = visibleDesigns.map((design,index) => {
         const cardGarment = design.displayGarment || bandLandingGarment;
         const exactCodeRef = currentSearch ? getCatalogDesignExactCodeRef(design, currentSearch) : null;
         const searchRef = currentSearch ? getCatalogDesignSearchRef(design, currentSearch) : null;
@@ -8648,14 +8662,18 @@ function renderCatalogDesignResults(designs) {
         const cardBadges = [...commercialBadges, ...explicitBadges]
             .filter((badge, index, all) => all.findIndex(item => normalizeText(item.label) === normalizeText(badge.label)) === index)
             .slice(0, 2);
-        return `<article class="catalog-design-card" data-design-id="${design.designId}" data-display-garment="${cardGarment || preview.garment}">
+        const stage = BAND_LANDING_BAND==='Ricardo Iorio' ? getIorioDesignStage(design) : '';
+        const stageLabel = ({almafuerte:'ALMAFUERTE',solista:'IORIO SOLISTA',v8:'V8',hermetica:'HERMÉTICA'})[stage];
+        const groupHeading = stage && !currentSearch && !bandLandingCollection && (index===0 || getIorioDesignStage(visibleDesigns[index-1])!==stage)
+            ? `<h2 class="catalog-stage-title" data-iorio-stage="${stage}">${stageLabel}</h2>` : '';
+        return `${groupHeading}<article class="catalog-design-card" data-design-id="${design.designId}" data-display-garment="${cardGarment || preview.garment}">
             <button type="button" class="catalog-design-card-main" onclick="${openAction}" aria-label="${getCatalogDesignCardCtaLabel(cardGarment || preview.garment)}: ${design.publicName}${design.displayGarment ? ` en ${getBandLandingGarmentLabel(design.displayGarment).toLowerCase()}` : ''}">
                 <span class="catalog-design-media">
                     ${cardBadges.length ? `<span class="catalog-design-badges">${cardBadges.map(badge => `<span class="catalog-design-badge ${badge.className}">${badge.label}</span>`).join('')}</span>` : ''}
                     <img src="${cardImage}" alt="${preview.alt || `${design.publicName} - ${design.band}`}" width="1080" height="1350" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src='images/logo/MARCA DE AGUA.png';">
                 </span>
                 <span class="catalog-design-copy">
-                    <span class="catalog-design-band">${design.band}</span>
+                    <span class="catalog-design-band">${stageLabel || design.band}</span>
                     <strong>${design.publicName}</strong>
                     ${design.displayPreview ? `<span class="catalog-design-subtitle">${isSleeveless ? 'Sin mangas' : 'Clásica'} · ${preview.color === 'blanco' ? 'Blanca' : 'Negra'} · ${/double|doble/.test(previewPrintMode) ? 'Frente y dorso' : 'Solo frente'}</span>` : design.publicSubtitle ? `<span class="catalog-design-subtitle">${getPublicCommerceText(design.publicSubtitle)}</span>` : ''}
                     ${design.displayGarment ? `<span class="catalog-design-garments"><b>Prenda:</b> ${getBandLandingGarmentLabel(design.displayGarment)}</span>` : garmentLabels.length ? `<span class="catalog-design-garments"><b>Disponible en:</b> ${garmentLabels.join(' · ')}</span>` : ''}

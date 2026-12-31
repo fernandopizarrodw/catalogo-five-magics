@@ -15063,3 +15063,5 @@ body.cart-preview-open #cartBtn, body.cart-preview-open .fab-wa, body.modal-open
 
 #bandSummerSleeveless { max-width:1200px;margin:20px auto 28px;width:calc(100% - 32px);box-sizing:border-box; }
 #bandSummerSleeveless > a { display:inline-flex;min-height:44px;align-items:center;white-space:normal; }
+
+.catalog-stage-title { grid-column:1/-1;margin:24px 0 4px;padding-bottom:12px;border-bottom:1px solid #333;font-size:clamp(1.25rem,3vw,1.6rem);text-align:left; }

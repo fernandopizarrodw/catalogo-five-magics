@@ -6342,7 +6342,7 @@
     "designId": "cd-almafuerte-en-vida--p5118",
     "id": 5118,
     "category": "Bandas Sugeridas",
-    "year": "2025",
+    "year": "1997",
     "name": "Almafuerte En Vida",
     "tipoPrecio": "simple",
     "img": "images/personalizado/almafuerte_en_vida.jpg",
@@ -6351,7 +6351,7 @@
     "universe": [
       "Argentina Heavy"
     ],
-    "album": null,
+    "album": "En Vida",
     "garments": [
       "remera"
     ],
@@ -23511,7 +23511,7 @@
   {
     "id": 7202,
     "category": "Bandas Sugeridas",
-    "year": "2026",
+    "year": "1998",
     "name": "Almafuerte - Almafuerte",
     "designId": "almafuerte-banda-y-cartas",
     "designSlug": "almafuerte-banda-y-cartas",
@@ -23876,7 +23876,7 @@
   {
     "id": 7209,
     "category": "Bandas Sugeridas",
-    "year": "2026",
+    "year": "1999",
     "name": "Almafuerte - A Fondo Blanco",
     "designId": "almafuerte-a-fondo-blanco",
     "designSlug": "almafuerte-a-fondo-blanco",
@@ -23949,7 +23949,7 @@
   {
     "id": 7210,
     "category": "Bandas Sugeridas",
-    "year": "2026",
+    "year": "2001",
     "name": "Almafuerte - Piedra Libre",
     "designId": "almafuerte-piedra-libre",
     "designSlug": "almafuerte-piedra-libre",
@@ -24015,7 +24015,7 @@
   {
     "id": 7211,
     "category": "Bandas Sugeridas",
-    "year": "2026",
+    "year": "2006",
     "name": "Almafuerte - Toro y Pampa",
     "designId": "almafuerte-toro-y-pampa",
     "designSlug": "almafuerte-toro-y-pampa",
@@ -24092,7 +24092,7 @@
   {
     "id": 7212,
     "category": "Bandas Sugeridas",
-    "year": "2026",
+    "year": "2012",
     "name": "Almafuerte - Trillando la Fina",
     "designId": "almafuerte-trillando-la-fina",
     "designSlug": "almafuerte-trillando-la-fina",
@@ -24288,7 +24288,7 @@
   {
     "id": 7216,
     "category": "Bandas Sugeridas",
-    "year": "1995",
+    "year": "1998",
     "name": "Almafuerte - Álbum homónimo",
     "designId": "almafuerte-album-homonimo",
     "designSlug": "almafuerte-album-homonimo",
@@ -24325,7 +24325,7 @@
         "defaultPrintMode": "simple"
       }
     ],
-    "desc": "Arte del álbum homónimo de Almafuerte, publicado en 1995.",
+    "desc": "Arte del álbum homónimo de Almafuerte, publicado en 1998.",
     "band": "Ricardo Iorio",
     "album": "Almafuerte",
     "garments": [
@@ -31085,7 +31085,7 @@
   {
     "id": 7328,
     "category": "Bandas Sugeridas",
-    "year": "2026",
+    "year": "1997",
     "name": "Ricardo Iorio - Almafuerte - En Vida",
     "band": "Ricardo Iorio",
     "tipoPrecio": "simple",
@@ -31137,7 +31137,8 @@
     ],
     "campaigns": [
       "almafuerte-verano-2026"
-    ]
+    ],
+    "album": "En Vida"
   },
   {
     "id": 7329,
@@ -34245,7 +34246,8 @@
         "color": "blanco",
         "defaultPrintMode": "simple"
       }
-    ]
+    ],
+    "year": "1995"
   },
   {
     "id": 7396,
@@ -34308,7 +34310,8 @@
         "color": "blanco",
         "defaultPrintMode": "simple"
       }
-    ]
+    ],
+    "year": "1996"
   },
   {
     "id": 7397,
@@ -34371,7 +34374,8 @@
         "color": "blanco",
         "defaultPrintMode": "simple"
       }
-    ]
+    ],
+    "year": "1998"
   },
   {
     "id": 7398,
@@ -34434,7 +34438,8 @@
         "color": "blanco",
         "defaultPrintMode": "simple"
       }
-    ]
+    ],
+    "year": "2003"
   },
   {
     "id": 7399,

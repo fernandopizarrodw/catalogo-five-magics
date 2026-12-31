@@ -1910,14 +1910,14 @@
             slug: 'ricardo-iorio',
             publishedAt: '2026-07-30',
             band: 'Ricardo Iorio',
-            displayName: 'V8 · HERMÉTICA · ALMAFUERTE · IORIO SOLISTA',
+            displayName: 'ALMAFUERTE · IORIO SOLISTA · V8 · HERMÉTICA',
             title: 'V8, Hermética, Almafuerte y Ricardo Iorio | Five Magics Designs',
             description: 'Diseños de V8, Hermética, Almafuerte y Ricardo Iorio solista en remeras, hoodies y buzos hechos a pedido.',
             canonical: 'https://catalogo.fivemagicsdesigns.com/ricardo-iorio/',
             image: '/images/banda_sugeridas/ricardo_iorio/remera_v8_hermetica_almafuerte_iorio.jpg',
             imageUrl: 'https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/ricardo_iorio/remera_v8_hermetica_almafuerte_iorio.jpg',
-            heroTitle: 'REMERAS, HOODIES Y BUZOS',
-            heroCopy: 'Recorré el legado de Ricardo Iorio: V8, Hermética, Almafuerte y su etapa solista. Elegí tu diseño y armá tu pedido.',
+            heroTitle: 'CLÁSICAS · OVERSIZE · SIN MANGAS',
+            heroCopy: 'Almafuerte, disco por disco. Después, Iorio solista, V8 y Hermética. Elegí tu remera y armá tu pedido.',
             finalTitle: '¿BUSCABAS OTRO DISEÑO DE V8, HERMÉTICA, ALMAFUERTE O IORIO?',
             finalCopy: 'También hacemos diseños personalizados a partir de una tapa, imagen o idea.',
             whatsappMessage: 'Hola FMD! Quiero consultar por un diseño de Ricardo Iorio, V8, Hermética o Almafuerte.',
@@ -1930,62 +1930,81 @@
             sharedBands: ['Hermetica', 'Almafuerte'],
             collections: [
                 {
-                    id: 'v8',
-                    label: 'V8',
-                    match: {
-                        designIds: ['v8-tiempos-metalicos', 'v8-luchando-por-el-metal', 'v8-hermetica-almafuerte-iorio']
-                    }
-                },
-                {
-                    id: 'hermetica',
-                    label: 'HERMÉTICA',
-                    match: {
-                        bands: ['Hermetica'],
-                        designIds: ['v8-hermetica-almafuerte-iorio']
-                    }
-                },
-                {
-                    id: 'almafuerte',
-                    label: 'ALMAFUERTE',
-                    match: {
-                        bands: ['Almafuerte'],
-                        designIds: [
+                    "id": "almafuerte",
+                    "label": "ALMAFUERTE",
+                    "match": {
+                        "bands": [
+                            "Almafuerte"
+                        ],
+                        "designIds": [
+                            "almafuerte-mundo-guanaco",
+                            "almafuerte-del-entorno",
+                            "cd-almafuerte-en-vida--p5118",
+                            "ricardo-iorio-almafuerte-en-vida",
+                            "almafuerte-en-vida-verano",
+                            "almafuerte-profeta-en-su-tierra",
+                            "almafuerte-album-homonimo",
+                            "almafuerte-banda-y-cartas",
+                            "almafuerte-a-fondo-blanco",
+                            "almafuerte-iorio-malvinas",
+                            "almafuerte-piedra-libre",
+                            "almafuerte-ultimando",
+                            "almafuerte-toro-y-pampa",
+                            "almafuerte-toro-y-pampa-guitarras",
                             "almafuerte-unas-estrofas-mas-toro-y-pampa",
-                            'almafuerte-banda-y-cartas',
-                            'almafuerte-a-fondo-blanco',
-                            'almafuerte-album-homonimo',
-                            'almafuerte-en-obras',
-                            'almafuerte-piedra-libre',
-                            'almafuerte-iorio-malvinas',
-                            'almafuerte-toro-y-pampa',
-                            'almafuerte-trillando-la-fina',
-                            'v8-hermetica-almafuerte-iorio'
+                            "ricardo-iorio-unas-estrofas-mas",
+                            "almafuerte-en-obras",
+                            "almafuerte-en-vivo-obras-verano",
+                            "almafuerte-trillando-la-fina",
+                            "almafuerte-logo",
+                            "almafuerte-logo-clasico"
                         ]
                     }
                 },
                 {
-                    id: 'solista',
-                    label: 'IORIO SOLISTA',
-                    match: {
-                        designIds: [
-                            'ricardo-iorio-metal-pesado-argentino',
-                            'ricardo-iorio-metal-pesado-argentino-en-vivo',
-                            'ricardo-iorio-unas-estrofas-mas',
-                            'ricardo-iorio-en-vivo-con-guitarra',
-                            'ricardo-iorio-avivando-la-llama',
-                            'ricardo-iorio-en-vivo-blanco-y-negro-v3',
-                            'ricardo-iorio-metal-pesado-argentino-en-vivo-v2',
-                            'ricardo-iorio-en-vivo-con-cruz-v5',
-                            'ricardo-iorio-bueno-malo-y-feo',
-                            'ricardo-iorio-ilustracion',
-                            'ricardo-iorio-leyenda',
-                            'ricardo-iorio-en-vivo-v2',
-                            'ricardo-iorio-blanco-y-negro'
+                    "id": "solista",
+                    "label": "IORIO SOLISTA",
+                    "match": {
+                        "designIds": [
+                            "ricardo-iorio-metal-pesado-argentino",
+                            "ricardo-iorio-metal-pesado-argentino-en-vivo",
+                            "ricardo-iorio-en-vivo-con-guitarra",
+                            "ricardo-iorio-avivando-la-llama",
+                            "ricardo-iorio-en-vivo-blanco-y-negro-v3",
+                            "ricardo-iorio-metal-pesado-argentino-en-vivo-v2",
+                            "ricardo-iorio-en-vivo-con-cruz-v5",
+                            "ricardo-iorio-bueno-malo-y-feo",
+                            "ricardo-iorio-ilustracion",
+                            "ricardo-iorio-leyenda",
+                            "ricardo-iorio-en-vivo-v2",
+                            "ricardo-iorio-blanco-y-negro",
+                            "ricardo-iorio-retrato",
+                            "ricardo-iorio-legado-argentino",
+                            "v8-hermetica-almafuerte-iorio"
+                        ]
+                    }
+                },
+                {
+                    "id": "v8",
+                    "label": "V8",
+                    "match": {
+                        "designIds": [
+                            "v8-luchando-por-el-metal",
+                            "v8-tiempos-metalicos"
+                        ]
+                    }
+                },
+                {
+                    "id": "hermetica",
+                    "label": "HERMÉTICA",
+                    "match": {
+                        "bands": [
+                            "Hermetica"
                         ]
                     }
                 }
             ],
-            designOrder: ["hermetica-v8-el-metal-nunca-muere", "hermetica-v8-el-metal-nunca-muere-vintage", "almafuerte-unas-estrofas-mas-toro-y-pampa", "ricardo-iorio-metal-pesado-argentino", "ricardo-iorio-metal-pesado-argentino-en-vivo", "ricardo-iorio-metal-pesado-argentino-en-vivo-v2", "ricardo-iorio-avivando-la-llama", "ricardo-iorio-unas-estrofas-mas", "ricardo-iorio-en-vivo-con-guitarra", "ricardo-iorio-en-vivo-blanco-y-negro-v3", "ricardo-iorio-en-vivo-con-cruz-v5", "ricardo-iorio-bueno-malo-y-feo", "ricardo-iorio-ilustracion", "ricardo-iorio-leyenda", "ricardo-iorio-en-vivo-v2", "ricardo-iorio-blanco-y-negro", "cd-almafuerte-en-vida--p5118", "ricardo-iorio-almafuerte-en-vida", "almafuerte-banda-y-cartas", "almafuerte-a-fondo-blanco", "almafuerte-album-homonimo", "almafuerte-en-obras", "almafuerte-piedra-libre", "almafuerte-iorio-malvinas", "almafuerte-toro-y-pampa", "almafuerte-trillando-la-fina", "hermetica-logo-y-simbolo", "hermetica-formacion", "hermetica-acido-argentino", "hermetica-victimas-del-vaciamiento", "hermetica-victimas-del-vaciamiento-banda", "hermetica-en-concierto", "hermetica-interpretes", "hermetica-acido-argentino-logo-argentino", "hermetica-acido-argentino-original-logo-blanco", "hermetica-1989", "hermetica-en-vivo-1993", "hermetica-logo-argentina", "hermetica-victimas-logo-blanco", "v8-tiempos-metalicos", "v8-luchando-por-el-metal", "v8-hermetica-almafuerte-iorio"],
+            designOrder: ["almafuerte-mundo-guanaco", "almafuerte-del-entorno", "cd-almafuerte-en-vida--p5118", "ricardo-iorio-almafuerte-en-vida", "almafuerte-en-vida-verano", "almafuerte-profeta-en-su-tierra", "almafuerte-album-homonimo", "almafuerte-banda-y-cartas", "almafuerte-a-fondo-blanco", "almafuerte-iorio-malvinas", "almafuerte-piedra-libre", "almafuerte-ultimando", "almafuerte-toro-y-pampa", "almafuerte-toro-y-pampa-guitarras", "almafuerte-unas-estrofas-mas-toro-y-pampa", "ricardo-iorio-unas-estrofas-mas", "almafuerte-en-obras", "almafuerte-en-vivo-obras-verano", "almafuerte-trillando-la-fina", "almafuerte-logo", "almafuerte-logo-clasico", "ricardo-iorio-metal-pesado-argentino", "ricardo-iorio-metal-pesado-argentino-en-vivo", "ricardo-iorio-en-vivo-con-guitarra", "ricardo-iorio-avivando-la-llama", "ricardo-iorio-en-vivo-blanco-y-negro-v3", "ricardo-iorio-metal-pesado-argentino-en-vivo-v2", "ricardo-iorio-en-vivo-con-cruz-v5", "ricardo-iorio-bueno-malo-y-feo", "ricardo-iorio-ilustracion", "ricardo-iorio-leyenda", "ricardo-iorio-en-vivo-v2", "ricardo-iorio-blanco-y-negro", "ricardo-iorio-retrato", "ricardo-iorio-legado-argentino", "v8-hermetica-almafuerte-iorio", "v8-luchando-por-el-metal", "v8-tiempos-metalicos", "hermetica-v8-el-metal-nunca-muere", "hermetica-v8-el-metal-nunca-muere-vintage", "hermetica-logo-y-simbolo", "hermetica-formacion", "hermetica-acido-argentino", "hermetica-victimas-del-vaciamiento", "hermetica-victimas-del-vaciamiento-banda", "hermetica-en-concierto", "hermetica-interpretes", "hermetica-acido-argentino-logo-argentino", "hermetica-acido-argentino-original-logo-blanco", "hermetica-1989", "hermetica-en-vivo-1993", "hermetica-logo-argentina", "hermetica-victimas-logo-blanco"],
             garments: [
                 { key: 'hoodie', title: 'HOODIES', price: 'Negro: frontal $56.000 · doble $62.000. Blanco: $53.000 / $59.000', image: '/images/banda_sugeridas/ricardo_iorio/hoodie_ioriov4.jpg', alt: 'Hoodie Ricardo Iorio solista' },
                 { key: 'buzo_cuello_redondo', title: 'BUZOS', price: 'Negro: frontal $54.000 · doble $60.000. Blanco: $51.000 / $57.000', image: '/images/banda_sugeridas/hermetica/buzos/buzo_hermetica_acido.jpg', alt: 'Buzo Hermética Ácido Argentino' },
