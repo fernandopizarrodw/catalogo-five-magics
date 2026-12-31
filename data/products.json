@@ -24043,6 +24043,14 @@
         "role": "back",
         "color": "negro",
         "backTargetDesignId": "almafuerte-piedra-libre"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/dorsos/dorso piedra libre blanca.jpg",
+        "name": "Dorso Piedra Libre · Tracklist · Referencia blanca",
+        "selectionLabel": "Dorso Piedra Libre · Tracklist · Referencia blanca",
+        "role": "back",
+        "color": "blanco",
+        "backTargetDesignId": "almafuerte-piedra-libre"
       }
     ]
   },
@@ -32826,7 +32834,11 @@
         "backTargetDesignId": "avatar-dont-go-in-the-forest-argentina-2027",
         "carouselPreview": true
       }
-    ]
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 1
   },
   {
     "id": 7371,
@@ -34857,6 +34869,564 @@
         "stylePreviews": [
           {
             "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/iorio monolito homenaje.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": 7404,
+    "band": "Amon Amarth",
+    "category": "Bandas Sugeridas",
+    "name": "Amon Amarth · Argentina 2027",
+    "designId": "amon-amarth-argentina-2027",
+    "designSlug": "amon-amarth-argentina-2027",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 100,
+    "isNew": true,
+    "img": "images/banda_sugeridas/amon amarth/amon amarth argentina 2027.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Amon Amarth",
+      "Argentina 2027"
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 9,
+    "tags": [
+      "Amon Amarth",
+      "Argentina 2027"
+    ],
+    "desc": "Amon Amarth · Argentina 2027 · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/amon amarth/amon amarth argentina 2027.jpg",
+        "name": "Amon Amarth · Argentina 2027",
+        "publicName": "Amon Amarth · Argentina 2027",
+        "designId": "amon-amarth-argentina-2027",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7405,
+    "band": "Arch Enemy",
+    "category": "Bandas Sugeridas",
+    "name": "Arch Enemy · Argentina 2027",
+    "designId": "arch-enemy-argentina-2027",
+    "designSlug": "arch-enemy-argentina-2027",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 100,
+    "isNew": true,
+    "img": "images/banda_sugeridas/arch enemy/argentina 2027.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Arch Enemy",
+      "Argentina 2027"
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 6,
+    "tags": [
+      "Arch Enemy",
+      "Argentina 2027"
+    ],
+    "desc": "Arch Enemy · Argentina 2027 · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/arch enemy/argentina 2027.jpg",
+        "name": "Arch Enemy · Argentina 2027",
+        "publicName": "Arch Enemy · Argentina 2027",
+        "designId": "arch-enemy-argentina-2027",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7406,
+    "band": "Arch Enemy",
+    "category": "Bandas Sugeridas",
+    "name": "Arch Enemy · War Eternal",
+    "designId": "arch-enemy-war-eternal",
+    "designSlug": "arch-enemy-war-eternal",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 95,
+    "isNew": true,
+    "img": "images/banda_sugeridas/arch enemy/war eternal.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Arch Enemy"
+    ],
+    "campaigns": [],
+    "campaignOrder": 0,
+    "tags": [
+      "Arch Enemy",
+      "War Eternal"
+    ],
+    "desc": "Arch Enemy · War Eternal · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/arch enemy/war eternal.jpg",
+        "name": "Arch Enemy · War Eternal",
+        "publicName": "Arch Enemy · War Eternal",
+        "designId": "arch-enemy-war-eternal",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7407,
+    "band": "Biohazard",
+    "category": "Bandas Sugeridas",
+    "name": "Biohazard · Argentina 2027",
+    "designId": "biohazard-argentina-2027",
+    "designSlug": "biohazard-argentina-2027",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 100,
+    "isNew": true,
+    "img": "images/banda_sugeridas/biohazard/argentina 2027.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Biohazard",
+      "Argentina 2027"
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 3,
+    "tags": [
+      "Biohazard",
+      "Argentina 2027"
+    ],
+    "desc": "Biohazard · Argentina 2027 · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/biohazard/argentina 2027.jpg",
+        "name": "Biohazard · Argentina 2027",
+        "publicName": "Biohazard · Argentina 2027",
+        "designId": "biohazard-argentina-2027",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7408,
+    "band": "EPICA",
+    "category": "Bandas Sugeridas",
+    "name": "Epica + Rhapsody · Argentina 2027",
+    "designId": "epica-rhapsody-argentina-2027",
+    "designSlug": "epica-rhapsody-argentina-2027",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 100,
+    "isNew": true,
+    "img": "images/banda_sugeridas/epica/epica y rhapsody 2027.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "EPICA",
+      "Argentina 2027"
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 5,
+    "tags": [
+      "EPICA",
+      "Epica + Rhapsody · Argentina 2027"
+    ],
+    "desc": "Epica + Rhapsody · Argentina 2027 · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/epica/epica y rhapsody 2027.jpg",
+        "name": "Epica + Rhapsody · Argentina 2027",
+        "publicName": "Epica + Rhapsody · Argentina 2027",
+        "designId": "epica-rhapsody-argentina-2027",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7409,
+    "band": "HammerFall",
+    "category": "Bandas Sugeridas",
+    "name": "HammerFall · Argentina 2027",
+    "designId": "hammerfall-argentina-2027",
+    "designSlug": "hammerfall-argentina-2027",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 100,
+    "isNew": true,
+    "img": "images/banda_sugeridas/hammerfall/argentina 2027.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "HammerFall",
+      "Argentina 2027"
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 7,
+    "tags": [
+      "HammerFall",
+      "Argentina 2027"
+    ],
+    "desc": "HammerFall · Argentina 2027 · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/hammerfall/argentina 2027.jpg",
+        "name": "HammerFall · Argentina 2027",
+        "publicName": "HammerFall · Argentina 2027",
+        "designId": "hammerfall-argentina-2027",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7410,
+    "band": "HammerFall",
+    "category": "Bandas Sugeridas",
+    "name": "HammerFall · Crimson Thunder",
+    "designId": "hammerfall-crimson-thunder",
+    "designSlug": "hammerfall-crimson-thunder",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 95,
+    "isNew": true,
+    "img": "images/banda_sugeridas/hammerfall/crimson thunder.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "HammerFall"
+    ],
+    "campaigns": [],
+    "campaignOrder": 0,
+    "tags": [
+      "HammerFall",
+      "Crimson Thunder"
+    ],
+    "desc": "HammerFall · Crimson Thunder · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/hammerfall/crimson thunder.jpg",
+        "name": "HammerFall · Crimson Thunder",
+        "publicName": "HammerFall · Crimson Thunder",
+        "designId": "hammerfall-crimson-thunder",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7411,
+    "band": "King Diamond",
+    "category": "Bandas Sugeridas",
+    "name": "King Diamond · Argentina 2027",
+    "designId": "king-diamond-argentina-2027",
+    "designSlug": "king-diamond-argentina-2027",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 100,
+    "isNew": true,
+    "img": "images/banda_sugeridas/king_diamond/king diamond argentina 2027.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "King Diamond",
+      "Argentina 2027"
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 8,
+    "tags": [
+      "King Diamond",
+      "Argentina 2027"
+    ],
+    "desc": "King Diamond · Argentina 2027 · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/king_diamond/king diamond argentina 2027.jpg",
+        "name": "King Diamond · Argentina 2027",
+        "publicName": "King Diamond · Argentina 2027",
+        "designId": "king-diamond-argentina-2027",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7412,
+    "band": "Overkill",
+    "category": "Bandas Sugeridas",
+    "name": "Overkill · Argentina 2027",
+    "designId": "overkill-argentina-2027",
+    "designSlug": "overkill-argentina-2027",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 100,
+    "isNew": true,
+    "img": "images/banda_sugeridas/overkill/argentina 2027.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Overkill",
+      "Argentina 2027"
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 4,
+    "tags": [
+      "Overkill",
+      "Argentina 2027"
+    ],
+    "desc": "Overkill · Argentina 2027 · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/overkill/argentina 2027.jpg",
+        "name": "Overkill · Argentina 2027",
+        "publicName": "Overkill · Argentina 2027",
+        "designId": "overkill-argentina-2027",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7413,
+    "band": "Rush",
+    "category": "Bandas Sugeridas",
+    "name": "Rush · Tour 2027",
+    "designId": "rush-tour-2027",
+    "designSlug": "rush-tour-2027",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 100,
+    "isNew": true,
+    "img": "images/banda_sugeridas/rush/rush tour.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Rush",
+      "Argentina 2027"
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 2,
+    "tags": [
+      "Rush",
+      "Tour 2027"
+    ],
+    "desc": "Rush · Tour 2027 · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/rush/rush tour.jpg",
+        "name": "Rush · Tour 2027",
+        "publicName": "Rush · Tour 2027",
+        "designId": "rush-tour-2027",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7414,
+    "band": "Slipknot",
+    "category": "Bandas Sugeridas",
+    "name": "Slipknot · Argentina 2027",
+    "designId": "slipknot-argentina-2027",
+    "designSlug": "slipknot-argentina-2027",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 100,
+    "isNew": true,
+    "img": "images/banda_sugeridas/slipknot/slipknot argentina 2027.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Slipknot",
+      "Argentina 2027"
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 11,
+    "tags": [
+      "Slipknot",
+      "Argentina 2027"
+    ],
+    "desc": "Slipknot · Argentina 2027 · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/slipknot/slipknot argentina 2027.jpg",
+        "name": "Slipknot · Argentina 2027",
+        "publicName": "Slipknot · Argentina 2027",
+        "designId": "slipknot-argentina-2027",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7415,
+    "band": "Within Temptation",
+    "category": "Bandas Sugeridas",
+    "name": "Within Temptation · Argentina 2027",
+    "designId": "within-temptation-argentina-2027",
+    "designSlug": "within-temptation-argentina-2027",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 100,
+    "isNew": true,
+    "img": "images/banda_sugeridas/within_temptation/argentina 2027.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Within Temptation",
+      "Argentina 2027"
+    ],
+    "campaigns": [
+      "argentina-2027"
+    ],
+    "campaignOrder": 10,
+    "tags": [
+      "Within Temptation",
+      "Argentina 2027"
+    ],
+    "desc": "Within Temptation · Argentina 2027 · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/within_temptation/argentina 2027.jpg",
+        "name": "Within Temptation · Argentina 2027",
+        "publicName": "Within Temptation · Argentina 2027",
+        "designId": "within-temptation-argentina-2027",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple"
+      }
+    ]
+  },
+  {
+    "id": 7416,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Ricardo Iorio · Metal Pesado Argentino · Logo",
+    "designId": "ricardo-iorio-logo-metal-pesado-argentino",
+    "designSlug": "ricardo-iorio-logo-metal-pesado-argentino",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 95,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/iorio metal pesado argentino.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio"
+    ],
+    "campaigns": [],
+    "campaignOrder": 0,
+    "tags": [
+      "Ricardo Iorio",
+      "Metal Pesado Argentino · Logo"
+    ],
+    "desc": "Ricardo Iorio · Metal Pesado Argentino · Logo · Estampa frontal.",
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/iorio metal pesado argentino.jpg",
+        "name": "Ricardo Iorio · Metal Pesado Argentino · Logo",
+        "publicName": "Ricardo Iorio · Metal Pesado Argentino · Logo",
+        "designId": "ricardo-iorio-logo-metal-pesado-argentino",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/iorio metal pesado argentino.jpg",
             "garmentStyle": "sin_mangas",
             "color": "negro",
             "defaultPrintMode": "simple"

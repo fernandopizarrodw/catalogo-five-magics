@@ -15065,3 +15065,42 @@ body.cart-preview-open #cartBtn, body.cart-preview-open .fab-wa, body.modal-open
 #bandSummerSleeveless > a { display:inline-flex;min-height:44px;align-items:center;white-space:normal; }
 
 .catalog-stage-title { grid-column:1/-1;margin:24px 0 4px;padding-bottom:12px;border-bottom:1px solid #333;font-size:clamp(1.25rem,3vw,1.6rem);text-align:left; }
+
+/* Local home review: show the complete library before editorial selections. */
+.home-library-page:not(.sleeveless-summer-view) #heroSection { min-height:0;padding:22px 16px 18px; }
+.home-library-page:not(.sleeveless-summer-view) #heroSection .hero-content { max-width:1100px; }
+.home-library-page:not(.sleeveless-summer-view) #heroSection .hero-welcome { margin:0 0 6px; }
+.home-library-page:not(.sleeveless-summer-view) #heroSection .hero-brand { font-size:clamp(1.8rem,4vw,2.8rem);margin:0 0 6px;line-height:1.1; }
+.home-library-page:not(.sleeveless-summer-view) #heroSection .hero-tagline { font-size:.85rem;margin:0 0 8px; }
+.home-library-page:not(.sleeveless-summer-view) #heroSection .hero-description { margin:8px auto;font-size:.9rem;line-height:1.4; }
+.home-library-page:not(.sleeveless-summer-view) #heroSection .hero-proof { display:none; }
+.home-library-count { margin:8px 0;color:#a4dc86;font-weight:700;font-size:clamp(1rem,2.6vw,1.25rem);letter-spacing:.03em; }
+.home-library-page:not(.sleeveless-summer-view) #heroSection .hero-actions { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:600px;gap:8px;margin:14px auto 0; }
+.home-library-page:not(.sleeveless-summer-view) #heroSection .hero-cta-btn { min-height:44px;margin:0;padding:10px 8px;font-size:.85rem;display:flex;align-items:center;justify-content:center; }
+.home-library-page .home-band-search { max-width:1200px;box-sizing:border-box;margin:14px auto;padding:14px 16px; }
+.home-library-page .home-band-search .home-simple-head { margin-bottom:8px; }
+.home-library-page .home-band-search h2 { font-size:1.15rem; }
+.home-library-page .home-band-search-label { margin:0 0 6px;font-size:.8rem; }
+.home-library-page .home-band-search .search-box { min-height:44px; }
+.home-library-page #productsGrid [data-directory-section="more"] .catalog-band-directory-grid { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px; }
+.home-library-page [data-directory-section="more"] .catalog-band-card { display:grid;grid-template-columns:56px minmax(0,1fr);align-items:center;min-height:72px;padding:6px;border-radius:9px; }
+.home-library-page [data-directory-section="more"] .catalog-band-card img { width:56px;height:64px;aspect-ratio:auto;object-fit:contain;border-radius:5px; }
+.home-library-page [data-directory-section="more"] .catalog-band-card-copy { margin:0;padding:4px 8px;background:transparent; }
+.home-library-page [data-directory-section="more"] .catalog-band-card-copy strong { font-size:.95rem;line-height:1.15;overflow-wrap:anywhere; }
+.home-library-page [data-directory-section="more"] .catalog-band-card-copy em { font-size:.68rem;letter-spacing:0;color:#b6c8ae; }
+.home-library-page .catalog-band-directory-head { margin-bottom:12px; }
+.home-library-page .catalog-band-directory-head h2 { font-size:1.25rem; }
+@media(max-width:700px){
+ .home-library-page .home-band-search { margin:10px 16px;padding:12px; }
+ .home-library-page #productsGrid [data-directory-section="more"] .catalog-band-directory-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:8px; }
+ .home-library-page [data-directory-section="more"] .catalog-band-card { grid-template-columns:38px minmax(0,1fr);min-height:62px;padding:4px; }
+ .home-library-page [data-directory-section="more"] .catalog-band-card img { width:38px;height:48px; }
+ .home-library-page [data-directory-section="more"] .catalog-band-card-copy { padding:4px 5px; }
+ .home-library-page [data-directory-section="more"] .catalog-band-card-copy strong { font-size:.88rem; }
+}
+
+.home-library-page:not(.sleeveless-summer-view) #heroSection .home-library-count { color:#a4dc86;font-weight:700;font-size:clamp(1rem,2.6vw,1.25rem); }
+.home-library-page .home-band-search .search-box { padding:6px 10px; }
+
+.argentina-2027-view > section:not(#heroSection):not(.products-section):not(.purchase-volume-promo),.argentina-2027-view .home-band-search,.argentina-2027-view .catalog-quick-filters,.argentina-2027-view .band-filters { display:none!important; }
+.home-argentina-access { display:inline-flex;margin-top:10px;min-height:44px;align-items:center; }

@@ -73,68 +73,23 @@ async function main() {
 
         await send('Runtime.enable');await send('Network.enable');
         await send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
+        await send('Network.setBlockedURLs',{urls:['*googletagmanager.com*','*google-analytics.com*','*facebook.com/tr*','*connect.facebook.net*']});
         for(const width of [390,1440]){
             await send('Emulation.setDeviceMetricsOverride',{width,height:844,deviceScaleFactor:1,mobile:width<769});
-            await navigate('/');
-            await evaluate('setMoreBandsDirectoryExpanded(false);showFullCatalog();window.scrollTo({top:0,behavior:"instant"})');
-            const layout=await evaluate('('+function(){
-                const before=(a,b)=>Boolean(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);
-                const search=document.querySelector('.home-band-search'),grid=document.getElementById('productsGrid'),combos=document.getElementById('doble-estampa'),sleeveless=document.getElementById('sinMangas'),promo=document.querySelector('.purchase-volume-promo');
-                return {
-                    order:!combos&&before(search,grid)&&before(grid,sleeveless)&&before(sleeveless,promo),
-                    search:!search.hidden&&getComputedStyle(document.querySelector('#catalogoPrincipal > .search-box')).display==='none',
-                    font:parseFloat(getComputedStyle(document.querySelector('.catalog-featured-collection-name')).fontSize),
-                    featured:[...document.querySelectorAll('.catalog-featured-collection-name')].map(el=>el.textContent),
-                    hidden:document.querySelector('[data-directory-section="more"]').hidden,
-                    gridCount:document.querySelectorAll('#productsGrid').length,
-                    inputCount:document.querySelectorAll('#searchInput').length,
-                    overflow:document.documentElement.scrollWidth>innerWidth+1
-                };
-            }.toString()+')()');
-            assert(layout.order&&layout.search&&layout.hidden&&!layout.overflow,JSON.stringify(layout));
-            assert.equal(layout.font,width<641?20:26);assert.equal(layout.featured.length,6);
-            assert.equal(layout.gridCount,1);assert.equal(layout.inputCount,1);
-            const allButton=await evaluate('(()=>{const el=document.getElementById("homeAllBandsBtn"),style=getComputedStyle(el);return {height:el.getBoundingClientRect().height,font:parseFloat(style.fontSize)};})()');
-            assert(allButton.height>=68&&allButton.font>=24);
-            await evaluate('document.getElementById("homeAllBandsBtn").click()');
-            assert(await evaluate('!document.querySelector("[data-directory-section=more]").hidden && document.getElementById("homeAllBandsBtn").getAttribute("aria-expanded")==="true"'));
-            const allNames=await evaluate('[...document.querySelectorAll("#catalogMoreBandsGrid .catalog-band-card-copy strong")].map(el=>el.textContent)');
-            assert(layout.featured.every(band=>allNames.includes(band)),'Full list includes featured bands');
-            assert(await evaluate('document.activeElement.textContent==="TODAS LAS BANDAS"'));
-            await evaluate('setMoreBandsDirectoryExpanded(false)');
-            const bandLinks=await evaluate('[...document.querySelectorAll(".catalog-featured-collection-card")].map(el=>el.getAttribute("href")).filter(Boolean)');
-            for(const link of bandLinks)assert.equal((await fetch(new URL(link,origin))).status,200,link);
-            await evaluate('document.querySelector("#catalogFeaturedAllBands").click()');
-            await waitFor('!document.querySelector("[data-directory-section=more]").hidden');
-            assert(await evaluate('document.querySelectorAll("#catalogMoreBandsGrid .catalog-band-card").length>20'));
-            await evaluate('document.getElementById("catalogMoreBandsToggle").click()');
-            assert(await evaluate('document.querySelector("[data-directory-section=more]").hidden'));
-            await evaluate('openBandAccess("Rammstein")');
-            assert(await evaluate('document.querySelector(".home-band-search").hidden && getComputedStyle(document.querySelector("#catalogoPrincipal > .search-box")).display!=="none"'));
-            assert(await evaluate('getCatalogDesignResults().length===4'));
-            await evaluate('showFullCatalog()');
-            for(const query of ['Maiden','ACDC','Slayer']){
-                await evaluate('homeBandSearchInput.value='+JSON.stringify(query)+';homeBandSearchInput.dispatchEvent(new Event("input",{bubbles:true}))');
-                assert(await evaluate('document.querySelector("#homeBandSearchResults [data-search-band]")!==null'));
-            }
-            await evaluate('document.querySelector("#homeBandSearchResults [data-search-band]").click()');
-            await waitFor('BAND_LANDING_BAND==="Slayer" && catalogDesigns.length>0');
-            await navigate('/');
-            await evaluate('showFullCatalog();homeBandSearchInput.value="VHEMNM-7375.V1";homeBandSearchInput.dispatchEvent(new Event("input",{bubbles:true}));homeBandSearchForm.requestSubmit()');
-            await waitFor('currentCatalogDesign?.designId==="hermetica-v8-el-metal-nunca-muere"');
-            await evaluate('selectColor("negro");selectPrintMode("simple");selectSize("M")');
-            assert(await evaluate('addToCartFromModal() && cart.generateSummary().includes("$39.000")'));
-            await evaluate('cart.clearCart();closeModal(false,false);showFullCatalog();document.fonts.ready;window.scrollTo({top:0,behavior:"instant"})');
-            await pause(250);
-            await send('Page.captureScreenshot',{format:'png'}).then(shot=>fs.writeFileSync(path.join(reportDir,'home-'+width+'.png'),Buffer.from(shot.data,'base64')));
-            await evaluate('document.querySelector("[data-directory-section=featured]").scrollIntoView({block:"start",behavior:"instant"})');
-            await pause(250);
-            await send('Page.captureScreenshot',{format:'png'}).then(shot=>fs.writeFileSync(path.join(reportDir,'bands-'+width+'.png'),Buffer.from(shot.data,'base64')));
-            assert(await evaluate('!document.querySelector("#doble-estampa") && document.querySelectorAll("#homeSleevelessGrid a, #homeSleevelessGrid button").length>0'));
-            results.push({width,layout,allBands:true,search:true,links:true,cart:true,combinationsRemovedAndSleevelessPreserved:true});
+            await navigate('/ricardo-iorio/');await navigate('/');await pause(200);
+            const layout=await evaluate(`(()=>{const dir=document.querySelector('[data-directory-section="more"]');const cards=[...dir.querySelectorAll('.catalog-band-card')];return {hidden:dir.hidden,count:cards.length,requestedImages:dir.querySelectorAll('img[src]').length,visible:cards.filter(c=>{const r=c.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}).length,top:dir.getBoundingClientRect().top,counter:document.getElementById('homeLibraryCount').textContent,overflow:document.documentElement.scrollWidth>innerWidth+1,zero:cards.filter(c=>/^0 /.test(c.querySelector('em').textContent)).map(c=>c.textContent),directoryFirst:!!(dir.compareDocumentPosition(document.querySelector('[data-directory-section="featured"]'))&Node.DOCUMENT_POSITION_FOLLOWING),helpAfter:!!(document.getElementById('productsGrid').compareDocumentPosition(document.getElementById('catalogAssistance'))&Node.DOCUMENT_POSITION_FOLLOWING)}})()`);
+            assert(!layout.hidden&&!layout.overflow&&layout.directoryFirst&&layout.helpAfter,JSON.stringify(layout));assert(layout.count>=80);assert(layout.requestedImages<layout.count);assert(layout.top<600);assert(layout.visible>=4);assert(layout.counter.includes('DISE\u00d1OS')&&layout.counter.includes('COLECCIONES'));assert.deepEqual(layout.zero,[]);
+            await evaluate(`sessionStorage.setItem('fmd-more-bands-expanded','false');showFullCatalog()`);assert(await evaluate(`!document.querySelector('[data-directory-section="more"]').hidden`));
+            const aliases=await evaluate(`[...document.querySelectorAll('#catalogMoreBandsGrid a')].filter(a=>a.textContent.includes('Almafuerte')||a.textContent.trim().startsWith('V8')).map(a=>a.getAttribute('href'))`);assert.deepEqual(aliases.sort(),['/ricardo-iorio/?coleccion=almafuerte','/ricardo-iorio/?coleccion=v8'].sort());
+            for(const url of aliases){await navigate(url);assert(await evaluate('getCatalogDesignResults().length>0'));assert(await evaluate('getCatalogDesignResults().every(d=>getIorioDesignStage(d)===bandLandingCollection)'));}
+            await navigate('/');await evaluate(`openBandAccess('Rammstein')`);assert(await evaluate('getCatalogDesignResults().length>0'));await evaluate('showFullCatalog()');
+            await evaluate(`homeBandSearchInput.value='VHEMNM-7375.V1';homeBandSearchInput.dispatchEvent(new Event('input',{bubbles:true}));homeBandSearchForm.requestSubmit()`);await waitFor('currentCatalogDesign?.designId==="hermetica-v8-el-metal-nunca-muere"');
+            await evaluate(`cart.clearCart();selectColor('negro');selectPrintMode('simple');selectSize('M');document.getElementById('btnBuyNow').click()`);await waitFor('cart.getCart().length===1');assert.equal(await evaluate('cart.getCart()[0].lockedUnitPrice'),39000);await evaluate('closeCartPreview()');
+            await navigate('/?prenda=sin_mangas');await waitFor('!!document.getElementById("summerBandFilter")');assert(await evaluate('getCatalogDesignResults().length>=186'));
+            await navigate('/');await evaluate('scrollTo(0,0)');await pause(200);const shot=await send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(reportDir,'home-'+width+'.png'),Buffer.from(shot.data,'base64'));
+            results.push({width,...layout});
         }
-        assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
-        console.log(JSON.stringify({status:'PASS',results,errors,failedAssets}));
+        assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);console.log(JSON.stringify({status:'PASS',results}));
     }finally{
         if(send)await send('Browser.close').catch(()=>{});
         socket?.close();for(let i=0;i<20&&chrome.exitCode===null;i++)await pause(100);

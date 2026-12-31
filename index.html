@@ -42,7 +42,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles/main.css?v=iorio-order-20261230">
+    <link rel="stylesheet" href="styles/main.css?v=argentina-2027-20261231">
     <link rel="stylesheet" href="styles/home-sleeveless.css?v=20261105">
 
     <!-- Google Analytics 4 -->
@@ -56,7 +56,7 @@
     <link rel="stylesheet" href="/styles/fmd-design-system.css?v=fmd-unified-20261227">
 </head>
 
-<body>
+<body class="home-library-page">
     <!-- Header -->
     <header>
         <div class="header-content">
@@ -111,12 +111,11 @@
             <p class="hero-welcome">METAL HECHO PRENDA</p>
             <h1 class="hero-brand">FIVE MAGICS DESIGNS</h1>
             <h2 class="hero-tagline">REMERAS, HOODIES Y BUZOS DE METAL</h2>
-            <div class="hero-divider"></div>
-            <p class="hero-description">Elegí tu banda o traenos tu idea. Hacemos remeras personalizadas con bandas, dibujos, fotos y diseños que no están en el catálogo.</p>
+            <p class="home-library-count" id="homeLibraryCount" aria-live="polite">EXPLORÁ NUESTRAS COLECCIONES</p>
+            <p class="hero-description">Bandas, discos y diseños para elegir tu próxima remera.</p>
             <div class="hero-actions">
-                <a href="/?prenda=sin_mangas" class="hero-cta-btn summer-entry-link">SIN MANGAS · TODAS LAS BANDAS</a>
-                <a href="#catalogoPrincipal" class="hero-cta-btn" id="heroCtaBuzos" onclick="showMoreBandsDirectory(); return false;">ELEGIR MI BANDA</a>
-                <a href="#personalizado" class="hero-cta-btn hero-cta-btn-secondary" id="heroCtaWhatsapp">PEDIR DISEÑO PERSONALIZADO</a>
+                <a href="#catalogMoreBandsGrid" class="hero-cta-btn" id="heroCtaBuzos" onclick="showMoreBandsDirectory(); return false;">EXPLORAR CATÁLOGO</a>
+                <a href="/?prenda=sin_mangas" class="hero-cta-btn hero-cta-btn-secondary summer-entry-link">SIN MANGAS</a>
             </div>
             <div class="hero-proof">
                 <span class="hero-proof-priority">IMPRESI&Oacute;N DTG &middot; NEGRO O BLANCO &middot; PRODUCCI&Oacute;N A PEDIDO</span>
@@ -128,12 +127,8 @@
 
     <section class="home-band-entry home-band-search" aria-labelledby="homeBandSearchTitle">
         <div class="home-simple-head">
-            <h2 id="homeBandSearchTitle">BUSCÁ TU BANDA O DISEÑO</h2>
+            <h2 id="homeBandSearchTitle">BUSCÁ O EXPLORÁ POR BANDA</h2>
         </div>
-        <button type="button" id="homeAllBandsBtn" class="home-all-bands-btn" aria-expanded="false" aria-controls="catalogMoreBandsGrid" onclick="showMoreBandsDirectory()">
-            <strong>VER TODAS LAS BANDAS</strong>
-            <span>Abrí la lista completa y elegí la tuya</span>
-        </button>
         <form id="homeBandSearchForm" role="search">
             <label class="home-band-search-label" for="homeBandSearchInput">Banda, disco, canción o código</label>
             <div class="search-box">
@@ -141,18 +136,11 @@
                 <button type="submit" class="catalog-quick-filter">BUSCAR</button>
             </div>
         </form>
+        <a class="catalog-quick-filter home-argentina-access" href="/?coleccion=argentina-2027">ARGENTINA 2027 · DISEÑOS DE GIRA →</a>
         <div id="homeBandSearchResults" class="home-band-search-results" hidden></div>
     </section>
 
-    <section class="home-custom-section" aria-labelledby="homeCustomTitle">
-        <div>
-            <p>PERSONALIZADOS FMD · DISEÑO + IMPRESIÓN DTG</p>
-            <h2 id="homeCustomTitle">TU IDEA, HECHA REMERA</h2>
-            <span><strong>Tu banda, dibujo, personaje o foto. Aunque no esté en el catálogo, lo armamos para vos.</strong></span>
-            <span>Preparamos tu arte cuidando detalle, color y definición. Impresión DTG directa sobre la tela.</span>
-        </div>
-        <a href="#personalizado" id="homeCustomCta">CONTANOS TU IDEA</a>
-    </section>
+
 
     <!-- Toolbar: Buscador + Contador + Vista -->
     <div class="catalog-toolbar" id="catalogoPrincipal">
@@ -252,6 +240,18 @@
     </section>
 
 
+
+    <section class="home-sleeveless" id="argentina2027" aria-label="Argentina 2027"></section>
+
+    <section class="home-custom-section" aria-labelledby="homeCustomTitle">
+        <div>
+            <p>PERSONALIZADOS FMD · DISEÑO + IMPRESIÓN DTG</p>
+            <h2 id="homeCustomTitle">TU IDEA, HECHA REMERA</h2>
+            <span><strong>Tu banda, dibujo, personaje o foto. Aunque no esté en el catálogo, lo armamos para vos.</strong></span>
+            <span>Preparamos tu arte cuidando detalle, color y definición. Impresión DTG directa sobre la tela.</span>
+        </div>
+        <a href="#personalizado" id="homeCustomCta">CONTANOS TU IDEA</a>
+    </section>
 
     <section class="home-sleeveless" id="sinMangas" aria-labelledby="homeSleevelessTitle">
         <p class="home-sleeveless-kicker">NUEVAS · CLÁSICAS UNISEX</p>
@@ -1701,12 +1701,12 @@
         </form>
     </div>
 
-    <script src="js/band-archives-config.js?v=iorio-ventania-20261231" defer></script>
+    <script src="js/band-archives-config.js?v=argentina-2027-20261231" defer></script>
     <script src="js/catalog-design.js?v=catalog-artwork-20261220" defer></script>
     <script src="js/year-end-campaign.js?v=anniversary-shipping-20261212" defer></script>
     <script src="/js/catalog-commerce.js?v=20261210-sleeveless" defer></script>
     <script src="/js/bundle-campaigns.js?v=20261210" defer></script>
-    <script src="js/app.js?v=iorio-ventania-20261231" defer></script>
+    <script src="js/app.js?v=argentina-2027-20261231" defer></script>
     <script src="js/home-sleeveless.js?v=cart-stage1-20261212" defer></script>
     <script src="/js/year-end-ui.js?v=cart-stage1-20261212" defer></script>
     <link rel="stylesheet" href="/styles/year-end-campaign.css?v=anniversary-visual-20261212">

@@ -4523,6 +4523,7 @@ async function loadProducts() {
         renderHomeNews();
         window.FMDHomeSleeveless?.render();
         initializeSleevelessSummerView();
+        renderArgentina2027Collection();
         renderMaidenWhiteShirts();
         loadProductFromHash(); // Abrir producto desde URL hash si existe
         loadCategoryFromURL();  // Ir a categoría desde ?cat= si existe
@@ -8322,7 +8323,7 @@ function initializeSleevelessSummerView() {
     document.body.classList.add('sleeveless-summer-view');
     document.title = 'Sin mangas · Todas las bandas | FIVE MAGICS DESIGNS';
     const hero = document.querySelector('#heroSection .hero-content');
-    if (hero) hero.innerHTML = '<p class="hero-welcome">FIVE MAGICS DESIGNS® · COLECCIÓN DE VERANO</p><h1 class="hero-brand">SIN MANGAS</h1><p class="hero-description">Todas las bandas. Elegí tu diseño, color y talle.</p><a href="/" class="summer-back-link">Explorar el catálogo completo</a>';
+    if (hero) hero.innerHTML = '<p class="hero-welcome">FIVE MAGICS DESIGNS® · TODAS LAS BANDAS</p><h1 class="hero-brand">SIN MANGAS</h1><p class="hero-description">Todas las bandas. Elegí tu diseño, color y talle.</p><a href="/" class="summer-back-link">Explorar el catálogo completo</a>';
     const filter = document.createElement('div');
     filter.className = 'summer-band-filter';
     const label = document.createElement('label'); label.htmlFor='summerBandFilter';label.textContent='Elegí tu banda';
@@ -8451,6 +8452,8 @@ function getCatalogDesignResults() {
     let scopedDesigns = isBandLandingMode()
         ? catalogDesigns.filter(isCatalogDesignInScope)
         : catalogDesigns;
+    const argentina2027View = !isBandLandingMode() && requestedBandLandingCollection==='argentina-2027';
+    if(argentina2027View)scopedDesigns=scopedDesigns.filter(isArgentina2027Design);
     if (currentGarmentFilter === 'sin_mangas') {
         scopedDesigns = scopedDesigns.filter(design => Boolean(getCatalogDesignSleevelessPreview(design)));
         if (!isBandLandingMode() && currentCategory) {
@@ -8480,6 +8483,8 @@ function getCatalogDesignResults() {
         designs = scopedDesigns.filter(design => design.isPersonalized);
     } else if (currentGarmentFilter === 'sin_mangas') {
         designs = scopedDesigns;
+    } else if (argentina2027View) {
+        designs=scopedDesigns;
     } else if (isBandLandingMode()) {
         designs = scopedDesigns;
     } else if (catalogDesignBandExists(currentCategory)) {
@@ -8492,6 +8497,7 @@ function getCatalogDesignResults() {
         : currentGarmentFilter==='sin_mangas' && currentCategory==='Almafuerte'
         ? new Map((BAND_ARCHIVE_CONFIGS.find(config=>config.band==='Ricardo Iorio')?.designOrder || []).map((id,index)=>[id,index])) : new Map();
     designs.sort((a, b) => {
+        if(argentina2027View && !currentSearch)return argentina2027Order(a)-argentina2027Order(b);
         if (BAND_LANDING_BAND==='Ricardo Iorio' && !currentSearch) {
             const stages={almafuerte:0,solista:1,v8:2,hermetica:3};
             const stageDiff=stages[getIorioDesignStage(a)]-stages[getIorioDesignStage(b)];
@@ -8799,6 +8805,7 @@ const FEATURED_COLLECTION_ART = Object.freeze({
     metallica: { image: 'images/metallica/remera_metallica_ride_the_lightning.jpg', alt: 'Remera Metallica Ride the Lightning - Frente y dorso' }
 });
 
+let catalogDirectoryImageObserver = null;
 function renderCatalogBandDirectory(products) {
     document.getElementById('homeAllBandsBtn')?.setAttribute('aria-expanded', String(moreBandsDirectoryExpanded));
     const homeSearch = document.querySelector('.home-band-search');
@@ -8810,6 +8817,15 @@ function renderCatalogBandDirectory(products) {
         if (!groups.has(label)) groups.set(label, []);
         groups.get(label).push(product);
     });
+    // Offer direct entries for the stages currently grouped in the Iorio archive.
+    const directoryStages = new Map();
+    for (const [label,stage] of [['Almafuerte','almafuerte'],['V8','v8']]) {
+        const designs=catalogDesigns.filter(design=>getIorioDesignStage(design)===stage);
+        if(!designs.length)continue;
+        const ids=new Set(designs.flatMap(design=>design.sourceProductIds || []));
+        groups.set(label,products.filter(product=>ids.has(Number(product.id))));
+        directoryStages.set(label,designs);
+    }
     groups.forEach(group => group.sort(compareProductsByVisibilityThenPriority));
 
     const findLabel = label => [...groups.keys()].find(groupLabel => normalizeText(groupLabel) === normalizeText(label));
@@ -8823,25 +8839,26 @@ function renderCatalogBandDirectory(products) {
         const group = groups.get(label) || [];
         const preview = group[0];
         const encodedFilter = encodeURIComponent(label);
-        const landingUrl = getBandLandingUrl(label);
+        const landingUrl = label==='Almafuerte' ? '/ricardo-iorio/?coleccion=almafuerte' : label==='V8' ? '/ricardo-iorio/?coleccion=v8' : getBandLandingUrl(label);
+        const designCount = (directoryStages.get(label) || catalogDesigns.filter(design=>normalizeText(design.band)===normalizeText(label))).length;
         if (landingUrl) {
             return `
             <a class="catalog-band-card ${emphasis}" href="${landingUrl}" aria-label="Ver diseños de ${label}">
-                <img src="${getCatalogDirectoryImage(preview)}" alt="${label}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/logo/MARCA DE AGUA.png';">
+                <img data-directory-src="${getCatalogDirectoryImage(preview)}" width="56" height="64" alt="${label}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/logo/MARCA DE AGUA.png';">
                 <span class="catalog-band-card-shade"></span>
                 <span class="catalog-band-card-copy">
                     <strong>${label}</strong>
-                    <em>VER DISEÑOS</em>
+                    <em>${designCount} ${designCount===1?'diseño':'diseños'} →</em>
                 </span>
             </a>`;
         }
         return `
             <button type="button" class="catalog-band-card ${emphasis}" data-band-filter="${encodedFilter}">
-                <img src="${getCatalogDirectoryImage(preview)}" alt="${label}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/logo/MARCA DE AGUA.png';">
+                <img data-directory-src="${getCatalogDirectoryImage(preview)}" width="56" height="64" alt="${label}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='images/logo/MARCA DE AGUA.png';">
                 <span class="catalog-band-card-shade"></span>
                 <span class="catalog-band-card-copy">
                     <strong>${label}</strong>
-                    <em>VER DISEÑOS</em>
+                    <em>${designCount} ${designCount===1?'diseño':'diseños'} →</em>
                 </span>
             </button>`;
     };
@@ -8865,7 +8882,7 @@ function renderCatalogBandDirectory(products) {
 
     const renderSection = (key, title, subtitle, labels, emphasis = '') => {
         if (!labels.length) return '';
-        const isCollapsible = key === 'more';
+        const isCollapsible = false;
         const isExpanded = isCollapsible && moreBandsDirectoryExpanded;
         return `
         <section class="catalog-band-directory-section ${emphasis}" data-directory-section="${key}"${isCollapsible && !isExpanded ? ' hidden' : ''}>
@@ -8873,10 +8890,10 @@ function renderCatalogBandDirectory(products) {
                 <h2>${title}</h2>
                 ${subtitle ? `<p>${subtitle}</p>` : ''}
             </div>
-            <div class="catalog-band-directory-grid${key === 'featured' ? ' catalog-featured-collections-grid' : ''}${isCollapsible && !isExpanded ? ' is-preview' : ''}"${isCollapsible ? ' id="catalogMoreBandsGrid"' : ''}>
+            <div class="catalog-band-directory-grid${key === 'featured' ? ' catalog-featured-collections-grid' : ''}${isCollapsible && !isExpanded ? ' is-preview' : ''}"${key === 'more' ? ' id="catalogMoreBandsGrid"' : ''}>
                 ${labels.map(label => key === 'featured' ? renderFeaturedCollectionCard(label) : renderBandCard(label, emphasis)).join('')}
             </div>
-            ${key === 'featured' ? '<button type="button" class="catalog-featured-all-bands" id="catalogFeaturedAllBands">VER TODAS LAS BANDAS</button>' : ''}
+
             ${isCollapsible ? `<button type="button" class="catalog-more-bands-toggle" id="catalogMoreBandsToggle" aria-expanded="${isExpanded}" aria-controls="catalogMoreBandsGrid">${isExpanded ? 'OCULTAR BANDAS' : 'VER TODAS LAS BANDAS'}</button>` : ''}
         </section>`;
     };
@@ -8884,11 +8901,22 @@ function renderCatalogBandDirectory(products) {
     productsGrid.classList.remove('gallery-view');
     productsGrid.classList.add('catalog-band-directory');
     document.querySelector('.catalog-toolbar')?.classList.add('catalog-directory-active');
-    document.getElementById('productsCount').textContent = 'ELEGÍ UNA BANDA PARA VER SUS DISEÑOS';
+    document.getElementById('productsCount').textContent = `${allLabels.length} COLECCIONES PARA EXPLORAR`;
+    const libraryCount=document.getElementById('homeLibraryCount');
+    if(libraryCount)libraryCount.textContent=`${catalogDesigns.length.toLocaleString('es-AR')} DISEÑOS · ${allLabels.length} COLECCIONES`;
     productsGrid.innerHTML = [
-        renderSection('featured', 'COLECCIONES DESTACADAS', 'Una selección de nuestras colecciones para empezar a explorar.', initialLabels, 'is-primary'),
-        renderSection('more', 'TODAS LAS BANDAS', 'Elegí una banda para ver todos sus diseños.', allLabels)
+        renderSection('more', 'TODAS LAS COLECCIONES', 'Bandas, artistas y más. Elegí por dónde empezar.', allLabels),
+        renderSection('featured', 'PARA SEGUIR EXPLORANDO', 'Algunas de nuestras colecciones destacadas.', initialLabels, 'is-primary')
     ].join('');
+    catalogDirectoryImageObserver?.disconnect();
+    const directoryImages=productsGrid.querySelectorAll('img[data-directory-src]');
+    const revealDirectoryImage=img=>{img.src=img.dataset.directorySrc;img.removeAttribute('data-directory-src');};
+    if(typeof IntersectionObserver==='function') {
+        catalogDirectoryImageObserver=new IntersectionObserver(entries=>{
+            entries.forEach(entry=>{if(entry.isIntersecting){revealDirectoryImage(entry.target);catalogDirectoryImageObserver.unobserve(entry.target);}});
+        },{rootMargin:'250px'});
+        directoryImages.forEach(img=>catalogDirectoryImageObserver.observe(img));
+    }else directoryImages.forEach(revealDirectoryImage);
     productsGrid.querySelectorAll('[data-band-filter]').forEach(button => {
         button.addEventListener('click', () => openBandAccess(decodeURIComponent(button.dataset.bandFilter)));
     });
@@ -10607,7 +10635,7 @@ function installCatalogAssistance() {
             <details><summary>¿Cómo elijo el talle o una doble estampa?</summary><p>Al abrir un diseño podés consultar sus medidas y elegir las opciones disponibles de prenda, color, talle, frente y dorso. Si falta la combinación que buscás, consultanos.</p></details>
             <details><summary>¿Cómo consulto el envío o pido algo personalizado?</summary><p>El pedido muestra las modalidades de entrega y calcula el envío según el destino y la promoción vigente. Para un diseño personalizado o cualquier otra duda, escribinos por WhatsApp.</p><button type="button" onclick="consultCatalogAssistance()">Consultar con FMD</button></details>
         </details>`;
-    if (!isBandLandingMode() && requestedBandLandingGarment === 'sin_mangas') grid.after(help);
+    if (!isBandLandingMode()) grid.after(help);
     else grid.before(help);
 }
 
@@ -10948,7 +10976,7 @@ function loadProductFromHash() {
 
 // Cargar categoría desde URL query param (?cat=HoodiesFMD)
 function loadCategoryFromURL() {
-    if (isBandLandingMode() || requestedBandLandingGarment === 'sin_mangas') return;
+    if (isBandLandingMode() || requestedBandLandingGarment === 'sin_mangas' || requestedBandLandingCollection === 'argentina-2027') return;
     const params = new URLSearchParams(window.location.search);
     const band = String(params.get('banda') || '').trim();
     if (band && catalogDesignBandExists(band)) {
@@ -11657,3 +11685,29 @@ function refreshBundleCampaignClock() {
 window.addEventListener('fmd:catalog-ready',()=>FMDYearEnd.sync().then(refreshBundleCampaignClock));
 window.addEventListener('focus',()=>FMDYearEnd.sync().then(refreshBundleCampaignClock));
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)FMDYearEnd.sync().then(refreshBundleCampaignClock);});
+
+function isArgentina2027Design(design) {
+    return (design.sourceProductIds || []).some(id=>db.find(product=>Number(product.id)===Number(id))?.campaigns?.includes('argentina-2027'));
+}
+function argentina2027Order(design) {
+    return Math.min(...(design.sourceProductIds || []).map(id=>db.find(product=>Number(product.id)===Number(id))?.campaignOrder || 99));
+}
+function renderArgentina2027Collection() {
+    if(isBandLandingMode())return;
+    const designs=catalogDesigns.filter(isArgentina2027Design).sort((a,b)=>argentina2027Order(a)-argentina2027Order(b));
+    const section=document.getElementById('argentina2027');if(!section)return;
+    if(requestedBandLandingCollection==='argentina-2027'){
+        document.body.classList.add('argentina-2027-view');document.title='Argentina 2027 | FIVE MAGICS DESIGNS';
+        document.querySelector('#heroSection .hero-content').innerHTML='<p class="hero-welcome">FIVE MAGICS DESIGNS®</p><h1 class="hero-brand">ARGENTINA 2027</h1><p class="hero-description">Diseños de gira y ediciones Argentina 2027.</p><a class="summer-back-link" href="/">Explorar todas las colecciones</a>';
+        return;
+    }
+    section.replaceChildren();const title=document.createElement('h2');title.textContent='ARGENTINA 2027';section.append(title);
+    const copy=document.createElement('p');copy.textContent='Diseños de gira y ediciones Argentina 2027.';section.append(copy);
+    const grid=document.createElement('div');grid.className='summer-preview-grid';
+    designs.slice(0,4).forEach(design=>{
+        const button=document.createElement('button');button.type='button';button.className='summer-preview-card';
+        const img=document.createElement('img');img.src=design.front.image;img.alt=design.publicName;img.loading='lazy';img.decoding='async';img.width=1080;img.height=1350;
+        const name=document.createElement('strong');name.textContent=design.publicName;button.append(img,name);button.onclick=()=>openCatalogDesign(design.designId,'remera');grid.append(button);
+    });
+    const link=document.createElement('a');link.href='/?coleccion=argentina-2027';link.className='catalog-quick-filter';link.textContent='VER TODOS LOS DISEÑOS ARGENTINA 2027';section.append(grid,link);
+}
