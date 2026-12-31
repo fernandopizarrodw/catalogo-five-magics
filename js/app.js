@@ -8090,7 +8090,7 @@ function updateModalInfo() {
         : getFmdBadgeData(currentProduct, activeVariantIndex);
     const modalDesc = document.getElementById('modalDesc');
     modalDesc.innerHTML = `${fmdBadge ? `<span class="fmd-original-badge modal-fmd-original-badge">${fmdBadge.label}</span><span class="modal-fmd-original-copy">${fmdBadge.description}</span>` : ''}${getPublicCommerceText(currentProduct.desc || '')}`;
-    modalDesc.classList.toggle('is-hidden', Boolean(currentCatalogDesign));
+    modalDesc.classList.toggle('is-hidden', Boolean(currentCatalogDesign) && !currentProduct.showDescriptionInModal);
     updateModalSizeRange();
     
     // Actualizar precios según selector adulto/chico

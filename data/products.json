@@ -34814,5 +34814,55 @@
         "backTargetDesignId": "v8-hermetica-almafuerte-iorio"
       }
     ]
+  },
+  {
+    "id": 7403,
+    "band": "Ricardo Iorio",
+    "category": "Bandas Sugeridas",
+    "name": "Ricardo Iorio · Homenaje en Ventania",
+    "designId": "ricardo-iorio-monolito-homenaje",
+    "designSlug": "ricardo-iorio-monolito-homenaje",
+    "publishedAt": "2026-12-31",
+    "visibilityTier": "catalog",
+    "commercialPriority": 95,
+    "isNew": true,
+    "img": "images/banda_sugeridas/ricardo_iorio/iorio monolito homenaje.jpg",
+    "tipoPrecio": "simple",
+    "defaultPrintMode": "simple",
+    "usesShownComposition": false,
+    "garments": [
+      "remera"
+    ],
+    "collections": [
+      "Ricardo Iorio"
+    ],
+    "tags": [
+      "Ricardo Iorio",
+      "Monolito",
+      "Homenaje",
+      "Ventania",
+      "Cerro Ventana"
+    ],
+    "desc": "Inspirado en el monolito que homenajea a Ricardo Iorio en el Mirador del Cerro Ventana. Un punto de encuentro para quienes mantienen vivo su legado y la historia del metal argentino.",
+    "showDescriptionInModal": true,
+    "variants": [
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/iorio monolito homenaje.jpg",
+        "name": "Ricardo Iorio · Homenaje en Ventania",
+        "publicName": "Ricardo Iorio · Homenaje en Ventania",
+        "designId": "ricardo-iorio-monolito-homenaje",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/iorio monolito homenaje.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "negro",
+            "defaultPrintMode": "simple"
+          }
+        ]
+      }
+    ]
   }
 ]
