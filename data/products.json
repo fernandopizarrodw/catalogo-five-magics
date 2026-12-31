@@ -20332,7 +20332,16 @@
         "role": "front",
         "color": "blanco",
         "defaultPrintMode": "simple",
-        "orderVariantIndex": 1
+        "orderVariantIndex": 1,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/iorio legado.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "V8 · Hermética · Almafuerte · Iorio · Sin mangas blanca"
+          }
+        ]
       }
     ],
     "desc": "Homenaje a V8, Hermética, Almafuerte y Ricardo Iorio. Disponible en remera, hoodie y buzo cuello redondo.",
@@ -23943,6 +23952,14 @@
         "role": "front",
         "color": "blanco",
         "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/dorsos/dorso a fondo blanco.jpg",
+        "name": "Dorso A Fondo Blanco · Tracklist",
+        "selectionLabel": "Dorso A Fondo Blanco · Tracklist",
+        "role": "back",
+        "color": "blanco",
+        "backTargetDesignId": "almafuerte-a-fondo-blanco"
       }
     ]
   },
@@ -24008,7 +24025,24 @@
         "designId": "almafuerte-piedra-libre",
         "role": "front",
         "color": "blanco",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/piedra libre blanca sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Almafuerte - Piedra Libre · Sin mangas blanca"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/dorsos/dorso piedra libre.jpg",
+        "name": "Dorso Piedra Libre · Tracklist",
+        "selectionLabel": "Dorso Piedra Libre · Tracklist",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "almafuerte-piedra-libre"
       }
     ]
   },
@@ -24076,7 +24110,16 @@
         "garmentStyle": "sin_mangas",
         "color": "negro",
         "defaultPrintMode": "simple",
-        "isNew": true
+        "isNew": true,
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/toro y pampa 2 blanca.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Almafuerte · Toro y Pampa · Guitarras · Sin mangas blanca"
+          }
+        ]
       },
       {
         "img": "images/banda_sugeridas/ricardo_iorio/blancas/toro y pampa blanca.jpg",
@@ -24086,6 +24129,14 @@
         "role": "front",
         "color": "blanco",
         "defaultPrintMode": "simple"
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/dorsos/dorso toro y pampa.jpg",
+        "name": "Dorso Toro y Pampa · Tracklist",
+        "selectionLabel": "Dorso Toro y Pampa · Tracklist",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "almafuerte-toro-y-pampa"
       }
     ]
   },
@@ -24151,7 +24202,24 @@
         "designId": "almafuerte-trillando-la-fina",
         "role": "front",
         "color": "blanco",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/trillando la final blanca.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Almafuerte - Trillando la Fina · Sin mangas blanca"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/dorsos/dorso trillando la fina.jpg",
+        "name": "Dorso Trillando la Fina · Tracklist",
+        "selectionLabel": "Dorso Trillando la Fina · Tracklist",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "almafuerte-trillando-la-fina"
       }
     ]
   },
@@ -24322,7 +24390,24 @@
         "designId": "almafuerte-album-homonimo",
         "role": "front",
         "color": "blanco",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/almafuerte blanca sin mangas.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Almafuerte - Álbum homónimo · Sin mangas blanca"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/dorsos/dorso almafuerte.jpg",
+        "name": "Dorso Almafuerte · Tracklist",
+        "selectionLabel": "Dorso Almafuerte · Tracklist",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "almafuerte-album-homonimo"
       }
     ],
     "desc": "Arte del álbum homónimo de Almafuerte, publicado en 1998.",
@@ -31132,7 +31217,16 @@
         "designId": "ricardo-iorio-almafuerte-en-vida",
         "role": "front",
         "color": "blanco",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/en vida blanca.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Ricardo Iorio - Almafuerte - En Vida · Sin mangas blanca"
+          }
+        ]
       }
     ],
     "campaigns": [
@@ -33628,7 +33722,16 @@
         "designId": "hermetica-logo-argentina",
         "role": "front",
         "color": "blanco",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/hermetica/sin mangas/simples/blancas/hermetica logo arg.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Logo Argentina · Sin mangas blanca"
+          }
+        ]
       }
     ]
   },
@@ -34244,7 +34347,24 @@
         "designId": "almafuerte-mundo-guanaco",
         "role": "front",
         "color": "blanco",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/mundo guanaco blanca.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Almafuerte · Mundo Guanaco · Sin mangas blanca"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/dorsos/dorso mundo guanaco.jpg",
+        "name": "Dorso Mundo Guanaco · Tracklist",
+        "selectionLabel": "Dorso Mundo Guanaco · Tracklist",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "almafuerte-mundo-guanaco"
       }
     ],
     "year": "1995"
@@ -34308,7 +34428,24 @@
         "designId": "almafuerte-del-entorno",
         "role": "front",
         "color": "blanco",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/del entorno blanca.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Almafuerte · Del Entorno · Sin mangas blanca"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/dorsos/dorso del entorno.jpg",
+        "name": "Dorso Del Entorno · Tracklist",
+        "selectionLabel": "Dorso Del Entorno · Tracklist",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "almafuerte-del-entorno"
       }
     ],
     "year": "1996"
@@ -34372,7 +34509,16 @@
         "designId": "almafuerte-profeta-en-su-tierra",
         "role": "front",
         "color": "blanco",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/profeta en su tierra blanca.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Almafuerte · Profeta en su Tierra · Sin mangas blanca"
+          }
+        ]
       }
     ],
     "year": "1998"
@@ -34436,7 +34582,24 @@
         "designId": "almafuerte-ultimando",
         "role": "front",
         "color": "blanco",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/ultimando blanca.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Almafuerte · Ultimando · Sin mangas blanca"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/dorsos/dorso ultimando.jpg",
+        "name": "Dorso Ultimando · Tracklist",
+        "selectionLabel": "Dorso Ultimando · Tracklist",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "almafuerte-ultimando"
       }
     ],
     "year": "2003"
@@ -34631,7 +34794,24 @@
         "designId": "ricardo-iorio-legado-argentino",
         "role": "front",
         "color": "blanco",
-        "defaultPrintMode": "simple"
+        "defaultPrintMode": "simple",
+        "stylePreviews": [
+          {
+            "img": "images/banda_sugeridas/ricardo_iorio/sin_mangas/almafuerte/iorio legado argentino.jpg",
+            "garmentStyle": "sin_mangas",
+            "color": "blanco",
+            "defaultPrintMode": "simple",
+            "previewLabel": "Ricardo Iorio · Legado argentino · Sin mangas blanca"
+          }
+        ]
+      },
+      {
+        "img": "images/banda_sugeridas/ricardo_iorio/dorsos/iorio legado arg dorso.jpg",
+        "name": "Dorso Iorio · Legado argentino",
+        "selectionLabel": "Dorso Iorio · Legado argentino",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "v8-hermetica-almafuerte-iorio"
       }
     ]
   }

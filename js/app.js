@@ -2872,7 +2872,7 @@ function updateCatalogDesignReferenceNote() {
     document.querySelector('.modal-adaptable-note')?.classList.add('is-hidden');
     if (currentProduct?.carouselPreviewOnly && selectedModalGarment !== 'sin_mangas') {
         note.classList.remove('is-hidden');
-        note.textContent = 'Las imágenes son referencias. Elegí la prenda, el color y la estampa para armar tu pedido.';
+        note.textContent = 'Las imágenes son de referencia. Todos los frentes y dorsos se pueden pedir con o sin mangas.';
         return;
     }
     const garment = getCatalogDesignGarmentKey();
@@ -2889,7 +2889,7 @@ function updateCatalogDesignReferenceNote() {
         note.classList.remove('is-hidden');
         note.textContent = selectedCatalogFrontRef?.garmentStyle === 'sin_mangas'
             ? `Imagen de referencia en ${selectedCatalogFrontRef.color === 'blanco' ? 'blanco' : 'negro'}. Disponible en ${selectedColor === 'blanco' ? 'blanco' : 'negro'}.`
-            : 'Imagen de referencia con mangas. Disponible sin mangas.';
+            : 'La imagen muestra una remera con mangas. El frente y el dorso también están disponibles sin mangas.';
         return;
     }
     const garmentLabel = selectedModalGarment === 'sin_mangas' ? 'remera sin mangas' : garment === 'hoodie'
@@ -2909,6 +2909,11 @@ function updateCatalogDesignReferenceNote() {
     if (hasPreview && selectedCatalogFrontRef?.defaultPrintMode === 'double' && selectedPrintMode !== 'double') {
         note.classList.remove('is-hidden');
         note.textContent = 'La imagen muestra frente y dorso. Tu pedido está configurado con solo frente.';
+        return;
+    }
+    if (hasPreview && garment==='remera') {
+        note.classList.remove('is-hidden');
+        note.textContent = 'Todos los frentes y dorsos se pueden pedir con o sin mangas. Elegí la prenda; la imagen es de referencia.';
         return;
     }
     note.classList.toggle('is-hidden', hasPreview);
@@ -5433,8 +5438,12 @@ function getCatalogDesignBackChoices() {
                 || campaignText.includes('tour 2026');
         });
     const specificImages = new Set(specific.map(ref => ref.image));
+    const backBands = new Set([normalizeText(currentCatalogDesign.band)]);
+    if (backBands.has('ricardo iorio') || backBands.has('almafuerte')) {
+        backBands.add('ricardo iorio');backBands.add('almafuerte');
+    }
     const historical = catalogHistoricalBacks
-        .filter(ref => normalizeText(ref.band) === normalizeText(currentCatalogDesign.band))
+        .filter(ref => backBands.has(normalizeText(ref.band)))
         .filter(ref => !specificImages.has(ref.image))
         .map(ref => ({
             ...ref,
@@ -5619,7 +5628,7 @@ function renderDorsoSelector() {
         customSection.style.display = choices.length ? 'none' : 'block';
         variantsGrid.classList.add('catalog-design-dorso-grid');
         variantsGrid.innerHTML = `
-            <div class="catalog-design-dorso-heading"><b>${compactSuggestions ? 'DORSOS PARA ESTE DISE&Ntilde;O' : '2. ELEG&Iacute; EL DORSO'}</b><span>Toc&aacute; el dorso que te guste para elegirlo. Pod&eacute;s ampliarlo con VER DORSO GRANDE.</span></div>
+            <div class="catalog-design-dorso-heading"><b>${compactSuggestions ? 'DORSOS PARA ESTE DISE&Ntilde;O' : '2. ELEG&Iacute; EL DORSO'}</b><span>Tocá el dorso para elegirlo. Todas las estampas se pueden pedir con o sin mangas, independientemente de la imagen.</span></div>
             <label class="catalog-design-dorso-search"><span>BUSCAR DORSO</span><input type="search" placeholder="Buscar dorso por nombre" oninput="filterCatalogDesignBacks(this.value)" autocomplete="off"></label>
             ${recommended.length ? `<div class="catalog-design-dorso-recommended"><p><b>${isEddieGaucho || hasTourRecommendation ? 'DORSO RECOMENDADO' : 'RECOMENDADOS PARA ESTE DISE&Ntilde;O'}</b><span>${isEddieGaucho ? 'La opci&oacute;n Buenos Aires 2026 completa este dise&ntilde;o.' : hasTourRecommendation ? 'Opciones pensadas para completar los dise&ntilde;os del tour.' : 'Opciones creadas para combinar con este frente.'}</span></p><div>${recommended.map(renderChoice).join('')}</div></div>` : ''}
             ${renderTypographicBackOption()}
