@@ -33049,6 +33049,25 @@
         "role": "back",
         "color": "blanco",
         "backTargetDesignId": "hermetica-1989"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/dorsos/dorso hermetica 1989 v1.jpg",
+        "name": "Dorso Hermética 1989 · Tracklist V1",
+        "selectionLabel": "Dorso Hermética 1989 · Tracklist V1",
+        "role": "back",
+        "color": "negro",
+        "backTargetDesignId": "hermetica-1989"
+      },
+      {
+        "img": "images/banda_sugeridas/hermetica/dobles/negras/hermetica hermetica.jpg",
+        "name": "Hermética · 1989 · Frente y dorso · Tracklist V1",
+        "publicName": "Hermética · 1989",
+        "designId": "hermetica-1989",
+        "role": "front",
+        "color": "negro",
+        "defaultPrintMode": "double",
+        "autoSelectBack": "Dorso Hermética 1989 · Tracklist V1",
+        "orderVariantIndex": 0
       }
     ]
   },

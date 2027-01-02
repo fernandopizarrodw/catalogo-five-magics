@@ -6755,8 +6755,11 @@ function openCatalogDesignPreview(designId, initialGarment = '', initialPrintMod
     const printMode = normalizeText(initialPrintMode);
     if (printMode === 'double' || printMode === 'doble') {
         selectPrintMode('double');
+        const requestedPreview = getCatalogDesignFrontRefs(currentCatalogDesign).find(ref => isSameAssetPath(ref.image, previewImage));
+        const previewBackLabel = requestedPreview?.autoSelectBack;
         const back = normalizedPreviewImage
-            ? getCatalogDesignBackChoices().find(ref => isSameAssetPath(ref.image, previewImage))
+            ? getCatalogDesignBackChoices().find(ref => isSameAssetPath(ref.image, previewImage)
+                || (previewBackLabel && normalizeText(ref.selectionLabel || ref.label) === normalizeText(previewBackLabel)))
             : null;
         if (back) {
             selectedCatalogBackRef = back;
