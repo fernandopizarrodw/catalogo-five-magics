@@ -8298,7 +8298,7 @@ function getIorioDesignStage(design) {
     const id=String(design?.designId || '');
     if (id.startsWith('hermetica-') || normalizeText(design?.band)==='hermetica') return 'hermetica';
     if (id.startsWith('v8-') && id!=='v8-hermetica-almafuerte-iorio') return 'v8';
-    if (id.startsWith('almafuerte-') || id.includes('almafuerte-en-vida') || id==='cd-almafuerte-en-vida--p5118' || id==='ricardo-iorio-unas-estrofas-mas' || normalizeText(design?.band)==='almafuerte') return 'almafuerte';
+    if (id.startsWith('almafuerte-') || id.includes('almafuerte-en-vida') || id==='cd-almafuerte-en-vida--p5118' || normalizeText(design?.band)==='almafuerte') return 'almafuerte';
     return 'solista';
 }
 
