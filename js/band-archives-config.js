@@ -1910,14 +1910,14 @@
             slug: 'ricardo-iorio',
             publishedAt: '2026-07-30',
             band: 'Ricardo Iorio',
-            displayName: 'ALMAFUERTE · IORIO SOLISTA · V8 · HERMÉTICA',
+            displayName: 'ALMAFUERTE · IORIO · V8 · HERMÉTICA',
             title: 'V8, Hermética, Almafuerte y Ricardo Iorio | Five Magics Designs',
             description: 'Diseños de V8, Hermética, Almafuerte y Ricardo Iorio solista en remeras, hoodies y buzos hechos a pedido.',
             canonical: 'https://catalogo.fivemagicsdesigns.com/ricardo-iorio/',
             image: '/images/banda_sugeridas/ricardo_iorio/remera_v8_hermetica_almafuerte_iorio.jpg',
             imageUrl: 'https://catalogo.fivemagicsdesigns.com/images/banda_sugeridas/ricardo_iorio/remera_v8_hermetica_almafuerte_iorio.jpg',
             heroTitle: 'CLÁSICAS · OVERSIZE · SIN MANGAS',
-            heroCopy: 'Almafuerte, disco por disco. Después, Iorio solista, V8 y Hermética. Elegí tu remera y armá tu pedido.',
+            heroCopy: 'V8, Hermética, Almafuerte e Iorio. Elegí por dónde empezar o explorá todos los diseños.',
             finalTitle: '¿BUSCABAS OTRO DISEÑO DE V8, HERMÉTICA, ALMAFUERTE O IORIO?',
             finalCopy: 'También hacemos diseños personalizados a partir de una tapa, imagen o idea.',
             whatsappMessage: 'Hola FMD! Quiero consultar por un diseño de Ricardo Iorio, V8, Hermética o Almafuerte.',
@@ -1929,6 +1929,25 @@
             ],
             sharedBands: ['Hermetica', 'Almafuerte'],
             collections: [
+                {
+                    "id": "v8",
+                    "label": "V8",
+                    "match": {
+                        "designIds": [
+                            "v8-luchando-por-el-metal",
+                            "v8-tiempos-metalicos"
+                        ]
+                    }
+                },
+                {
+                    "id": "hermetica",
+                    "label": "HERMÉTICA",
+                    "match": {
+                        "bands": [
+                            "Hermetica"
+                        ]
+                    }
+                },
                 {
                     "id": "almafuerte",
                     "label": "ALMAFUERTE",
@@ -1963,7 +1982,7 @@
                 },
                 {
                     "id": "solista",
-                    "label": "IORIO SOLISTA",
+                    "label": "IORIO",
                     "match": {
                         "designIds": [
                             "ricardo-iorio-metal-pesado-argentino",
@@ -1979,27 +1998,10 @@
                             "ricardo-iorio-en-vivo-v2",
                             "ricardo-iorio-blanco-y-negro",
                             "ricardo-iorio-retrato",
-                            "ricardo-iorio-legado-argentino","ricardo-iorio-monolito-homenaje","ricardo-iorio-logo-metal-pesado-argentino",
+                            "ricardo-iorio-legado-argentino",
+                            "ricardo-iorio-monolito-homenaje",
+                            "ricardo-iorio-logo-metal-pesado-argentino",
                             "v8-hermetica-almafuerte-iorio"
-                        ]
-                    }
-                },
-                {
-                    "id": "v8",
-                    "label": "V8",
-                    "match": {
-                        "designIds": [
-                            "v8-luchando-por-el-metal",
-                            "v8-tiempos-metalicos"
-                        ]
-                    }
-                },
-                {
-                    "id": "hermetica",
-                    "label": "HERMÉTICA",
-                    "match": {
-                        "bands": [
-                            "Hermetica"
                         ]
                     }
                 }

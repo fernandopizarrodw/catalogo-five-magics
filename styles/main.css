@@ -15104,3 +15104,13 @@ body.cart-preview-open #cartBtn, body.cart-preview-open .fab-wa, body.modal-open
 
 .argentina-2027-view > section:not(#heroSection):not(.products-section):not(.purchase-volume-promo),.argentina-2027-view .home-band-search,.argentina-2027-view .catalog-quick-filters,.argentina-2027-view .band-filters { display:none!important; }
 .home-argentina-access { display:inline-flex;margin-top:10px;min-height:44px;align-items:center; }
+
+body.band-landing-page .iorio-hub-hero { display:block;padding:20px;margin-bottom:14px; }
+.iorio-hub-hero .band-landing-primary-cta { margin-top:12px; }
+nav.iorio-stage-nav { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;width:calc(100% - 32px);max-width:1200px;margin:0 auto 20px; }
+nav.iorio-stage-nav .band-landing-collection-btn { display:flex;flex-direction:column;gap:0;min-width:0;padding:0;overflow:hidden;border-radius:10px;background:#111;color:#fff;text-decoration:none;white-space:normal; }
+nav.iorio-stage-nav img { display:block;width:100%;height:160px;object-fit:contain;background:#151515; }
+nav.iorio-stage-nav strong { display:block;padding:10px 8px;font-size:1rem; }
+nav.iorio-stage-nav strong span { font-size:.75rem;margin-left:6px; }
+nav.iorio-stage-nav .band-landing-collection-btn:focus-visible { outline:2px solid #a4dc86;outline-offset:3px; }
+@media(max-width:700px){nav.iorio-stage-nav { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px; }nav.iorio-stage-nav img { height:130px; } }

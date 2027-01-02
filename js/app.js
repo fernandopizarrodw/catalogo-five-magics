@@ -8364,7 +8364,7 @@ function renderBandSleevelessShowcase(designs) {
     if (!section) {
         section=document.createElement('section');section.id='bandSummerSleeveless';section.className='catalog-band-sleeveless';
         const hero=document.querySelector('section.hero, .band-landing-hero');
-        if(isBandLandingMode() && hero)hero.after(section);else productsGrid.before(section);
+        if(isBandLandingMode() && hero)(document.querySelector('.iorio-stage-nav') || hero).after(section);else productsGrid.before(section);
     }
     section.replaceChildren();
     const heading=document.createElement('h2');heading.textContent=almafuerteFeatured ? 'ALMAFUERTE · COLECCIÓN SIN MANGAS' : `SIN MANGAS · ${band}`;section.append(heading);
@@ -8681,7 +8681,7 @@ function renderCatalogDesignResults(designs) {
             .filter((badge, index, all) => all.findIndex(item => normalizeText(item.label) === normalizeText(badge.label)) === index)
             .slice(0, 2);
         const stage = BAND_LANDING_BAND==='Ricardo Iorio' ? getIorioDesignStage(design) : '';
-        const stageLabel = ({almafuerte:'ALMAFUERTE',solista:'IORIO SOLISTA',v8:'V8',hermetica:'HERMÉTICA'})[stage];
+        const stageLabel = ({almafuerte:'ALMAFUERTE',solista:'IORIO',v8:'V8',hermetica:'HERMÉTICA'})[stage];
         const groupHeading = stage && !currentSearch && !bandLandingCollection && (index===0 || getIorioDesignStage(visibleDesigns[index-1])!==stage)
             ? `<h2 class="catalog-stage-title" data-iorio-stage="${stage}">${stageLabel}</h2>` : '';
         return `${groupHeading}<article class="catalog-design-card" data-design-id="${design.designId}" data-display-garment="${cardGarment || preview.garment}">
